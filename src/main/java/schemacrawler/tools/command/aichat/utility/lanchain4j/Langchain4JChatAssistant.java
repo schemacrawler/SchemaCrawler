@@ -29,18 +29,13 @@ http://www.gnu.org/licenses/
 package schemacrawler.tools.command.aichat.utility.lanchain4j;
 
 import java.sql.Connection;
-import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import static java.util.Objects.requireNonNull;
-import dev.langchain4j.agent.tool.ToolSpecification;
 import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.memory.ChatMemory;
-import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.model.output.Response;
 import dev.langchain4j.model.output.TokenUsage;
-import dev.langchain4j.service.AiServices;
-import dev.langchain4j.service.tool.ToolExecutor;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schemacrawler.exceptions.SchemaCrawlerException;
 import schemacrawler.tools.command.aichat.ChatAssistant;
@@ -50,15 +45,10 @@ import us.fatehi.utility.string.StringFormat;
 
 public class Langchain4JChatAssistant implements ChatAssistant {
 
-  interface Assistant {
-    Response<AiMessage> chat(String prompt);
-  }
-
   private static final Logger LOGGER =
       Logger.getLogger(Langchain4JChatAssistant.class.getCanonicalName());
 
-  private final Map<ToolSpecification, ToolExecutor> toolSpecificationsMap;
-  private final Assistant assistant;
+  private final AiChatService assistant;
   private final ChatMemory chatMemory;
   private boolean shouldExit;
 
@@ -76,17 +66,8 @@ public class Langchain4JChatAssistant implements ChatAssistant {
       throw new SchemaCrawlerException("No models found");
     }
 
-    toolSpecificationsMap = Langchain4JUtility.toolsList(catalog, connection);
     chatMemory = modelFactory.newChatMemory();
-
-    final ChatLanguageModel model = modelFactory.newChatLanguageModel();
-    assistant =
-        AiServices.builder(Assistant.class)
-            .chatLanguageModel(model)
-            .tools(toolSpecificationsMap)
-            .chatMemory(chatMemory)
-            .contentRetriever(new CatalogContentRetriever(commandOptions, catalog))
-            .build();
+    assistant = AiChatServices.aiChatServiceFrom(commandOptions, catalog, connection);
   }
 
   /**
