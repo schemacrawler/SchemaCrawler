@@ -40,11 +40,13 @@ import dev.langchain4j.model.openai.OpenAiEmbeddingModel;
 import dev.langchain4j.model.openai.OpenAiTokenizer;
 import schemacrawler.tools.command.aichat.options.AiChatCommandOptions;
 import schemacrawler.tools.command.aichat.utility.lanchain4j.AiModelFactoryUtility.AiModelFactory;
+import us.fatehi.utility.property.PropertyName;
 
 public class OpenAIModelFactory implements AiModelFactory {
 
   private static final String TEXT_EMBEDDING_MODEL = "text-embedding-3-small";
 
+  private final PropertyName aiProvider = new PropertyName("openai", "OpenAI");
   private final AiChatCommandOptions aiChatCommandOptions;
 
   public OpenAIModelFactory(final AiChatCommandOptions commandOptions) {
@@ -53,7 +55,10 @@ public class OpenAIModelFactory implements AiModelFactory {
 
   @Override
   public boolean isSupported() {
-    final String model = aiChatCommandOptions.getModel();
+    if (!aiChatCommandOptions.aiProvider().equals(aiProvider.getName())) {
+      return false;
+    }
+    final String model = aiChatCommandOptions.model();
     for (final OpenAiChatModelName openAiChatModelName : OpenAiChatModelName.values()) {
       if (openAiChatModelName.name().equals(model)) {
         return true;
@@ -65,10 +70,10 @@ public class OpenAIModelFactory implements AiModelFactory {
   @Override
   public ChatLanguageModel newChatLanguageModel() {
     return OpenAiChatModel.builder()
-        .apiKey(aiChatCommandOptions.getApiKey())
-        .modelName(aiChatCommandOptions.getModel())
+        .apiKey(aiChatCommandOptions.apiKey())
+        .modelName(aiChatCommandOptions.model())
         .temperature(0.2)
-        .timeout(Duration.ofSeconds(aiChatCommandOptions.getTimeout()))
+        .timeout(Duration.ofSeconds(aiChatCommandOptions.timeout()))
         // https://docs.langchain4j.dev/integrations/language-models/open-ai#structured-outputs-for-tools
         .strictTools(true)
         .logRequests(true)
@@ -79,7 +84,7 @@ public class OpenAIModelFactory implements AiModelFactory {
   @Override
   public ChatMemory newChatMemory() {
     return TokenWindowChatMemory.builder()
-        .maxTokens(8_000, new OpenAiTokenizer(aiChatCommandOptions.getModel()))
+        .maxTokens(8_000, new OpenAiTokenizer(aiChatCommandOptions.model()))
         .build();
   }
 
@@ -87,8 +92,13 @@ public class OpenAIModelFactory implements AiModelFactory {
   public EmbeddingModel newEmbeddingModel() {
     requireNonNull(aiChatCommandOptions, "No AI Chat options provided");
     return OpenAiEmbeddingModel.builder()
-        .apiKey(aiChatCommandOptions.getApiKey())
+        .apiKey(aiChatCommandOptions.apiKey())
         .modelName(TEXT_EMBEDDING_MODEL)
         .build();
+  }
+
+  @Override
+  public String toString() {
+    return aiProvider.toString();
   }
 }
