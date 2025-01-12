@@ -59,8 +59,8 @@ public class OpenAIModelFactory implements AiModelFactory {
       return false;
     }
     final String model = aiChatCommandOptions.model();
-    for (final OpenAiChatModelName openAiChatModelName : OpenAiChatModelName.values()) {
-      if (openAiChatModelName.toString().equals(model)) {
+    for (final OpenAiChatModelName modelName : OpenAiChatModelName.values()) {
+      if (modelName.toString().equals(model)) {
         return true;
       }
     }
@@ -90,7 +90,6 @@ public class OpenAIModelFactory implements AiModelFactory {
 
   @Override
   public EmbeddingModel newEmbeddingModel() {
-    requireNonNull(aiChatCommandOptions, "No AI Chat options provided");
     return OpenAiEmbeddingModel.builder()
         .apiKey(aiChatCommandOptions.apiKey())
         .modelName(TEXT_EMBEDDING_MODEL)
