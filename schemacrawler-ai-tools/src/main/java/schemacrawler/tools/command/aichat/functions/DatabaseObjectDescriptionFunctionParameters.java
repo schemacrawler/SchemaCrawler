@@ -37,20 +37,37 @@ import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import schemacrawler.tools.command.aichat.FunctionParameters;
 
 @JsonNaming(PropertyNamingStrategies.KebabCaseStrategy.class)
-public record LintFunctionParameters(
+public record DatabaseObjectDescriptionFunctionParameters(
     @JsonPropertyDescription(
             """
-        Name of database table for which to find design issues.
-        Can be a regular expression.
-        Use an empty string if all tables are requested.
-        """)
+    Name of database object to describe.
+    Can be a regular expression.
+    Use an empty string if all database objects are requested.
+    """)
         @JsonProperty(defaultValue = "", required = false)
-        String tableName)
+        String databaseObjectName,
+    @JsonPropertyDescription(
+            """
+        Indicates the type of database objects to show - sequences, synonyms,
+        or routines (that is, stored procedures or functions).
+        """)
+        @JsonProperty(defaultValue = "NONE", required = true)
+        DatabaseObjectsScope databaseObjectsScope)
     implements FunctionParameters {
 
-  public LintFunctionParameters {
-    if (tableName == null || tableName.isBlank()) {
-      tableName = "";
+  public enum DatabaseObjectsScope {
+    NONE,
+    SEQUENCES,
+    SYNONYMS,
+    ROUTINES;
+  }
+
+  public DatabaseObjectDescriptionFunctionParameters {
+    if (databaseObjectName == null || databaseObjectName.isBlank()) {
+      databaseObjectName = "";
+    }
+    if (databaseObjectsScope == null) {
+      databaseObjectsScope = DatabaseObjectsScope.NONE;
     }
   }
 

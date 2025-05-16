@@ -28,7 +28,6 @@ http://www.gnu.org/licenses/
 
 package schemacrawler.tools.command.aichat.functions;
 
-import static schemacrawler.tools.command.aichat.functions.DatabaseObjectListFunctionParameters.DatabaseObjectType.ALL;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -38,28 +37,39 @@ import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import schemacrawler.tools.command.aichat.FunctionParameters;
 
 @JsonNaming(PropertyNamingStrategies.KebabCaseStrategy.class)
-public record DatabaseObjectListFunctionParameters(
+public record TableDecriptionFunctionParameters(
     @JsonPropertyDescription(
             """
-        Type of database object to list, like tables (including views),
-        routines (that is, functions and stored procedures),
-        schemas (that is, catalogs), sequences, or synonyms.
+    Name of database table or view to describe.
+    Can be a regular expression.
+    Use an empty string if all tables are requested.
+    """)
+        @JsonProperty(defaultValue = "", required = false)
+        String tableName,
+    @JsonPropertyDescription(
+            """
+        Indicates what details of the database table or view to show -
+        columns, primary key, indexes, foreign keys, or triggers.
         """)
-        @JsonProperty(defaultValue = "ALL", required = true)
-        DatabaseObjectType databaseObjectType)
+        @JsonProperty(defaultValue = "DEFAULT", required = true)
+        TableDescriptionScope descriptionScope)
     implements FunctionParameters {
 
-  public enum DatabaseObjectType {
-    ALL,
-    TABLES,
-    ROUTINES,
-    SEQUENCES,
-    SYNONYMS;
+  public enum TableDescriptionScope {
+    DEFAULT,
+    COLUMNS,
+    PRIMARY_KEY,
+    INDEXES,
+    FOREIGN_KEYS,
+    TRIGGERS;
   }
 
-  public DatabaseObjectListFunctionParameters {
-    if (databaseObjectType == null) {
-      databaseObjectType = ALL;
+  public TableDecriptionFunctionParameters {
+    if (tableName == null || tableName.isBlank()) {
+      tableName = "";
+    }
+    if (descriptionScope == null) {
+      descriptionScope = TableDescriptionScope.DEFAULT;
     }
   }
 

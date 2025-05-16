@@ -37,39 +37,20 @@ import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import schemacrawler.tools.command.aichat.FunctionParameters;
 
 @JsonNaming(PropertyNamingStrategies.KebabCaseStrategy.class)
-public record TableDecriptionFunctionParameters(
+public record LintFunctionParameters(
     @JsonPropertyDescription(
             """
-        Name of database table or view to describe.
-        Can be a regular expression.
-        Use an empty string if all tables are requested.
-        """)
+    Name of database table for which to find design issues.
+    Can be a regular expression.
+    Use an empty string if all tables are requested.
+    """)
         @JsonProperty(defaultValue = "", required = false)
-        String tableName,
-    @JsonPropertyDescription(
-            """
-        Indicates what details of the database table or view to show -
-        columns, primary key, indexes, foreign keys, or triggers.
-        """)
-        @JsonProperty(defaultValue = "DEFAULT", required = true)
-        TableDescriptionScope descriptionScope)
+        String tableName)
     implements FunctionParameters {
 
-  public enum TableDescriptionScope {
-    DEFAULT,
-    COLUMNS,
-    PRIMARY_KEY,
-    INDEXES,
-    FOREIGN_KEYS,
-    TRIGGERS;
-  }
-
-  public TableDecriptionFunctionParameters {
+  public LintFunctionParameters {
     if (tableName == null || tableName.isBlank()) {
       tableName = "";
-    }
-    if (descriptionScope == null) {
-      descriptionScope = TableDescriptionScope.DEFAULT;
     }
   }
 
