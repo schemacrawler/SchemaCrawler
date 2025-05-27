@@ -28,8 +28,6 @@ http://www.gnu.org/licenses/
 
 package schemacrawler.tools.command.aichat.functions.json;
 
-import schemacrawler.tools.command.aichat.tools.FunctionReturnType;
-
 public final class DescribeTablesFunctionDefinition
     extends AbstractJsonFunctionDefinition<DescribeTablesFunctionParameters> {
 
@@ -55,10 +53,5 @@ public final class DescribeTablesFunctionDefinition
   @Override
   public DescribeTablesFunctionExecutor newExecutor() {
     return new DescribeTablesFunctionExecutor(getFunctionName());
-  }
-
-  @Override
-  public FunctionReturnType getFunctionReturnType() {
-    return FunctionReturnType.JSON;
   }
 }
