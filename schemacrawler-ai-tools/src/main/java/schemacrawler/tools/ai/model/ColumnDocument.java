@@ -30,7 +30,7 @@ public final class ColumnDocument implements Document {
   private final String columnName;
   private final String dataType;
   private final String remarks;
-  private final ColumnDocument referencedColumn;
+  private final ReferencedColumnDocument referencedColumn;
 
   public ColumnDocument(final Column column, final Column pkColumn) {
     requireNonNull(column, "No column provided");
@@ -49,7 +49,7 @@ public final class ColumnDocument implements Document {
     if (pkColumn == null) {
       referencedColumn = null;
     } else {
-      referencedColumn = new ColumnDocument(pkColumn, null);
+      referencedColumn = new ReferencedColumnDocument(pkColumn);
     }
   }
 
@@ -64,7 +64,7 @@ public final class ColumnDocument implements Document {
   }
 
   @JsonProperty("referenced-column")
-  public ColumnDocument getReferencedColumn() {
+  public ReferencedColumnDocument getReferencedColumn() {
     return referencedColumn;
   }
 
