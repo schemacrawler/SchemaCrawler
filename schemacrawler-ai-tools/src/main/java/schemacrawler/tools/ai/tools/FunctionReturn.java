@@ -11,4 +11,7 @@ package schemacrawler.tools.ai.tools;
 import java.util.function.Supplier;
 
 public sealed interface FunctionReturn extends Supplier<String>
-    permits TextFunctionReturn, JsonFunctionReturn, ExceptionFunctionReturn {}
+    permits NoResultsFunctionReturn,
+        TextFunctionReturn,
+        JsonFunctionReturn,
+        ExceptionFunctionReturn {}
