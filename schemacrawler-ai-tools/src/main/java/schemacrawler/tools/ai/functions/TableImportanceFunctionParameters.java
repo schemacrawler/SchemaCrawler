@@ -31,11 +31,10 @@ public record TableImportanceFunctionParameters(
     @JsonPropertyDescription(
             """
             Maximum number of tables to include in the report. Defaults to 5.
-            0 or a negative integer returns all matching tables without limiting.
-            Omit this parameter to also return all matching tables.
+            Use -1 to return all matching tables.
             """)
-        @JsonProperty(required = false)
-        Integer maxTables)
+        @JsonProperty(defaultValue = "5", required = false)
+        Integer maxImportantTables)
     implements FunctionParameters {
 
   public TableImportanceFunctionParameters() {
@@ -50,8 +49,8 @@ public record TableImportanceFunctionParameters(
     if (tableName == null) {
       tableName = "";
     }
-    if (maxTables == null) {
-      maxTables = 5;
+    if (maxImportantTables == null) {
+      maxImportantTables = 5;
     }
   }
 
