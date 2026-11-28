@@ -266,7 +266,8 @@ public class CatalogVocabularyAnalyzerTest {
 
   @Test
   public void fullWidthAndAsciiSpellingsAreOneTerm() {
-    final String fullWidth = "ｏｒｄｅｒ";
+    // "order" written in full-width Latin letters (ｏｒｄｅｒ)
+    final String fullWidth = "\uff4f\uff52\uff44\uff45\uff52";
     final Catalog catalog =
         new TestCatalogBuilder()
             .table(fullWidth + "_detail")

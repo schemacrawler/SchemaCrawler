@@ -126,30 +126,40 @@ public class NameTokenizerTest {
 
   @Test
   public void fullWidthLatinSharesStemWithAscii() {
-    final Token fullWidth = NameTokenizer.tokenize("ｏｒｄｅｒ_detail").tokens().get(0);
+    // The first word is "order" written in full-width Latin letters (ｏｒｄｅｒ)
+    final Token fullWidth =
+        NameTokenizer.tokenize("\uff4f\uff52\uff44\uff45\uff52_detail").tokens().get(0);
+    // The stem is normalized to plain ASCII, so it matches the ASCII spelling
     assertThat(fullWidth.stem(), is("order"));
-    assertThat(fullWidth.word(), is("ｏｒｄｅｒ"));
+    // The word keeps the full-width letters as they were written
+    assertThat(fullWidth.word(), is("\uff4f\uff52\uff44\uff45\uff52"));
     assertThat(stems("order_id"), contains("order"));
   }
 
   @Test
   public void halfWidthKatakanaSharesStemWithFullWidth() {
-    final String halfWidth = "ｼﾞｭﾁｭｳ_detail";
-    final String fullWidth = "ジュチュウ_id";
-    assertThat(stems(halfWidth).get(0), is("ジュチュウ"));
-    assertThat(stems(fullWidth), contains("ジュチュウ"));
+    // The same katakana word, juchuu (order), in half-width (ｼﾞｭﾁｭｳ) and full-width (ジュチュウ)
+    // characters
+    final String halfWidth = "\uff7c\uff9e\uff6d\uff81\uff6d\uff73_detail";
+    final String fullWidth = "\u30b8\u30e5\u30c1\u30e5\u30a6_id";
+    // Both spellings normalize to the same full-width stem
+    assertThat(stems(halfWidth).get(0), is("\u30b8\u30e5\u30c1\u30e5\u30a6"));
+    assertThat(stems(fullWidth), contains("\u30b8\u30e5\u30c1\u30e5\u30a6"));
   }
 
   @Test
   public void minimumLengthUsesNormalizedForm() {
-    // Six code points as written, three after normalization
-    assertThat(stems("ｶﾞｷﾞｸﾞ_id"), empty());
-    assertThat(stems("ガギグ_id"), empty());
+    // Half-width katakana with separate voicing marks (ｶﾞｷﾞｸﾞ) is six code points as written,
+    // but only three after normalization, which is below the minimum length
+    assertThat(stems("\uff76\uff9e\uff77\uff9e\uff78\uff9e_id"), empty());
+    // The full-width spelling (ガギグ) is three code points, so it is dropped too
+    assertThat(stems("\u30ac\u30ae\u30b0_id"), empty());
   }
 
   @Test
   public void ideographicSpaceSeparatesSegments() {
-    final Tokenization tokenization = NameTokenizer.tokenize("customer　order");
+    // "customer　order" is two words separated by an ideographic space (U+3000), as used in CJK text
+    final Tokenization tokenization = NameTokenizer.tokenize("customer\u3000order");
     assertThat(tokenization.segmentCount(), is(2));
     assertThat(tokenization.tokens().size(), is(2));
   }
