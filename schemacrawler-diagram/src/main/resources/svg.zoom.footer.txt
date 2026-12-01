@@ -1,0 +1,63 @@
+</div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var MIN_ZOOM = 0.25;
+  var MAX_ZOOM = 8;
+  var STEP = 1.25;
+  var diagrams = document.querySelectorAll(".sc-diagram:not([data-zoom-ready])");
+  Array.prototype.forEach.call(diagrams, function (diagram) {
+    diagram.setAttribute("data-zoom-ready", "true");
+    var viewport = diagram.querySelector(".sc-diagram-viewport");
+    var svg = viewport ? viewport.querySelector("svg") : null;
+    var label = diagram.querySelector(".sc-diagram-zoom-level");
+    if (!svg) {
+      return;
+    }
+    var zoom = 1;
+    function setZoom(newZoom, anchorX, anchorY) {
+      newZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, newZoom));
+      var ratio = newZoom / zoom;
+      var x = anchorX === undefined ? viewport.clientWidth / 2 : anchorX;
+      var y = anchorY === undefined ? viewport.clientHeight / 2 : anchorY;
+      var scrollLeft = (viewport.scrollLeft + x) * ratio - x;
+      var scrollTop = (viewport.scrollTop + y) * ratio - y;
+      zoom = newZoom;
+      svg.style.width = (zoom * 100) + "%";
+      viewport.scrollLeft = scrollLeft;
+      viewport.scrollTop = scrollTop;
+      if (label) {
+        label.textContent = Math.round(zoom * 100) + "%";
+      }
+    }
+    diagram.querySelector(".sc-diagram-toolbar").addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-zoom]");
+      if (!button) {
+        return;
+      }
+      switch (button.getAttribute("data-zoom")) {
+        case "in":
+          setZoom(zoom * STEP);
+          break;
+        case "out":
+          setZoom(zoom / STEP);
+          break;
+        default:
+          setZoom(1);
+          viewport.scrollLeft = 0;
+          viewport.scrollTop = 0;
+      }
+    });
+    viewport.addEventListener("wheel", function (event) {
+      if (!event.ctrlKey && !event.metaKey) {
+        return;
+      }
+      event.preventDefault();
+      var rect = viewport.getBoundingClientRect();
+      var factor = event.deltaY < 0 ? STEP : 1 / STEP;
+      setZoom(zoom * factor, event.clientX - rect.left, event.clientY - rect.top);
+    }, { passive: false });
+  });
+})();
+</script>

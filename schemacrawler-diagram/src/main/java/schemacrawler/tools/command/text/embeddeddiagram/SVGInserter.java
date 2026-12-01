@@ -10,6 +10,7 @@ package schemacrawler.tools.command.text.embeddeddiagram;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Objects.requireNonNull;
+import static us.fatehi.utility.IOUtility.readResourceFully;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -18,6 +19,10 @@ import java.nio.file.Path;
 import java.util.regex.Pattern;
 import us.fatehi.utility.ioresource.FileInputResource;
 
+/**
+ * Inserts a Graphviz-generated SVG diagram into an HTML document, wrapped in a viewport with zoom
+ * controls (zoom in, zoom out, fit to width, and Ctrl + mouse wheel).
+ */
 class SVGInserter {
 
   private enum SvgParseState {
@@ -37,6 +42,7 @@ class SVGInserter {
   void insert(final Writer writer) throws IOException {
     requireNonNull(writer, "No writer provided");
     writer.write(System.lineSeparator());
+    writer.write(readResourceFully("/svg.zoom.header.txt"));
     SvgParseState state = SvgParseState.PREAMBLE;
     try (final BufferedReader svgReader = svgResource.openNewInputReader(UTF_8)) {
       String line;
@@ -56,6 +62,7 @@ class SVGInserter {
         }
       }
     }
+    writer.write(readResourceFully("/svg.zoom.footer.txt"));
     writer.write(System.lineSeparator());
   }
 }

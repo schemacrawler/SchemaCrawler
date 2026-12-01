@@ -1,0 +1,39 @@
+<style>
+.sc-diagram {
+  margin: 1rem 0;
+  border: 1px solid silver;
+}
+.sc-diagram-toolbar {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  padding: 0.25rem;
+  border-bottom: 1px solid silver;
+  background-color: rgb(245, 245, 245);
+}
+.sc-diagram-toolbar button {
+  min-width: 2rem;
+  cursor: pointer;
+}
+.sc-diagram-zoom-level {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+}
+.sc-diagram-viewport {
+  overflow: auto;
+  max-height: 90vh;
+}
+.sc-diagram-viewport > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+</style>
+<div class="sc-diagram">
+<div class="sc-diagram-toolbar">
+  <button type="button" data-zoom="out" title="Zoom out" aria-label="Zoom out">&#x2212;</button>
+  <button type="button" data-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>
+  <button type="button" data-zoom="reset" title="Fit to width" aria-label="Fit to width">Fit</button>
+  <span class="sc-diagram-zoom-level" aria-live="polite">100%</span>
+</div>
+<div class="sc-diagram-viewport" title="Ctrl + mouse wheel to zoom">
