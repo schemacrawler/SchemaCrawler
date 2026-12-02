@@ -27,6 +27,7 @@ import org.junit.jupiter.api.io.TempDir;
 import schemacrawler.schema.Catalog;
 import schemacrawler.scribe.command.options.ScribeOptions;
 import schemacrawler.scribe.command.options.ScribeOptionsBuilder;
+import schemacrawler.scribe.okf.frontmatter.okf.BundleFrontMatter;
 import schemacrawler.scribe.renderer.ScribeMessages;
 import schemacrawler.scribe.renderer.ScribeSupport;
 import schemacrawler.test.utility.StubExecutionState;
@@ -75,7 +76,7 @@ public class OkfBundleMetadataTest {
     assertThat(version.isString(), is(true));
     assertThat(version.asString(), is("0.3"));
     assertThat(frontMatter.get("title").asString(), is(msg.labelDatabaseSchema()));
-    assertThat(frontMatter.get("description").asString(), is(msg.labelBundleDescription()));
+    assertThat(frontMatter.get("description").asString(), is(BundleFrontMatter.DESCRIPTION));
     assertThat(frontMatter.get("license"), is(nullValue()));
     assertThat(content, containsString("# " + msg.labelDatabaseSchema()));
   }
@@ -95,18 +96,15 @@ public class OkfBundleMetadataTest {
   }
 
   @Test
-  public void rootDescriptionIsLocalized(
+  public void rootDescriptionIsNotLocalized(
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
       throws Exception {
-    final Locale french = Locale.FRENCH;
-    final ScribeOptions options = ScribeOptionsBuilder.builder().withLocale(french).toOptions();
+    final ScribeOptions options = ScribeOptionsBuilder.builder().withLocale(Locale.FRENCH).toOptions();
     render(connectionSource, tempDir, options);
 
     final JsonNode frontMatter = frontMatterOf(Files.readString(tempDir.resolve("index.md")));
-    final String description = frontMatter.get("description").asString();
 
-    assertThat(description, is(new ScribeMessages(french).labelBundleDescription()));
-    assertThat(description, is(not(new ScribeMessages(Locale.ENGLISH).labelBundleDescription())));
+    assertThat(frontMatter.get("description").asString(), is(BundleFrontMatter.DESCRIPTION));
   }
 
   @Test

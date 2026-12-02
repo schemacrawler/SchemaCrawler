@@ -90,10 +90,6 @@ public final class ScribeMessages {
     return message("label.column_count");
   }
 
-  public String labelBundleDescription() {
-    return message("label.bundle_description");
-  }
-
   public String labelDatabaseProduct() {
     return message("label.database_product");
   }

@@ -1,6 +1,6 @@
 <#-- ==================== MAIN INDEX ==================== -->
 ---
-${frontMatter.rootFrontMatter(title!support.databaseTitle(), msg.labelBundleDescription())}<#rt>
+${frontMatter.rootFrontMatter(title!support.databaseTitle())}<#rt>
 ---
 
 # ${title!support.databaseTitle()}

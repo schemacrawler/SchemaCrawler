@@ -36,8 +36,6 @@ public class ScribeMessagesTest {
     assertThat(messages.labelDatabaseProduct(), is("Database product"));
     assertThat(messages.labelDatabaseVersion(), is("Database version"));
     assertThat(messages.labelDatabaseSchema(), is("Database Schema"));
-    assertThat(
-        messages.labelBundleDescription(), startsWith("Documentation of the database schema"));
     assertThat(messages.labelTables(), is("Tables"));
     assertThat(messages.labelEntityModelType(), is("Entity model type"));
     assertThat(messages.labelEntityCount(), is("Entity count"));
@@ -57,9 +55,6 @@ public class ScribeMessagesTest {
     final ScribeMessages messages = new ScribeMessages(Locale.FRENCH);
     assertThat(messages.sectionColumns(), is(not("Columns")));
     assertThat(messages.labelDatabaseSchema(), is(not("Database Schema")));
-    assertThat(
-        messages.labelBundleDescription(),
-        is(not(new ScribeMessages(Locale.ENGLISH).labelBundleDescription())));
   }
 
   @Test
@@ -67,9 +62,6 @@ public class ScribeMessagesTest {
     final ScribeMessages messages = new ScribeMessages(Locale.GERMAN);
     assertThat(messages.sectionColumns(), is(not("Columns")));
     assertThat(messages.labelDatabaseSchema(), is(not("Database Schema")));
-    assertThat(
-        messages.labelBundleDescription(),
-        is(not(new ScribeMessages(Locale.ENGLISH).labelBundleDescription())));
   }
 
   @Test
@@ -77,9 +69,6 @@ public class ScribeMessagesTest {
     final ScribeMessages messages = new ScribeMessages(Locale.forLanguageTag("es"));
     assertThat(messages.sectionColumns(), is(not("Columns")));
     assertThat(messages.labelDatabaseSchema(), is(not("Database Schema")));
-    assertThat(
-        messages.labelBundleDescription(),
-        is(not(new ScribeMessages(Locale.ENGLISH).labelBundleDescription())));
   }
 
   @Test
@@ -87,9 +76,6 @@ public class ScribeMessagesTest {
     final ScribeMessages messages = new ScribeMessages(Locale.forLanguageTag("pt"));
     assertThat(messages.sectionColumns(), is(not("Columns")));
     assertThat(messages.labelDatabaseSchema(), is(not("Database Schema")));
-    assertThat(
-        messages.labelBundleDescription(),
-        is(not(new ScribeMessages(Locale.ENGLISH).labelBundleDescription())));
   }
 
   @Test

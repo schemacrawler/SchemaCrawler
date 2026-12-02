@@ -94,11 +94,10 @@ public final class FrontMatterSupport extends AbstractExecutionState {
    * Creates the OKF bundle front matter for the root index file.
    *
    * @param title Bundle title
-   * @param description One sentence description of the bundle
    * @return YAML front matter
    */
-  public String rootFrontMatter(final String title, final String description) {
-    return frontMatterYamlUtility.toYamlString(new BundleFrontMatter(title, description));
+  public String rootFrontMatter(final String title) {
+    return frontMatterYamlUtility.toYamlString(new BundleFrontMatter(title));
   }
 
   public String reportFrontMatter(final String providedTitle, final String providedDescription) {

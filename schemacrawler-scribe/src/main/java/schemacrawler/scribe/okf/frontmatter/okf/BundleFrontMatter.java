@@ -22,13 +22,17 @@ public record BundleFrontMatter(String okfVersion, String title, String descript
   /** The OKF specification version that Scribe writes. */
   public static final String OKF_VERSION = "0.3";
 
+  /** One sentence, language-neutral description of a Scribe bundle, used for routing. */
+  public static final String DESCRIPTION =
+      "Documentation of the database schema: tables, views, routines and their relationships.";
+
   public BundleFrontMatter {
     okfVersion = trimToEmpty(okfVersion);
     title = trimToEmpty(title);
     description = trimToEmpty(description);
   }
 
-  public BundleFrontMatter(final String title, final String description) {
-    this(OKF_VERSION, title, description);
+  public BundleFrontMatter(final String title) {
+    this(OKF_VERSION, title, DESCRIPTION);
   }
 }
