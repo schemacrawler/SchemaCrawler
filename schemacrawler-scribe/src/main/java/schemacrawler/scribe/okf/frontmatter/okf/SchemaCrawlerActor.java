@@ -9,32 +9,21 @@ package schemacrawler.scribe.okf.frontmatter.okf;
 
 import java.util.Locale;
 import schemacrawler.schemacrawler.Version;
-import schemacrawler.scribe.okf.frontmatter.okf.Actor.ActorType;
 import us.fatehi.utility.property.ProductVersion;
 
 public final class SchemaCrawlerActor {
 
-  private final ActorType actorType;
-  private final String actor;
+  private final String producer;
+  private final String version;
 
   public SchemaCrawlerActor() {
-    actorType = ActorType.process;
-
-    final ProductVersion version = Version.version();
-    final String actorName =
-        version.getProductName().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "");
-    actor = "%s-v%s".formatted(actorName, version.getProductVersion());
-  }
-
-  public String actor() {
-    return actor;
-  }
-
-  public ActorType actorType() {
-    return actorType;
+    final ProductVersion productVersion = Version.version();
+    producer =
+        productVersion.getProductName().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "");
+    version = productVersion.getProductVersion();
   }
 
   public Actor toActor() {
-    return new Actor(actorType, actor);
+    return new Actor(producer, version);
   }
 }

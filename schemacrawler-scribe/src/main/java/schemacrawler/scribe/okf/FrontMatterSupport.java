@@ -25,6 +25,7 @@ import schemacrawler.schema.Table;
 import schemacrawler.scribe.okf.frontmatter.DatabaseObjectDescription;
 import schemacrawler.scribe.okf.frontmatter.github.GitHubPagesFrontMatter;
 import schemacrawler.scribe.okf.frontmatter.okf.Actor;
+import schemacrawler.scribe.okf.frontmatter.okf.BundleFrontMatter;
 import schemacrawler.scribe.okf.frontmatter.okf.Generated;
 import schemacrawler.scribe.okf.frontmatter.okf.LifecycleStatus;
 import schemacrawler.scribe.okf.frontmatter.okf.OkfFrontMatter;
@@ -52,9 +53,10 @@ public final class FrontMatterSupport extends AbstractExecutionState {
     final List<String> tags = new ArrayList<>();
     addTag(tags, objectDescription.simpleTypeName());
 
+    final Generated generated = generated();
     final OkfFrontMatter okfFrontMatter =
         new OkfFrontMatter(
-            objectDescription, tags, generated(), verified(), LifecycleStatus.stable);
+            objectDescription, tags, generated, verified(generated), LifecycleStatus.stable);
     final GitHubPagesFrontMatter gitHubPagesFrontMatter =
         new GitHubPagesFrontMatter(objectDescription, true, true);
     final SchemaCrawlerFrontMatter schemaCrawlerFrontMatter =
@@ -74,9 +76,10 @@ public final class FrontMatterSupport extends AbstractExecutionState {
 
     final String entityType = entityType(table, tags);
 
+    final Generated generated = generated();
     final OkfFrontMatter okfFrontMatter =
         new OkfFrontMatter(
-            objectDescription, tags, generated(), verified(), LifecycleStatus.stable);
+            objectDescription, tags, generated, verified(generated), LifecycleStatus.stable);
     final GitHubPagesFrontMatter gitHubPagesFrontMatter =
         new GitHubPagesFrontMatter(objectDescription, true, true);
     final SchemaCrawlerFrontMatter schemaCrawlerFrontMatter =
@@ -87,11 +90,23 @@ public final class FrontMatterSupport extends AbstractExecutionState {
         okfFrontMatter, gitHubPagesFrontMatter, schemaCrawlerFrontMatter);
   }
 
+  /**
+   * Creates the OKF bundle front matter for the root index file.
+   *
+   * @param title Bundle title
+   * @param description One sentence description of the bundle
+   * @return YAML front matter
+   */
+  public String rootFrontMatter(final String title, final String description) {
+    return frontMatterYamlUtility.toYamlString(new BundleFrontMatter(title, description));
+  }
+
   public String reportFrontMatter(final String providedTitle, final String providedDescription) {
 
     final String title = isBlank(providedTitle) ? "Report" : providedTitle;
     final String description = isBlank(providedDescription) ? "Report" : providedDescription;
 
+    final Generated generated = generated();
     final OkfFrontMatter okfFrontMatter =
         new OkfFrontMatter(
             "report",
@@ -99,8 +114,8 @@ public final class FrontMatterSupport extends AbstractExecutionState {
             description,
             null,
             List.of(),
-            generated(),
-            verified(),
+            generated,
+            verified(generated),
             LifecycleStatus.stable);
     final GitHubPagesFrontMatter gitHubPagesFrontMatter =
         new GitHubPagesFrontMatter(title, description, false, true);

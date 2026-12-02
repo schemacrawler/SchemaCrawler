@@ -8,12 +8,13 @@
 package schemacrawler.scribe.okf;
 
 import java.net.URI;
+import java.time.Instant;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.TypedObject;
 import schemacrawler.scribe.okf.frontmatter.DatabaseObjectDescription;
 import schemacrawler.scribe.okf.frontmatter.okf.Actor;
+import schemacrawler.scribe.okf.frontmatter.okf.Generated;
 import schemacrawler.scribe.okf.frontmatter.okf.SchemaCrawlerActor;
-import schemacrawler.scribe.okf.frontmatter.okf.TrustTier;
 import schemacrawler.scribe.okf.frontmatter.okf.Verified;
 import schemacrawler.utility.MetaDataUtility;
 import us.fatehi.utility.UtilityMarker;
@@ -53,9 +54,17 @@ public class FrontMatterUtility {
         simpleTypeName, completeType, schemaName, name, fullName, description, intro, resource);
   }
 
-  public static Verified verified() {
+  /**
+   * Creates the verification event for generated content. The event is at the generated timestamp,
+   * so that it is current; the current time is used when there is no generated timestamp.
+   *
+   * @param generated Generated front-matter, may be null
+   * @return Verification event
+   */
+  public static Verified verified(final Generated generated) {
     final Actor scActor = new SchemaCrawlerActor().toActor();
-    return new Verified(TrustTier.machine_confirmed, scActor);
+    final Instant at = generated == null ? null : generated.at();
+    return new Verified(scActor, at);
   }
 
   private FrontMatterUtility() {

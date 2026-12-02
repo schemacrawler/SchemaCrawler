@@ -1,4 +1,8 @@
 <#-- ==================== MAIN INDEX ==================== -->
+---
+${frontMatter.rootFrontMatter(title!support.databaseTitle(), msg.labelBundleDescription())}<#rt>
+---
+
 # ${title!support.databaseTitle()}
 
 ## ${msg.sectionMetadata()}

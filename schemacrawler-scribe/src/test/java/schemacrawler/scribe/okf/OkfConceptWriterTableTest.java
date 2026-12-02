@@ -103,10 +103,16 @@ public class OkfConceptWriterTableTest {
     assertThat(tableType, anyOf(is("table"), is("view")));
     assertThat(parsed.get("generated"), is(notNullValue()));
     assertThat(parsed.get("verified"), is(notNullValue()));
-    assertThat(parsed.get("schema"), is(notNullValue()));
-    assertThat(parsed.get("name"), is(notNullValue()));
-    assertThat(parsed.get("complete_type"), is(notNullValue()));
-    assertThat(parsed.get("counts"), is(notNullValue()));
+    final JsonNode schemaCrawler = parsed.get("x-schemacrawler");
+    assertThat(schemaCrawler, is(notNullValue()));
+    assertThat(schemaCrawler.get("schema"), is(notNullValue()));
+    assertThat(schemaCrawler.get("name"), is(notNullValue()));
+    assertThat(schemaCrawler.get("complete_type"), is(notNullValue()));
+    assertThat(schemaCrawler.get("counts"), is(notNullValue()));
+    assertThat(parsed.get("schema"), is(nullValue()));
+    assertThat(parsed.get("name"), is(nullValue()));
+    assertThat(parsed.get("complete_type"), is(nullValue()));
+    assertThat(parsed.get("counts"), is(nullValue()));
     assertThat(content, not(containsString("noPrimaryKey")));
     assertThat(content, not(containsString("selfReferencing")));
     assertThat(content, not(containsString("hasTriggers")));
@@ -115,7 +121,10 @@ public class OkfConceptWriterTableTest {
     final Actor schemaCrawlerActor = new SchemaCrawlerActor().toActor();
     assertThat(
         JsonUtility.yamlMapper.treeToValue(parsed.get("verified").get("by"), String.class),
-        is("machine-confirmed:" + schemaCrawlerActor.actor()));
+        is(schemaCrawlerActor.toString()));
+    assertThat(
+        JsonUtility.yamlMapper.treeToValue(parsed.get("verified").get("at"), String.class),
+        is(JsonUtility.yamlMapper.treeToValue(parsed.get("generated").get("at"), String.class)));
     assertThat(parsed.get("timestamp"), is(nullValue()));
     assertThat(parsed.get("runId"), is(nullValue()));
     assertThat(parsed.get("generatedBy"), is(nullValue()));

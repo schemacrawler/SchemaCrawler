@@ -96,6 +96,8 @@ public final class TemplateRenderer {
     final Configuration cfg = new Configuration(Configuration.VERSION_2_3_34);
     cfg.setTemplateLoader(new TemplateSourceLoader());
     cfg.setDefaultEncoding("UTF-8");
+    // Link targets are percent-encoded as UTF-8
+    cfg.setURLEscapingCharset("UTF-8");
     // Localization is handled with the helper messages
     cfg.setLocalizedLookup(false);
     cfg.setTemplateExceptionHandler(TemplateExceptionHandler.RETHROW_HANDLER);

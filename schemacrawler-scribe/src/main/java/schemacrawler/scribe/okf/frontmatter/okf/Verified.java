@@ -8,7 +8,6 @@
 package schemacrawler.scribe.okf.frontmatter.okf;
 
 import static java.util.Objects.requireNonNull;
-import static java.util.Objects.requireNonNullElse;
 import static java.util.Objects.requireNonNullElseGet;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -17,20 +16,23 @@ import java.time.Instant;
 import tools.jackson.databind.PropertyNamingStrategies;
 import tools.jackson.databind.annotation.JsonNaming;
 
+/**
+ * A verification event. The trust tier is computed by consumers from the events, so it is not
+ * stored.
+ */
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
-public record Verified(@JsonIgnore TrustTier trustTier, @JsonIgnore Actor actor, Instant at) {
+public record Verified(@JsonIgnore Actor actor, Instant at) {
   public Verified {
-    trustTier = requireNonNullElse(trustTier, TrustTier.unverified);
     requireNonNull(actor, "No actor provided");
     at = requireNonNullElseGet(at, Instant::now);
   }
 
-  public Verified(final TrustTier trustTier, final Actor actor) {
-    this(trustTier, actor, null);
+  public Verified(final Actor actor) {
+    this(actor, null);
   }
 
   @JsonProperty("by")
   public String by() {
-    return "%s:%s".formatted(trustTier, actor.actor());
+    return actor.toString();
   }
 }
