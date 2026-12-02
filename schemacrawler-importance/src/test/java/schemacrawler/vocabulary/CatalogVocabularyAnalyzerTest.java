@@ -117,7 +117,7 @@ public class CatalogVocabularyAnalyzerTest {
     final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(builder.build());
 
     assertThat(vocabulary.isTrusted(), is(false));
-    assertThat(vocabulary.topTerms(40), is(empty()));
+    assertThat(vocabulary.topTerms(40), hasSize(9));
     // With a lower threshold the same 9 words are shown
     final Vocabulary lenient =
         CatalogVocabularyAnalyzer.analyze(
@@ -135,7 +135,7 @@ public class CatalogVocabularyAnalyzerTest {
     final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(builder.build());
 
     assertThat(vocabulary.isTrusted(), is(false));
-    assertThat(vocabulary.topTerms(40), is(empty()));
+    assertThat(vocabulary.topTerms(40), hasSize(10));
   }
 
   @Test
@@ -278,11 +278,11 @@ public class CatalogVocabularyAnalyzerTest {
     final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, LENIENT);
 
     final List<VocabularyTerm> orderTerms =
-        vocabulary.topTerms(100).stream().filter(term -> term.stem().equals("order")).toList();
+        vocabulary.topTerms(100).stream().filter(term -> "order".equals(term.stem())).toList();
     assertThat(orderTerms, hasSize(1));
     assertThat(orderTerms.get(0).objectCount(), is(3));
     assertThat(
-        orderTerms.get(0).word().equals("order") || orderTerms.get(0).word().equals(fullWidth),
+        "order".equals(orderTerms.get(0).word()) || fullWidth.equals(orderTerms.get(0).word()),
         is(true));
   }
 }

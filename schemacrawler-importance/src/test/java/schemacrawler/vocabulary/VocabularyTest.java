@@ -65,7 +65,7 @@ public class VocabularyTest {
     final Vocabulary vocabulary = new Vocabulary(words(60), false);
 
     assertThat(vocabulary.isTrusted(), is(false));
-    assertThat(vocabulary.topTerms(40), is(empty()));
+    assertThat(vocabulary.topTerms(40), hasSize(40));
   }
 
   @Test
