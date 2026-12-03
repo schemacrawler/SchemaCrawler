@@ -6,6 +6,7 @@ yaml-files:
 ignore: |
   .github/
   **/target/
+  **/src/test/resources/
   **/*bad-3*.yaml
 
 rules:
