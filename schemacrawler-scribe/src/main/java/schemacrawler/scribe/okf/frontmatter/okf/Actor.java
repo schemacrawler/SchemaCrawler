@@ -7,27 +7,28 @@
  */
 package schemacrawler.scribe.okf.frontmatter.okf;
 
-import static java.util.Objects.requireNonNullElse;
 import static us.fatehi.utility.Utility.requireNotBlank;
+import static us.fatehi.utility.Utility.trimToEmpty;
 
-public record Actor(ActorType actorType, String actor) {
-
-  public enum ActorType {
-    agent,
-    human,
-    process;
-  }
+/**
+ * An OKF tool actor, identified as {@code <producer>/<version>}. The producer cannot contain
+ * whitespace, slashes or colons, and the version cannot contain whitespace.
+ */
+public record Actor(String producer, String version) {
 
   public Actor {
-    actorType = requireNonNullElse(actorType, ActorType.process);
-    requireNotBlank(actor, "No actor provided");
+    producer = requireNotBlank(trimToEmpty(producer), "No actor producer provided");
+    version = requireNotBlank(trimToEmpty(version), "No actor version provided");
+    if (producer.matches(".*[\\s/:].*")) {
+      throw new IllegalArgumentException("Invalid actor producer: " + producer);
+    }
+    if (version.matches(".*\\s.*")) {
+      throw new IllegalArgumentException("Invalid actor version: " + version);
+    }
   }
 
   @Override
   public String toString() {
-    if (actorType == ActorType.agent) {
-      return actor;
-    }
-    return "%s:%s".formatted(actorType, actor);
+    return "%s/%s".formatted(producer, version);
   }
 }

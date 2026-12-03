@@ -18,6 +18,7 @@ import static tools.jackson.databind.MapperFeature.SORT_PROPERTIES_ALPHABETICALL
 import static tools.jackson.databind.SerializationFeature.INDENT_OUTPUT;
 import static tools.jackson.databind.SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS;
 import static tools.jackson.databind.SerializationFeature.USE_EQUALITY_FOR_OBJECT_ID;
+import static tools.jackson.dataformat.yaml.YAMLWriteFeature.ALWAYS_QUOTE_NUMBERS_AS_STRINGS;
 import static tools.jackson.dataformat.yaml.YAMLWriteFeature.INDENT_ARRAYS;
 import static tools.jackson.dataformat.yaml.YAMLWriteFeature.INDENT_ARRAYS_WITH_INDICATOR;
 import static tools.jackson.dataformat.yaml.YAMLWriteFeature.MINIMIZE_QUOTES;
@@ -63,7 +64,12 @@ public class JsonUtility {
   private static YAMLMapper.Builder configureYamlMapper(final YAMLMapper.Builder mapperBuilder) {
     configureMapper(mapperBuilder);
 
-    mapperBuilder.enable(MINIMIZE_QUOTES, INDENT_ARRAYS, INDENT_ARRAYS_WITH_INDICATOR);
+    // Strings that look like numbers (such as the OKF version) must stay strings in YAML
+    mapperBuilder.enable(
+        MINIMIZE_QUOTES,
+        ALWAYS_QUOTE_NUMBERS_AS_STRINGS,
+        INDENT_ARRAYS,
+        INDENT_ARRAYS_WITH_INDICATOR);
     mapperBuilder.disable(WRITE_DOC_START_MARKER);
     // Preserve YAML insertion order rather than sorting map keys
     mapperBuilder.disable(ORDER_MAP_ENTRIES_BY_KEYS);

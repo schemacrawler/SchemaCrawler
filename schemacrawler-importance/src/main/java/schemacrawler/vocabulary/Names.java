@@ -9,7 +9,7 @@
 package schemacrawler.vocabulary;
 
 import static java.util.Objects.requireNonNull;
-import static us.fatehi.utility.Utility.requireNotBlank;
+import static us.fatehi.utility.Utility.isBlank;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -18,6 +18,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import schemacrawler.schema.DependantObject;
 import schemacrawler.schema.NamedObject;
 import schemacrawler.schema.NamedObjectKey;
@@ -65,19 +67,47 @@ final class Names {
         final NamedObjectKey parentKey,
         final String name) {
       requireNonNull(kind, "No object kind provided");
-      requireNotBlank(name, "No name provided");
       requireNonNull(key, new StringFormat("No key for %s <%s>", kind, name));
+      if (isBlank(name)) {
+        LOGGER.log(Level.WARNING, new StringFormat("No name for %s <%s>", kind, key));
+        return;
+      }
       final Tokenization tokenization = NameTokenizer.tokenize(name);
       items.add(new NamedItem(kind, key, parentKey, tokenization));
     }
   }
 
+  private static final Logger LOGGER = Logger.getLogger(Names.class.getName());
+
   static Builder builder() {
     return new Builder();
   }
 
+  private static Map<ObjectKind, List<NamedItem>> groupByKind(final List<NamedItem> items) {
+    final Map<ObjectKind, List<NamedItem>> byKind = new EnumMap<>(ObjectKind.class);
+    for (final NamedItem item : items) {
+      byKind.computeIfAbsent(item.kind(), key -> new ArrayList<>()).add(item);
+    }
+    byKind.replaceAll((kind, kindItems) -> List.copyOf(kindItems));
+    return Collections.unmodifiableMap(byKind);
+  }
+
+  private static Map<String, StemUsage> indexByStem(final List<NamedItem> items) {
+    final Map<String, StemUsage> byStem = new TreeMap<>();
+    for (final NamedItem item : items) {
+      for (final Token token : item.tokenization().tokens()) {
+        byStem
+            .computeIfAbsent(token.stem(), key -> new StemUsage())
+            .add(item.parentKey(), token.word());
+      }
+    }
+    return Collections.unmodifiableMap(byStem);
+  }
+
   private final List<NamedItem> items;
+
   private final Map<ObjectKind, List<NamedItem>> itemsByKind;
+
   private final Map<String, StemUsage> usageByStem;
 
   private Names(final List<NamedItem> items) {
@@ -85,6 +115,11 @@ final class Names {
     this.items = List.copyOf(items);
     itemsByKind = groupByKind(this.items);
     usageByStem = indexByStem(this.items);
+  }
+
+  @Override
+  public String toString() {
+    return String.format("names (%d items)", items.size());
   }
 
   /** Every stem used in any name. The set cannot be modified. */
@@ -113,26 +148,5 @@ final class Names {
   /** How each stem is used, sorted by stem. The map cannot be modified. */
   Map<String, StemUsage> usageByStem() {
     return usageByStem;
-  }
-
-  private static Map<ObjectKind, List<NamedItem>> groupByKind(final List<NamedItem> items) {
-    final Map<ObjectKind, List<NamedItem>> byKind = new EnumMap<>(ObjectKind.class);
-    for (final NamedItem item : items) {
-      byKind.computeIfAbsent(item.kind(), key -> new ArrayList<>()).add(item);
-    }
-    byKind.replaceAll((kind, kindItems) -> List.copyOf(kindItems));
-    return Collections.unmodifiableMap(byKind);
-  }
-
-  private static Map<String, StemUsage> indexByStem(final List<NamedItem> items) {
-    final Map<String, StemUsage> byStem = new TreeMap<>();
-    for (final NamedItem item : items) {
-      for (final Token token : item.tokenization().tokens()) {
-        byStem
-            .computeIfAbsent(token.stem(), key -> new StemUsage())
-            .add(item.parentKey(), token.word());
-      }
-    }
-    return Collections.unmodifiableMap(byStem);
   }
 }

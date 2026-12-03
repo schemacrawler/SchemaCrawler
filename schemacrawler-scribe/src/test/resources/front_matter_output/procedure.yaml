@@ -6,15 +6,16 @@ tags:
   - procedure
 generated:
   at: 1970-01-01T00:00:00Z
-  by: process:schemacrawler-v17.12.2
+  by: schemacrawler/18.0.4
 verified:
-  at: 2026-08-15T22:58:59.169444200Z
-  by: machine-confirmed:schemacrawler-v17.12.2
+  at: 1970-01-01T00:00:00Z
+  by: schemacrawler/18.0.4
 status: stable
 shortTitle: find order
 intro: Description of procedure PUBLIC.BOOKS.find order
 showMiniToc: true
 allowTitleToDifferFromFilename: true
-schema: PUBLIC.BOOKS
-name: find order
-complete_type: procedure
+x-schemacrawler:
+  schema: PUBLIC.BOOKS
+  name: find order
+  complete_type: procedure

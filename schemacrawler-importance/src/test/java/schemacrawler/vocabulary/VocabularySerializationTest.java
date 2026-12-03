@@ -89,7 +89,7 @@ public class VocabularySerializationTest {
     final Vocabulary copy = roundTrip(vocabulary, Vocabulary.class);
 
     assertThat(copy.isTrusted(), is(false));
-    assertThat(copy.topTerms(40), is(empty()));
+    assertThat(copy.topTerms(40), hasSize(40));
   }
 
   @Test

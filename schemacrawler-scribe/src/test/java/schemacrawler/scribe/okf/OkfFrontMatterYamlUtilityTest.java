@@ -23,7 +23,6 @@ import schemacrawler.scribe.okf.frontmatter.okf.Generated;
 import schemacrawler.scribe.okf.frontmatter.okf.LifecycleStatus;
 import schemacrawler.scribe.okf.frontmatter.okf.OkfFrontMatter;
 import schemacrawler.scribe.okf.frontmatter.okf.SchemaCrawlerActor;
-import schemacrawler.scribe.okf.frontmatter.okf.TrustTier;
 import schemacrawler.scribe.okf.frontmatter.okf.Verified;
 import schemacrawler.scribe.okf.frontmatter.schemacrawler.SchemaCrawlerFrontMatter;
 import schemacrawler.tools.utility.EntityModelType;
@@ -45,7 +44,7 @@ public class OkfFrontMatterYamlUtilityTest {
             null,
             List.of("table", "has_triggers"),
             new Generated(actor, Instant.parse("2026-01-01T00:00:00Z")),
-            new Verified(TrustTier.machine_confirmed, actor),
+            new Verified(actor),
             LifecycleStatus.stable);
     final GitHubPagesFrontMatter gitHubPagesFrontMatter =
         new GitHubPagesFrontMatter("books", "Books table", true, true);
@@ -62,14 +61,20 @@ public class OkfFrontMatterYamlUtilityTest {
     assertThat(yamlMapper.treeToValue(parsed.get("tags").get(1), String.class), is("has_triggers"));
     assertThat(parsed.get("generated"), is(notNullValue()));
     assertThat(parsed.get("verified"), is(notNullValue()));
-    assertThat(parsed.get("counts"), is(notNullValue()));
-    assertThat(parsed.get("counts").get("row_count"), is(nullValue()));
-    assertThat(parsed.get("complete_type"), is(nullValue()));
-    assertThat(parsed.get("entity_type"), is(nullValue()));
+    final JsonNode schemaCrawler = parsed.get("x-schemacrawler");
+    assertThat(schemaCrawler, is(notNullValue()));
+    assertThat(schemaCrawler.get("schema"), is(notNullValue()));
+    assertThat(schemaCrawler.get("name"), is(notNullValue()));
+    assertThat(schemaCrawler.get("counts"), is(notNullValue()));
+    assertThat(schemaCrawler.get("counts").get("row_count"), is(nullValue()));
+    assertThat(schemaCrawler.get("complete_type"), is(nullValue()));
+    assertThat(schemaCrawler.get("entity_type"), is(nullValue()));
+    assertThat(parsed.get("schema"), is(nullValue()));
+    assertThat(parsed.get("name"), is(nullValue()));
+    assertThat(parsed.get("counts"), is(nullValue()));
     assertThat(
         yamlMapper.treeToValue(parsed.get("verified").get("by"), String.class),
-        is("machine-confirmed:" + actor.actor()));
-    assertThat(parsed.get("verified").get("trust_tier"), is(nullValue()));
+        is(actor.toString()));
     assertThat(parsed.get("verified").get("actor"), is(nullValue()));
     assertThat(parsed.get("generated").get("actor"), is(nullValue()));
     assertThat(parsed.get("showMiniToc").asBoolean(), is(true));
@@ -88,7 +93,7 @@ public class OkfFrontMatterYamlUtilityTest {
             null,
             List.of(),
             new Generated(actor, Instant.parse("2026-01-01T00:00:00Z")),
-            new Verified(TrustTier.machine_confirmed, actor),
+            new Verified(actor),
             LifecycleStatus.stable);
     final GitHubPagesFrontMatter gitHubPagesFrontMatter =
         new GitHubPagesFrontMatter("Report", "Report", false, true);
@@ -96,6 +101,7 @@ public class OkfFrontMatterYamlUtilityTest {
     final JsonNode parsed =
         yamlMapper.readTree(utility.toYamlString(okfFrontMatter, gitHubPagesFrontMatter, null));
 
+    assertThat(parsed.get("x-schemacrawler"), is(nullValue()));
     assertThat(parsed.get("schema"), is(nullValue()));
     assertThat(parsed.get("name"), is(nullValue()));
     assertThat(parsed.get("counts"), is(nullValue()));

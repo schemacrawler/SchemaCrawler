@@ -51,15 +51,15 @@ public final class Vocabulary implements Serializable {
    * @return Top terms, or an empty list
    */
   public List<VocabularyTerm> topTerms(final int limit) {
-    if (!trusted || limit <= 0) {
+    if (limit <= 0) {
       return List.of();
     }
-    final List<VocabularyTerm> terms = rankedTerms();
-    return terms.subList(0, Math.min(limit, terms.size()));
+    return List.copyOf(rankedTerms.subList(0, Math.min(limit, rankedTerms.size())));
   }
 
-  /** The ranked terms, whether or not the vocabulary is trusted. */
-  private List<VocabularyTerm> rankedTerms() {
-    return rankedTerms;
+  @Override
+  public String toString() {
+    return String.format(
+        "vocabulary (%d term(s)%s)", rankedTerms.size(), trusted ? ", trusted" : ", untrusted");
   }
 }

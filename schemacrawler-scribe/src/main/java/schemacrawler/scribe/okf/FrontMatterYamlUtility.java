@@ -17,10 +17,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import schemacrawler.scribe.okf.frontmatter.github.GitHubPagesFrontMatter;
+import schemacrawler.scribe.okf.frontmatter.okf.BundleFrontMatter;
 import schemacrawler.scribe.okf.frontmatter.okf.OkfFrontMatter;
 import schemacrawler.scribe.okf.frontmatter.schemacrawler.SchemaCrawlerFrontMatter;
 
 final class FrontMatterYamlUtility {
+
+  /** OKF extension key (x-producer-name) that holds all SchemaCrawler-specific front matter. */
+  static final String SCHEMACRAWLER_KEY = "x-schemacrawler";
 
   @SuppressWarnings("unchecked")
   private static void mergeInto(
@@ -103,6 +107,15 @@ final class FrontMatterYamlUtility {
     return List.copyOf(tags);
   }
 
+  String toYamlString(final BundleFrontMatter bundleFrontMatter) {
+    requireNonNull(bundleFrontMatter, "No bundle front-matter provided");
+
+    final LinkedHashMap<String, Object> frontMatter = new LinkedHashMap<>();
+    mergeInto(frontMatter, toMap(bundleFrontMatter));
+
+    return yamlMapper.writeValueAsString(frontMatter);
+  }
+
   String toYamlString(
       final OkfFrontMatter okfFrontMatter,
       final GitHubPagesFrontMatter gitHubPagesFrontMatter,
@@ -115,7 +128,11 @@ final class FrontMatterYamlUtility {
     mergeInto(frontMatter, toMap(okfFrontMatter));
     mergeInto(frontMatter, toMap(gitHubPagesFrontMatter));
     if (schemaCrawlerFrontMatter != null) {
-      mergeInto(frontMatter, toMap(schemaCrawlerFrontMatter));
+      final LinkedHashMap<String, Object> schemaCrawlerMap = new LinkedHashMap<>();
+      mergeInto(schemaCrawlerMap, toMap(schemaCrawlerFrontMatter));
+      if (!schemaCrawlerMap.isEmpty()) {
+        frontMatter.put(SCHEMACRAWLER_KEY, schemaCrawlerMap);
+      }
     }
 
     return yamlMapper.writeValueAsString(frontMatter);
