@@ -17,7 +17,9 @@ import static schemacrawler.tools.command.text.diagram.options.DiagramOptionsBui
 import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
 import static us.fatehi.test.utility.extensions.FileHasContent.outputOf;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -123,6 +125,21 @@ public class DiagramRendererTest {
             diagramOutputFormat));
   }
 
+  private static Path generateDiagram(
+      final DatabaseConnectionSource connectionSource,
+      final Catalog catalog,
+      final DiagramOptions diagramOptions,
+      final DiagramOutputFormat diagramOutputFormat)
+      throws Exception {
+    final SchemaCrawlerCommand<DiagramOptions> scCommand =
+        new DiagramRenderer(
+            SchemaTextDetailType.details.toPropertyName(), new GraphExecutorFactory());
+    scCommand.configure(diagramOptions);
+    scCommand.setSchemaCrawlerOptions(SchemaCrawlerOptionsBuilder.newSchemaCrawlerOptions());
+    scCommand.setCatalog(catalog);
+    return commandExecution(connectionSource, scCommand, diagramOutputFormat);
+  }
+
   private static Catalog getCatalog(final DatabaseConnectionSource connectionSource) {
     SchemaCrawlerOptions schemaCrawlerOptions =
         DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
@@ -159,25 +176,44 @@ public class DiagramRendererTest {
     assertThat(GraphvizUtility.isGraphvizAvailable(), is(true));
   }
 
+  /**
+   * Checks that Graphviz accepts the DOT that SchemaCrawler generates. The content of the DOT is
+   * compared against reference files in other tests, which do not depend on the Graphviz version.
+   */
   @Test
   @WithSystemProperty(key = "SC_WITHOUT_DATABASE_PLUGIN", value = "hsqldb")
-  public void diagramRenderer_graphviz(
-      final TestContext testContext, final DatabaseConnectionSource connectionSource)
+  public void diagramRenderer_graphviz(final DatabaseConnectionSource connectionSource)
       throws Exception {
 
-    final DiagramOptionsBuilder diagramOptionsBuilder = builder();
-    final DiagramOptions diagramOptions = diagramOptionsBuilder.toOptions();
-
+    final DiagramOptions diagramOptions = builder().toOptions();
     final Catalog catalog = getCatalog(connectionSource);
 
-    commandDiagram(
-        new DiagramRenderer(
-            SchemaTextDetailType.details.toPropertyName(), new GraphExecutorFactory()),
-        connectionSource,
-        catalog,
-        diagramOptions,
-        DiagramOutputFormat.canon,
-        testContext.testMethodName());
+    // Generate DOT without invoking Graphviz
+    final Path dotFile =
+        generateDiagram(connectionSource, catalog, diagramOptions, DiagramOutputFormat.scdot);
+    assertThat(Files.size(dotFile) > 0, is(true));
+
+    // Run Graphviz directly on the DOT, so that any error is reported
+    final Path canonFile = IOUtility.createTempFilePath("test", "canon");
+    final Path stderrFile = IOUtility.createTempFilePath("test", "stderr");
+    final Process process =
+        new ProcessBuilder("dot", "-Tcanon", "-o", canonFile.toString(), dotFile.toString())
+            .redirectError(stderrFile.toFile())
+            .start();
+    final boolean finished = process.waitFor(60, TimeUnit.SECONDS);
+    if (!finished) {
+      process.destroyForcibly();
+    }
+    final String stderr = Files.readString(stderrFile);
+    assertThat("Graphviz did not finish", finished, is(true));
+    assertThat("Graphviz stderr: " + stderr, process.exitValue(), is(0));
+    assertThat("Graphviz stderr: " + stderr, stderr.isBlank(), is(true));
+    assertThat(Files.size(canonFile) > 0, is(true));
+
+    // Run the renderer end to end with Graphviz
+    final Path rendered =
+        generateDiagram(connectionSource, catalog, diagramOptions, DiagramOutputFormat.canon);
+    assertThat(Files.exists(rendered) && Files.size(rendered) > 0, is(true));
   }
 
   @Test
