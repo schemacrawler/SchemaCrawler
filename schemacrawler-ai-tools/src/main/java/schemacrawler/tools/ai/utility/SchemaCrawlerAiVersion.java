@@ -1,7 +1,7 @@
 /*
  * SchemaCrawler AI
  * http://www.schemacrawler.com
- * Copyright (c) 2000-2026, Sualeh Fatehi <sualeh@hotmail.com>.
+ * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
  * SPDX-License-Identifier: BUSL-1.1
  */
@@ -22,6 +22,6 @@ public class SchemaCrawlerAiVersion extends BaseProductVersion {
   }
 
   private SchemaCrawlerAiVersion() {
-    super("SchemaCrawler AI", "18.0.4-1");
+    super("SchemaCrawler AI", "18.0.5-1");
   }
 }
