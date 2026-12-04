@@ -6,6 +6,7 @@ import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.lessThanOrEqualTo;
+import static org.hamcrest.Matchers.notNullValue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -17,6 +18,7 @@ import static org.mockito.Mockito.when;
 import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
 
 import java.util.List;
+import java.util.Map;
 import org.jgrapht.Graph;
 import org.junit.jupiter.api.Test;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
@@ -41,6 +43,9 @@ import schemacrawler.test.utility.crawl.LightForeignKey;
 import schemacrawler.test.utility.crawl.LightProcedure;
 import schemacrawler.test.utility.crawl.LightTable;
 import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
+import schemacrawler.vocabulary.TestVocabularies;
+import schemacrawler.vocabulary.Vocabulary;
+import schemacrawler.vocabulary.VocabularyTerm;
 
 class ImportanceModelBuilderTest {
 
@@ -117,6 +122,7 @@ class ImportanceModelBuilderTest {
     when(impliedAssociation.getType()).thenReturn(TableConstraintType.implicit_association);
     when(impliedAssociation.getPrimaryKeyTable()).thenReturn(customers);
     when(impliedAssociation.key()).thenReturn(new NamedObjectKey("IA_ORDERS_CUSTOMERS"));
+    doReturn(orders).when(impliedAssociation).getParent();
     orders.addTableConstraint(impliedAssociation);
 
     final Catalog catalog =
@@ -140,26 +146,22 @@ class ImportanceModelBuilderTest {
             .filter(edge -> edge.getEdgeType() == EdgeType.FOREIGN_KEY)
             .findFirst()
             .orElseThrow();
-    final SchemaEdge implicitAssocEdge =
-        catalogGraph.edgeSet().stream()
-            .filter(edge -> edge.getEdgeType() == EdgeType.IMPLICIT_ASSOCIATION)
-            .findFirst()
-            .orElseThrow();
-    final SchemaEdge viewDepEdge =
-        catalogGraph.edgeSet().stream()
-            .filter(edge -> edge.getEdgeType() == EdgeType.VIEW_DEPENDENCY)
-            .findFirst()
-            .orElseThrow();
-    final SchemaEdge routineDepEdge =
-        catalogGraph.edgeSet().stream()
-            .filter(edge -> edge.getEdgeType() == EdgeType.ROUTINE_DEPENDENCY)
-            .findFirst()
-            .orElseThrow();
-    final SchemaEdge synonymResEdge =
-        catalogGraph.edgeSet().stream()
-            .filter(edge -> edge.getEdgeType() == EdgeType.SYNONYM_RESOLUTION)
-            .findFirst()
-            .orElseThrow();
+    catalogGraph.edgeSet().stream()
+        .filter(edge -> edge.getEdgeType() == EdgeType.IMPLICIT_ASSOCIATION)
+        .findFirst()
+        .orElseThrow();
+    catalogGraph.edgeSet().stream()
+        .filter(edge -> edge.getEdgeType() == EdgeType.VIEW_DEPENDENCY)
+        .findFirst()
+        .orElseThrow();
+    catalogGraph.edgeSet().stream()
+        .filter(edge -> edge.getEdgeType() == EdgeType.ROUTINE_DEPENDENCY)
+        .findFirst()
+        .orElseThrow();
+    catalogGraph.edgeSet().stream()
+        .filter(edge -> edge.getEdgeType() == EdgeType.SYNONYM_RESOLUTION)
+        .findFirst()
+        .orElseThrow();
     assertThat(
         catalogGraph.getEdgeSource(foreignKeyEdge), is(VertexUtility.createVertexId(orders)));
     assertThat(
@@ -195,6 +197,25 @@ class ImportanceModelBuilderTest {
                     new NamedObjectKey("OTHER"), SimpleDatabaseObjectType.table)));
     assertThrows(UnsupportedOperationException.class, importanceModel.getTableVertexIds()::clear);
     assertThrows(UnsupportedOperationException.class, importanceModel.getTableClusters()::clear);
+  }
+
+  @Test
+  void providesTheVocabularyOfTheCatalog() {
+    final Catalog catalog = catalog(List.of(table("CUSTOMERS")), List.of(), List.of());
+
+    final ImportanceModel importanceModel = ImportanceModelBuilder.builder(catalog).build();
+
+    assertThat(importanceModel.getVocabulary(), is(notNullValue()));
+    assertThat(importanceModel.getVocabulary().isTrusted(), is(false));
+  }
+
+  @Test
+  void rejectsAMissingVocabulary() {
+    final Catalog catalog = catalog();
+
+    assertThrows(
+        NullPointerException.class,
+        () -> ImportanceModelBuilder.builder(catalog).withVocabulary(null));
   }
 
   @Test
@@ -234,5 +255,45 @@ class ImportanceModelBuilderTest {
     assertThat(
         orders.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore(),
         lessThanOrEqualTo(100));
+  }
+
+  @Test
+  void usesAnExplicitVocabulary() {
+    final Catalog catalog = catalog(List.of(table("CUSTOMERS")), List.of(), List.of());
+    final Vocabulary vocabulary =
+        TestVocabularies.of(List.of(new VocabularyTerm("customers", "customer", 3)), true);
+
+    final ImportanceModel importanceModel =
+        ImportanceModelBuilder.builder(catalog).withVocabulary(vocabulary).build();
+
+    assertThat(importanceModel.getVocabulary() == vocabulary, is(true));
+  }
+
+  @Test
+  void vocabularyDoesNotChangeScoresOrClusters() {
+    final LightTable customers = table("CUSTOMERS");
+    final LightTable orders = table("ORDERS");
+    final Catalog catalog = catalog(List.of(customers, orders), List.of(), List.of());
+
+    final ImportanceModel defaultModel = ImportanceModelBuilder.builder(catalog).build();
+    final int customersScore =
+        customers.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore();
+    final int ordersScore =
+        orders.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore();
+    final Vocabulary vocabulary =
+        TestVocabularies.of(
+            List.of(new VocabularyTerm("customers", "customer", 3)),
+            Map.of(customers.key(), List.of(new VocabularyTerm("customers", "customer", 3))),
+            true);
+    final ImportanceModel explicitModel =
+        ImportanceModelBuilder.builder(catalog).withVocabulary(vocabulary).build();
+
+    assertThat(
+        customers.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore(),
+        is(customersScore));
+    assertThat(
+        orders.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore(),
+        is(ordersScore));
+    assertThat(explicitModel.getTableClusters(), is(defaultModel.getTableClusters()));
   }
 }

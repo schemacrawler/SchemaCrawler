@@ -32,6 +32,7 @@ public final class SerializedImportanceModelUtility {
           "schemacrawler\\.importance\\.model\\.implementation\\.[A-Z].*",
           "schemacrawler\\.tools\\.utility\\.[A-Z].*",
           "schemacrawler\\.utility\\.[A-Z].*",
+          "schemacrawler\\.vocabulary\\.[A-Z].*",
           "schemacrawler\\.[A-Z].*");
 
   public static ImportanceModel readImportanceModel(final InputStream in) {

@@ -26,10 +26,18 @@ import static schemacrawler.test.utility.DatabaseTestUtility.validateSchema;
 import static us.fatehi.test.utility.TestUtility.fileHeaderOf;
 import static us.fatehi.utility.IOUtility.isFileReadable;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
@@ -38,45 +46,34 @@ import schemacrawler.importance.model.VertexUtility;
 import schemacrawler.importance.model.implementation.ImportanceModelBuilder;
 import schemacrawler.importance.utility.SerializedImportanceModelUtility;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.NamedObjectKey;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
+import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import schemacrawler.test.utility.WithTestDatabase;
+import schemacrawler.vocabulary.TestVocabularies;
+import schemacrawler.vocabulary.VocabularyTerm;
 import us.fatehi.utility.IOUtility;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 
 @WithTestDatabase
 class ImportanceModelJavaSerializationTest {
 
-  private Catalog catalog;
-  private ImportanceModel importanceModel;
+  /** Serial version of the model class before it contained the vocabulary. */
+  private static final long OLD_SERIAL_VERSION_UID = -2772896374981270459L;
 
-  @BeforeEach
-  void loadImportanceModel(final Connection connection) {
-    final SchemaCrawlerOptions schemaCrawlerOptions =
-        schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
-    try {
-      catalog = getCatalog(connection, schemaCrawlerOptions);
-    } catch (final Exception e) {
-      fail("Catalog not loaded", e);
+  private static int indexOf(final byte[] bytes, final byte[] target) {
+    for (int i = 0; i <= bytes.length - target.length; i++) {
+      if (Arrays.equals(bytes, i, i + target.length, target, 0, target.length)) {
+        return i;
+      }
     }
-    validateSchema(catalog);
-    importanceModel = ImportanceModelBuilder.builder(catalog).build();
+    throw new IllegalStateException("Class name not found in the serialized model");
   }
 
-  @Test
-  void rejectsNullSerializationInputs() {
-    assertThrows(
-        NullPointerException.class,
-        () -> SerializedImportanceModelUtility.readImportanceModel(null));
-    assertThrows(
-        NullPointerException.class,
-        () ->
-            SerializedImportanceModelUtility.saveImportanceModel(
-                null, OutputStream.nullOutputStream()));
-    assertThrows(
-        NullPointerException.class,
-        () -> SerializedImportanceModelUtility.saveImportanceModel(importanceModel, null));
-  }
+  private Catalog catalog;
+
+  private ImportanceModel importanceModel;
 
   @Test
   void importanceModelSerializationWithJava(final DatabaseConnectionSource connectionSource)
@@ -108,5 +105,82 @@ class ImportanceModelJavaSerializationTest {
         deserializedImportanceModel.lookupTableByVertexId(tableVertexId).isPresent(), is(true));
     assertThat(
         deserializedImportanceModel.lookupTableImportance(tableVertexId).isPresent(), is(true));
+  }
+
+  @BeforeEach
+  void loadImportanceModel(final Connection connection) {
+    final SchemaCrawlerOptions schemaCrawlerOptions =
+        schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
+    try {
+      catalog = getCatalog(connection, schemaCrawlerOptions);
+    } catch (final Exception e) {
+      fail("Catalog not loaded", e);
+    }
+    validateSchema(catalog);
+    importanceModel = ImportanceModelBuilder.builder(catalog).build();
+  }
+
+  @Test
+  void rejectsAnImportanceModelWrittenBeforeTheVocabularyWasAdded() throws Exception {
+    final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+    SerializedImportanceModelUtility.saveImportanceModel(importanceModel, bytes);
+    final byte[] snapshot = bytes.toByteArray();
+
+    // Replace the serial version of the model class with the one from before the
+    // vocabulary
+    final byte[] className =
+        "schemacrawler.importance.model.implementation.ImmutableImportanceModel"
+            .getBytes(StandardCharsets.UTF_8);
+    final int uidPosition = indexOf(snapshot, className) + className.length;
+    ByteBuffer.wrap(snapshot).putLong(uidPosition, OLD_SERIAL_VERSION_UID);
+
+    assertThrows(
+        ExecutionRuntimeException.class,
+        () ->
+            SerializedImportanceModelUtility.readImportanceModel(
+                new ByteArrayInputStream(snapshot)));
+  }
+
+  @Test
+  void rejectsNullSerializationInputs() {
+    assertThrows(
+        NullPointerException.class,
+        () -> SerializedImportanceModelUtility.readImportanceModel(null));
+    assertThrows(
+        NullPointerException.class,
+        () ->
+            SerializedImportanceModelUtility.saveImportanceModel(
+                null, OutputStream.nullOutputStream()));
+    assertThrows(
+        NullPointerException.class,
+        () -> SerializedImportanceModelUtility.saveImportanceModel(importanceModel, null));
+  }
+
+  @Test
+  void vocabularyTermsSurviveSerialization() throws Exception {
+    final List<VocabularyTerm> terms =
+        List.of(
+            new VocabularyTerm("orders", "order", 7),
+            new VocabularyTerm("customer", "customer", 5));
+    final Map<NamedObjectKey, List<VocabularyTerm>> termsByOwner = new HashMap<>();
+    for (final Table table : catalog.getTables()) {
+      termsByOwner.put(table.key(), terms);
+    }
+    final ImportanceModel model =
+        ImportanceModelBuilder.builder(catalog)
+            .withVocabulary(TestVocabularies.of(terms, termsByOwner, true))
+            .build();
+    final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+    SerializedImportanceModelUtility.saveImportanceModel(model, bytes);
+
+    final ImportanceModel copy =
+        SerializedImportanceModelUtility.readImportanceModel(
+            new ByteArrayInputStream(bytes.toByteArray()));
+
+    assertThat(copy.getVocabulary().isTrusted(), is(true));
+    assertThat(copy.getVocabulary().terms(), is(terms));
+    for (final Table table : catalog.getTables()) {
+      assertThat(copy.getVocabulary().termsOf(table.key()), is(terms));
+    }
   }
 }

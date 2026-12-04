@@ -11,6 +11,7 @@ package schemacrawler.vocabulary;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.closeTo;
 import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.is;
 
@@ -24,61 +25,236 @@ public class TermRankerAndCoverageTest {
 
   private static final VocabularyThresholds THRESHOLDS = VocabularyThresholds.DEFAULT;
 
+  private static final VocabularyThresholds LENIENT =
+      new VocabularyThresholds(1, 0.3, 10, 0.25, 10, 0.5);
+
   private static void addRoutines(final NamesFixture fixture, final String word, final int count) {
     for (int i = 0; i < count; i++) {
       fixture.add(ObjectKind.ROUTINE, "get" + i + "_" + word);
     }
   }
 
+  private static double coverage(final Names names, final String... stems) {
+    final RankedTerms ranked = new TermRanker(LENIENT).rank(names, Set.of(stems));
+    return CatalogVocabularyAnalyzer.tableCoverage(names, ranked);
+  }
+
+  // Ranking
+
   private static List<VocabularyTerm> rank(final Names names) {
-    return new TermRanker(THRESHOLDS).rank(names, names.allStems());
+    return new TermRanker(THRESHOLDS).rank(names, names.allStems()).terms();
   }
 
   private static List<String> stems(final List<VocabularyTerm> terms) {
     return terms.stream().map(VocabularyTerm::stem).toList();
   }
 
-  // Ranking
+  private static VocabularyTerm termFor(final List<VocabularyTerm> terms, final String stem) {
+    return terms.stream().filter(term -> term.stem().equals(stem)).findFirst().orElseThrow();
+  }
 
-  @Test
-  public void ranksByObjectCountAndDropsRareWords() {
-    final NamesFixture fixture = new NamesFixture();
-    addRoutines(fixture, "order", 12);
-    addRoutines(fixture, "invoice", 5);
-    addRoutines(fixture, "warehouse", 1);
-
-    final List<VocabularyTerm> terms = rank(fixture.build());
-
-    assertThat(stems(terms), contains("order", "invoice"));
-    assertThat(terms.get(0).objectCount(), is(12));
-    assertThat(terms.get(1).objectCount(), is(5));
+  private static List<String> termsOf(final RankedTerms ranked, final NamedObjectKey owner) {
+    return ranked.termsByOwner().getOrDefault(owner, List.of()).stream()
+        .map(VocabularyTerm::stem)
+        .toList();
   }
 
   @Test
-  public void tiesAreOrderedAlphabetically() {
+  public void coverageCountsATableOnceForManyWords() {
     final NamesFixture fixture = new NamesFixture();
-    addRoutines(fixture, "zebra", 3);
-    addRoutines(fixture, "apple", 3);
-    addRoutines(fixture, "mango", 3);
-    final Names names = fixture.build();
+    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "customer_order");
+    fixture.add(ObjectKind.COLUMN, table, "customer_id");
 
-    assertThat(stems(rank(names)), contains("apple", "mango", "zebra"));
-    assertThat(stems(rank(names)), is(stems(rank(names))));
+    assertThat(coverage(fixture.build(), "customer", "order"), is(1.0));
   }
 
   @Test
-  public void wordsInManyColumnsOfOneTableCountOnce() {
+  public void coverageCountsTablesWithATermInAContainedObjectName() {
     final NamesFixture fixture = new NamesFixture();
-    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "unit1");
-    for (int i = 0; i < 10; i++) {
-      fixture.add(ObjectKind.COLUMN, table, "customer_part" + i);
-    }
+    final NamedObjectKey withTrigger = fixture.add(ObjectKind.TABLE, "unit1");
+    fixture.add(ObjectKind.TRIGGER, withTrigger, "audit_customer");
+    final NamedObjectKey withIndex = fixture.add(ObjectKind.TABLE, "unit2");
+    fixture.add(ObjectKind.INDEX, withIndex, "idx_customer");
+    final NamedObjectKey withConstraint = fixture.add(ObjectKind.TABLE, "unit3");
+    fixture.add(ObjectKind.CONSTRAINT, withConstraint, "fk_customer");
+    fixture.add(ObjectKind.TABLE, "unit4");
+
+    assertThat(coverage(fixture.build(), "customer"), closeTo(0.75, 1e-9));
+  }
+
+  @Test
+  public void coverageCountsTablesWithATermInTheirNameOrColumns() {
+    final NamesFixture fixture = new NamesFixture();
+    fixture.add(ObjectKind.TABLE, "customer_record");
+    final NamedObjectKey second = fixture.add(ObjectKind.TABLE, "unit1");
+    fixture.add(ObjectKind.COLUMN, second, "order_id");
+    fixture.add(ObjectKind.TABLE, "unit2");
+    fixture.add(ObjectKind.TABLE, "unit3");
+
+    assertThat(coverage(fixture.build(), "customer", "order"), closeTo(0.5, 1e-9));
+  }
+
+  @Test
+  public void coverageIgnoresRoutinesSequencesAndSynonyms() {
+    final NamesFixture fixture = new NamesFixture();
+    fixture.add(ObjectKind.TABLE, "unit1");
+    fixture.add(ObjectKind.ROUTINE, "refresh_customer");
+    fixture.add(ObjectKind.SEQUENCE, "customer_seq");
+    fixture.add(ObjectKind.SYNONYM, "customer_alias");
+
+    assertThat(coverage(fixture.build(), "customer"), is(0.0));
+  }
+
+  @Test
+  public void coverageIsZeroWithoutTablesOrTerms() {
+    final NamesFixture noTables = new NamesFixture();
+    noTables.add(ObjectKind.ROUTINE, "refresh_customer");
+    assertThat(coverage(noTables.build(), "customer"), is(0.0));
+
+    final NamesFixture withTable = new NamesFixture();
+    withTable.add(ObjectKind.TABLE, "customer_record");
+    assertThat(coverage(withTable.build()), is(0.0));
+  }
+
+  @Test
+  public void firstOfSeveralWordsIsShown() {
+    final NamesFixture fixture = new NamesFixture();
+    fixture.add(ObjectKind.ROUTINE, "get1_media");
+    fixture.add(ObjectKind.ROUTINE, "get2_media");
+    fixture.add(ObjectKind.ROUTINE, "get3_mediums");
+
+    final VocabularyTerm term = termFor(rank(fixture.build()), "medium");
+
+    assertThat(term.word(), is("media"));
+    assertThat(term.objectCount(), is(3));
+  }
+
+  @Test
+  public void irregularPluralIsShownBesideItsStem() {
+    final NamesFixture fixture = new NamesFixture();
+    addRoutines(fixture, "categories", 3);
+
+    final VocabularyTerm term = termFor(rank(fixture.build()), "category");
+
+    assertThat(term.word(), is("categories"));
+    assertThat(term.stem(), is("category"));
+  }
+
+  @Test
+  public void minimumObjectCountBoundary() {
+    final NamesFixture fixture = new NamesFixture();
+    addRoutines(fixture, "order", 2);
     final Names names = fixture.build();
 
-    assertThat(rank(names), is(empty()));
+    assertThat(rank(names).isEmpty(), is(true));
+    final VocabularyThresholds lower = new VocabularyThresholds(2, 0.3, 10, 0.25, 10, 0.5);
+    assertThat(new TermRanker(lower).rank(names, names.allStems()).terms().size(), is(1));
+  }
+
+  @Test
+  public void onlyGivenStemsAreRanked() {
+    final NamesFixture fixture = new NamesFixture();
+    addRoutines(fixture, "order", 3);
+    addRoutines(fixture, "invoice", 3);
+    final Names names = fixture.build();
+
+    final List<VocabularyTerm> terms =
+        new TermRanker(THRESHOLDS).rank(names, Set.of("invoice")).terms();
+
+    assertThat(stems(terms), contains("invoice"));
+  }
+
+  @Test
+  public void ownerHasItsTermsInRankOrder() {
+    final NamesFixture fixture = new NamesFixture();
+    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "customer_order");
+    fixture.add(ObjectKind.COLUMN, table, "invoice_id");
+    addRoutines(fixture, "order", 5);
+    addRoutines(fixture, "customer", 4);
+    addRoutines(fixture, "invoice", 3);
+    final Names names = fixture.build();
+
+    final RankedTerms ranked = new TermRanker(THRESHOLDS).rank(names, names.allStems());
+
+    // The order is the global rank, and not the order in which the table uses the
+    // words
+    assertThat(stems(ranked.terms()), contains("order", "customer", "invoice"));
+    assertThat(termsOf(ranked, table), contains("order", "customer", "invoice"));
+  }
+
+  // Terms of an owner
+
+  @Test
+  public void ownerTermsAreOnlyGivenStemsThatSurvive() {
+    final NamesFixture fixture = new NamesFixture();
+    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "customer_order");
+    addRoutines(fixture, "order", 3);
+    addRoutines(fixture, "customer", 3);
+    final Names names = fixture.build();
+
+    final RankedTerms ranked = new TermRanker(THRESHOLDS).rank(names, Set.of("order"));
+
+    assertThat(termsOf(ranked, table), contains("order"));
+  }
+
+  @Test
+  public void ownerTermsAreTheSameInstancesAsTheRankedTerms() {
+    final NamesFixture fixture = new NamesFixture();
+    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "customer_order");
+    addRoutines(fixture, "order", 3);
+    final Names names = fixture.build();
+
+    final RankedTerms ranked = new TermRanker(THRESHOLDS).rank(names, names.allStems());
+
+    assertThat(ranked.termsByOwner().get(table).get(0) == ranked.terms().get(0), is(true));
+  }
+
+  @Test
+  public void ownerTermsComeFromContainedObjects() {
+    final NamesFixture fixture = new NamesFixture();
+    final NamedObjectKey withTrigger = fixture.add(ObjectKind.TABLE, "unit1");
+    fixture.add(ObjectKind.TRIGGER, withTrigger, "audit_invoice");
+    final NamedObjectKey withIndex = fixture.add(ObjectKind.TABLE, "unit2");
+    fixture.add(ObjectKind.INDEX, withIndex, "idx_customer");
+    final NamedObjectKey withConstraint = fixture.add(ObjectKind.TABLE, "unit3");
+    fixture.add(ObjectKind.CONSTRAINT, withConstraint, "fk_customer");
+    final NamedObjectKey withColumn = fixture.add(ObjectKind.TABLE, "unit4");
+    fixture.add(ObjectKind.COLUMN, withColumn, "customer_id");
+    final Names names = fixture.build();
+
     final VocabularyThresholds lenient = new VocabularyThresholds(1, 0.3, 10, 0.25, 10, 0.5);
-    final List<VocabularyTerm> terms = new TermRanker(lenient).rank(names, Set.of("customer"));
-    assertThat(terms.get(0).objectCount(), is(1));
+    final RankedTerms ranked = new TermRanker(lenient).rank(names, Set.of("customer", "invoice"));
+
+    assertThat(termsOf(ranked, withTrigger), contains("invoice"));
+    assertThat(termsOf(ranked, withIndex), contains("customer"));
+    assertThat(termsOf(ranked, withConstraint), contains("customer"));
+    assertThat(termsOf(ranked, withColumn), contains("customer"));
+  }
+
+  @Test
+  public void ownerTermsIncludeRoutinesWithParameters() {
+    final NamesFixture fixture = new NamesFixture();
+    final NamedObjectKey routine = fixture.add(ObjectKind.ROUTINE, "refresh_customer");
+    fixture.add(ObjectKind.PARAMETER, routine, "order_id");
+    final Names names = fixture.build();
+
+    final VocabularyThresholds lenient = new VocabularyThresholds(1, 0.3, 10, 0.25, 10, 0.5);
+    final RankedTerms ranked = new TermRanker(lenient).rank(names, Set.of("customer", "order"));
+
+    assertThat(termsOf(ranked, routine), containsInAnyOrder("customer", "order"));
+  }
+
+  @Test
+  public void ownerWithoutTermsIsNotInTheIndex() {
+    final NamesFixture fixture = new NamesFixture();
+    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "VBAK");
+    addRoutines(fixture, "order", 3);
+    final Names names = fixture.build();
+
+    final RankedTerms ranked = new TermRanker(THRESHOLDS).rank(names, names.allStems());
+
+    assertThat(ranked.termsByOwner().containsKey(table), is(false));
+    assertThat(termsOf(ranked, table), is(empty()));
   }
 
   @Test
@@ -90,55 +266,10 @@ public class TermRankerAndCoverageTest {
     final Names names = fixture.build();
 
     final VocabularyThresholds lenient = new VocabularyThresholds(1, 0.3, 10, 0.25, 10, 0.5);
-    final List<VocabularyTerm> terms = new TermRanker(lenient).rank(names, Set.of("customer"));
+    final List<VocabularyTerm> terms =
+        new TermRanker(lenient).rank(names, Set.of("customer")).terms();
 
     assertThat(terms.get(0).objectCount(), is(1));
-  }
-
-  @Test
-  public void tablesAndRoutinesCountTogether() {
-    final NamesFixture fixture = new NamesFixture();
-    final NamedObjectKey first = fixture.add(ObjectKind.TABLE, "unit1");
-    fixture.add(ObjectKind.COLUMN, first, "id_customer");
-    final NamedObjectKey second = fixture.add(ObjectKind.TABLE, "unit2");
-    fixture.add(ObjectKind.COLUMN, second, "id_customer");
-    final NamedObjectKey routine = fixture.add(ObjectKind.ROUTINE, "refresh_data");
-    fixture.add(ObjectKind.PARAMETER, routine, "id_customer");
-
-    final List<VocabularyTerm> terms = rank(fixture.build());
-
-    assertThat(stems(terms), contains("customer"));
-    assertThat(terms.get(0).objectCount(), is(3));
-  }
-
-  @Test
-  public void topLevelObjectsOfEveryKindCountOnce() {
-    final NamesFixture fixture = new NamesFixture();
-    fixture.add(ObjectKind.SEQUENCE, "audit_number");
-    fixture.add(ObjectKind.SYNONYM, "audit_alias");
-    fixture.add(ObjectKind.ROUTINE, "audit_refresh");
-
-    final List<VocabularyTerm> terms = rank(fixture.build());
-
-    assertThat(stems(terms), contains("audit"));
-    assertThat(terms.get(0).objectCount(), is(3));
-  }
-
-  private static VocabularyTerm termFor(final List<VocabularyTerm> terms, final String stem) {
-    return terms.stream().filter(term -> term.stem().equals(stem)).findFirst().orElseThrow();
-  }
-
-  @Test
-  public void pluralIsShownWhenItIsWritten() {
-    final NamesFixture fixture = new NamesFixture();
-    fixture.add(ObjectKind.ROUTINE, "get1_orders");
-    fixture.add(ObjectKind.ROUTINE, "get2_orders");
-    fixture.add(ObjectKind.ROUTINE, "get3_order");
-
-    final VocabularyTerm term = termFor(rank(fixture.build()), "order");
-
-    assertThat(term.word(), is("orders"));
-    assertThat(term.objectCount(), is(3));
   }
 
   @Test
@@ -160,6 +291,35 @@ public class TermRankerAndCoverageTest {
     assertThat(terms.get(0).objectCount(), is(3));
   }
 
+  // Coverage
+
+  @Test
+  public void pluralIsShownWhenItIsWritten() {
+    final NamesFixture fixture = new NamesFixture();
+    fixture.add(ObjectKind.ROUTINE, "get1_orders");
+    fixture.add(ObjectKind.ROUTINE, "get2_orders");
+    fixture.add(ObjectKind.ROUTINE, "get3_order");
+
+    final VocabularyTerm term = termFor(rank(fixture.build()), "order");
+
+    assertThat(term.word(), is("orders"));
+    assertThat(term.objectCount(), is(3));
+  }
+
+  @Test
+  public void ranksByObjectCountAndDropsRareWords() {
+    final NamesFixture fixture = new NamesFixture();
+    addRoutines(fixture, "order", 12);
+    addRoutines(fixture, "invoice", 5);
+    addRoutines(fixture, "warehouse", 1);
+
+    final List<VocabularyTerm> terms = rank(fixture.build());
+
+    assertThat(stems(terms), contains("order", "invoice"));
+    assertThat(terms.get(0).objectCount(), is(12));
+    assertThat(terms.get(1).objectCount(), is(5));
+  }
+
   @Test
   public void stemIsShownWhenOnlyTheSingularIsWritten() {
     final NamesFixture fixture = new NamesFixture();
@@ -176,116 +336,59 @@ public class TermRankerAndCoverageTest {
   }
 
   @Test
-  public void irregularPluralIsShownBesideItsStem() {
+  public void tablesAndRoutinesCountTogether() {
     final NamesFixture fixture = new NamesFixture();
-    addRoutines(fixture, "categories", 3);
+    final NamedObjectKey first = fixture.add(ObjectKind.TABLE, "unit1");
+    fixture.add(ObjectKind.COLUMN, first, "id_customer");
+    final NamedObjectKey second = fixture.add(ObjectKind.TABLE, "unit2");
+    fixture.add(ObjectKind.COLUMN, second, "id_customer");
+    final NamedObjectKey routine = fixture.add(ObjectKind.ROUTINE, "refresh_data");
+    fixture.add(ObjectKind.PARAMETER, routine, "id_customer");
 
-    final VocabularyTerm term = termFor(rank(fixture.build()), "category");
+    final List<VocabularyTerm> terms = rank(fixture.build());
 
-    assertThat(term.word(), is("categories"));
-    assertThat(term.stem(), is("category"));
+    assertThat(stems(terms), contains("customer"));
+    assertThat(terms.get(0).objectCount(), is(3));
   }
 
   @Test
-  public void firstOfSeveralWordsIsShown() {
+  public void tiesAreOrderedAlphabetically() {
     final NamesFixture fixture = new NamesFixture();
-    fixture.add(ObjectKind.ROUTINE, "get1_media");
-    fixture.add(ObjectKind.ROUTINE, "get2_media");
-    fixture.add(ObjectKind.ROUTINE, "get3_mediums");
-
-    final VocabularyTerm term = termFor(rank(fixture.build()), "medium");
-
-    assertThat(term.word(), is("media"));
-    assertThat(term.objectCount(), is(3));
-  }
-
-  @Test
-  public void onlyGivenStemsAreRanked() {
-    final NamesFixture fixture = new NamesFixture();
-    addRoutines(fixture, "order", 3);
-    addRoutines(fixture, "invoice", 3);
+    addRoutines(fixture, "zebra", 3);
+    addRoutines(fixture, "apple", 3);
+    addRoutines(fixture, "mango", 3);
     final Names names = fixture.build();
 
-    final List<VocabularyTerm> terms = new TermRanker(THRESHOLDS).rank(names, Set.of("invoice"));
-
-    assertThat(stems(terms), contains("invoice"));
+    assertThat(stems(rank(names)), contains("apple", "mango", "zebra"));
+    assertThat(stems(rank(names)), is(stems(rank(names))));
   }
 
   @Test
-  public void minimumObjectCountBoundary() {
+  public void topLevelObjectsOfEveryKindCountOnce() {
     final NamesFixture fixture = new NamesFixture();
-    addRoutines(fixture, "order", 2);
+    fixture.add(ObjectKind.SEQUENCE, "audit_number");
+    fixture.add(ObjectKind.SYNONYM, "audit_alias");
+    fixture.add(ObjectKind.ROUTINE, "audit_refresh");
+
+    final List<VocabularyTerm> terms = rank(fixture.build());
+
+    assertThat(stems(terms), contains("audit"));
+    assertThat(terms.get(0).objectCount(), is(3));
+  }
+
+  @Test
+  public void wordsInManyColumnsOfOneTableCountOnce() {
+    final NamesFixture fixture = new NamesFixture();
+    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "unit1");
+    for (int i = 0; i < 10; i++) {
+      fixture.add(ObjectKind.COLUMN, table, "customer_part" + i);
+    }
     final Names names = fixture.build();
 
-    assertThat(rank(names).isEmpty(), is(true));
-    final VocabularyThresholds lower = new VocabularyThresholds(2, 0.3, 10, 0.25, 10, 0.5);
-    assertThat(new TermRanker(lower).rank(names, names.allStems()).size(), is(1));
-  }
-
-  // Coverage
-
-  private static VocabularyTerm term(final String stem) {
-    return new VocabularyTerm(stem, stem, 3);
-  }
-
-  @Test
-  public void coverageCountsTablesWithATermInTheirNameOrColumns() {
-    final NamesFixture fixture = new NamesFixture();
-    fixture.add(ObjectKind.TABLE, "customer_record");
-    final NamedObjectKey second = fixture.add(ObjectKind.TABLE, "unit1");
-    fixture.add(ObjectKind.COLUMN, second, "order_id");
-    fixture.add(ObjectKind.TABLE, "unit2");
-    fixture.add(ObjectKind.TABLE, "unit3");
-
-    final double coverage =
-        TableCoverage.of(fixture.build(), List.of(term("customer"), term("order")));
-
-    assertThat(coverage, closeTo(0.5, 1e-9));
-  }
-
-  @Test
-  public void coverageCountsTablesWithATermInAContainedObjectName() {
-    final NamesFixture fixture = new NamesFixture();
-    final NamedObjectKey withTrigger = fixture.add(ObjectKind.TABLE, "unit1");
-    fixture.add(ObjectKind.TRIGGER, withTrigger, "audit_customer");
-    final NamedObjectKey withIndex = fixture.add(ObjectKind.TABLE, "unit2");
-    fixture.add(ObjectKind.INDEX, withIndex, "idx_customer");
-    final NamedObjectKey withConstraint = fixture.add(ObjectKind.TABLE, "unit3");
-    fixture.add(ObjectKind.CONSTRAINT, withConstraint, "fk_customer");
-    fixture.add(ObjectKind.TABLE, "unit4");
-
-    assertThat(TableCoverage.of(fixture.build(), List.of(term("customer"))), closeTo(0.75, 1e-9));
-  }
-
-  @Test
-  public void coverageIgnoresRoutinesSequencesAndSynonyms() {
-    final NamesFixture fixture = new NamesFixture();
-    fixture.add(ObjectKind.TABLE, "unit1");
-    fixture.add(ObjectKind.ROUTINE, "refresh_customer");
-    fixture.add(ObjectKind.SEQUENCE, "customer_seq");
-    fixture.add(ObjectKind.SYNONYM, "customer_alias");
-
-    assertThat(TableCoverage.of(fixture.build(), List.of(term("customer"))), is(0.0));
-  }
-
-  @Test
-  public void coverageCountsATableOnceForManyWords() {
-    final NamesFixture fixture = new NamesFixture();
-    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "customer_order");
-    fixture.add(ObjectKind.COLUMN, table, "customer_id");
-
-    assertThat(
-        TableCoverage.of(fixture.build(), List.of(term("customer"), term("order"))), is(1.0));
-  }
-
-  @Test
-  public void coverageIsZeroWithoutTablesOrTerms() {
-    final NamesFixture noTables = new NamesFixture();
-    noTables.add(ObjectKind.ROUTINE, "refresh_customer");
-    assertThat(TableCoverage.of(noTables.build(), List.of(term("customer"))), is(0.0));
-
-    final NamesFixture withTable = new NamesFixture();
-    withTable.add(ObjectKind.TABLE, "customer_record");
-    assertThat(TableCoverage.of(withTable.build(), List.of()), is(0.0));
+    assertThat(rank(names), is(empty()));
+    final VocabularyThresholds lenient = new VocabularyThresholds(1, 0.3, 10, 0.25, 10, 0.5);
+    final List<VocabularyTerm> terms =
+        new TermRanker(lenient).rank(names, Set.of("customer")).terms();
+    assertThat(terms.get(0).objectCount(), is(1));
   }
 }

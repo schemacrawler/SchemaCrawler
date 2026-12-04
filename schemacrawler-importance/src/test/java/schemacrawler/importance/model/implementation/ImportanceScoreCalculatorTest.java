@@ -88,6 +88,25 @@ class ImportanceScoreCalculatorTest {
   }
 
   @Test
+  void scalesBetweennessCentralityLinearly() {
+    final Table lowCentralityTable = table("LOW_CENTRALITY");
+    final DatabaseObjectVertexId lowCentralityNode =
+        VertexUtility.createVertexId(lowCentralityTable);
+    final Table highCentralityTable = table("HIGH_CENTRALITY");
+    final DatabaseObjectVertexId highCentralityNode =
+        VertexUtility.createVertexId(highCentralityTable);
+
+    final TableImportanceInputs inputs = new TableImportanceInputs();
+    put(inputs, lowCentralityTable, new TableImportanceMetrics(0, 0, 10, 0, 0), true, true);
+    put(inputs, highCentralityTable, new TableImportanceMetrics(0, 0, 50, 0, 0), true, true);
+
+    final Map<DatabaseObjectVertexId, Integer> scores = ImportanceScoreCalculator.calculate(inputs);
+
+    assertThat(scores.get(lowCentralityNode), is(equalTo(21)));
+    assertThat(scores.get(highCentralityNode), is(equalTo(45)));
+  }
+
+  @Test
   void scoreIsAlwaysWithinZeroToOneHundred() {
     final Table table = table("MAXED_OUT");
     final DatabaseObjectVertexId maxed = VertexUtility.createVertexId(table);
@@ -111,25 +130,6 @@ class ImportanceScoreCalculatorTest {
     final int secondRun = ImportanceScoreCalculator.calculate(inputs).get(node);
 
     assertThat(firstRun, is(equalTo(secondRun)));
-  }
-
-  @Test
-  void scalesBetweennessCentralityLinearly() {
-    final Table lowCentralityTable = table("LOW_CENTRALITY");
-    final DatabaseObjectVertexId lowCentralityNode =
-        VertexUtility.createVertexId(lowCentralityTable);
-    final Table highCentralityTable = table("HIGH_CENTRALITY");
-    final DatabaseObjectVertexId highCentralityNode =
-        VertexUtility.createVertexId(highCentralityTable);
-
-    final TableImportanceInputs inputs = new TableImportanceInputs();
-    put(inputs, lowCentralityTable, new TableImportanceMetrics(0, 0, 10, 0, 0), true, true);
-    put(inputs, highCentralityTable, new TableImportanceMetrics(0, 0, 50, 0, 0), true, true);
-
-    final Map<DatabaseObjectVertexId, Integer> scores = ImportanceScoreCalculator.calculate(inputs);
-
-    assertThat(scores.get(lowCentralityNode), is(equalTo(21)));
-    assertThat(scores.get(highCentralityNode), is(equalTo(45)));
   }
 
   @Test

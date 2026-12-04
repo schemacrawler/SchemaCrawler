@@ -34,22 +34,8 @@ final class TestCatalogBuilder {
   private final List<Sequence> sequences = new ArrayList<>();
   private final List<Synonym> synonyms = new ArrayList<>();
 
-  TestCatalogBuilder table(final String name, final String... columnNames) {
-    final LightTable table = new LightTable(schema, name);
-    for (final String columnName : columnNames) {
-      table.addColumn(columnName);
-    }
-    tables.add(table);
-    return this;
-  }
-
-  /** Adds triggers to the table that was added last. */
-  TestCatalogBuilder triggers(final String... triggerNames) {
-    final LightTable table = (LightTable) tables.get(tables.size() - 1);
-    for (final String triggerName : triggerNames) {
-      table.addTrigger(new LightTrigger(table, triggerName));
-    }
-    return this;
+  Catalog build() {
+    return lightCatalog(tables, routines, sequences, synonyms);
   }
 
   TestCatalogBuilder routine(final String name, final String... parameterNames) {
@@ -72,7 +58,21 @@ final class TestCatalogBuilder {
     return this;
   }
 
-  Catalog build() {
-    return lightCatalog(tables, routines, sequences, synonyms);
+  TestCatalogBuilder table(final String name, final String... columnNames) {
+    final LightTable table = new LightTable(schema, name);
+    for (final String columnName : columnNames) {
+      table.addColumn(columnName);
+    }
+    tables.add(table);
+    return this;
+  }
+
+  /** Adds triggers to the table that was added last. */
+  TestCatalogBuilder triggers(final String... triggerNames) {
+    final LightTable table = (LightTable) tables.get(tables.size() - 1);
+    for (final String triggerName : triggerNames) {
+      table.addTrigger(new LightTrigger(table, triggerName));
+    }
+    return this;
   }
 }

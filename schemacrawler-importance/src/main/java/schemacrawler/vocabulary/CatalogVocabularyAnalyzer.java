@@ -55,7 +55,27 @@ public final class CatalogVocabularyAnalyzer {
     return analyzer.vocabulary();
   }
 
+  /**
+   * The share of tables that use a surviving term. A table uses a term when the term is in its own
+   * name, or in the name of anything it contains, such as a column, a constraint, an index or a
+   * trigger, so a term that is only in the name of a routine does not cover any table.
+   */
+  static double tableCoverage(final Names names, final RankedTerms rankedTerms) {
+    final int tableCount = names.tableCount();
+    if (tableCount == 0) {
+      return 0;
+    }
+    int covered = 0;
+    for (final NamedItem table : names.itemsOfKind(ObjectKind.TABLE)) {
+      if (rankedTerms.termsByOwner().containsKey(table.key())) {
+        covered++;
+      }
+    }
+    return (double) covered / tableCount;
+  }
+
   private final Names names;
+
   private final VocabularyThresholds thresholds;
 
   private CatalogVocabularyAnalyzer(final Names names, final VocabularyThresholds thresholds) {
@@ -72,9 +92,10 @@ public final class CatalogVocabularyAnalyzer {
                 .apply(set);
     final Set<String> stems = stemFilters.apply(names.allStems());
 
-    final List<VocabularyTerm> terms = new TermRanker(thresholds).rank(names, stems);
+    final RankedTerms rankedTerms = new TermRanker(thresholds).rank(names, stems);
+    final List<VocabularyTerm> terms = rankedTerms.terms();
 
-    final double coverage = TableCoverage.of(names, terms);
+    final double coverage = tableCoverage(names, rankedTerms);
     final boolean trusted =
         terms.size() >= thresholds.minTermCount() && coverage >= thresholds.minTableCoverage();
 
@@ -84,6 +105,6 @@ public final class CatalogVocabularyAnalyzer {
             "Schema vocabulary: table coverage <%.2f>, <%d> words kept, vocabulary %s",
             coverage, terms.size(), trusted ? "trusted" : "not trusted"));
 
-    return new Vocabulary(terms, trusted);
+    return new Vocabulary(terms, rankedTerms.termsByOwner(), trusted);
   }
 }

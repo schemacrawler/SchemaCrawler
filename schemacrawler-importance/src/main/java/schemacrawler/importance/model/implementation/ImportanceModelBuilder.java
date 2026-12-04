@@ -25,7 +25,10 @@ import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Routine;
 import schemacrawler.schema.Synonym;
 import schemacrawler.schema.Table;
+import schemacrawler.vocabulary.CatalogVocabularyAnalyzer;
+import schemacrawler.vocabulary.Vocabulary;
 import us.fatehi.utility.Builder;
+import us.fatehi.utility.Nullable;
 
 /** Builds the immutable dependency graph foundation from a SchemaCrawler catalog. */
 public final class ImportanceModelBuilder implements Builder<ImportanceModel> {
@@ -35,10 +38,12 @@ public final class ImportanceModelBuilder implements Builder<ImportanceModel> {
     return new ImportanceModelBuilder(catalog);
   }
 
+  private final Catalog catalog;
   private final SchemaGraphAssembly assembly;
+  private Vocabulary vocabulary;
 
   private ImportanceModelBuilder(final Catalog catalog) {
-    requireNonNull(catalog, "No catalog provided");
+    this.catalog = requireNonNull(catalog, "No catalog provided");
 
     final Collection<Table> tables = catalog.getTables();
     final Collection<Routine> routines = catalog.getRoutines();
@@ -98,10 +103,26 @@ public final class ImportanceModelBuilder implements Builder<ImportanceModel> {
     final List<TableCluster> tableClusters =
         TableClusterDetector.detectClusters(tableSubgraph, assembly.tablesByVertexId());
 
+    final Vocabulary modelVocabulary =
+        vocabulary != null ? vocabulary : CatalogVocabularyAnalyzer.analyze(catalog);
+
     return new ImmutableImportanceModel(
         assembly.catalogGraph(),
         assembly.tableVertexIds(),
         assembly.objectsByVertexId(),
-        tableClusters);
+        tableClusters,
+        modelVocabulary);
+  }
+
+  /**
+   * Supplies a prebuilt vocabulary, instead of building one from the catalog when the model is
+   * built.
+   *
+   * @param vocabulary Vocabulary to use, which must be the vocabulary of the catalog
+   * @return This builder
+   */
+  public ImportanceModelBuilder withVocabulary(@Nullable final Vocabulary vocabulary) {
+    this.vocabulary = vocabulary;
+    return this;
   }
 }

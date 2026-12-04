@@ -12,29 +12,49 @@ import static java.util.Objects.requireNonNull;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import schemacrawler.schema.NamedObjectKey;
 
 /**
  * The immutable vocabulary of a catalog: the words used in the names of its objects, ranked by the
- * number of objects that use them, and whether the vocabulary is trusted enough to show. A
- * vocabulary is built once, and may be shared between threads. It is serializable, and holds only
- * terms and a flag, with no reference to the catalog it was built from.
+ * number of objects that use them, the terms that each object uses, and whether the vocabulary is
+ * trusted enough to show. A vocabulary is built once, and may be shared between threads. It is
+ * serializable, and holds only terms, object keys and a flag, with no reference to the catalog it
+ * was built from.
+ *
+ * <p>A vocabulary is built by {@link CatalogVocabularyAnalyzer}, and cannot be created directly.
+ *
+ * <p>The vocabulary provides all of its terms, whether or not it is trusted. A caller decides
+ * whether to show them, using {@link #isTrusted()}, and how many to show.
  */
 public final class Vocabulary implements Serializable {
 
-  @Serial private static final long serialVersionUID = 7260418395620871934L;
+  @Serial private static final long serialVersionUID = 5319084627184406213L;
 
   private final List<VocabularyTerm> rankedTerms;
+  private final Map<NamedObjectKey, List<VocabularyTerm>> termsByOwner;
   private final boolean trusted;
 
   /**
    * Creates a vocabulary.
    *
    * @param rankedTerms Terms in rank order, which are copied
+   * @param termsByOwner For each object, the terms it uses, in rank order, which are copied
    * @param trusted Whether the terms should be shown
    */
-  public Vocabulary(final List<VocabularyTerm> rankedTerms, final boolean trusted) {
+  Vocabulary(
+      final List<VocabularyTerm> rankedTerms,
+      final Map<NamedObjectKey, List<VocabularyTerm>> termsByOwner,
+      final boolean trusted) {
     this.rankedTerms = List.copyOf(requireNonNull(rankedTerms, "No terms provided"));
+    requireNonNull(termsByOwner, "No terms by owner provided");
+    final Map<NamedObjectKey, List<VocabularyTerm>> copy = new HashMap<>();
+    for (final Map.Entry<NamedObjectKey, List<VocabularyTerm>> entry : termsByOwner.entrySet()) {
+      copy.put(entry.getKey(), List.copyOf(entry.getValue()));
+    }
+    this.termsByOwner = Map.copyOf(copy);
     this.trusted = trusted;
   }
 
@@ -44,17 +64,28 @@ public final class Vocabulary implements Serializable {
   }
 
   /**
-   * Returns the highest-ranked terms, up to the limit, in rank order. The result is empty when the
-   * vocabulary is not trusted. The returned list cannot be modified.
+   * Returns all the terms, in rank order, whether or not the vocabulary is trusted. The returned
+   * list cannot be modified.
    *
-   * @param limit Maximum number of terms to return
-   * @return Top terms, or an empty list
+   * @return All terms, or an empty list
    */
-  public List<VocabularyTerm> topTerms(final int limit) {
-    if (limit <= 0) {
+  public List<VocabularyTerm> terms() {
+    return rankedTerms;
+  }
+
+  /**
+   * Returns all the terms used by an object, in rank order, whether or not the vocabulary is
+   * trusted. An object uses a term when the term is in its name, or in the name of an object it
+   * contains. The returned list cannot be modified.
+   *
+   * @param owner Key of a table or view, routine, sequence or synonym
+   * @return Terms of the object, or an empty list if there are none or the object is not known
+   */
+  public List<VocabularyTerm> termsOf(final NamedObjectKey owner) {
+    if (owner == null) {
       return List.of();
     }
-    return List.copyOf(rankedTerms.subList(0, Math.min(limit, rankedTerms.size())));
+    return termsByOwner.getOrDefault(owner, List.of());
   }
 
   @Override

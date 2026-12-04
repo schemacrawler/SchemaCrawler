@@ -21,6 +21,8 @@ import schemacrawler.importance.model.TableImportance;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Table;
 import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
+import schemacrawler.vocabulary.TestVocabularies;
+import schemacrawler.vocabulary.Vocabulary;
 
 public final class LightImportanceModel implements ImportanceModel {
 
@@ -30,13 +32,29 @@ public final class LightImportanceModel implements ImportanceModel {
   private final List<TableCluster> tableClusters;
   private final Map<DatabaseObjectVertexId, DatabaseObject> objectsByVertexId;
   private final Set<DatabaseObjectVertexId> tableVertexIds;
+  private final Vocabulary vocabulary;
 
   public LightImportanceModel(
       final Graph<DatabaseObjectVertexId, SchemaEdge> catalogGraph,
       final Set<DatabaseObjectVertexId> tableVertexIds,
       final Map<DatabaseObjectVertexId, ? extends DatabaseObject> objectsByVertexId,
       final List<TableCluster> tableClusters) {
+    this(
+        catalogGraph,
+        tableVertexIds,
+        objectsByVertexId,
+        tableClusters,
+        TestVocabularies.of(List.of(), false));
+  }
+
+  public LightImportanceModel(
+      final Graph<DatabaseObjectVertexId, SchemaEdge> catalogGraph,
+      final Set<DatabaseObjectVertexId> tableVertexIds,
+      final Map<DatabaseObjectVertexId, ? extends DatabaseObject> objectsByVertexId,
+      final List<TableCluster> tableClusters,
+      final Vocabulary vocabulary) {
     this.catalogGraph = catalogGraph;
+    this.vocabulary = vocabulary;
     this.tableVertexIds = Set.copyOf(tableVertexIds);
     this.objectsByVertexId = Map.copyOf(objectsByVertexId);
     this.tableClusters = List.copyOf(tableClusters);
@@ -55,6 +73,11 @@ public final class LightImportanceModel implements ImportanceModel {
   @Override
   public Set<DatabaseObjectVertexId> getTableVertexIds() {
     return tableVertexIds;
+  }
+
+  @Override
+  public Vocabulary getVocabulary() {
+    return vocabulary;
   }
 
   @Override

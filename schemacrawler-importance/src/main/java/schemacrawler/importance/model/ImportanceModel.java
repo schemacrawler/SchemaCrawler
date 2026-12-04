@@ -15,6 +15,7 @@ import java.util.Set;
 import org.jgrapht.Graph;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Table;
+import schemacrawler.vocabulary.Vocabulary;
 
 /** Immutable graph and object lookup data built from a SchemaCrawler catalog. */
 public interface ImportanceModel extends Serializable {
@@ -25,6 +26,12 @@ public interface ImportanceModel extends Serializable {
   List<TableCluster> getTableClusters();
 
   Set<DatabaseObjectVertexId> getTableVertexIds();
+
+  /**
+   * Gets the schema vocabulary of the catalog this model was built from. The vocabulary is built
+   * once, with the model, and does not affect any importance score, metric or cluster.
+   */
+  Vocabulary getVocabulary();
 
   Optional<DatabaseObject> lookupByVertexId(DatabaseObjectVertexId vertexId);
 
