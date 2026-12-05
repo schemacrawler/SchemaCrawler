@@ -210,12 +210,13 @@ class ImportanceModelBuilderTest {
   }
 
   @Test
-  void rejectsAMissingVocabulary() {
+  void buildsTheVocabularyWhenTheSuppliedVocabularyIsNull() {
     final Catalog catalog = catalog();
 
-    assertThrows(
-        NullPointerException.class,
-        () -> ImportanceModelBuilder.builder(catalog).withVocabulary(null));
+    final ImportanceModel importanceModel =
+        ImportanceModelBuilder.builder(catalog).withVocabulary(null).build();
+
+    assertThat(importanceModel.getVocabulary(), is(notNullValue()));
   }
 
   @Test

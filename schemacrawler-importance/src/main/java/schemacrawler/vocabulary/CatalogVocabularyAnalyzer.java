@@ -10,7 +10,6 @@ package schemacrawler.vocabulary;
 
 import static java.util.Objects.requireNonNull;
 
-import java.util.List;
 import java.util.Set;
 import java.util.function.UnaryOperator;
 import java.util.logging.Level;
@@ -60,14 +59,14 @@ public final class CatalogVocabularyAnalyzer {
    * name, or in the name of anything it contains, such as a column, a constraint, an index or a
    * trigger, so a term that is only in the name of a routine does not cover any table.
    */
-  static double tableCoverage(final Names names, final RankedTerms rankedTerms) {
+  static double tableCoverage(final Names names, final Vocabulary vocabulary) {
     final int tableCount = names.tableCount();
     if (tableCount == 0) {
       return 0;
     }
     int covered = 0;
     for (final NamedItem table : names.itemsOfKind(ObjectKind.TABLE)) {
-      if (rankedTerms.termsByOwner().containsKey(table.key())) {
+      if (!vocabulary.termsOf(table.key()).isEmpty()) {
         covered++;
       }
     }
@@ -92,19 +91,17 @@ public final class CatalogVocabularyAnalyzer {
                 .apply(set);
     final Set<String> stems = stemFilters.apply(names.allStems());
 
-    final RankedTerms rankedTerms = new TermRanker(thresholds).rank(names, stems);
-    final List<VocabularyTerm> terms = rankedTerms.terms();
-
-    final double coverage = tableCoverage(names, rankedTerms);
+    final Vocabulary ranked = new TermRanker(thresholds).rank(names, stems);
+    final int termCount = ranked.size();
+    final double coverage = tableCoverage(names, ranked);
     final boolean trusted =
-        terms.size() >= thresholds.minTermCount() && coverage >= thresholds.minTableCoverage();
+        termCount >= thresholds.minTermCount() && coverage >= thresholds.minTableCoverage();
 
+    final Vocabulary vocabulary = ranked.withTrusted(trusted);
     LOGGER.log(
         Level.INFO,
-        new StringFormat(
-            "Schema vocabulary: table coverage <%.2f>, <%d> words kept, vocabulary %s",
-            coverage, terms.size(), trusted ? "trusted" : "not trusted"));
+        new StringFormat("Schema vocabulary: table coverage <%.2f>, %s", coverage, vocabulary));
 
-    return new Vocabulary(terms, rankedTerms.termsByOwner(), trusted);
+    return vocabulary;
   }
 }

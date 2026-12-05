@@ -58,6 +58,13 @@ public final class Vocabulary implements Serializable {
     this.trusted = trusted;
   }
 
+  /** Shares the terms of another vocabulary, which are already copied and cannot be modified. */
+  private Vocabulary(final Vocabulary other, final boolean trusted) {
+    rankedTerms = other.rankedTerms;
+    termsByOwner = other.termsByOwner;
+    this.trusted = trusted;
+  }
+
   /** Whether the vocabulary is good enough to show to a reader. */
   public boolean isTrusted() {
     return trusted;
@@ -88,9 +95,24 @@ public final class Vocabulary implements Serializable {
     return termsByOwner.getOrDefault(owner, List.of());
   }
 
+  public int size() {
+    return rankedTerms.size();
+  }
+
   @Override
   public String toString() {
     return String.format(
         "vocabulary (%d term(s)%s)", rankedTerms.size(), trusted ? ", trusted" : ", untrusted");
+  }
+
+  /**
+   * Returns a vocabulary with the same terms, and the given trust decision. The ranker creates a
+   * vocabulary whose trust is not yet decided, and the analyzer then judges it.
+   *
+   * @param trusted Whether the terms should be shown
+   * @return Vocabulary with the same terms
+   */
+  Vocabulary withTrusted(final boolean trusted) {
+    return new Vocabulary(this, trusted);
   }
 }

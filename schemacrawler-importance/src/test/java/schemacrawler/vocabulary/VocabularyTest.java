@@ -132,4 +132,18 @@ public class VocabularyTest {
         UnsupportedOperationException.class,
         () -> vocabulary.termsOf(key("none")).add(new VocabularyTerm("word", "word", 1)));
   }
+
+  @Test
+  public void withTrustedKeepsTheTermsAndChangesTheFlag() {
+    final List<VocabularyTerm> terms = words(5);
+    final Vocabulary untrusted = new Vocabulary(terms, Map.of(key("unit1"), terms), false);
+
+    final Vocabulary trusted = untrusted.withTrusted(true);
+
+    assertThat(trusted.isTrusted(), is(true));
+    assertThat(untrusted.isTrusted(), is(false));
+    assertThat(trusted.terms(), is(terms));
+    assertThat(trusted.termsOf(key("unit1")), is(terms));
+    assertThat(trusted.withTrusted(false).isTrusted(), is(false));
+  }
 }

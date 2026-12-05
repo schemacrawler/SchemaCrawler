@@ -13,6 +13,7 @@ import static org.hamcrest.Matchers.closeTo;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.empty;
+import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 
 import java.util.List;
@@ -35,7 +36,7 @@ public class TermRankerAndCoverageTest {
   }
 
   private static double coverage(final Names names, final String... stems) {
-    final RankedTerms ranked = new TermRanker(LENIENT).rank(names, Set.of(stems));
+    final Vocabulary ranked = new TermRanker(LENIENT).rank(names, Set.of(stems));
     return CatalogVocabularyAnalyzer.tableCoverage(names, ranked);
   }
 
@@ -53,10 +54,8 @@ public class TermRankerAndCoverageTest {
     return terms.stream().filter(term -> term.stem().equals(stem)).findFirst().orElseThrow();
   }
 
-  private static List<String> termsOf(final RankedTerms ranked, final NamedObjectKey owner) {
-    return ranked.termsByOwner().getOrDefault(owner, List.of()).stream()
-        .map(VocabularyTerm::stem)
-        .toList();
+  private static List<String> termsOf(final Vocabulary ranked, final NamedObjectKey owner) {
+    return stems(ranked.termsOf(owner));
   }
 
   @Test
@@ -174,15 +173,13 @@ public class TermRankerAndCoverageTest {
     addRoutines(fixture, "invoice", 3);
     final Names names = fixture.build();
 
-    final RankedTerms ranked = new TermRanker(THRESHOLDS).rank(names, names.allStems());
+    final Vocabulary ranked = new TermRanker(THRESHOLDS).rank(names, names.allStems());
 
     // The order is the global rank, and not the order in which the table uses the
     // words
     assertThat(stems(ranked.terms()), contains("order", "customer", "invoice"));
     assertThat(termsOf(ranked, table), contains("order", "customer", "invoice"));
   }
-
-  // Terms of an owner
 
   @Test
   public void ownerTermsAreOnlyGivenStemsThatSurvive() {
@@ -192,10 +189,12 @@ public class TermRankerAndCoverageTest {
     addRoutines(fixture, "customer", 3);
     final Names names = fixture.build();
 
-    final RankedTerms ranked = new TermRanker(THRESHOLDS).rank(names, Set.of("order"));
+    final Vocabulary ranked = new TermRanker(THRESHOLDS).rank(names, Set.of("order"));
 
     assertThat(termsOf(ranked, table), contains("order"));
   }
+
+  // Terms of an owner
 
   @Test
   public void ownerTermsAreTheSameInstancesAsTheRankedTerms() {
@@ -204,9 +203,9 @@ public class TermRankerAndCoverageTest {
     addRoutines(fixture, "order", 3);
     final Names names = fixture.build();
 
-    final RankedTerms ranked = new TermRanker(THRESHOLDS).rank(names, names.allStems());
+    final Vocabulary ranked = new TermRanker(THRESHOLDS).rank(names, names.allStems());
 
-    assertThat(ranked.termsByOwner().get(table).get(0) == ranked.terms().get(0), is(true));
+    assertThat(ranked.termsOf(table).get(0) == ranked.terms().get(0), is(true));
   }
 
   @Test
@@ -223,7 +222,7 @@ public class TermRankerAndCoverageTest {
     final Names names = fixture.build();
 
     final VocabularyThresholds lenient = new VocabularyThresholds(1, 0.3, 10, 0.25, 10, 0.5);
-    final RankedTerms ranked = new TermRanker(lenient).rank(names, Set.of("customer", "invoice"));
+    final Vocabulary ranked = new TermRanker(lenient).rank(names, Set.of("customer", "invoice"));
 
     assertThat(termsOf(ranked, withTrigger), contains("invoice"));
     assertThat(termsOf(ranked, withIndex), contains("customer"));
@@ -239,22 +238,21 @@ public class TermRankerAndCoverageTest {
     final Names names = fixture.build();
 
     final VocabularyThresholds lenient = new VocabularyThresholds(1, 0.3, 10, 0.25, 10, 0.5);
-    final RankedTerms ranked = new TermRanker(lenient).rank(names, Set.of("customer", "order"));
+    final Vocabulary ranked = new TermRanker(lenient).rank(names, Set.of("customer", "order"));
 
     assertThat(termsOf(ranked, routine), containsInAnyOrder("customer", "order"));
   }
 
   @Test
-  public void ownerWithoutTermsIsNotInTheIndex() {
+  public void ownerWithoutTermsHasNone() {
     final NamesFixture fixture = new NamesFixture();
     final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "VBAK");
     addRoutines(fixture, "order", 3);
     final Names names = fixture.build();
 
-    final RankedTerms ranked = new TermRanker(THRESHOLDS).rank(names, names.allStems());
+    final Vocabulary ranked = new TermRanker(THRESHOLDS).rank(names, names.allStems());
 
-    assertThat(ranked.termsByOwner().containsKey(table), is(false));
-    assertThat(termsOf(ranked, table), is(empty()));
+    assertThat(ranked.termsOf(table), is(empty()));
   }
 
   @Test
@@ -291,8 +289,6 @@ public class TermRankerAndCoverageTest {
     assertThat(terms.get(0).objectCount(), is(3));
   }
 
-  // Coverage
-
   @Test
   public void pluralIsShownWhenItIsWritten() {
     final NamesFixture fixture = new NamesFixture();
@@ -304,6 +300,20 @@ public class TermRankerAndCoverageTest {
 
     assertThat(term.word(), is("orders"));
     assertThat(term.objectCount(), is(3));
+  }
+
+  // Coverage
+
+  @Test
+  public void rankedVocabularyIsNotYetTrusted() {
+    final NamesFixture fixture = new NamesFixture();
+    addRoutines(fixture, "order", 3);
+    final Names names = fixture.build();
+
+    final Vocabulary ranked = new TermRanker(THRESHOLDS).rank(names, names.allStems());
+
+    assertThat(ranked.terms(), hasSize(1));
+    assertThat(ranked.isTrusted(), is(false));
   }
 
   @Test

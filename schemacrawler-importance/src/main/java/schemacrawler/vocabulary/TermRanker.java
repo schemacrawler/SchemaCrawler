@@ -33,6 +33,9 @@ import schemacrawler.schema.NamedObjectKey;
  *
  * <p>The ranking also records, for each owner, the terms that it uses, so that the terms of a table
  * can be looked up. The terms of an owner are in rank order.
+ *
+ * <p>The result is a {@link Vocabulary} that is not trusted, because whether to trust it is decided
+ * afterwards, from the ranked terms.
  */
 final class TermRanker {
 
@@ -51,10 +54,10 @@ final class TermRanker {
    *
    * @param names Names to read the words from
    * @param stems Stems to keep, and to rank
-   * @return Terms sorted by count descending and then by stem, without rare words, and the terms
-   *     used by each owner
+   * @return Vocabulary of terms sorted by count descending and then by stem, without rare words,
+   *     which also has the terms used by each owner. It is not trusted yet.
    */
-  RankedTerms rank(final Names names, final Set<String> stems) {
+  Vocabulary rank(final Names names, final Set<String> stems) {
     requireNonNull(names, "No names provided");
     requireNonNull(stems, "No stems provided");
 
@@ -65,7 +68,7 @@ final class TermRanker {
     final Map<NamedObjectKey, List<VocabularyTerm>> termsByOwner =
         groupTermsByOwner(terms, ownersByStem);
 
-    return new RankedTerms(terms, termsByOwner);
+    return new Vocabulary(terms, termsByOwner, false);
   }
 
   /**

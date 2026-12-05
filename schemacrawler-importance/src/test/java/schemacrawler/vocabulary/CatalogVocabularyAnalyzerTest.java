@@ -118,10 +118,11 @@ public class CatalogVocabularyAnalyzerTest {
     }
 
     assertThat(messages, hasSize(1));
-    assertThat(messages.get(0), containsString("INFO"));
+    final String message = messages.get(0);
+    assertThat(message, containsString("INFO"));
     assertThat(messages.get(0), containsString("table coverage"));
-    assertThat(messages.get(0), containsString("<10> words kept"));
-    assertThat(messages.get(0), containsString("vocabulary trusted"));
+    assertThat(messages.get(0), containsString("10 term(s)"));
+    assertThat(messages.get(0), containsString(" trusted"));
   }
 
   @Test
