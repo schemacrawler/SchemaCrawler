@@ -70,6 +70,10 @@ public final class Vocabulary implements Serializable {
     return trusted;
   }
 
+  public int size() {
+    return rankedTerms.size();
+  }
+
   /**
    * Returns all the terms, in rank order, whether or not the vocabulary is trusted. The returned
    * list cannot be modified.
@@ -93,10 +97,6 @@ public final class Vocabulary implements Serializable {
       return List.of();
     }
     return termsByOwner.getOrDefault(owner, List.of());
-  }
-
-  public int size() {
-    return rankedTerms.size();
   }
 
   @Override
