@@ -12,7 +12,11 @@ import static java.util.Objects.requireNonNull;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import schemacrawler.filter.NamedObjectFilter;
 import schemacrawler.filter.NamedObjectFilters;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
@@ -22,6 +26,7 @@ import schemacrawler.importance.model.TableImportance;
 import schemacrawler.importance.options.ImportanceOptions;
 import schemacrawler.inclusionrule.InclusionRule;
 import schemacrawler.schema.Table;
+import schemacrawler.vocabulary.TermUsage;
 import schemacrawler.vocabulary.Vocabulary;
 import schemacrawler.vocabulary.VocabularyTerm;
 
@@ -35,8 +40,11 @@ public final class ImportanceReportGenerator {
   /** Maximum number of vocabulary terms shown for a table. */
   private static final int MAX_TERMS_PER_TABLE = 10;
 
+  /** Maximum number of vocabulary terms shown for a table cluster. */
+  private static final int MAX_TERMS_PER_CLUSTER = 10;
+
   private static <T> List<T> limit(final List<T> entries, final int maximum) {
-    if (maximum == 0) {
+    if (entries == null || maximum == 0) {
       return List.of();
     }
     if (maximum < 0) {
@@ -44,6 +52,21 @@ public final class ImportanceReportGenerator {
     }
     final int limit = Math.min(entries.size(), maximum);
     return List.copyOf(entries.subList(0, limit));
+  }
+
+  /**
+   * The position of each word in the vocabulary's ranked terms, or nothing if it is not trusted.
+   */
+  private static Map<String, Integer> termRanks(final Vocabulary vocabulary) {
+    if (!vocabulary.isTrusted()) {
+      return Map.of();
+    }
+    final Map<String, Integer> ranks = new HashMap<>();
+    final List<VocabularyTerm> terms = vocabulary.terms();
+    for (int i = 0; i < terms.size(); i++) {
+      ranks.putIfAbsent(terms.get(i).word(), i);
+    }
+    return ranks;
   }
 
   private final ImportanceModel importanceModel;
@@ -66,12 +89,52 @@ public final class ImportanceReportGenerator {
     return new ImportanceReport(tableClusters, tables);
   }
 
+  /**
+   * The terms to show for a cluster: the terms used by the most members, with ties broken by global
+   * rank, limited to the first terms. Every resolved member is counted, whatever the maximum
+   * cluster size or the table filter. There are no terms if the vocabulary is not trusted.
+   *
+   * @param members All resolved members of the cluster
+   * @param termRanks Position of each word in the vocabulary, which is empty if the vocabulary is
+   *     not trusted
+   */
+  private List<TermUsage> clusterTerms(
+      final List<Table> members, final Map<String, Integer> termRanks) {
+    if (termRanks.isEmpty()) {
+      return List.of();
+    }
+    final Vocabulary vocabulary = importanceModel.getVocabulary();
+    final Map<String, Integer> memberCounts = new HashMap<>();
+    for (final Table member : members) {
+      // A term counts once for each member, however it is used
+      final Set<String> memberWords = new HashSet<>();
+      for (final VocabularyTerm term : vocabulary.termsOf(member.key())) {
+        memberWords.add(term.word());
+      }
+      for (final String word : memberWords) {
+        memberCounts.merge(word, 1, Integer::sum);
+      }
+    }
+    final List<TermUsage> usages = new ArrayList<>();
+    for (final Map.Entry<String, Integer> memberCount : memberCounts.entrySet()) {
+      usages.add(new TermUsage(memberCount.getKey(), memberCount.getValue()));
+    }
+    usages.sort(
+        Comparator.comparingInt(TermUsage::count)
+            .reversed()
+            .thenComparingInt(usage -> termRanks.getOrDefault(usage.word(), Integer.MAX_VALUE)));
+    return limit(usages, MAX_TERMS_PER_CLUSTER);
+  }
+
   private List<ClusterReportEntry> reportTableClusters(
       final InclusionRule tableInclusionRule, final int maxClusterSize) {
     final List<TableCluster> tableClusters = importanceModel.getTableClusters();
     // Quote-tolerant matching, consistent with the rest of the codebase - a regular expression
     // inclusion rule is tested against both the quoted (displayed) and unquoted full name.
     final NamedObjectFilter<Table> tableFilter = NamedObjectFilters.fullName(tableInclusionRule);
+
+    final Vocabulary vocabulary = importanceModel.getVocabulary();
+    final Map<String, Integer> termRanks = termRanks(vocabulary);
 
     final List<ClusterReportEntry> entries = new ArrayList<>();
     for (final TableCluster tableCluster : tableClusters) {
@@ -87,6 +150,7 @@ public final class ImportanceReportGenerator {
       // are dropped from the cluster rather than falling back to a synthetic name.
       final List<DatabaseObjectVertexId> resolvedMembers = new ArrayList<>();
       final List<String> resolvedFullNames = new ArrayList<>();
+      final List<Table> resolvedTables = new ArrayList<>();
 
       for (final DatabaseObjectVertexId memberId : tableCluster.memberVertexIds()) {
         final Table memberTable = importanceModel.lookupTableByVertexId(memberId).orElse(null);
@@ -95,6 +159,7 @@ public final class ImportanceReportGenerator {
         }
         resolvedMembers.add(memberId);
         resolvedFullNames.add(memberTable.getFullName());
+        resolvedTables.add(memberTable);
         if (tableFilter.test(memberTable)) {
           matchesInclusionRule = true;
         }
@@ -123,7 +188,8 @@ public final class ImportanceReportGenerator {
               anchorFullName,
               totalSize,
               truncatedMembers,
-              truncatedFullNames));
+              truncatedFullNames,
+              clusterTerms(resolvedTables, termRanks)));
     }
     return List.copyOf(entries);
   }

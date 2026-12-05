@@ -100,6 +100,16 @@ class ImportanceModelBuilderTest {
   }
 
   @Test
+  void buildsTheVocabularyWhenTheSuppliedVocabularyIsNull() {
+    final Catalog catalog = catalog();
+
+    final ImportanceModel importanceModel =
+        ImportanceModelBuilder.builder(catalog).withVocabulary(null).build();
+
+    assertThat(importanceModel.getVocabulary(), is(notNullValue()));
+  }
+
+  @Test
   void buildsTypedEdgesForAllSupportedCatalogObjects() {
     final LightTable customers = table("CUSTOMERS");
     final LightTable orders = table("ORDERS");
@@ -207,16 +217,6 @@ class ImportanceModelBuilderTest {
 
     assertThat(importanceModel.getVocabulary(), is(notNullValue()));
     assertThat(importanceModel.getVocabulary().isTrusted(), is(false));
-  }
-
-  @Test
-  void buildsTheVocabularyWhenTheSuppliedVocabularyIsNull() {
-    final Catalog catalog = catalog();
-
-    final ImportanceModel importanceModel =
-        ImportanceModelBuilder.builder(catalog).withVocabulary(null).build();
-
-    assertThat(importanceModel.getVocabulary(), is(notNullValue()));
   }
 
   @Test
