@@ -8,12 +8,13 @@
 
 package schemacrawler.importance.model.implementation;
 
+import static java.util.Objects.requireNonNull;
+
 import java.io.Serial;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import org.jgrapht.Graph;
@@ -25,27 +26,30 @@ import schemacrawler.importance.model.TableCluster;
 import schemacrawler.importance.model.TableImportance;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Table;
+import schemacrawler.vocabulary.Vocabulary;
 
 final class ImmutableImportanceModel implements ImportanceModel {
 
-  @Serial private static final long serialVersionUID = -2772896374981270459L;
+  @Serial private static final long serialVersionUID = 6108374459027331956L;
 
   private final Graph<DatabaseObjectVertexId, SchemaEdge> catalogGraph;
   private final List<TableCluster> tableClusters;
   private final Map<DatabaseObjectVertexId, DatabaseObject> objectsByVertexId;
   private final Set<DatabaseObjectVertexId> tableVertexIds;
+  private final Vocabulary vocabulary;
 
   ImmutableImportanceModel(
       final Graph<DatabaseObjectVertexId, SchemaEdge> catalogGraph,
       final Set<DatabaseObjectVertexId> tableVertexIds,
       final Map<DatabaseObjectVertexId, DatabaseObject> objectsByVertexId,
-      final List<TableCluster> tableClusters) {
+      final List<TableCluster> tableClusters,
+      final Vocabulary vocabulary) {
     this.catalogGraph =
-        new AsUnmodifiableGraph<>(
-            Objects.requireNonNull(catalogGraph, "No catalog graph provided"));
+        new AsUnmodifiableGraph<>(requireNonNull(catalogGraph, "No catalog graph provided"));
     this.tableVertexIds = Collections.unmodifiableSet(new LinkedHashSet<>(tableVertexIds));
     this.objectsByVertexId = Map.copyOf(objectsByVertexId);
     this.tableClusters = List.copyOf(tableClusters);
+    this.vocabulary = requireNonNull(vocabulary, "No vocabulary provided");
   }
 
   @Override
@@ -61,6 +65,11 @@ final class ImmutableImportanceModel implements ImportanceModel {
   @Override
   public Set<DatabaseObjectVertexId> getTableVertexIds() {
     return tableVertexIds;
+  }
+
+  @Override
+  public Vocabulary getVocabulary() {
+    return vocabulary;
   }
 
   @Override

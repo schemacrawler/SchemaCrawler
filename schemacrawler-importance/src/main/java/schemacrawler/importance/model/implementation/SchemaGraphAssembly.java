@@ -30,7 +30,8 @@ final class SchemaGraphAssembly {
   private final Map<DatabaseObjectVertexId, Table> tablesByVertexId;
 
   SchemaGraphAssembly() {
-    // Vertices and edges are supplied explicitly; avoid serializing a lambda-based edge supplier.
+    // Vertices and edges are supplied explicitly; avoid serializing a lambda-based
+    // edge supplier.
     catalogGraph = new DirectedPseudograph<>(null, null, false);
     objectsByVertexId = new LinkedHashMap<>();
     tablesByVertexId = new LinkedHashMap<>();
@@ -68,15 +69,15 @@ final class SchemaGraphAssembly {
     return objectsByVertexId;
   }
 
-  Set<DatabaseObjectVertexId> tableVertexIds() {
-    return tablesByVertexId.keySet();
-  }
-
   Map<DatabaseObjectVertexId, Table> tablesByVertexId() {
     return tablesByVertexId;
   }
 
   Graph<DatabaseObjectVertexId, SchemaEdge> tableSubgraph() {
     return new AsSubgraph<>(catalogGraph, tablesByVertexId.keySet());
+  }
+
+  Set<DatabaseObjectVertexId> tableVertexIds() {
+    return tablesByVertexId.keySet();
   }
 }

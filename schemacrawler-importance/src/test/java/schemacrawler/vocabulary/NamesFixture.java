@@ -31,20 +31,6 @@ final class NamesFixture {
   private final Map<NamedObjectKey, LightProcedure> routines = new HashMap<>();
   private int count;
 
-  /** Adds a top-level object, such as a table, routine, sequence or synonym. */
-  NamedObjectKey add(final ObjectKind kind, final String name) {
-    if (kind == ObjectKind.TABLE) {
-      final LightTable table = new LightTable(schema, name);
-      tables.put(table.key(), table);
-      builder.add(kind, table);
-      return table.key();
-    }
-    final LightProcedure routine = new LightProcedure(schema, name, "specific" + count++);
-    routines.put(routine.key(), routine);
-    builder.add(kind, routine);
-    return routine.key();
-  }
-
   /** Adds an object contained in a table or routine, such as a column or a parameter. */
   NamedObjectKey add(final ObjectKind kind, final NamedObjectKey parentKey, final String name) {
     if (parentKey == null) {
@@ -70,6 +56,20 @@ final class NamesFixture {
     routine.addParameter(parameter);
     builder.add(kind, parameter);
     return parameter.key();
+  }
+
+  /** Adds a top-level object, such as a table, routine, sequence or synonym. */
+  NamedObjectKey add(final ObjectKind kind, final String name) {
+    if (kind == ObjectKind.TABLE) {
+      final LightTable table = new LightTable(schema, name);
+      tables.put(table.key(), table);
+      builder.add(kind, table);
+      return table.key();
+    }
+    final LightProcedure routine = new LightProcedure(schema, name, "specific" + count++);
+    routines.put(routine.key(), routine);
+    builder.add(kind, routine);
+    return routine.key();
   }
 
   Names build() {

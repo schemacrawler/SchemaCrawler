@@ -17,14 +17,10 @@ import org.junit.jupiter.api.Test;
 public class VocabularyThresholdsTest {
 
   @Test
-  public void defaultValuesMatchTheDesign() {
-    final VocabularyThresholds defaults = VocabularyThresholds.DEFAULT;
-    assertThat(defaults.minObjectCount(), is(3));
-    assertThat(defaults.prefixShare(), is(0.3));
-    assertThat(defaults.minNamesForPrefixCheck(), is(10));
-    assertThat(defaults.genericTableShare(), is(0.25));
-    assertThat(defaults.minTermCount(), is(10));
-    assertThat(defaults.minTableCoverage(), is(0.5));
+  public void boundaryValuesAreAllowed() {
+    final VocabularyThresholds thresholds = new VocabularyThresholds(1, 0, 1, 1, 1, 1);
+    assertThat(thresholds.prefixShare(), is(0.0));
+    assertThat(thresholds.genericTableShare(), is(1.0));
   }
 
   @Test
@@ -38,6 +34,17 @@ public class VocabularyThresholdsTest {
   }
 
   @Test
+  public void defaultValuesMatchTheDesign() {
+    final VocabularyThresholds defaults = VocabularyThresholds.DEFAULT;
+    assertThat(defaults.minObjectCount(), is(3));
+    assertThat(defaults.prefixShare(), is(0.3));
+    assertThat(defaults.minNamesForPrefixCheck(), is(10));
+    assertThat(defaults.genericTableShare(), is(0.25));
+    assertThat(defaults.minTermCount(), is(10));
+    assertThat(defaults.minTableCoverage(), is(0.5));
+  }
+
+  @Test
   public void sharesMustBeBetweenZeroAndOne() {
     assertThrows(
         IllegalArgumentException.class, () -> new VocabularyThresholds(3, -0.1, 10, 0.25, 10, 0.5));
@@ -46,12 +53,5 @@ public class VocabularyThresholdsTest {
     assertThrows(
         IllegalArgumentException.class,
         () -> new VocabularyThresholds(3, 0.3, 10, 0.25, 10, Double.NaN));
-  }
-
-  @Test
-  public void boundaryValuesAreAllowed() {
-    final VocabularyThresholds thresholds = new VocabularyThresholds(1, 0, 1, 1, 1, 1);
-    assertThat(thresholds.prefixShare(), is(0.0));
-    assertThat(thresholds.genericTableShare(), is(1.0));
   }
 }

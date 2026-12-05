@@ -22,6 +22,8 @@ import schemacrawler.importance.model.TableImportance;
 import schemacrawler.importance.options.ImportanceOptions;
 import schemacrawler.inclusionrule.InclusionRule;
 import schemacrawler.schema.Table;
+import schemacrawler.vocabulary.Vocabulary;
+import schemacrawler.vocabulary.VocabularyTerm;
 
 /** Builds filtered, deterministically ordered importance reports from an importance model. */
 public final class ImportanceReportGenerator {
@@ -29,6 +31,9 @@ public final class ImportanceReportGenerator {
   private static final Comparator<ImportanceReportEntry> IMPORTANCE_REPORT_ENTRY_COMPARATOR =
       Comparator.comparing(ImportanceReportEntry::tableImportance)
           .thenComparing(ImportanceReportEntry::tableFullName);
+
+  /** Maximum number of vocabulary terms shown for a table. */
+  private static final int MAX_TERMS_PER_TABLE = 10;
 
   private static <T> List<T> limit(final List<T> entries, final int maximum) {
     if (maximum == 0) {
@@ -78,8 +83,8 @@ public final class ImportanceReportGenerator {
               : tableCluster.anchorVertexId().key().toString();
 
       boolean matchesInclusionRule = false;
-      // Members that cannot be resolved to a table have no full name available, and are
-      // dropped from the cluster rather than falling back to a synthetic name.
+      // Members that cannot be resolved to a table have no full name available, and
+      // are dropped from the cluster rather than falling back to a synthetic name.
       final List<DatabaseObjectVertexId> resolvedMembers = new ArrayList<>();
       final List<String> resolvedFullNames = new ArrayList<>();
 
@@ -135,12 +140,26 @@ public final class ImportanceReportGenerator {
 
       final TableImportance importance = table.getAttribute(TableImportance.class.getName());
       if (importance != null) {
-        entries.add(new ImportanceReportEntry(vertexId, table.getFullName(), importance));
+        entries.add(
+            new ImportanceReportEntry(
+                vertexId, table.getFullName(), importance, tableTerms(table)));
       }
     }
     entries.sort(IMPORTANCE_REPORT_ENTRY_COMPARATOR);
 
     // Limit number of tables returned
     return limit(entries, maxTables);
+  }
+
+  /**
+   * The terms to show for a table: the first terms the table uses, in global rank order, or none if
+   * the vocabulary is not trusted.
+   */
+  private List<VocabularyTerm> tableTerms(final Table table) {
+    final Vocabulary vocabulary = importanceModel.getVocabulary();
+    if (!vocabulary.isTrusted()) {
+      return List.of();
+    }
+    return limit(vocabulary.termsOf(table.key()), MAX_TERMS_PER_TABLE);
   }
 }

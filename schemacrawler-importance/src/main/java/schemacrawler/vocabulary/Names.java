@@ -17,7 +17,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import schemacrawler.schema.DependantObject;
@@ -26,8 +26,8 @@ import schemacrawler.schema.NamedObjectKey;
 import us.fatehi.utility.string.StringFormat;
 
 /**
- * The tokenized names of the objects in a catalog, indexed once by the kind of object and by stem,
- * so that each step of the analysis can look up what it needs.
+ * The tokenized names of the objects in a catalog, indexed once by the kind of object, so that each
+ * step of the analysis can look up what it needs.
  */
 final class Names {
 
@@ -92,29 +92,14 @@ final class Names {
     return Collections.unmodifiableMap(byKind);
   }
 
-  private static Map<String, StemUsage> indexByStem(final List<NamedItem> items) {
-    final Map<String, StemUsage> byStem = new TreeMap<>();
-    for (final NamedItem item : items) {
-      for (final Token token : item.tokenization().tokens()) {
-        byStem
-            .computeIfAbsent(token.stem(), key -> new StemUsage())
-            .add(item.parentKey(), token.word());
-      }
-    }
-    return Collections.unmodifiableMap(byStem);
-  }
-
   private final List<NamedItem> items;
 
   private final Map<ObjectKind, List<NamedItem>> itemsByKind;
-
-  private final Map<String, StemUsage> usageByStem;
 
   private Names(final List<NamedItem> items) {
     requireNonNull(items, "No items provided");
     this.items = List.copyOf(items);
     itemsByKind = groupByKind(this.items);
-    usageByStem = indexByStem(this.items);
   }
 
   @Override
@@ -122,9 +107,13 @@ final class Names {
     return String.format("names (%d items)", items.size());
   }
 
-  /** Every stem used in any name. The set cannot be modified. */
+  /** Every stem used in any name, in alphabetical order. The set cannot be modified. */
   Set<String> allStems() {
-    return usageByStem.keySet();
+    final Set<String> stems = new TreeSet<>();
+    for (final NamedItem item : items) {
+      stems.addAll(item.stems());
+    }
+    return Collections.unmodifiableSet(stems);
   }
 
   List<NamedItem> items() {
@@ -135,18 +124,7 @@ final class Names {
     return itemsByKind.getOrDefault(kind, List.of());
   }
 
-  /** The distinct owners that use a stem in any of their names, or none if it is not used. */
-  Set<NamedObjectKey> ownersOf(final String stem) {
-    final StemUsage usage = usageByStem.get(stem);
-    return usage == null ? Set.of() : usage.owners();
-  }
-
   int tableCount() {
     return itemsOfKind(ObjectKind.TABLE).size();
-  }
-
-  /** How each stem is used, sorted by stem. The map cannot be modified. */
-  Map<String, StemUsage> usageByStem() {
-    return usageByStem;
   }
 }

@@ -23,19 +23,22 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.NamedObjectKey;
 
 /** Proves that the vocabulary model can be serialized and read back. */
 public class VocabularySerializationTest {
 
   /**
-   * Only the model's own types and plain JDK types may appear in the stream. A reference to a
-   * catalog object, a key or any other type fails the read.
+   * Only the model's own types, the object key, which holds only names, and plain JDK types may
+   * appear in the stream. A reference to a catalog object or any other type fails the read.
    */
   private static final ObjectInputFilter MODEL_ONLY =
       ObjectInputFilter.Config.createFilter(
-          "schemacrawler.vocabulary.*;java.util.*;java.lang.*;!*");
+          "schemacrawler.vocabulary.*;schemacrawler.schema.NamedObjectKey;"
+              + "java.util.*;java.lang.*;!*");
 
   private static <T> T roundTrip(final T object, final Class<T> type)
       throws IOException, ClassNotFoundException {
@@ -59,6 +62,58 @@ public class VocabularySerializationTest {
   }
 
   @Test
+  public void copyIsNotTheSameObjectAndStaysImmutable() throws Exception {
+    final Vocabulary vocabulary = new Vocabulary(words(10), Map.of(), true);
+
+    final Vocabulary copy = roundTrip(vocabulary, Vocabulary.class);
+
+    assertThat(copy == vocabulary, is(false));
+    assertThat(copy.terms() == vocabulary.terms(), is(false));
+    assertThrows(UnsupportedOperationException.class, () -> copy.terms().clear());
+    assertThrows(
+        UnsupportedOperationException.class,
+        () -> copy.terms().add(new VocabularyTerm("word", "word", 1)));
+  }
+
+  @Test
+  public void termsOfObjectsSurviveARoundTrip() throws Exception {
+    final VocabularyTerm order = new VocabularyTerm("orders", "order", 7);
+    final VocabularyTerm customer = new VocabularyTerm("customer", "customer", 5);
+    final NamedObjectKey first = new NamedObjectKey("", "", "unit1");
+    final NamedObjectKey second = new NamedObjectKey("", "", "unit2");
+    final Vocabulary vocabulary =
+        new Vocabulary(
+            List.of(order, customer),
+            Map.of(first, List.of(order, customer), second, List.of(customer)),
+            true);
+
+    final Vocabulary copy = roundTrip(vocabulary, Vocabulary.class);
+
+    assertThat(copy.termsOf(first), is(List.of(order, customer)));
+    assertThat(copy.termsOf(second), is(List.of(customer)));
+    assertThat(copy.termsOf(new NamedObjectKey("", "", "unit3")), is(empty()));
+  }
+
+  @Test
+  public void termsOfTablesAnalyzedFromACatalogSurviveARoundTrip() throws Exception {
+    final TestCatalogBuilder builder = new TestCatalogBuilder();
+    for (final String word : new String[] {"alpha", "bravo"}) {
+      for (int i = 0; i < 3; i++) {
+        builder.routine("get" + i + "_" + word);
+      }
+    }
+    final Catalog catalog = builder.build();
+    final VocabularyThresholds lenient = new VocabularyThresholds(3, 0.3, 10, 0.25, 1, 0);
+    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, lenient);
+    final NamedObjectKey routineKey = catalog.getRoutines().iterator().next().key();
+    assertThat(vocabulary.termsOf(routineKey), is(not(empty())));
+
+    final Vocabulary copy = roundTrip(vocabulary, Vocabulary.class);
+
+    assertThat(copy.termsOf(routineKey), is(vocabulary.termsOf(routineKey)));
+  }
+
+  @Test
   public void termSurvivesARoundTrip() throws Exception {
     final VocabularyTerm term = new VocabularyTerm("orders", "order", 7);
 
@@ -72,38 +127,23 @@ public class VocabularySerializationTest {
 
   @Test
   public void trustedVocabularySurvivesARoundTrip() throws Exception {
-    final Vocabulary vocabulary = new Vocabulary(words(60), true);
+    final Vocabulary vocabulary = new Vocabulary(words(60), Map.of(), true);
 
     final Vocabulary copy = roundTrip(vocabulary, Vocabulary.class);
 
     assertThat(copy.isTrusted(), is(true));
-    assertThat(copy.topTerms(100), hasSize(60));
-    assertThat(copy.topTerms(100), is(vocabulary.topTerms(100)));
-    assertThat(copy.topTerms(5), is(vocabulary.topTerms(5)));
+    assertThat(copy.terms(), hasSize(60));
+    assertThat(copy.terms(), is(vocabulary.terms()));
   }
 
   @Test
-  public void untrustedVocabularyStillShowsNothingAfterARoundTrip() throws Exception {
-    final Vocabulary vocabulary = new Vocabulary(words(60), false);
+  public void untrustedVocabularyKeepsItsTermsAfterARoundTrip() throws Exception {
+    final Vocabulary vocabulary = new Vocabulary(words(60), Map.of(), false);
 
     final Vocabulary copy = roundTrip(vocabulary, Vocabulary.class);
 
     assertThat(copy.isTrusted(), is(false));
-    assertThat(copy.topTerms(40), hasSize(40));
-  }
-
-  @Test
-  public void copyIsNotTheSameObjectAndStaysImmutable() throws Exception {
-    final Vocabulary vocabulary = new Vocabulary(words(10), true);
-
-    final Vocabulary copy = roundTrip(vocabulary, Vocabulary.class);
-
-    assertThat(copy == vocabulary, is(false));
-    assertThat(copy.topTerms(10) == vocabulary.topTerms(10), is(false));
-    assertThrows(UnsupportedOperationException.class, () -> copy.topTerms(10).clear());
-    assertThrows(
-        UnsupportedOperationException.class,
-        () -> copy.topTerms(1).add(new VocabularyTerm("word", "word", 1)));
+    assertThat(copy.terms(), hasSize(60));
   }
 
   @Test
@@ -118,11 +158,11 @@ public class VocabularySerializationTest {
     // Lenient thresholds, so that the small catalog gives a trusted vocabulary
     final VocabularyThresholds lenient = new VocabularyThresholds(3, 0.3, 10, 0.25, 1, 0);
     final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, lenient);
-    assertThat(vocabulary.topTerms(10), is(not(empty())));
+    assertThat(vocabulary.terms(), is(not(empty())));
 
     final Vocabulary copy = roundTrip(vocabulary, Vocabulary.class);
 
     assertThat(copy.isTrusted(), is(vocabulary.isTrusted()));
-    assertThat(copy.topTerms(10), is(vocabulary.topTerms(10)));
+    assertThat(copy.terms(), is(vocabulary.terms()));
   }
 }

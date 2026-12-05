@@ -47,7 +47,16 @@ class ReportServiceTest {
         vertexId,
         tableFullName,
         new TableImportance(
-            score(tableFullName), metrics(tableFullName), new TableTraits(), new TableCounts()));
+            score(tableFullName), metrics(tableFullName), new TableTraits(), new TableCounts()),
+        List.of());
+  }
+
+  private static ImportanceModel importanceModel(
+      final DefaultDirectedGraph<DatabaseObjectVertexId, SchemaEdge> catalogGraph,
+      final Set<DatabaseObjectVertexId> tableVertexIds,
+      final Map<DatabaseObjectVertexId, Table> objectsByVertexId,
+      final List<TableCluster> tableClusters) {
+    return new LightImportanceModel(catalogGraph, tableVertexIds, objectsByVertexId, tableClusters);
   }
 
   private static TableImportanceMetrics metrics(final String name) {
@@ -63,14 +72,6 @@ class ReportServiceTest {
         .withTableInclusionRule(new RegularExpressionRule(pattern, ""))
         .withMaxImportantTables(maxImportantTables)
         .toOptions();
-  }
-
-  private static ImportanceModel importanceModel(
-      final DefaultDirectedGraph<DatabaseObjectVertexId, SchemaEdge> catalogGraph,
-      final Set<DatabaseObjectVertexId> tableVertexIds,
-      final Map<DatabaseObjectVertexId, Table> objectsByVertexId,
-      final List<TableCluster> tableClusters) {
-    return new LightImportanceModel(catalogGraph, tableVertexIds, objectsByVertexId, tableClusters);
   }
 
   private static int score(final String name) {

@@ -34,15 +34,6 @@ public class StemFiltersTest {
   // Credit
 
   @Test
-  public void creditKeepsWordsInLongerNames() {
-    final NamesFixture fixture = new NamesFixture();
-    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "customer");
-    fixture.add(ObjectKind.COLUMN, table, "customer_id");
-
-    assertThat(apply(CreditFilter::new, fixture.build()), containsInAnyOrder("customer"));
-  }
-
-  @Test
   public void creditDropsCodesUsedOnlyAsWholeNames() {
     final NamesFixture fixture = new NamesFixture();
     final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "VBAK");
@@ -63,6 +54,15 @@ public class StemFiltersTest {
   }
 
   @Test
+  public void creditKeepsWordsInLongerNames() {
+    final NamesFixture fixture = new NamesFixture();
+    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "customer");
+    fixture.add(ObjectKind.COLUMN, table, "customer_id");
+
+    assertThat(apply(CreditFilter::new, fixture.build()), containsInAnyOrder("customer"));
+  }
+
+  @Test
   public void creditOnlyNarrowsTheGivenStems() {
     final NamesFixture fixture = new NamesFixture();
     final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "t1");
@@ -78,75 +78,21 @@ public class StemFiltersTest {
   // Prefixes
 
   @Test
-  public void prefixOfMostNamesIsDropped() {
+  public void genericShareBoundary() {
+    // The word is in the columns of 1 of 4 tables, which is exactly the default
+    // share of 0.25
     final NamesFixture fixture = new NamesFixture();
-    for (int i = 0; i < 20; i++) {
-      fixture.add(ObjectKind.ROUTINE, "proc" + i + "_task");
-    }
-
-    final Set<String> kept = apply(n -> new PrefixFilter(n, THRESHOLDS), fixture.build());
-
-    assertThat(kept, containsInAnyOrder("task"));
-  }
-
-  @Test
-  public void triggerPrefixIsDropped() {
-    final NamesFixture fixture = new NamesFixture();
-    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "t1");
-    for (int i = 0; i < 20; i++) {
-      fixture.add(ObjectKind.TRIGGER, table, "before_change" + i);
-    }
-
-    final Set<String> kept = apply(n -> new PrefixFilter(n, THRESHOLDS), fixture.build());
-
-    assertThat(kept, not(hasItem("before")));
-    assertThat(kept, hasItem("change"));
-  }
-
-  @Test
-  public void prefixSharedByFewNamesIsKept() {
-    final NamesFixture fixture = new NamesFixture();
-    fixture.add(ObjectKind.ROUTINE, "billing_report");
-    fixture.add(ObjectKind.ROUTINE, "billing_run");
-    for (int i = 0; i < 38; i++) {
-      fixture.add(ObjectKind.ROUTINE, "work" + i + "_x");
-    }
-
-    final Set<String> kept = apply(n -> new PrefixFilter(n, THRESHOLDS), fixture.build());
-
-    assertThat(kept, containsInAnyOrder("billing", "report"));
-  }
-
-  @Test
-  public void kindsWithFewNamesAreNotChecked() {
-    final NamesFixture fixture = new NamesFixture();
-    for (int i = 0; i < 9; i++) {
-      fixture.add(ObjectKind.ROUTINE, "proc" + i + "_task");
-    }
-
-    final Set<String> kept = apply(n -> new PrefixFilter(n, THRESHOLDS), fixture.build());
-
-    assertThat(kept, containsInAnyOrder("proc", "task"));
-  }
-
-  @Test
-  public void prefixShareBoundary() {
-    // 3 of 10 names, which is exactly the default share of 0.3
-    final NamesFixture fixture = new NamesFixture();
-    for (int i = 0; i < 3; i++) {
-      fixture.add(ObjectKind.ROUTINE, "shared" + i + "_alpha");
-    }
-    for (int i = 0; i < 7; i++) {
-      fixture.add(ObjectKind.ROUTINE, "other" + i + "_beta");
+    final NamedObjectKey first = fixture.add(ObjectKind.TABLE, "unit0");
+    fixture.add(ObjectKind.COLUMN, first, "date_created");
+    for (int i = 1; i < 4; i++) {
+      fixture.add(ObjectKind.TABLE, "unit" + i);
     }
     final Names names = fixture.build();
 
-    assertThat(apply(n -> new PrefixFilter(n, THRESHOLDS), names), not(hasItem("shared")));
-    final VocabularyThresholds higherShare = new VocabularyThresholds(3, 0.31, 10, 0.25, 10, 0.5);
-    assertThat(apply(n -> new PrefixFilter(n, higherShare), names), hasItem("shared"));
+    assertThat(apply(n -> new GenericWordFilter(n, THRESHOLDS), names), not(hasItem("created")));
+    final VocabularyThresholds higherShare = new VocabularyThresholds(3, 0.3, 10, 0.26, 10, 0.5);
+    assertThat(apply(n -> new GenericWordFilter(n, higherShare), names), hasItem("created"));
   }
-
-  // Generic
 
   @Test
   public void genericWordNotInATableNameIsDropped() {
@@ -164,51 +110,21 @@ public class StemFiltersTest {
   }
 
   @Test
-  public void wordInATableNameIsNeverGeneric() {
+  public void kindsWithFewNamesAreNotChecked() {
     final NamesFixture fixture = new NamesFixture();
-    fixture.add(ObjectKind.TABLE, "customer");
     for (int i = 0; i < 9; i++) {
-      final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "unit" + i);
-      fixture.add(ObjectKind.COLUMN, table, "id_customer");
+      fixture.add(ObjectKind.ROUTINE, "proc" + i + "_task");
     }
 
-    final Set<String> kept = apply(n -> new GenericWordFilter(n, THRESHOLDS), fixture.build());
+    final Set<String> kept = apply(n -> new PrefixFilter(n, THRESHOLDS), fixture.build());
 
-    assertThat(kept, hasItem("customer"));
-  }
-
-  @Test
-  public void wordInARoutineNameIsNeverGeneric() {
-    final NamesFixture fixture = new NamesFixture();
-    fixture.add(ObjectKind.ROUTINE, "refresh_customer");
-    for (int i = 0; i < 4; i++) {
-      final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "unit" + i);
-      fixture.add(ObjectKind.COLUMN, table, "id_customer");
-    }
-
-    assertThat(
-        apply(n -> new GenericWordFilter(n, THRESHOLDS), fixture.build()), hasItem("customer"));
-  }
-
-  @Test
-  public void genericShareBoundary() {
-    // The word is in the columns of 1 of 4 tables, which is exactly the default share of 0.25
-    final NamesFixture fixture = new NamesFixture();
-    final NamedObjectKey first = fixture.add(ObjectKind.TABLE, "unit0");
-    fixture.add(ObjectKind.COLUMN, first, "date_created");
-    for (int i = 1; i < 4; i++) {
-      fixture.add(ObjectKind.TABLE, "unit" + i);
-    }
-    final Names names = fixture.build();
-
-    assertThat(apply(n -> new GenericWordFilter(n, THRESHOLDS), names), not(hasItem("created")));
-    final VocabularyThresholds higherShare = new VocabularyThresholds(3, 0.3, 10, 0.26, 10, 0.5);
-    assertThat(apply(n -> new GenericWordFilter(n, higherShare), names), hasItem("created"));
+    assertThat(kept, containsInAnyOrder("proc", "task"));
   }
 
   @Test
   public void manyColumnsInOneTableCountOnce() {
-    // 10 columns in 1 of 10 tables is 10 percent of the tables, below the default share of 0.25
+    // 10 columns in 1 of 10 tables is 10 percent of the tables, below the default
+    // share of 0.25
     final NamesFixture fixture = new NamesFixture();
     final NamedObjectKey first = fixture.add(ObjectKind.TABLE, "unit0");
     for (int i = 0; i < 10; i++) {
@@ -231,5 +147,91 @@ public class StemFiltersTest {
     assertThat(
         apply(n -> new GenericWordFilter(n, THRESHOLDS), fixture.build()),
         containsInAnyOrder("date", "created"));
+  }
+
+  // Generic
+
+  @Test
+  public void prefixOfMostNamesIsDropped() {
+    final NamesFixture fixture = new NamesFixture();
+    for (int i = 0; i < 20; i++) {
+      fixture.add(ObjectKind.ROUTINE, "proc" + i + "_task");
+    }
+
+    final Set<String> kept = apply(n -> new PrefixFilter(n, THRESHOLDS), fixture.build());
+
+    assertThat(kept, containsInAnyOrder("task"));
+  }
+
+  @Test
+  public void prefixShareBoundary() {
+    // 3 of 10 names, which is exactly the default share of 0.3
+    final NamesFixture fixture = new NamesFixture();
+    for (int i = 0; i < 3; i++) {
+      fixture.add(ObjectKind.ROUTINE, "shared" + i + "_alpha");
+    }
+    for (int i = 0; i < 7; i++) {
+      fixture.add(ObjectKind.ROUTINE, "other" + i + "_beta");
+    }
+    final Names names = fixture.build();
+
+    assertThat(apply(n -> new PrefixFilter(n, THRESHOLDS), names), not(hasItem("shared")));
+    final VocabularyThresholds higherShare = new VocabularyThresholds(3, 0.31, 10, 0.25, 10, 0.5);
+    assertThat(apply(n -> new PrefixFilter(n, higherShare), names), hasItem("shared"));
+  }
+
+  @Test
+  public void prefixSharedByFewNamesIsKept() {
+    final NamesFixture fixture = new NamesFixture();
+    fixture.add(ObjectKind.ROUTINE, "billing_report");
+    fixture.add(ObjectKind.ROUTINE, "billing_run");
+    for (int i = 0; i < 38; i++) {
+      fixture.add(ObjectKind.ROUTINE, "work" + i + "_x");
+    }
+
+    final Set<String> kept = apply(n -> new PrefixFilter(n, THRESHOLDS), fixture.build());
+
+    assertThat(kept, containsInAnyOrder("billing", "report"));
+  }
+
+  @Test
+  public void triggerPrefixIsDropped() {
+    final NamesFixture fixture = new NamesFixture();
+    final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "t1");
+    for (int i = 0; i < 20; i++) {
+      fixture.add(ObjectKind.TRIGGER, table, "before_change" + i);
+    }
+
+    final Set<String> kept = apply(n -> new PrefixFilter(n, THRESHOLDS), fixture.build());
+
+    assertThat(kept, not(hasItem("before")));
+    assertThat(kept, hasItem("change"));
+  }
+
+  @Test
+  public void wordInARoutineNameIsNeverGeneric() {
+    final NamesFixture fixture = new NamesFixture();
+    fixture.add(ObjectKind.ROUTINE, "refresh_customer");
+    for (int i = 0; i < 4; i++) {
+      final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "unit" + i);
+      fixture.add(ObjectKind.COLUMN, table, "id_customer");
+    }
+
+    assertThat(
+        apply(n -> new GenericWordFilter(n, THRESHOLDS), fixture.build()), hasItem("customer"));
+  }
+
+  @Test
+  public void wordInATableNameIsNeverGeneric() {
+    final NamesFixture fixture = new NamesFixture();
+    fixture.add(ObjectKind.TABLE, "customer");
+    for (int i = 0; i < 9; i++) {
+      final NamedObjectKey table = fixture.add(ObjectKind.TABLE, "unit" + i);
+      fixture.add(ObjectKind.COLUMN, table, "id_customer");
+    }
+
+    final Set<String> kept = apply(n -> new GenericWordFilter(n, THRESHOLDS), fixture.build());
+
+    assertThat(kept, hasItem("customer"));
   }
 }
