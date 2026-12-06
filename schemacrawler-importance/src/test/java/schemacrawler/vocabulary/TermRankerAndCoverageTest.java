@@ -118,13 +118,13 @@ public class TermRankerAndCoverageTest {
   @Test
   public void firstOfSeveralWordsIsShown() {
     final NamesFixture fixture = new NamesFixture();
-    fixture.add(ObjectKind.ROUTINE, "get1_media");
-    fixture.add(ObjectKind.ROUTINE, "get2_media");
-    fixture.add(ObjectKind.ROUTINE, "get3_mediums");
+    fixture.add(ObjectKind.ROUTINE, "get1_criteria");
+    fixture.add(ObjectKind.ROUTINE, "get2_criteria");
+    fixture.add(ObjectKind.ROUTINE, "get3_criterions");
 
-    final VocabularyTerm term = termFor(rank(fixture.build()), "medium");
+    final VocabularyTerm term = termFor(rank(fixture.build()), "criterion");
 
-    assertThat(term.word(), is("media"));
+    assertThat(term.word(), is("criteria"));
     assertThat(term.objectCount(), is(3));
   }
 
