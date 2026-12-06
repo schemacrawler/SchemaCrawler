@@ -1,6 +1,6 @@
 package schemacrawler.vocabulary;
 
-import us.fatehi.utility.Inflection;
+import us.fatehi.inflection.Singularizer;
 
 /**
  * A word taken from a name.
@@ -8,7 +8,7 @@ import us.fatehi.utility.Inflection;
  * @param word One word as it is written in the name, lowercased. It is a single string, not a list:
  *     the name {@code Orders_Archive} gives two tokens, one with the word {@code orders} and one
  *     with the word {@code archive}.
- * @param stem The singular form of the NFKC-normalized word, from {@link Inflection#singularize},
+ * @param stem The singular form of the NFKC-normalized word, from {@link Singularizer#singularize},
  *     so that full-width and half-width spellings of a word have the same stem. The word itself is
  *     not normalized. For {@code orders} the stem is {@code order}; for {@code status} it is {@code
  *     status}. It is the key used to count {@code order} and {@code orders} as the same word.

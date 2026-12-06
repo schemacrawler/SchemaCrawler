@@ -15,7 +15,7 @@ import java.text.Normalizer;
 import java.text.Normalizer.Form;
 import java.util.ArrayList;
 import java.util.List;
-import us.fatehi.utility.Inflection;
+import us.fatehi.inflection.Singularizer;
 
 /**
  * Breaks a name into word tokens. The name is first split into segments with {@link
@@ -24,7 +24,7 @@ import us.fatehi.utility.Inflection;
  * letters on either side. Each run is normalized with Unicode compatibility normalization (NFKC),
  * so that full-width and half-width spellings of a word are the same. Runs whose normalized form is
  * too short are dropped, and the rest are stemmed from the normalized form with {@link
- * Inflection#singularize(String)}. The word of a token stays as written. The class is generic: it
+ * Singularizer#singularize(String)}. The word of a token stays as written. The class is generic: it
  * works on any text name and knows nothing about where the name came from.
  */
 public final class NameTokenizer {
@@ -47,7 +47,7 @@ public final class NameTokenizer {
       for (final String word : letterRuns(segment)) {
         final String normalizedWord = Normalizer.normalize(word, Form.NFKC);
         if (normalizedWord.codePointCount(0, normalizedWord.length()) >= MIN_TOKEN_LENGTH) {
-          tokens.add(new Token(word, Inflection.singularize(normalizedWord), segmentCount - 1));
+          tokens.add(new Token(word, Singularizer.singularize(normalizedWord), segmentCount - 1));
         }
       }
     }
