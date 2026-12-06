@@ -14,5 +14,6 @@ public enum AdditionalTableDetails {
   TRIGGERS,
   USED_BY_OBJECTS,
   ATTRIBUTES,
+  TERMS,
   DEFINIITION
 }

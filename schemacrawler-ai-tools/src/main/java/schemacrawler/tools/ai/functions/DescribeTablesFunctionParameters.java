@@ -35,8 +35,11 @@ public record DescribeTablesFunctionParameters(
             """
             Indicates what details of the database table or view to return -
             columns, primary key, foreign keys, indexes, triggers, attributes,
-            and table definition. Also returns which objects reference a given table
-            as "used by objects".
+            terms, and table definition. Also returns which objects reference a given
+            table as "used by objects".
+            Terms are the most widely used words in the names of the table and the
+            objects it contains, with the number of objects in the database that use
+            each word.
             Columns, primary keys, foreign key references to other tables,
             and remarks or comments are always returned by default.
             The other details can be requested.
@@ -57,6 +60,7 @@ public record DescribeTablesFunctionParameters(
     TRIGGERS(AdditionalTableDetails.TRIGGERS),
     USED_BY_OBJECTS(AdditionalTableDetails.USED_BY_OBJECTS),
     ATTRIBUTES(AdditionalTableDetails.ATTRIBUTES),
+    TERMS(AdditionalTableDetails.TERMS),
     DEFINIITION(AdditionalTableDetails.DEFINIITION);
 
     private final AdditionalTableDetails additionalTableDetails;

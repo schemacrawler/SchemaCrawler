@@ -13,6 +13,7 @@ import static schemacrawler.tools.ai.functions.DescribeTablesFunctionParameters.
 import java.util.ArrayList;
 import java.util.Collection;
 import schemacrawler.ermodel.model.ERModel;
+import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.inclusionrule.ExcludeAll;
 import schemacrawler.inclusionrule.IncludeAll;
 import schemacrawler.inclusionrule.InclusionRule;
@@ -41,10 +42,17 @@ public final class DescribeTablesFunctionExecutor
     final Collection<AdditionalTableDetails> tableDetails = getTableDetails();
     final ERModel erModel = getSelectedERModel();
     final Catalog catalog = getSelectedCatalog();
-    final CatalogDocument catalogDocument =
-        CompactCatalogBuilder.builder(catalog, erModel)
-            .withAdditionalTableDetails(tableDetails)
-            .build();
+    final CompactCatalogBuilder catalogBuilder =
+        CompactCatalogBuilder.builder(catalog, erModel).withAdditionalTableDetails(tableDetails);
+    if (tableDetails.contains(AdditionalTableDetails.TERMS)) {
+      // The vocabulary is built once from the baseline catalog, and is the same whichever tables
+      // are selected. Without an importance model, there are no terms.
+      final ImportanceModel importanceModel = getImportanceModel();
+      if (importanceModel != null) {
+        catalogBuilder.withVocabulary(importanceModel.getVocabulary());
+      }
+    }
+    final CatalogDocument catalogDocument = catalogBuilder.build();
 
     return new JsonFunctionReturn(catalogDocument)
         .withSummary("Returned %d tables".formatted(catalog.getTables().size()));

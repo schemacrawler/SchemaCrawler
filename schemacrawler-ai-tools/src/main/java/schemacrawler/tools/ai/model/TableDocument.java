@@ -13,6 +13,7 @@ import static schemacrawler.tools.ai.model.AdditionalTableDetails.ATTRIBUTES;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.DEFINIITION;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.INDEXES;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.REFERENCED_TABLES;
+import static schemacrawler.tools.ai.model.AdditionalTableDetails.TERMS;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.TRIGGERS;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.USED_BY_OBJECTS;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
@@ -37,6 +38,7 @@ import schemacrawler.schema.Index;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.Trigger;
 import schemacrawler.tools.utility.EntityModelType;
+import schemacrawler.vocabulary.TermUsage;
 import tools.jackson.databind.PropertyNamingStrategies;
 import tools.jackson.databind.annotation.JsonNaming;
 import tools.jackson.databind.node.ObjectNode;
@@ -57,6 +59,7 @@ import tools.jackson.databind.node.ObjectNode;
   "triggers",
   "used_by_objects",
   "attributes",
+  "terms",
   "definition"
 })
 public final class TableDocument extends BaseObjectDocument {
@@ -71,6 +74,7 @@ public final class TableDocument extends BaseObjectDocument {
   private final Collection<TriggerDocument> triggers;
   private final Collection<BaseObjectDocument> usedByObjects;
   private final Map<String, String> attributes;
+  private final List<TermUsage> terms;
   private final EntityModelType entityType;
 
   private final String definition;
@@ -78,7 +82,8 @@ public final class TableDocument extends BaseObjectDocument {
   TableDocument(
       final Table table,
       final EntityModelType entityType,
-      final Map<AdditionalTableDetails, Boolean> tableDetails) {
+      final Map<AdditionalTableDetails, Boolean> tableDetails,
+      final List<TermUsage> tableTerms) {
     super(table);
     final Map<AdditionalTableDetails, Boolean> details = defaults(tableDetails);
 
@@ -165,6 +170,12 @@ public final class TableDocument extends BaseObjectDocument {
       attributes = null;
     }
 
+    if (details.get(TERMS) && tableTerms != null && !tableTerms.isEmpty()) {
+      terms = List.copyOf(tableTerms);
+    } else {
+      terms = null;
+    }
+
     if (entityType == EntityModelType.unknown) {
       this.entityType = null;
     } else {
@@ -207,6 +218,16 @@ public final class TableDocument extends BaseObjectDocument {
 
   public String getRemarks() {
     return remarks;
+  }
+
+  /**
+   * The terms that the table uses, in global rank order, if they were requested and the vocabulary
+   * is trusted.
+   *
+   * @return Terms, or null if there are none to show
+   */
+  public List<TermUsage> getTerms() {
+    return terms;
   }
 
   public Collection<TriggerDocument> getTriggers() {
