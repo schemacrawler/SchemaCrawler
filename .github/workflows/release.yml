@@ -50,6 +50,31 @@ jobs:
       name: Install Graphviz
       uses: schemacrawler/actions-install-graphviz@v1.0.1
 
+    - id: check-central-credentials
+      name: Check Central Repository credentials
+      if: startsWith(github.ref, 'refs/tags/')
+      env:
+        NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+        NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
+      shell: bash
+      run: |
+        if [[ -z "$NEXUS_USERNAME" || -z "$NEXUS_PASSWORD" ]]
+          then
+            echo "::error::NEXUS_USERNAME or NEXUS_PASSWORD secret is empty"
+            exit 1
+          fi
+        # Print only the HTTP status, never the credentials
+        echo "NEXUS_USERNAME length: ${#NEXUS_USERNAME}, NEXUS_PASSWORD length: ${#NEXUS_PASSWORD}"
+        STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+          -H "Authorization: Bearer $(printf '%s:%s' "$NEXUS_USERNAME" "$NEXUS_PASSWORD" | base64 -w0)" \
+          "https://central.sonatype.com/api/v1/publisher/published?namespace=us.fatehi&name=schemacrawler&version=18.0.5")
+        echo "Central API HTTP status: $STATUS"
+        if [[ ! "$STATUS" =~ ^2[0-9][0-9]$ ]]
+          then
+            echo "::error::Central Repository credentials check failed (HTTP status $STATUS)"
+            exit 1
+          fi
+
 # BUILD FOR DISTRIBUTION
     - id: build
       name: Build and test for distribution
