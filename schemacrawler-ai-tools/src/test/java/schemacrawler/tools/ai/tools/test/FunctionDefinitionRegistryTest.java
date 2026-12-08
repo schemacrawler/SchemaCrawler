@@ -17,6 +17,7 @@ import static org.hamcrest.Matchers.hasSize;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.logging.Level;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 import schemacrawler.tools.ai.functions.DescribeErRelationshipsFunctionDefinition;
@@ -32,6 +33,8 @@ import schemacrawler.tools.ai.functions.TablePathFunctionDefinition;
 import schemacrawler.tools.ai.functions.TableSampleFunctionDefinition;
 import schemacrawler.tools.ai.tools.FunctionDefinition;
 import schemacrawler.tools.ai.tools.FunctionDefinitionRegistry;
+import us.fatehi.test.utility.extensions.CaptureLogs;
+import us.fatehi.test.utility.extensions.CapturedLogs;
 import us.fatehi.utility.property.PropertyName;
 
 public class FunctionDefinitionRegistryTest {
@@ -122,7 +125,8 @@ public class FunctionDefinitionRegistryTest {
   }
 
   @Test
-  public void testLookupFunctionDefinition() {
+  @CaptureLogs
+  public void testLookupFunctionDefinition(final CapturedLogs logs) {
     final FunctionDefinitionRegistry registry =
         FunctionDefinitionRegistry.getFunctionDefinitionRegistry();
 
@@ -142,5 +146,6 @@ public class FunctionDefinitionRegistryTest {
     final Optional<FunctionDefinition<?>> nonExistentFunction =
         registry.lookupFunctionDefinition("non-existent-function");
     assertThat(nonExistentFunction.isPresent(), is(false));
+    assertThat(logs.contains(Level.INFO, "Function not found: non-existent-function"), is(true));
   }
 }
