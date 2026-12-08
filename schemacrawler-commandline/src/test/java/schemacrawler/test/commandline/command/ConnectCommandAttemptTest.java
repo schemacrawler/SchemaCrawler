@@ -65,7 +65,7 @@ public class ConnectCommandAttemptTest {
                 new ShellState(),
                 reported::set,
                 "--server",
-                "test-db",
+                "test-bundle-db",
                 "--database",
                 "some-database",
                 "--user",
@@ -73,7 +73,7 @@ public class ConnectCommandAttemptTest {
                 "--password",
                 "pw"));
 
-    assertThat(reported.get().connectionUrl(), is("jdbc:test-db:some-database"));
+    assertThat(reported.get().connectionUrl(), is("jdbc:test-bundle-db:some-database"));
     assertThat(reported.get().databaseUserName(), is("someuser"));
   }
 
