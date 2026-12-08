@@ -28,7 +28,6 @@ import picocli.CommandLine;
 import schemacrawler.test.utility.DisableLogging;
 import schemacrawler.test.utility.WithTestDatabase;
 import schemacrawler.tools.commandline.shell.SystemCommand;
-import schemacrawler.tools.commandline.state.ConnectionDetails;
 import schemacrawler.tools.commandline.state.ShellState;
 import us.fatehi.test.utility.extensions.CaptureSystemStreams;
 import us.fatehi.test.utility.extensions.CapturedSystemStreams;
@@ -86,7 +85,6 @@ public class SystemCommandTest {
 
     final ShellState state = new ShellState();
     state.setConnectionSource(connectionSource);
-    state.setConnectionDetails(new ConnectionDetails("jdbc:test-db:some-database", "someuser"));
     executeSystemCommand(state, args);
 
     assertThat(outputOf(streams.err()), hasNoContent());
