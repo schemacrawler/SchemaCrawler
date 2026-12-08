@@ -26,6 +26,7 @@ import schemacrawler.schemacrawler.SchemaRetrievalOptionsBuilder;
 import schemacrawler.schemacrawler.exceptions.ConfigurationException;
 import schemacrawler.schemacrawler.exceptions.DatabaseAccessException;
 import schemacrawler.tools.commandline.state.BaseStateHolder;
+import schemacrawler.tools.commandline.state.ConnectionDetails;
 import schemacrawler.tools.commandline.state.ShellState;
 import schemacrawler.tools.commandline.utility.SchemaCrawlerOptionsConfig;
 import schemacrawler.tools.commandline.utility.SchemaRetrievalOptionsConfig;
@@ -88,6 +89,7 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
   @Override
   public void run() {
 
+    state.clearConnectionDetails();
     try {
       // Match the database connector in the best possible way, using the
       // server argument, or the JDBC connection URL
@@ -110,7 +112,9 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
               "Using database plugin <%s>", databaseConnector.getDatabaseServerType()));
 
       loadSchemaCrawlerOptionsBuilder(databaseConnector);
-      createDataSource(databaseConnector, connectionOptions, getUserCredentials());
+      final UserCredentials userCredentials = getUserCredentials();
+      recordConnectionDetails(databaseConnector, connectionOptions, userCredentials);
+      createDataSource(databaseConnector, connectionOptions, userCredentials);
       loadSchemaRetrievalOptionsBuilder(databaseConnector);
 
     } catch (final SQLException e) {
@@ -174,5 +178,20 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
           SchemaRetrievalOptionsConfig.fromConfig(schemaRetrievalOptionsBuilder, config)
               .toOptions());
     }
+  }
+
+  private void recordConnectionDetails(
+      final DatabaseConnector databaseConnector,
+      final DatabaseConnectionOptions connectionOptions,
+      final UserCredentials userCredentials) {
+    String connectionUrl;
+    try {
+      connectionUrl = databaseConnector.getConnectionUrl(connectionOptions);
+    } catch (final RuntimeException e) {
+      LOGGER.log(Level.FINE, "Could not construct connection URL", e);
+      connectionUrl = null;
+    }
+    // Only the user name is copied, so that the password is never reachable from the state
+    state.setConnectionDetails(new ConnectionDetails(connectionUrl, userCredentials.user()));
   }
 }

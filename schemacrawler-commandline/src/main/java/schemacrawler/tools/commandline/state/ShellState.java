@@ -32,11 +32,16 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
   private Config commandOptions;
   private Config catalogLoaderOptions;
   private Throwable lastException;
+  private ConnectionDetails connectionDetails = ConnectionDetails.NONE;
 
   private SchemaCrawlerOptions schemaCrawlerOptions;
   private CrawlOptions loadedCrawlOptions;
   private SchemaRetrievalOptions schemaRetrievalOptions;
   private boolean isDeferCatalogLoad;
+
+  public void clearConnectionDetails() {
+    connectionDetails = ConnectionDetails.NONE;
+  }
 
   @Override
   public void close() {
@@ -66,6 +71,10 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
     return config;
   }
 
+  public ConnectionDetails getConnectionDetails() {
+    return connectionDetails;
+  }
+
   public Throwable getLastException() {
     return lastException;
   }
@@ -76,6 +85,13 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
 
   public SchemaRetrievalOptions getSchemaRetrievalOptions() {
     return schemaRetrievalOptions;
+  }
+
+  public boolean isCatalogStale() {
+    return hasCatalog()
+        && loadedCrawlOptions != null
+        && (schemaCrawlerOptions == null
+            || !loadedCrawlOptions.equals(schemaCrawlerOptions.crawlOptions()));
   }
 
   public boolean isConnected() {
@@ -90,11 +106,14 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
     return hasCatalog() && !isCatalogStale();
   }
 
-  public boolean isCatalogStale() {
-    return hasCatalog()
-        && loadedCrawlOptions != null
-        && (schemaCrawlerOptions == null
-            || !loadedCrawlOptions.equals(schemaCrawlerOptions.crawlOptions()));
+  public void markCatalogLoaded() {
+    if (!hasCatalog()) {
+      throw new IllegalStateException("No catalog is loaded");
+    }
+    if (schemaCrawlerOptions == null) {
+      throw new IllegalStateException("No SchemaCrawler options are available");
+    }
+    loadedCrawlOptions = schemaCrawlerOptions.crawlOptions();
   }
 
   public void setBaseConfig(final Config baseConfig) {
@@ -121,6 +140,11 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
     }
   }
 
+  /** Records the details of a connection attempt, which are kept even if the attempt fails. */
+  public void setConnectionDetails(final ConnectionDetails connectionDetails) {
+    this.connectionDetails = connectionDetails == null ? ConnectionDetails.NONE : connectionDetails;
+  }
+
   public void setDeferCatalogLoad(final boolean isDeferCatalogLoad) {
     this.isDeferCatalogLoad = isDeferCatalogLoad;
   }
@@ -137,16 +161,6 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
     this.schemaRetrievalOptions = schemaRetrievalOptions;
   }
 
-  public void markCatalogLoaded() {
-    if (!hasCatalog()) {
-      throw new IllegalStateException("No catalog is loaded");
-    }
-    if (schemaCrawlerOptions == null) {
-      throw new IllegalStateException("No SchemaCrawler options are available");
-    }
-    loadedCrawlOptions = schemaCrawlerOptions.crawlOptions();
-  }
-
   public void sweep() {
     disconnect();
     super.clear();
@@ -156,6 +170,7 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
     loadedCrawlOptions = null;
     schemaRetrievalOptions = null;
     lastException = null;
+    clearConnectionDetails();
   }
 
   /** Update SchemaCrawler options by reassignment. */

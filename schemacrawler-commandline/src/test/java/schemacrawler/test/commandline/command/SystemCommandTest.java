@@ -12,6 +12,7 @@ import static java.util.regex.Pattern.DOTALL;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.matchesPattern;
+import static org.hamcrest.Matchers.not;
 import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
 import static schemacrawler.tools.commandline.utility.CommandLineUtility.newCommandLine;
 import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
@@ -27,6 +28,7 @@ import picocli.CommandLine;
 import schemacrawler.test.utility.DisableLogging;
 import schemacrawler.test.utility.WithTestDatabase;
 import schemacrawler.tools.commandline.shell.SystemCommand;
+import schemacrawler.tools.commandline.state.ConnectionDetails;
 import schemacrawler.tools.commandline.state.ShellState;
 import us.fatehi.test.utility.extensions.CaptureSystemStreams;
 import us.fatehi.test.utility.extensions.CapturedSystemStreams;
@@ -84,10 +86,15 @@ public class SystemCommandTest {
 
     final ShellState state = new ShellState();
     state.setConnectionSource(connectionSource);
+    state.setConnectionDetails(new ConnectionDetails("jdbc:test-db:some-database", "someuser"));
     executeSystemCommand(state, args);
 
     assertThat(outputOf(streams.err()), hasNoContent());
     assertThat(contentsOf(streams.out()), containsString("HSQL Database Engine"));
+    assertThat(contentsOf(streams.out()), containsString("Database Product:"));
+    assertThat(contentsOf(streams.out()), containsString("JDBC Driver:"));
+    assertThat(contentsOf(streams.out()), not(containsString("JDBC URL:")));
+    assertThat(contentsOf(streams.out()), not(containsString("Database user:")));
   }
 
   @Test

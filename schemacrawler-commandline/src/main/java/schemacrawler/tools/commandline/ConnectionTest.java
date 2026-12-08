@@ -12,10 +12,6 @@ import static java.util.Objects.requireNonNull;
 import static schemacrawler.tools.commandline.utility.CommandLineUtility.newCommandLine;
 import static us.fatehi.utility.Utility.isBlank;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
-import java.sql.Connection;
-import java.sql.DatabaseMetaData;
 import java.util.Map;
 import java.util.ServiceConfigurationError;
 import java.util.logging.Level;
@@ -23,11 +19,9 @@ import java.util.logging.Logger;
 import picocli.CommandLine;
 import schemacrawler.CommandLineExecutor;
 import schemacrawler.schemacrawler.Version;
-import schemacrawler.schemacrawler.exceptions.InternalRuntimeException;
 import schemacrawler.tools.commandline.state.ShellState;
 import schemacrawler.tools.commandline.state.StateFactory;
 import schemacrawler.tools.commandline.utility.CommandLineUtility;
-import us.fatehi.utility.jdbc.driver.JdbcConnectionUtility;
 
 public final class ConnectionTest implements CommandLineExecutor {
 
@@ -72,12 +66,12 @@ public final class ConnectionTest implements CommandLineExecutor {
         throwable = e;
       }
       final boolean connectionSucceeded = throwable == null;
-      if (connectionSucceeded) {
-        System.out.printf("%n");
-        System.out.println(CommandLineUtility.getConnectionInfo(state));
-        System.out.println(getConnectionUrl(state));
-      } else {
-        System.out.println("  " + throwable.getMessage());
+      System.out.printf("%n");
+      System.out.println(CommandLineUtility.getDiagnosticConnectionInfo(state));
+      if (!connectionSucceeded) {
+        final String message =
+            isBlank(throwable.getMessage()) ? throwable.toString() : throwable.getMessage();
+        System.out.println("  Connection failed: " + message);
         LOGGER.log(Level.CONFIG, throwable.getMessage(), throwable);
       }
       System.out.flush();
@@ -93,31 +87,5 @@ public final class ConnectionTest implements CommandLineExecutor {
     final Runnable command = (Runnable) subcommands.get("connect");
     LOGGER.log(Level.INFO, "Running command " + command.getClass().getSimpleName());
     command.run();
-  }
-
-  private String getConnectionUrl(final ShellState state) {
-    requireNonNull(state, "No shell state provided");
-    if (!state.isConnected()) {
-      return "";
-    }
-    final StringWriter stringWriter = new StringWriter();
-    try (final PrintWriter writer = new PrintWriter(stringWriter);
-        final Connection connection = state.getConnectionSource().get()) {
-      final String url = JdbcConnectionUtility.getConnectionUrl(connection);
-      if (isBlank(url)) {
-        throw new InternalRuntimeException("Could not obtain database connection URL");
-      }
-      writer.printf("  JDBC URL: %s", url);
-
-      final DatabaseMetaData metaData = connection.getMetaData();
-      final String userName = metaData.getUserName();
-      if (!isBlank(userName)) {
-        writer.printf("%n  Database user name:  %s", userName);
-      }
-      writer.flush();
-    } catch (final Exception e) {
-      LOGGER.log(Level.WARNING, e.getMessage(), e);
-    }
-    return stringWriter.toString();
   }
 }
