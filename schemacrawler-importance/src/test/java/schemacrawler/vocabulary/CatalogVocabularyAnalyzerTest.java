@@ -15,17 +15,15 @@ import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.logging.Handler;
 import java.util.logging.Level;
-import java.util.logging.LogRecord;
-import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Routine;
 import schemacrawler.schema.Table;
+import us.fatehi.test.utility.extensions.CaptureLogs;
+import us.fatehi.test.utility.extensions.CapturedLogs;
 
 /** Tests the whole analysis through the public {@link Vocabulary}. */
 public class CatalogVocabularyAnalyzerTest {
@@ -87,42 +85,21 @@ public class CatalogVocabularyAnalyzerTest {
   }
 
   @Test
-  public void decisionIsLogged() {
-    final Logger logger = Logger.getLogger(CatalogVocabularyAnalyzer.class.getName());
-    final List<String> messages = new ArrayList<>();
-    final Handler handler =
-        new Handler() {
-          @Override
-          public void close() {}
+  @CaptureLogs
+  public void decisionIsLogged(final CapturedLogs logs) {
+    final TestCatalogBuilder builder = new TestCatalogBuilder();
+    withWordRoutines(builder, WORDS);
+    builder.table("t1", "alpha_data").table("t2");
 
-          @Override
-          public void flush() {}
+    CatalogVocabularyAnalyzer.analyze(builder.build());
 
-          @Override
-          public void publish(final LogRecord logRecord) {
-            messages.add(logRecord.getLevel() + ": " + logRecord.getMessage());
-          }
-        };
-    final Level originalLevel = logger.getLevel();
-    logger.setLevel(Level.INFO);
-    logger.addHandler(handler);
-    try {
-      final TestCatalogBuilder builder = new TestCatalogBuilder();
-      withWordRoutines(builder, WORDS);
-      builder.table("t1", "alpha_data").table("t2");
-
-      CatalogVocabularyAnalyzer.analyze(builder.build());
-    } finally {
-      logger.removeHandler(handler);
-      logger.setLevel(originalLevel);
-    }
-
+    final List<String> messages =
+        logs.forLogger(CatalogVocabularyAnalyzer.class).messages(Level.INFO);
     assertThat(messages, hasSize(1));
     final String message = messages.get(0);
-    assertThat(message, containsString("INFO"));
-    assertThat(messages.get(0), containsString("table coverage"));
-    assertThat(messages.get(0), containsString("10 term(s)"));
-    assertThat(messages.get(0), containsString(" trusted"));
+    assertThat(message, containsString("table coverage"));
+    assertThat(message, containsString("10 term(s)"));
+    assertThat(message, containsString(" trusted"));
   }
 
   @Test
