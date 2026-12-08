@@ -44,7 +44,8 @@ public class LoadCommandTest {
   private final String COMMAND_HELP = "command_help/";
 
   @Test
-  public void execute(final DatabaseConnectionSource connectionSource) {
+  @CaptureLogs
+  public void execute(final DatabaseConnectionSource connectionSource, final CapturedLogs logs) {
     final String[] args = {"--info-level", "detailed", "--load-row-counts", "additional", "-extra"};
 
     final ShellState state = new ShellState();
@@ -63,6 +64,8 @@ public class LoadCommandTest {
     assertThat(state.getCatalog().getTables(), hasSize(20));
     assertThat(state.isLoaded(), is(true));
     assertThat(state.isCatalogStale(), is(false));
+    assertThat(logs.contains(Level.INFO, "Loaded catalog"), is(true));
+    assertThat(logs.contains(Level.INFO, "Built ER model"), is(true));
   }
 
   @Test

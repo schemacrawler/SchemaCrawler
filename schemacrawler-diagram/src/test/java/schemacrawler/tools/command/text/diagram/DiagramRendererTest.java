@@ -20,6 +20,7 @@ import static us.fatehi.test.utility.extensions.FileHasContent.outputOf;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -44,6 +45,8 @@ import schemacrawler.tools.options.OutputOptionsBuilder;
 import schemacrawler.tools.utility.DatabaseConnectorUtility;
 import schemacrawler.tools.utility.SchemaCrawlerUtility;
 import us.fatehi.test.utility.TestUtility;
+import us.fatehi.test.utility.extensions.CaptureLogs;
+import us.fatehi.test.utility.extensions.CapturedLogs;
 import us.fatehi.test.utility.extensions.ResolveTestContext;
 import us.fatehi.test.utility.extensions.TestContext;
 import us.fatehi.test.utility.extensions.WithSystemProperty;
@@ -217,9 +220,46 @@ public class DiagramRendererTest {
   }
 
   @Test
+  @CaptureLogs
+  @WithSystemProperty(key = "SC_WITHOUT_DATABASE_PLUGIN", value = "hsqldb")
+  public void embeddedDiagramRenderer_noInsertionPoint(
+      final DatabaseConnectionSource connectionSource, final CapturedLogs logs) throws Exception {
+
+    // Without any tables, the HTML has no place to insert the diagram
+    final LimitOptionsBuilder limitOptionsBuilder =
+        LimitOptionsBuilder.builder().includeTables(new RegularExpressionExclusionRule(".*"));
+    final SchemaCrawlerOptions schemaCrawlerOptions =
+        SchemaCrawlerOptionsBuilder.newSchemaCrawlerOptions()
+            .withLimitOptions(limitOptionsBuilder.toOptions());
+    final Catalog catalog =
+        SchemaCrawlerUtility.getCatalog(
+            connectionSource,
+            DatabaseConnectorUtility.matchSchemaRetrievalOptions(connectionSource),
+            schemaCrawlerOptions,
+            ConfigUtility.newConfig());
+
+    final SchemaCrawlerCommand<DiagramOptions> scCommand =
+        new EmbeddedDiagramRenderer(
+            SchemaTextDetailType.details.toPropertyName(), new GraphExecutorFactory());
+    scCommand.configure(builder().toOptions());
+    scCommand.setSchemaCrawlerOptions(schemaCrawlerOptions);
+    scCommand.setCatalog(catalog);
+    final Path output = commandExecution(connectionSource, scCommand, DiagramOutputFormat.htmlx);
+
+    // The render completes without a diagram, and logs the missing insertion point
+    assertThat(Files.size(output) > 0, is(true));
+    assertThat(
+        logs.contains(Level.WARNING, "SVG insertion point not found; embedded diagram is missing"),
+        is(true));
+  }
+
+  @Test
+  @CaptureLogs
   @WithSystemProperty(key = "SC_WITHOUT_DATABASE_PLUGIN", value = "hsqldb")
   public void embeddedDiagramRenderer_graphviz(
-      final TestContext testContext, final DatabaseConnectionSource connectionSource)
+      final TestContext testContext,
+      final DatabaseConnectionSource connectionSource,
+      final CapturedLogs logs)
       throws Exception {
 
     final DiagramOptionsBuilder diagramOptionsBuilder = builder();
@@ -235,5 +275,9 @@ public class DiagramRendererTest {
         diagramOptions,
         DiagramOutputFormat.htmlx,
         testContext.testMethodName());
+
+    // The diagram was inserted, and the temporary files were cleaned up
+    assertThat(logs.contains(Level.WARNING, "SVG insertion point not found"), is(false));
+    assertThat(logs.contains(Level.WARNING, "Could not delete temp files"), is(false));
   }
 }
