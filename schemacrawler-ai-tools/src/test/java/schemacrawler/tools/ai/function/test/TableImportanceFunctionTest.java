@@ -135,7 +135,8 @@ public class TableImportanceFunctionTest extends AbstractFunctionTest {
       assertThat(terms.size(), greaterThan(0));
       assertThat(terms.size(), lessThanOrEqualTo(10));
       assertThat(terms.get(0).get("word").asString().isBlank(), is(false));
-      assertThat(terms.get(0).get("stem").asString().isBlank(), is(false));
+      assertThat(terms.get(0).get("count").asInt(), greaterThan(0));
+      assertThat(terms.get(0).has("stem"), is(false));
     }
   }
 
