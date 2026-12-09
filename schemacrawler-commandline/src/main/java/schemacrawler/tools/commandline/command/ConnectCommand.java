@@ -12,6 +12,7 @@ import static java.util.Objects.requireNonNull;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import picocli.CommandLine.ArgGroup;
@@ -26,6 +27,7 @@ import schemacrawler.schemacrawler.SchemaRetrievalOptionsBuilder;
 import schemacrawler.schemacrawler.exceptions.ConfigurationException;
 import schemacrawler.schemacrawler.exceptions.DatabaseAccessException;
 import schemacrawler.tools.commandline.state.BaseStateHolder;
+import schemacrawler.tools.commandline.state.ConnectionDetails;
 import schemacrawler.tools.commandline.state.ShellState;
 import schemacrawler.tools.commandline.utility.SchemaCrawlerOptionsConfig;
 import schemacrawler.tools.commandline.utility.SchemaRetrievalOptionsConfig;
@@ -66,6 +68,8 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
 
   @Spec private Model.CommandSpec spec;
   @Mixin private UserCredentialsOptions userCredentialsOptions;
+
+  private Consumer<ConnectionDetails> connectionDetailsHook;
 
   public ConnectCommand(final ShellState state) {
     super(state);
@@ -110,12 +114,22 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
               "Using database plugin <%s>", databaseConnector.getDatabaseServerType()));
 
       loadSchemaCrawlerOptionsBuilder(databaseConnector);
-      createDataSource(databaseConnector, connectionOptions, getUserCredentials());
+      final UserCredentials userCredentials = getUserCredentials();
+      reportConnectionDetails(databaseConnector, connectionOptions, userCredentials);
+      createDataSource(databaseConnector, connectionOptions, userCredentials);
       loadSchemaRetrievalOptionsBuilder(databaseConnector);
 
     } catch (final SQLException e) {
       throw new DatabaseAccessException("Cannot connect to database", e);
     }
+  }
+
+  /**
+   * Sets a hook that receives the connection URL and user name just before the connection is
+   * attempted. Without a hook, nothing is captured.
+   */
+  public void setConnectionDetailsHook(final Consumer<ConnectionDetails> connectionDetailsHook) {
+    this.connectionDetailsHook = connectionDetailsHook;
   }
 
   private void createDataSource(
@@ -174,5 +188,24 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
           SchemaRetrievalOptionsConfig.fromConfig(schemaRetrievalOptionsBuilder, config)
               .toOptions());
     }
+  }
+
+  private void reportConnectionDetails(
+      final DatabaseConnector databaseConnector,
+      final DatabaseConnectionOptions connectionOptions,
+      final UserCredentials userCredentials) {
+    if (connectionDetailsHook == null) {
+      // Nobody asked for the details, so they are not captured
+      return;
+    }
+    String connectionUrl;
+    try {
+      connectionUrl = databaseConnector.getConnectionUrl(connectionOptions);
+    } catch (final RuntimeException e) {
+      LOGGER.log(Level.FINE, "Could not construct connection URL", e);
+      connectionUrl = null;
+    }
+    // Only the user name is copied, and the password is never passed on
+    connectionDetailsHook.accept(new ConnectionDetails(connectionUrl, userCredentials.user()));
   }
 }

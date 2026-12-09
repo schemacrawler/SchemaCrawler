@@ -78,6 +78,13 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
     return schemaRetrievalOptions;
   }
 
+  public boolean isCatalogStale() {
+    return hasCatalog()
+        && loadedCrawlOptions != null
+        && (schemaCrawlerOptions == null
+            || !loadedCrawlOptions.equals(schemaCrawlerOptions.crawlOptions()));
+  }
+
   public boolean isConnected() {
     return hasConnectionSource();
   }
@@ -90,11 +97,14 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
     return hasCatalog() && !isCatalogStale();
   }
 
-  public boolean isCatalogStale() {
-    return hasCatalog()
-        && loadedCrawlOptions != null
-        && (schemaCrawlerOptions == null
-            || !loadedCrawlOptions.equals(schemaCrawlerOptions.crawlOptions()));
+  public void markCatalogLoaded() {
+    if (!hasCatalog()) {
+      throw new IllegalStateException("No catalog is loaded");
+    }
+    if (schemaCrawlerOptions == null) {
+      throw new IllegalStateException("No SchemaCrawler options are available");
+    }
+    loadedCrawlOptions = schemaCrawlerOptions.crawlOptions();
   }
 
   public void setBaseConfig(final Config baseConfig) {
@@ -135,16 +145,6 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
 
   public void setSchemaRetrievalOptions(final SchemaRetrievalOptions schemaRetrievalOptions) {
     this.schemaRetrievalOptions = schemaRetrievalOptions;
-  }
-
-  public void markCatalogLoaded() {
-    if (!hasCatalog()) {
-      throw new IllegalStateException("No catalog is loaded");
-    }
-    if (schemaCrawlerOptions == null) {
-      throw new IllegalStateException("No SchemaCrawler options are available");
-    }
-    loadedCrawlOptions = schemaCrawlerOptions.crawlOptions();
   }
 
   public void sweep() {

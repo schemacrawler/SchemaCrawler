@@ -35,6 +35,7 @@ import schemacrawler.tools.commandline.command.AvailableCommands;
 import schemacrawler.tools.commandline.command.AvailableERModelLoaders;
 import schemacrawler.tools.commandline.command.AvailableJDBCDrivers;
 import schemacrawler.tools.commandline.command.AvailableServers;
+import schemacrawler.tools.commandline.state.ConnectionDetails;
 import schemacrawler.tools.commandline.state.ShellState;
 import schemacrawler.tools.databaseconnector.DatabaseConnectorRegistry;
 import schemacrawler.tools.executable.commandline.PluginCommand;
@@ -89,16 +90,34 @@ public class CommandLineUtility {
     return commandLine;
   }
 
+  /** Describes the database connection, listing only the database product and JDBC driver. */
   public static String getConnectionInfo(final ShellState state) {
+    return getConnectionInfo(state, ConnectionDetails.NONE);
+  }
+
+  /**
+   * Describes the database connection, listing the connection URL and database user first. For
+   * explicit connection tests only, since the connection URL may contain credentials. The password
+   * is never printed.
+   */
+  public static String getDiagnosticConnectionInfo(
+      final ShellState state, final ConnectionDetails connectionDetails) {
+    return getConnectionInfo(state, connectionDetails);
+  }
+
+  private static String getConnectionInfo(
+      final ShellState state, final ConnectionDetails connectionDetails) {
     requireNonNull(state, "No shell state provided");
+    requireNonNull(connectionDetails, "No connection details provided");
 
     final StringWriter stringWriter = new StringWriter();
     try (final PrintWriter writer = new PrintWriter(stringWriter)) {
 
       writer.print("Connection:");
 
-      final boolean isConnectedState = state.isConnected();
-      if (isConnectedState) {
+      printConnectionDetails(writer, connectionDetails);
+
+      if (state.isConnected()) {
         final DatabaseConnectionSource connectionSource = state.getConnectionSource();
         try (final Connection connection = connectionSource.get(); ) {
           final ConnectionInfoBuilder builder = ConnectionInfoBuilder.builder(connection);
@@ -106,11 +125,12 @@ public class CommandLineUtility {
               new BaseProductVersion(builder.buildDatabaseInformation());
           final ProductVersion jdbcDriverInfo =
               new BaseProductVersion(builder.buildJdbcDriverInformation());
-          writer.printf("%n  Database: %s%n  JDBC Driver: %s", databaseInfo, jdbcDriverInfo);
+          writer.printf(
+              "%n  Database Product: %s%n  JDBC Driver: %s", databaseInfo, jdbcDriverInfo);
         } catch (final Exception e) {
           writer.printf("%n   %s", e.getMessage());
         }
-      } else {
+      } else if (connectionDetails.isEmpty()) {
         writer.printf("%n  Not connected to a database");
       }
       writer.flush();
@@ -200,6 +220,16 @@ public class CommandLineUtility {
     System.err.println();
     System.err.println(CommandLineUtility.getEnvironment(state));
     System.err.println(CommandLineUtility.getConnectionInfo(state));
+  }
+
+  private static void printConnectionDetails(
+      final PrintWriter writer, final ConnectionDetails connectionDetails) {
+    if (!isBlank(connectionDetails.connectionUrl())) {
+      writer.printf("%n  JDBC URL: %s", connectionDetails.connectionUrl());
+    }
+    if (!isBlank(connectionDetails.databaseUserName())) {
+      writer.printf("%n  Database user: %s", connectionDetails.databaseUserName());
+    }
   }
 
   public static void printEnvironment(final ShellState state) {

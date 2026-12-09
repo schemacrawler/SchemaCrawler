@@ -12,6 +12,7 @@ import static java.util.regex.Pattern.DOTALL;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.matchesPattern;
+import static org.hamcrest.Matchers.not;
 import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
 import static schemacrawler.tools.commandline.utility.CommandLineUtility.newCommandLine;
 import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
@@ -88,6 +89,10 @@ public class SystemCommandTest {
 
     assertThat(outputOf(streams.err()), hasNoContent());
     assertThat(contentsOf(streams.out()), containsString("HSQL Database Engine"));
+    assertThat(contentsOf(streams.out()), containsString("Database Product:"));
+    assertThat(contentsOf(streams.out()), containsString("JDBC Driver:"));
+    assertThat(contentsOf(streams.out()), not(containsString("JDBC URL:")));
+    assertThat(contentsOf(streams.out()), not(containsString("Database user:")));
   }
 
   @Test
