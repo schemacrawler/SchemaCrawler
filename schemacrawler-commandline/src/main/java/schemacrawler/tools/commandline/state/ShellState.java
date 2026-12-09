@@ -32,16 +32,11 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
   private Config commandOptions;
   private Config catalogLoaderOptions;
   private Throwable lastException;
-  private ConnectionDetails connectionDetails = ConnectionDetails.NONE;
 
   private SchemaCrawlerOptions schemaCrawlerOptions;
   private CrawlOptions loadedCrawlOptions;
   private SchemaRetrievalOptions schemaRetrievalOptions;
   private boolean isDeferCatalogLoad;
-
-  public void clearConnectionDetails() {
-    connectionDetails = ConnectionDetails.NONE;
-  }
 
   @Override
   public void close() {
@@ -69,10 +64,6 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
     config.merge(catalogLoaderOptions);
 
     return config;
-  }
-
-  public ConnectionDetails getConnectionDetails() {
-    return connectionDetails;
   }
 
   public Throwable getLastException() {
@@ -140,11 +131,6 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
     }
   }
 
-  /** Records the details of a connection attempt, which are kept even if the attempt fails. */
-  public void setConnectionDetails(final ConnectionDetails connectionDetails) {
-    this.connectionDetails = connectionDetails == null ? ConnectionDetails.NONE : connectionDetails;
-  }
-
   public void setDeferCatalogLoad(final boolean isDeferCatalogLoad) {
     this.isDeferCatalogLoad = isDeferCatalogLoad;
   }
@@ -170,7 +156,6 @@ public class ShellState extends AbstractExecutionState implements AutoCloseable 
     loadedCrawlOptions = null;
     schemaRetrievalOptions = null;
     lastException = null;
-    clearConnectionDetails();
   }
 
   /** Update SchemaCrawler options by reassignment. */

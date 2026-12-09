@@ -12,6 +12,7 @@ import static java.util.Objects.requireNonNull;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import picocli.CommandLine.ArgGroup;
@@ -68,6 +69,8 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
   @Spec private Model.CommandSpec spec;
   @Mixin private UserCredentialsOptions userCredentialsOptions;
 
+  private Consumer<ConnectionDetails> connectionDetailsHook;
+
   public ConnectCommand(final ShellState state) {
     super(state);
   }
@@ -89,7 +92,6 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
   @Override
   public void run() {
 
-    state.clearConnectionDetails();
     try {
       // Match the database connector in the best possible way, using the
       // server argument, or the JDBC connection URL
@@ -113,13 +115,21 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
 
       loadSchemaCrawlerOptionsBuilder(databaseConnector);
       final UserCredentials userCredentials = getUserCredentials();
-      recordConnectionDetails(databaseConnector, connectionOptions, userCredentials);
+      reportConnectionDetails(databaseConnector, connectionOptions, userCredentials);
       createDataSource(databaseConnector, connectionOptions, userCredentials);
       loadSchemaRetrievalOptionsBuilder(databaseConnector);
 
     } catch (final SQLException e) {
       throw new DatabaseAccessException("Cannot connect to database", e);
     }
+  }
+
+  /**
+   * Sets a hook that receives the connection URL and user name just before the connection is
+   * attempted. Without a hook, nothing is captured.
+   */
+  public void setConnectionDetailsHook(final Consumer<ConnectionDetails> connectionDetailsHook) {
+    this.connectionDetailsHook = connectionDetailsHook;
   }
 
   private void createDataSource(
@@ -180,10 +190,14 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
     }
   }
 
-  private void recordConnectionDetails(
+  private void reportConnectionDetails(
       final DatabaseConnector databaseConnector,
       final DatabaseConnectionOptions connectionOptions,
       final UserCredentials userCredentials) {
+    if (connectionDetailsHook == null) {
+      // Nobody asked for the details, so they are not captured
+      return;
+    }
     String connectionUrl;
     try {
       connectionUrl = databaseConnector.getConnectionUrl(connectionOptions);
@@ -191,7 +205,7 @@ public class ConnectCommand extends BaseStateHolder implements Runnable {
       LOGGER.log(Level.FINE, "Could not construct connection URL", e);
       connectionUrl = null;
     }
-    // Only the user name is copied, so that the password is never reachable from the state
-    state.setConnectionDetails(new ConnectionDetails(connectionUrl, userCredentials.user()));
+    // Only the user name is copied, and the password is never passed on
+    connectionDetailsHook.accept(new ConnectionDetails(connectionUrl, userCredentials.user()));
   }
 }

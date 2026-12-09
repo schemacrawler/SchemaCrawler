@@ -12,6 +12,8 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.startsWith;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static schemacrawler.tools.commandline.utility.CommandLineUtility.newCommandLine;
 import static us.fatehi.test.utility.extensions.FileHasContent.contentsOf;
 
 import java.util.logging.Handler;
@@ -21,6 +23,7 @@ import java.util.logging.Logger;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import schemacrawler.test.utility.WithTestDatabase;
+import schemacrawler.tools.commandline.command.ConnectCommand;
 import schemacrawler.tools.commandline.state.ConnectionDetails;
 import schemacrawler.tools.commandline.state.ShellState;
 import schemacrawler.tools.commandline.utility.CommandLineLogger;
@@ -34,14 +37,17 @@ import us.fatehi.utility.datasource.DatabaseConnectionSource;
 @DisplayName("Connection information formatting")
 public class ConnectionInfoTest {
 
+  private static final String UNREACHABLE_CONNECTION_URL = "jdbc:hsqldb:hsql://localhost:9/nodb";
+  private static final ConnectionDetails DETAILS =
+      new ConnectionDetails("jdbc:test-db:some-database", "someuser");
+
   @Test
   @DisplayName("Diagnostics, connected: connection URL, user, product, driver in order")
   public void diagnosticsConnected(final DatabaseConnectionSource connectionSource) {
     final ShellState state = new ShellState();
     state.setConnectionSource(connectionSource);
-    state.setConnectionDetails(new ConnectionDetails("jdbc:test-db:some-database", "someuser"));
 
-    final String info = CommandLineUtility.getDiagnosticConnectionInfo(state);
+    final String info = CommandLineUtility.getDiagnosticConnectionInfo(state, DETAILS);
 
     assertThat(info, startsWith("Connection:"));
     final int connectionUrl = info.indexOf("JDBC URL:");
@@ -58,9 +64,8 @@ public class ConnectionInfoTest {
   @DisplayName("Diagnostics, failed with a connection URL: connection URL and user only")
   public void diagnosticsFailedWithConnectionUrl() {
     final ShellState state = new ShellState();
-    state.setConnectionDetails(new ConnectionDetails("jdbc:test-db:some-database", "someuser"));
 
-    final String info = CommandLineUtility.getDiagnosticConnectionInfo(state);
+    final String info = CommandLineUtility.getDiagnosticConnectionInfo(state, DETAILS);
 
     assertThat(info, containsString("JDBC URL: jdbc:test-db:some-database"));
     assertThat(info, containsString("Database user: someuser"));
@@ -73,9 +78,10 @@ public class ConnectionInfoTest {
   @DisplayName("Diagnostics, failed without a connection URL: no connection URL line")
   public void diagnosticsFailedWithoutConnectionUrl() {
     final ShellState state = new ShellState();
-    state.setConnectionDetails(new ConnectionDetails(null, "someuser"));
 
-    final String info = CommandLineUtility.getDiagnosticConnectionInfo(state);
+    final String info =
+        CommandLineUtility.getDiagnosticConnectionInfo(
+            state, new ConnectionDetails(null, "someuser"));
 
     assertThat(info, not(containsString("JDBC URL:")));
     assertThat(info, containsString("Database user: someuser"));
@@ -85,7 +91,8 @@ public class ConnectionInfoTest {
   @Test
   @DisplayName("Diagnostics, nothing attempted: not connected")
   public void diagnosticsNothingAttempted() {
-    final String info = CommandLineUtility.getDiagnosticConnectionInfo(new ShellState());
+    final String info =
+        CommandLineUtility.getDiagnosticConnectionInfo(new ShellState(), ConnectionDetails.NONE);
 
     assertThat(info, containsString("Not connected to a database"));
   }
@@ -108,13 +115,12 @@ public class ConnectionInfoTest {
   @Test
   @DisplayName("Plain form after a failed connect omits connection URL and user")
   public void plainAfterFailedConnect() {
-    final ShellState state = new ShellState();
-    state.setConnectionDetails(new ConnectionDetails("jdbc:test-db:some-database", "someuser"));
+    final ShellState state = failedConnect();
 
     final String info = CommandLineUtility.getConnectionInfo(state);
 
     assertThat(info, containsString("Not connected to a database"));
-    assertThat(info, not(containsString("jdbc:test-db")));
+    assertThat(info, not(containsString(UNREACHABLE_CONNECTION_URL)));
     assertThat(info, not(containsString("someuser")));
   }
 
@@ -137,13 +143,12 @@ public class ConnectionInfoTest {
   @Test
   @DisplayName("Error output after a failed connect omits connection URL and user")
   public void errorOutputAfterFailedConnect(final CapturedSystemStreams streams) {
-    final ShellState state = new ShellState();
-    state.setConnectionDetails(new ConnectionDetails("jdbc:test-db:some-database", "someuser"));
+    final ShellState state = failedConnect();
 
     CommandLineUtility.printCommandLineErrorMessage("some error", state);
 
     final String err = contentsOf(streams.err());
-    assertThat(err, not(containsString("jdbc:test-db")));
+    assertThat(err, not(containsString(UNREACHABLE_CONNECTION_URL)));
     assertThat(err, not(containsString("someuser")));
   }
 
@@ -152,7 +157,6 @@ public class ConnectionInfoTest {
   public void infoLog(final DatabaseConnectionSource connectionSource) {
     final ShellState state = new ShellState();
     state.setConnectionSource(connectionSource);
-    state.setConnectionDetails(new ConnectionDetails("jdbc:test-db:some-database", "someuser"));
 
     final StringBuilder logged = new StringBuilder();
     final Logger logger = Logger.getAnonymousLogger();
@@ -179,5 +183,15 @@ public class ConnectionInfoTest {
     assertThat(logged.toString(), not(containsString("JDBC URL:")));
     assertThat(logged.toString(), not(containsString("Database user:")));
     assertThat(logged.toString(), not(containsString("someuser")));
+  }
+
+  /** Runs a connect without a hook that fails, as the interactive shell would. */
+  private ShellState failedConnect() {
+    final ShellState state = new ShellState();
+    final ConnectCommand command = new ConnectCommand(state);
+    newCommandLine(command, null)
+        .parseArgs("--url", UNREACHABLE_CONNECTION_URL, "--user", "someuser", "--password", "pw");
+    assertThrows(RuntimeException.class, command::run);
+    return state;
   }
 }

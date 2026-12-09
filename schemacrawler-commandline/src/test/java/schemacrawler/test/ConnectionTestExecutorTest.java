@@ -91,7 +91,7 @@ public class ConnectionTestExecutorTest {
         new ConnectionTest()
             .execute(
                 "--server",
-                "test-db",
+                "test-bundle-db",
                 "--database",
                 "some-database",
                 "--user",
@@ -101,7 +101,7 @@ public class ConnectionTestExecutorTest {
 
     final String out = contentsOf(streams.out());
     assertThat(exitCode, is(1));
-    assertThat(out, containsString("JDBC URL: jdbc:test-db:some-database"));
+    assertThat(out, containsString("JDBC URL: jdbc:test-bundle-db:some-database"));
     assertThat(out, containsString("Database user: someuser"));
     assertThat(out, not(containsString(PASSWORD)));
   }

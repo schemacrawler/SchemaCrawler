@@ -92,7 +92,7 @@ public class CommandLineUtility {
 
   /** Describes the database connection, listing only the database product and JDBC driver. */
   public static String getConnectionInfo(final ShellState state) {
-    return getConnectionInfo(state, false);
+    return getConnectionInfo(state, ConnectionDetails.NONE);
   }
 
   /**
@@ -100,20 +100,21 @@ public class CommandLineUtility {
    * explicit connection tests only, since the connection URL may contain credentials. The password
    * is never printed.
    */
-  public static String getDiagnosticConnectionInfo(final ShellState state) {
-    return getConnectionInfo(state, true);
+  public static String getDiagnosticConnectionInfo(
+      final ShellState state, final ConnectionDetails connectionDetails) {
+    return getConnectionInfo(state, connectionDetails);
   }
 
-  private static String getConnectionInfo(final ShellState state, final boolean isDiagnostics) {
+  private static String getConnectionInfo(
+      final ShellState state, final ConnectionDetails connectionDetails) {
     requireNonNull(state, "No shell state provided");
+    requireNonNull(connectionDetails, "No connection details provided");
 
     final StringWriter stringWriter = new StringWriter();
     try (final PrintWriter writer = new PrintWriter(stringWriter)) {
 
       writer.print("Connection:");
 
-      final ConnectionDetails connectionDetails =
-          isDiagnostics ? state.getConnectionDetails() : ConnectionDetails.NONE;
       printConnectionDetails(writer, connectionDetails);
 
       if (state.isConnected()) {

@@ -4,8 +4,8 @@ import static us.fatehi.utility.Utility.isBlank;
 import static us.fatehi.utility.Utility.trimToEmpty;
 
 /**
- * Connection URL and database user name for a connection. The password is deliberately not
- * included, so that it cannot be reached from the state.
+ * Connection URL and database user name for a connection attempt, for explicit connection tests
+ * only. It is not kept on the shell state. The password is deliberately not included.
  */
 public record ConnectionDetails(String connectionUrl, String databaseUserName) {
 
