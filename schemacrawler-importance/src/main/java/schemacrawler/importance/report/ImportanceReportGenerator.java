@@ -221,11 +221,13 @@ public final class ImportanceReportGenerator {
    * The terms to show for a table: the first terms the table uses, in global rank order, or none if
    * the vocabulary is not trusted.
    */
-  private List<VocabularyTerm> tableTerms(final Table table) {
+  private List<TermUsage> tableTerms(final Table table) {
     final Vocabulary vocabulary = importanceModel.getVocabulary();
     if (!vocabulary.isTrusted()) {
       return List.of();
     }
-    return limit(vocabulary.termsOf(table.key()), MAX_TERMS_PER_TABLE);
+    return limit(vocabulary.termsOf(table.key()), MAX_TERMS_PER_TABLE).stream()
+        .map(TermUsage::new)
+        .toList();
   }
 }

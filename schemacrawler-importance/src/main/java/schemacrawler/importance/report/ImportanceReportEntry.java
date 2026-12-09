@@ -15,7 +15,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
 import schemacrawler.importance.model.TableImportance;
-import schemacrawler.vocabulary.VocabularyTerm;
+import schemacrawler.vocabulary.TermUsage;
 
 /**
  * One table or view in an importance report.
@@ -30,7 +30,7 @@ public record ImportanceReportEntry(
     @JsonIgnore DatabaseObjectVertexId tableVertexId,
     String tableFullName,
     TableImportance tableImportance,
-    List<VocabularyTerm> terms) {
+    List<TermUsage> terms) {
 
   public ImportanceReportEntry {
     requireNonNull(tableVertexId, "No vertex ID provided");

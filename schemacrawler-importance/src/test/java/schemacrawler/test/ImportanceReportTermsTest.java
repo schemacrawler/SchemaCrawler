@@ -41,6 +41,7 @@ import schemacrawler.test.utility.crawl.LightTable;
 import schemacrawler.tools.utility.TableCounts;
 import schemacrawler.tools.utility.TableTraits;
 import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
+import schemacrawler.vocabulary.TermUsage;
 import schemacrawler.vocabulary.TestVocabularies;
 import schemacrawler.vocabulary.Vocabulary;
 import schemacrawler.vocabulary.VocabularyTerm;
@@ -109,17 +110,15 @@ class ImportanceReportTermsTest {
     final Table table = table("ALPHA", 5);
     final TableImportance importance =
         table.<TableImportance>getAttribute(TableImportance.class.getName());
-    final List<VocabularyTerm> terms =
-        new ArrayList<>(List.of(new VocabularyTerm("orders", "order", 7)));
+    final List<TermUsage> terms = new ArrayList<>(List.of(new TermUsage("orders", 7)));
 
     final ImportanceReportEntry entry =
         new ImportanceReportEntry(node(table), "ALPHA", importance, terms);
     terms.clear();
 
-    assertThat(entry.terms(), contains(new VocabularyTerm("orders", "order", 7)));
+    assertThat(entry.terms(), contains(new TermUsage("orders", 7)));
     assertThrows(
-        UnsupportedOperationException.class,
-        () -> entry.terms().add(new VocabularyTerm("other", "other", 1)));
+        UnsupportedOperationException.class, () -> entry.terms().add(new TermUsage("other", 1)));
     assertThrows(
         NullPointerException.class,
         () -> new ImportanceReportEntry(node(table), "ALPHA", importance, null));
@@ -152,9 +151,7 @@ class ImportanceReportTermsTest {
     assertThat(
         entryFor(report, "ALPHA").terms(),
         contains(
-            new VocabularyTerm("words2", "word2", 98),
-            new VocabularyTerm("words4", "word4", 96),
-            new VocabularyTerm("words9", "word9", 91)));
+            new TermUsage("words2", 98), new TermUsage("words4", 96), new TermUsage("words9", 91)));
   }
 
   @Test
@@ -193,10 +190,10 @@ class ImportanceReportTermsTest {
     final ImportanceReport report =
         new ImportanceReportGenerator(model(vocabulary, table)).report(allTables());
 
-    final List<VocabularyTerm> shown = entryFor(report, "ALPHA").terms();
+    final List<TermUsage> shown = entryFor(report, "ALPHA").terms();
     assertThat(shown, hasSize(10));
-    assertThat(shown.get(0), is(new VocabularyTerm("words0", "word0", 100)));
-    assertThat(shown.get(9), is(new VocabularyTerm("words9", "word9", 91)));
+    assertThat(shown.get(0), is(new TermUsage("words0", 100)));
+    assertThat(shown.get(9), is(new TermUsage("words9", 91)));
   }
 
   @Test
@@ -214,11 +211,31 @@ class ImportanceReportTermsTest {
 
     assertThat(json, containsString("\"terms\""));
     assertThat(json, containsString("\"word\" : \"words0\""));
-    assertThat(json, containsString("\"stem\" : \"word0\""));
-    assertThat(json, containsString("\"object_count\" : 100"));
+    assertThat(json, containsString("\"count\" : 100"));
+    assertThat(json, not(containsString("stem")));
     assertThat(yaml, containsString("terms:"));
+    assertThat(yaml, not(containsString("stem")));
     // Only one of the two tables has terms
     assertThat(json.split("\"terms\"", -1).length - 1, is(1));
+  }
+
+  @Test
+  void tableTermsAndClusterTermsHaveTheSameFields() {
+    final Table table = table("ALPHA", 5);
+    final List<VocabularyTerm> all = terms(1);
+    final Vocabulary vocabulary = TestVocabularies.of(all, Map.of(table.key(), all), true);
+    final ImportanceReport report =
+        new ImportanceReportGenerator(model(vocabulary, table)).report(allTables());
+
+    final TermUsage tableTerm = entryFor(report, "ALPHA").terms().get(0);
+    final String tableTermJson = JSON_MAPPER.writeValueAsString(tableTerm);
+    final String clusterTermJson = JSON_MAPPER.writeValueAsString(new TermUsage("words0", 1));
+
+    assertThat(tableTermJson, containsString("\"word\""));
+    assertThat(tableTermJson, containsString("\"count\""));
+    assertThat(
+        JSON_MAPPER.readTree(tableTermJson).propertyNames(),
+        is(JSON_MAPPER.readTree(clusterTermJson).propertyNames()));
   }
 
   @Test
