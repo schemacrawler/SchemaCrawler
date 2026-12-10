@@ -17,6 +17,8 @@ import schemacrawler.scribe.okf.frontmatter.okf.Generated;
 import schemacrawler.scribe.okf.frontmatter.okf.SchemaCrawlerActor;
 import schemacrawler.scribe.okf.frontmatter.okf.Verified;
 import schemacrawler.utility.MetaDataUtility;
+import schemacrawler.utility.identity.ObjectId;
+import schemacrawler.utility.identity.ObjectIds;
 import us.fatehi.utility.UtilityMarker;
 
 @UtilityMarker
@@ -48,7 +50,7 @@ public class FrontMatterUtility {
       completeType = null;
     }
 
-    final URI resource = MetaDataUtility.getDatabaseObjectUri(databaseObject);
+    final URI resource = ObjectIds.of(databaseObject).map(ObjectId::toUri).orElse(null);
 
     return new DatabaseObjectDescription(
         simpleTypeName, completeType, schemaName, name, fullName, description, intro, resource);
