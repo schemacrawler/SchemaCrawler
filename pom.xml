@@ -28,6 +28,7 @@
     <module>schemacrawler-operations</module>
     <module>schemacrawler-scripting</module>
     <module>schemacrawler-scribe</module>
+    <module>schemacrawler-shacl</module>
     <module>schemacrawler-commandline</module>
     <module>schemacrawler-lint</module>
     <module>schemacrawler-importance</module>
@@ -44,6 +45,32 @@
     <module>schemacrawler-docs</module>
     <module>schemacrawler-library-bom</module>
   </modules>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>enforce-build-jdk</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireJavaVersion>
+                  <version>[21,)</version>
+                  <message>SchemaCrawler must be built with JDK 21 or later (JDK 25 in CI). The Apache Jena 6 class files used by schemacrawler-shacl need JDK 21 or later to compile. The compiled bytecode still targets Java 17 (--release 17).</message>
+                </requireJavaVersion>
+              </rules>
+              <fail>true</fail>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 
   <profiles>
     <profile>
