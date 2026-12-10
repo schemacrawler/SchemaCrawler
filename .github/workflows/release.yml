@@ -96,7 +96,7 @@ jobs:
       shell: bash
       run: |
         # Check that all module jars contain Java 17 bytecode (class-file major version 61)
-        .github/scripts/check-bytecode-version.sh "$(pwd)" 61
+        bash .github/scripts/check-bytecode-version.sh "$(pwd)" 61
     - id: show-distrib
       name: Show distribution directory
       shell: bash
