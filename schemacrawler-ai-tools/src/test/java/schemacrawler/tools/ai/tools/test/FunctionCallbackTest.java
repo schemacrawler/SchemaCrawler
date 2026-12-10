@@ -29,6 +29,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import schemacrawler.ermodel.model.ERModel;
+import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.schema.Catalog;
 import schemacrawler.test.utility.crawl.LightCatalogUtility;
 import schemacrawler.tools.ai.tools.FunctionCallback;
@@ -62,12 +63,14 @@ public class FunctionCallbackTest {
   private DatabaseConnectionSource connectionSource;
   private Catalog catalog;
   private ERModel erModel;
+  private ImportanceModel importanceModel;
 
   @BeforeEach
   public void setupCatalog() {
     connectionSource = DatabaseConnectionSources.fromConnection(TestObjectUtility.mockConnection());
     catalog = LightCatalogUtility.lightCatalog();
     erModel = TestObjectUtility.makeTestObject(ERModel.class);
+    importanceModel = mock(ImportanceModel.class);
   }
 
   @Test
@@ -75,14 +78,29 @@ public class FunctionCallbackTest {
     final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
 
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
     assertThat(callback, is(notNullValue()));
   }
 
   @Test
   public void testConstructorWithNullDefinition() {
     assertThrows(
-        NullPointerException.class, () -> new FunctionCallback<>(null, catalog, erModel, null));
+        NullPointerException.class,
+        () -> new FunctionCallback<>(null, catalog, erModel, importanceModel));
+  }
+
+  @Test
+  public void testConstructorWithNullModels() {
+    final FunctionDefinition<FunctionParameters> definition = mock(FunctionDefinition.class);
+    assertThrows(
+        NullPointerException.class,
+        () -> new FunctionCallback<>(definition, null, erModel, importanceModel));
+    assertThrows(
+        NullPointerException.class,
+        () -> new FunctionCallback<>(definition, catalog, null, importanceModel));
+    assertThrows(
+        NullPointerException.class,
+        () -> new FunctionCallback<>(definition, catalog, erModel, null));
   }
 
   @Test
@@ -100,7 +118,7 @@ public class FunctionCallbackTest {
     when(executor.call()).thenReturn(expectedReturn);
 
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
     final FunctionReturn actualReturn =
         callback.execute(mapper.readTree("{\"param1\": \"value1\"}"), connectionSource);
 
@@ -125,7 +143,7 @@ public class FunctionCallbackTest {
     when(executor.call()).thenThrow(new Exception("checked exception"));
 
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, null, null, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
 
     final Exception exception =
         assertThrows(
@@ -149,7 +167,7 @@ public class FunctionCallbackTest {
     when(executor.call()).thenReturn(expectedReturn);
 
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, null, null, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
     final FunctionReturn actualReturn =
         callback.execute(mapper.createObjectNode(), connectionSource);
 
@@ -171,7 +189,7 @@ public class FunctionCallbackTest {
     doThrow(new RuntimeException("test error")).when(executor).initialize();
 
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, null, null, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
 
     final RuntimeException exception =
         assertThrows(
@@ -184,7 +202,7 @@ public class FunctionCallbackTest {
   public void testExecuteWithNullConnection() {
     final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, null, null, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
 
     assertThrows(
         NullPointerException.class, () -> callback.execute(mapper.createObjectNode(), null));
@@ -197,7 +215,7 @@ public class FunctionCallbackTest {
     when(definition.getFunctionName()).thenReturn(propertyName);
 
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, null, null, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
     assertThat(callback.getFunctionName(), is(propertyName));
   }
 
@@ -214,7 +232,7 @@ public class FunctionCallbackTest {
     when(executor.call()).thenReturn(new TextFunctionReturn("ok"));
 
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, null, null, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
 
     final FunctionReturn result =
         callback.execute(mapper.readTree("{\"param1\": {\"invalid\": true}}"), connectionSource);
@@ -228,7 +246,7 @@ public class FunctionCallbackTest {
     when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
 
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, null, null, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
 
     final JsonNode arguments = mapper.readTree("{\"param1\": \"value1\"}");
     final JsonNode node = callback.toCallObject(arguments);
@@ -251,7 +269,7 @@ public class FunctionCallbackTest {
     when(definition.newExecutor()).thenReturn(executor);
     when(executor.call()).thenReturn(new TextFunctionReturn("ok"));
     final FunctionCallback<StructuredParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
     final List<JsonNode> inputs =
         List.of(
             mapper.readTree(
@@ -297,7 +315,7 @@ public class FunctionCallbackTest {
     when(first.call()).thenReturn(new TextFunctionReturn("ok"));
     when(second.call()).thenThrow(new IllegalStateException("execution failure"));
     final FunctionCallback<StructuredParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
     final JsonNode arguments =
         mapper.readTree("{\"details\":[{\"nested\":{\"values\":[1,null,true]}}]}");
     final JsonNode before = arguments.deepCopy();
@@ -324,7 +342,7 @@ public class FunctionCallbackTest {
     when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
 
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, null, null, null);
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
     final String toString = callback.toString();
     assertThat(toString, containsString("\"name\" : \"test-function\""));
   }
