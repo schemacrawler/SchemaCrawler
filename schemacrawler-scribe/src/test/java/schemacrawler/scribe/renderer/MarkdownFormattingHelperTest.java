@@ -11,20 +11,8 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 
 import org.junit.jupiter.api.Test;
-import schemacrawler.schema.Schema;
-import schemacrawler.schemacrawler.SchemaReference;
-import schemacrawler.test.utility.crawl.LightTable;
 
 public class MarkdownFormattingHelperTest {
-
-  @Test
-  public void encodeFullNameEncodesSchemaAndName() {
-    final Schema schema = new SchemaReference("PUBLIC", "BOOKS");
-    final LightTable table = new LightTable(schema, "order details");
-
-    assertThat(MarkdownFormattingHelper.encodeFullName(table), is("PUBLIC.BOOKS.order%20details"));
-    assertThat(MarkdownFormattingHelper.encodeFullName(null), is(""));
-  }
 
   @Test
   public void escapeMarkdownEscapesSpecialCharactersAndNewlines() {

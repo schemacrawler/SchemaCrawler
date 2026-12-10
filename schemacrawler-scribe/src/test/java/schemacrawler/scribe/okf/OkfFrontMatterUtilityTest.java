@@ -10,14 +10,20 @@ package schemacrawler.scribe.okf;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.nullValue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 import static schemacrawler.utility.TableRowCountsUtility.TABLE_ROW_COUNT_KEY;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Proxy;
 import org.junit.jupiter.api.Test;
+import schemacrawler.schema.DatabaseObject;
+import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.SchemaReference;
+import schemacrawler.scribe.okf.frontmatter.DatabaseObjectDescription;
 import schemacrawler.test.utility.crawl.LightPrimaryKey;
+import schemacrawler.test.utility.crawl.LightProcedure;
 import schemacrawler.test.utility.crawl.LightTable;
 import schemacrawler.test.utility.crawl.LightTrigger;
 import schemacrawler.tools.utility.EntityModelType;
@@ -62,5 +68,36 @@ public class OkfFrontMatterUtilityTest {
     final LightTable table = new LightTable(new SchemaReference("PUBLIC", "BOOKS"), "BOOKS");
     final TableTraits attributes = TableImportanceUtility.tableTraitsfrom(table);
     assertThat(attributes.emptyTable(), is(nullValue()));
+  }
+
+  @Test
+  public void objectDescriptionResourceIsTheCatalogUri() {
+    final Schema schema = new SchemaReference("PUBLIC", "BOOKS");
+
+    final DatabaseObjectDescription table =
+        FrontMatterUtility.objectDescription(new LightTable(schema, "order details"));
+    assertThat(table.resource().toString(), is("catalog://tables/PUBLIC.BOOKS.order%20details"));
+
+    final DatabaseObjectDescription routine =
+        FrontMatterUtility.objectDescription(new LightProcedure(schema, "find order"));
+    assertThat(routine.resource().toString(), is("catalog://routines/PUBLIC.BOOKS.find%20order"));
+  }
+
+  @Test
+  public void objectDescriptionResourceEncodesSlash() {
+    final Schema schema = new SchemaReference("PUBLIC", "BOOKS");
+    final DatabaseObjectDescription table =
+        FrontMatterUtility.objectDescription(new LightTable(schema, "a/b"));
+    assertThat(table.resource().toString(), is("catalog://tables/PUBLIC.BOOKS.a%2Fb"));
+  }
+
+  @Test
+  public void objectDescriptionWithoutAnIdentifierHasNoResource() {
+    final DatabaseObject unknown = mock(DatabaseObject.class);
+    when(unknown.getName()).thenReturn("unknown");
+    when(unknown.getFullName()).thenReturn("PUBLIC.BOOKS.unknown");
+    when(unknown.getSchema()).thenReturn(new SchemaReference("PUBLIC", "BOOKS"));
+    assertThat(FrontMatterUtility.objectDescription(unknown).resource(), is(nullValue()));
+    assertThat(FrontMatterUtility.objectDescription(null).resource(), is(nullValue()));
   }
 }

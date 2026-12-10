@@ -9,22 +9,11 @@ package schemacrawler.scribe.renderer;
 
 import static us.fatehi.utility.Utility.isBlank;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.Locale;
-import schemacrawler.schema.DatabaseObject;
 import us.fatehi.utility.UtilityMarker;
 
 @UtilityMarker
 public final class MarkdownFormattingHelper {
-
-  public static String encodeFullName(final DatabaseObject databaseObject) {
-    if (databaseObject == null) {
-      return "";
-    }
-    return URLEncoder.encode(databaseObject.getFullName(), StandardCharsets.UTF_8)
-        .replace("+", "%20");
-  }
 
   public static String sentenceCase(final String text) {
     if (isBlank(text)) {
