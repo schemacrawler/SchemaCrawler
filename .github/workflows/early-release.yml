@@ -35,7 +35,7 @@ jobs:
       name: Prepare Maven build
       uses: sualeh/prepare-maven-build@v1.8.2
       with:
-        java-version: 17
+        java-version: 25
         fetch-depth: 0
     - id: install-graphviz
       name: Install Graphviz
@@ -61,6 +61,12 @@ jobs:
           --batch-mode \
           -Ddistrib \
           clean install
+    - id: check-bytecode-version
+      name: Check that all module jars contain Java 17 bytecode
+      shell: bash
+      run: |
+        # Check that all module jars contain Java 17 bytecode (class-file major version 61)
+        .github/scripts/check-bytecode-version.sh "$(pwd)" 61
     - id: show-distrib
       name: Show distribution directory
       shell: bash

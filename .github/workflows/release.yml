@@ -44,7 +44,7 @@ jobs:
       name: Prepare Maven build
       uses: sualeh/prepare-maven-build@v1.8.2
       with:
-        java-version: 17
+        java-version: 25
         gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
     - id: install-graphviz
       name: Install Graphviz
@@ -91,6 +91,12 @@ jobs:
         # Extract project version for use in artifact paths
         PROJECT_VERSION=$(mvn --no-transfer-progress --batch-mode help:evaluate -Dexpression=project.version -q -DforceStdout)
         echo "project-version=${PROJECT_VERSION}" >> $GITHUB_OUTPUT
+    - id: check-bytecode-version
+      name: Check that all module jars contain Java 17 bytecode
+      shell: bash
+      run: |
+        # Check that all module jars contain Java 17 bytecode (class-file major version 61)
+        .github/scripts/check-bytecode-version.sh "$(pwd)" 61
     - id: show-distrib
       name: Show distribution directory
       shell: bash

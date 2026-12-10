@@ -70,7 +70,7 @@ jobs:
       uses: actions/setup-java@v6
       with:
         distribution: temurin
-        java-version: ${{ github.event.inputs.java_version || '17' }}
+        java-version: ${{ github.event.inputs.java_version || '25' }}
         cache: maven
     - id: restart-docker
       name: Configure Docker .data-root on workspace volume

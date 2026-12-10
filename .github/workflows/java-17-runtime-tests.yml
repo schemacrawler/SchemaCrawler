@@ -1,0 +1,155 @@
+name: Java 17 Runtime Tests
+
+# Runs on every pull request and manually. Builds SchemaCrawler on JDK 25 in one job, and runs the tests of the built
+# jars on a Java 17 runtime in another job, to verify that the Java 17 bytecode runs on Java 17.
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: read-all
+
+jobs:
+  build:
+    name: Build on JDK 25
+    runs-on: ubuntu-latest
+    steps:
+
+# SETUP BUILD ENVIRONMENT
+    - id: prepare-maven-build
+      name: Prepare Maven build
+      uses: sualeh/prepare-maven-build@v1.8.2
+      with:
+        java-version: 25
+
+# BUILD DEPENDENCIES
+    - id: build-schemacrawler-core
+      name: Build SchemaCrawler-Core
+      uses: sualeh/build-maven-dependency@v1.0.9
+      with:
+        repository: schemacrawler/SchemaCrawler-Core
+        artifact: us.fatehi:schemacrawler:18.0.5
+
+# BUILD
+    - id: build
+      name: Build, compile the tests, but do not run them
+      shell: bash
+      run: |
+        # Build
+        mvn \
+          --no-transfer-progress \
+          --batch-mode \
+          -DskipTests \
+          clean install
+    - id: check-bytecode-version
+      name: Check that all module jars contain Java 17 bytecode
+      shell: bash
+      run: |
+        # Check that all module jars contain Java 17 bytecode (class-file major version 61)
+        .github/scripts/check-bytecode-version.sh "$(pwd)" 61
+    - id: archive-build
+      name: Archive the build output
+      shell: bash
+      run: |
+        # Archive all target directories (jars and compiled tests)
+        find . -type d -name target -prune -print0 \
+          | tar --null --files-from=- -czf "$RUNNER_TEMP/build-output.tar.gz"
+    - id: upload-build
+      name: Upload the build output
+      uses: actions/upload-artifact@v7
+      with:
+        name: build-output
+        path: ${{ runner.temp }}/build-output.tar.gz
+        retention-days: 1
+    - id: archive-m2
+      name: Archive the installed SchemaCrawler artifacts
+      shell: bash
+      run: |
+        # Archive the installed SchemaCrawler artifacts from the local Maven repository
+        tar -czf "$RUNNER_TEMP/m2-schemacrawler.tar.gz" -C "$HOME/.m2/repository" us/fatehi
+    - id: upload-m2
+      name: Upload the installed SchemaCrawler artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: m2-schemacrawler
+        path: ${{ runner.temp }}/m2-schemacrawler.tar.gz
+        retention-days: 1
+
+  test-java-17:
+    name: Test the built jars on Java 17
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+
+# SETUP TEST ENVIRONMENT
+    # Java 17 is installed first, and recorded. Maven itself runs on JDK 25 (the build enforces
+    # JDK 21 or later), and forks the tests onto Java 17.
+    - id: setup-java-17
+      name: Set up JDK 17 for the tests
+      uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 17
+    - id: record-java-17
+      name: Record the path of JDK 17
+      shell: bash
+      run: |
+        # Record the path of JDK 17
+        echo "TEST_JAVA_HOME=${{ steps.setup-java-17.outputs.path }}" >> "$GITHUB_ENV"
+    - id: prepare-maven-build
+      name: Prepare Maven build
+      uses: sualeh/prepare-maven-build@v1.8.2
+      with:
+        java-version: 25
+    - id: install-graphviz
+      name: Install Graphviz
+      uses: schemacrawler/actions-install-graphviz@v1.0.1
+
+# RESTORE THE BUILD
+    - id: download-build
+      name: Download the build output
+      uses: actions/download-artifact@v8
+      with:
+        name: build-output
+        path: ${{ runner.temp }}
+    - id: download-m2
+      name: Download the installed SchemaCrawler artifacts
+      uses: actions/download-artifact@v8
+      with:
+        name: m2-schemacrawler
+        path: ${{ runner.temp }}
+    - id: restore-build
+      name: Restore the build output
+      shell: bash
+      run: |
+        # Restore the target directories, and the installed SchemaCrawler artifacts
+        tar -xzf "$RUNNER_TEMP/build-output.tar.gz"
+        mkdir -p "$HOME/.m2/repository"
+        tar -xzf "$RUNNER_TEMP/m2-schemacrawler.tar.gz" -C "$HOME/.m2/repository"
+
+# TEST
+    - id: test
+      name: Run the tests on Java 17
+      env:
+        TZ: GMT
+        SC_SINGLE_THREADED: true
+      shell: bash
+      run: |
+        # Show the build JDK and the JDK that the tests are forked onto
+        echo "Maven JDK:"
+        java -version
+        echo "Test JDK:"
+        "$TEST_JAVA_HOME/bin/java" -version
+        # Run the tests of the already built jars, without compiling.
+        # Calling the surefire goal directly skips the coverage agent that sets the argLine
+        # property, which the parent POM refers to as @{argLine}, so define it here.
+        mvn \
+          --no-transfer-progress \
+          --batch-mode \
+          -Djvm="$TEST_JAVA_HOME/bin/java" \
+          -DargLine="-Dfile.encoding=UTF-8" \
+          surefire:test
