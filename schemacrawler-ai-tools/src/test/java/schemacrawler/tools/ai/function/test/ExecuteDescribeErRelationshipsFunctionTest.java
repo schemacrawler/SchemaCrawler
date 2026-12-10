@@ -13,12 +13,14 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.nullValue;
+import static org.mockito.Mockito.mock;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
+import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.tools.ai.functions.DescribeErRelationshipsFunctionDefinition;
 import schemacrawler.tools.ai.functions.DescribeErRelationshipsFunctionParameters;
 import schemacrawler.tools.ai.tools.FunctionCallback;
@@ -40,7 +42,7 @@ public class ExecuteDescribeErRelationshipsFunctionTest extends AbstractFunction
     final DescribeErRelationshipsFunctionDefinition definition =
         new DescribeErRelationshipsFunctionDefinition();
     final FunctionCallback<DescribeErRelationshipsFunctionParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, null);
+        new FunctionCallback<>(definition, catalog, erModel, mock(ImportanceModel.class));
     final JsonNode arguments =
         mapper.readTree(
             """

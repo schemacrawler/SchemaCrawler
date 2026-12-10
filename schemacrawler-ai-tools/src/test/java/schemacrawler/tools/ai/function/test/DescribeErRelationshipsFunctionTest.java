@@ -10,12 +10,14 @@ package schemacrawler.tools.ai.function.test;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
+import static org.mockito.Mockito.mock;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import schemacrawler.ermodel.model.ERModel;
 import schemacrawler.filter.CatalogProjectionBuilder;
+import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.inclusionrule.ExcludeAll;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
@@ -62,7 +64,8 @@ public class DescribeErRelationshipsFunctionTest extends AbstractFunctionTest {
     final DescribeErRelationshipsFunctionDefinition functionDefinition =
         new DescribeErRelationshipsFunctionDefinition();
     final FunctionCallback<DescribeErRelationshipsFunctionParameters> callback =
-        new FunctionCallback<>(functionDefinition, catalog, unrelatedERModel, null);
+        new FunctionCallback<>(
+            functionDefinition, catalog, unrelatedERModel, mock(ImportanceModel.class));
 
     final JsonFunctionReturn result =
         (JsonFunctionReturn)

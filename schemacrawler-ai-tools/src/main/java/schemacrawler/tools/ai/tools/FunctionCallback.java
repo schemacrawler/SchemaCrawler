@@ -43,9 +43,9 @@ public final class FunctionCallback<P extends FunctionParameters> {
    * needed to run them.
    *
    * @param functionDefinition Definition of the function to execute.
-   * @param catalog Database catalog.
-   * @param erModel Entity-relationship model.
-   * @param importanceModel Table importance model, may be null.
+   * @param catalog Database catalog, not null.
+   * @param erModel Entity-relationship model, not null.
+   * @param importanceModel Table importance model, not null.
    */
   public FunctionCallback(
       final FunctionDefinition<P> functionDefinition,
@@ -53,9 +53,9 @@ public final class FunctionCallback<P extends FunctionParameters> {
       final ERModel erModel,
       final ImportanceModel importanceModel) {
     this.functionDefinition = requireNonNull(functionDefinition, "No function definition provided");
-    this.catalog = catalog;
-    this.erModel = erModel;
-    this.importanceModel = importanceModel;
+    this.catalog = requireNonNull(catalog, "No catalog provided");
+    this.erModel = requireNonNull(erModel, "No ER model provided");
+    this.importanceModel = requireNonNull(importanceModel, "No importance model provided");
   }
 
   /**
