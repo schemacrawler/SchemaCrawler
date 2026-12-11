@@ -1,5 +1,5 @@
 /*
- * SchemaCrawler SHACL
+ * SchemaCrawler
  * http://www.schemacrawler.com
  * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
@@ -56,14 +56,14 @@ public class ShaclOutputFormatTest {
 
   @Test
   public void matchingIgnoresCase() {
-    assertThat(ShaclOutputFormat.fromFormat("JsonLd"), is(ShaclOutputFormat.jsonld));
-    assertThat(ShaclOutputFormat.fromFormat("NQUADS"), is(ShaclOutputFormat.nquads));
-    assertThat(ShaclOutputFormat.fromFormat("RdfXml"), is(ShaclOutputFormat.rdfxml));
+    assertThat(ShaclOutputFormat.fromFormatOrNull("JsonLd"), is(ShaclOutputFormat.jsonld));
+    assertThat(ShaclOutputFormat.fromFormatOrNull("NQUADS"), is(ShaclOutputFormat.nquads));
+    assertThat(ShaclOutputFormat.fromFormatOrNull("RdfXml"), is(ShaclOutputFormat.rdfxml));
   }
 
   @Test
   public void nullResolvesToTurtle() {
-    assertThat(ShaclOutputFormat.fromFormat(null), is(ShaclOutputFormat.turtle));
+    assertThat(ShaclOutputFormat.fromFormatOrNull(null), is(ShaclOutputFormat.turtle));
   }
 
   @Test

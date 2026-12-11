@@ -1,5 +1,5 @@
 /*
- * SchemaCrawler SHACL
+ * SchemaCrawler
  * http://www.schemacrawler.com
  * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
@@ -40,21 +40,6 @@ public enum ShaclOutputFormat implements OutputFormat {
             format ->
                 format.getFormats().stream().skip(1).map(alias -> alias + "=" + format.name()))
         .toList();
-  }
-
-  /**
-   * Resolves an output format by name or alias. A blank format and the legacy {@code text} format
-   * give Turtle, and matching ignores case.
-   *
-   * @param format Output format value
-   * @return Output format, Turtle for an unsupported value
-   */
-  public static ShaclOutputFormat fromFormat(final String format) {
-    final ShaclOutputFormat shaclFormat = fromFormatOrNull(format);
-    if (shaclFormat != null) {
-      return shaclFormat;
-    }
-    return turtle;
   }
 
   /**

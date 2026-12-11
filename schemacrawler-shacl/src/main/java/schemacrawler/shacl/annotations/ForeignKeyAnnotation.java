@@ -1,5 +1,5 @@
 /*
- * SchemaCrawler SHACL
+ * SchemaCrawler
  * http://www.schemacrawler.com
  * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
@@ -14,13 +14,9 @@ import schemacrawler.schema.ForeignKey;
 /** Annotations of a foreign key. The link to the referenced column has no extractor. */
 public enum ForeignKeyAnnotation implements ShaclAnnotation<ForeignKey> {
   references(),
-  updateRule(foreignKey -> known(foreignKey.getUpdateRule())),
-  deleteRule(foreignKey -> known(foreignKey.getDeleteRule())),
-  deferrability(foreignKey -> known(foreignKey.getDeferrability()));
-
-  private static String known(final Enum<?> value) {
-    return value == null || "unknown".equals(value.name()) ? null : value.toString();
-  }
+  updateRule(foreignKey -> ShaclAnnotation.knownValue(foreignKey.getUpdateRule())),
+  deleteRule(foreignKey -> ShaclAnnotation.knownValue(foreignKey.getDeleteRule())),
+  deferrability(foreignKey -> ShaclAnnotation.knownValue(foreignKey.getDeferrability()));
 
   private final Function<ForeignKey, Object> extractor;
 

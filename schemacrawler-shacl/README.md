@@ -1,4 +1,4 @@
-# SchemaCrawler SHACL
+* SchemaCrawler
 
 This module generates a SHACL shapes graph from SchemaCrawler catalog metadata, using Apache Jena 6.
 

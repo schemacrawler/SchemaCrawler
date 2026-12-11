@@ -1,5 +1,5 @@
 /*
- * SchemaCrawler SHACL
+ * SchemaCrawler
  * http://www.schemacrawler.com
  * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
@@ -10,15 +10,12 @@ package schemacrawler.shacl.annotations;
 
 import java.util.function.Function;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.DatabaseInfo;
 
 /** Annotations of the catalog header. */
 public enum HeaderAnnotation implements ShaclAnnotation<Catalog> {
-  productName(
-      catalog ->
-          catalog.getDatabaseInfo() == null ? null : catalog.getDatabaseInfo().getProductName()),
-  productVersion(
-      catalog ->
-          catalog.getDatabaseInfo() == null ? null : catalog.getDatabaseInfo().getProductVersion());
+  productName(catalog -> productInfo(catalog, true)),
+  productVersion(catalog -> productInfo(catalog, false));
 
   private final Function<Catalog, Object> extractor;
 
@@ -33,5 +30,13 @@ public enum HeaderAnnotation implements ShaclAnnotation<Catalog> {
   @Override
   public Function<Catalog, Object> extractor() {
     return extractor;
+  }
+
+  private static Object productInfo(final Catalog catalog, final boolean name) {
+    final DatabaseInfo databaseInfo = catalog.getDatabaseInfo();
+    if (databaseInfo == null) {
+      return null;
+    }
+    return name ? databaseInfo.getProductName() : databaseInfo.getProductVersion();
   }
 }

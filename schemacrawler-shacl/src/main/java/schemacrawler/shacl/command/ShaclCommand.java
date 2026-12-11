@@ -1,5 +1,5 @@
 /*
- * SchemaCrawler SHACL
+ * SchemaCrawler
  * http://www.schemacrawler.com
  * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
@@ -11,6 +11,7 @@ package schemacrawler.shacl.command;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import java.io.PrintWriter;
+import java.nio.charset.Charset;
 import java.util.function.IntSupplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -62,6 +63,13 @@ public final class ShaclCommand extends AbstractSchemaCrawlerCommand<ShaclOption
     if (format == null) {
       throw new ExecutionRuntimeException(
           "Output format <%s> not supported for command <%s>".formatted(outputFormat, command));
+    }
+
+    final Charset outputCharset = getOutputOptions().getOutputCharset();
+    if (!UTF_8.equals(outputCharset)) {
+      throw new ExecutionRuntimeException(
+          "The <%s> command writes RDF in UTF-8, so output encoding <%s> is not supported"
+              .formatted(COMMAND.getName(), outputCharset));
     }
 
     final ShaclOptions options = getCommandOptions();

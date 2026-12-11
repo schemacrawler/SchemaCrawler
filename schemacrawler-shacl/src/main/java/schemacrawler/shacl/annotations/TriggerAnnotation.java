@@ -1,5 +1,5 @@
 /*
- * SchemaCrawler SHACL
+ * SchemaCrawler
  * http://www.schemacrawler.com
  * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
@@ -42,10 +42,6 @@ public enum TriggerAnnotation implements ShaclAnnotation<Trigger> {
   }
 
   private static Object timing(final Trigger trigger) {
-    final Object timing = trigger.getConditionTiming();
-    if (timing == null || "unknown".equalsIgnoreCase(timing.toString())) {
-      return null;
-    }
-    return timing.toString();
+    return ShaclAnnotation.knownValue(trigger.getConditionTiming());
   }
 }

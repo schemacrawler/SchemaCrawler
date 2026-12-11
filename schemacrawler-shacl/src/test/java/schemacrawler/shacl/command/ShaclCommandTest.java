@@ -1,5 +1,5 @@
 /*
- * SchemaCrawler SHACL
+ * SchemaCrawler
  * http://www.schemacrawler.com
  * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
@@ -115,6 +115,27 @@ public class ShaclCommandTest {
     final ExecutionRuntimeException e =
         assertThrows(ExecutionRuntimeException.class, command::execute);
     assertThat(e.getMessage(), containsString("rdfthrift"));
+    assertThat(Files.exists(output), is(false));
+  }
+
+  @Test
+  public void outputEncodingOtherThanUtf8IsRejectedAndWritesNothing(
+      final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir) {
+    final Path output = tempDir.resolve("shapes.ttl");
+    final ShaclCommand command = new ShaclCommand();
+    command.setCatalog(crawl(connectionSource));
+    command.setOutputOptions(
+        OutputOptionsBuilder.builder()
+            .withOutputFile(output)
+            // toOptions() copies the input encoding to the output encoding
+            .withInputEncoding(StandardCharsets.ISO_8859_1)
+            .withOutputEncoding(StandardCharsets.ISO_8859_1)
+            .toOptions());
+    command.configure(ShaclOptionsBuilder.builder().toOptions());
+
+    final ExecutionRuntimeException e =
+        assertThrows(ExecutionRuntimeException.class, command::execute);
+    assertThat(e.getMessage(), containsString("ISO-8859-1"));
     assertThat(Files.exists(output), is(false));
   }
 
