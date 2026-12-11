@@ -34,6 +34,7 @@ import schemacrawler.tools.command.text.schema.options.SchemaTextOptions;
 import schemacrawler.tools.command.text.schema.options.SchemaTextOptionsBuilder;
 import schemacrawler.tools.executable.SchemaCrawlerExecutable;
 import us.fatehi.test.utility.extensions.ResolveTestContext;
+import us.fatehi.test.utility.extensions.WithSystemProperty;
 import us.fatehi.test.utility.extensions.TestContext;
 import us.fatehi.utility.database.SqlScript;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
@@ -43,23 +44,27 @@ import us.fatehi.utility.datasource.DatabaseConnectionSource;
 public class SQLiteExecutableTest extends BaseSqliteTest {
 
   @Test
+  @WithSystemProperty(key = "SC_SINGLE_THREADED", value = "true")
   public void count(final TestContext testContext) throws Exception {
     runWithContentComparison(
         testContext.testMethodFullName(), InfoLevel.minimum, OperationType.count.name());
   }
 
   @Test
+  @WithSystemProperty(key = "SC_SINGLE_THREADED", value = "true")
   public void dump(final TestContext testContext) throws Exception {
     runWithContentComparison(
         testContext.testMethodFullName(), InfoLevel.standard, OperationType.dump.name());
   }
 
   @Test
+  @WithSystemProperty(key = "SC_SINGLE_THREADED", value = "true")
   public void list(final TestContext testContext) throws Exception {
     runWithContentComparison(testContext.testMethodFullName(), InfoLevel.minimum, "list");
   }
 
   @Test
+  @WithSystemProperty(key = "SC_SINGLE_THREADED", value = "true")
   public void tablesample(final TestContext testContext) throws Exception {
     runWithFileSizeCheck(InfoLevel.standard, OperationType.tablesample.name());
   }
