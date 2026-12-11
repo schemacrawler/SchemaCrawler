@@ -8,6 +8,8 @@
 
 package schemacrawler.shacl.generate;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.jena.irix.IRIx;
@@ -38,6 +40,8 @@ public class ColumnBuilder extends AbstractShapeBuilder {
    * @param tableNode Node of the table's shape
    */
   public void build(final Table table, final Resource tableNode) {
+    requireNonNull(table, "No table provided");
+    requireNonNull(tableNode, "No table node provided");
     for (final Column column : table.getColumns()) {
       final IRIx columnIri = iris.column(column);
       final Resource node = resource(columnIri);

@@ -8,6 +8,8 @@
 
 package schemacrawler.shacl.generate;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -40,7 +42,7 @@ public class InverseLinkBuilder extends AbstractShapeBuilder {
       final IdentifierAdapter identifiers,
       final UniquenessBuilder uniqueness) {
     super(model, iris, identifiers);
-    this.uniqueness = uniqueness;
+    this.uniqueness = requireNonNull(uniqueness, "No uniqueness builder provided");
   }
 
   /**
@@ -50,6 +52,7 @@ public class InverseLinkBuilder extends AbstractShapeBuilder {
    * @param tables Tables that have shapes
    */
   public void build(final Collection<Table> tables) {
+    requireNonNull(tables, "No tables provided");
     final Set<String> shaped =
         tables.stream().map(table -> iris.table(table).str()).collect(Collectors.toSet());
     for (final Table table : tables) {

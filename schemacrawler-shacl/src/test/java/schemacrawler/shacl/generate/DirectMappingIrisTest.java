@@ -84,7 +84,6 @@ public class DirectMappingIrisTest {
     assertThat(iris.header().str(), is(BASE));
     assertThat(iris.schema(new SchemaReference(null, "PUBLIC")).str(), is(BASE + "PUBLIC/"));
     assertThat(iris.schema(new SchemaReference()).str(), is(BASE + "_/"));
-    assertThat(iris.schema(null).str(), is(BASE + "_/"));
   }
 
   @Test

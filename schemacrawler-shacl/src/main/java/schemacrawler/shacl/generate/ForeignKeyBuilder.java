@@ -8,6 +8,8 @@
 
 package schemacrawler.shacl.generate;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -44,7 +46,7 @@ public class ForeignKeyBuilder extends AbstractShapeBuilder {
       final IdentifierAdapter identifiers,
       final KeyColumnBuilder keyColumns) {
     super(model, iris, identifiers);
-    this.keyColumns = keyColumns;
+    this.keyColumns = requireNonNull(keyColumns, "No key columns builder provided");
   }
 
   /**
@@ -54,6 +56,8 @@ public class ForeignKeyBuilder extends AbstractShapeBuilder {
    * @param tableNode Node of the table's shape
    */
   public void build(final Table table, final Resource tableNode) {
+    requireNonNull(table, "No table provided");
+    requireNonNull(tableNode, "No table node provided");
     final Map<String, List<ForeignKey>> byPredicate = new LinkedHashMap<>();
     for (final ForeignKey foreignKey : table.getImportedForeignKeys()) {
       byPredicate

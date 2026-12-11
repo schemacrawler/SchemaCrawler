@@ -52,6 +52,8 @@ abstract class AbstractShapeBuilder {
    * that is unknown or blank is left out.
    */
   protected void addAnnotations(final Resource node, final DatabaseObject object) {
+    requireNonNull(node, "No node provided");
+    requireNonNull(object, "No database object provided");
     addExtracted(node, object, ObjectAnnotation.schema);
     if (object instanceof final DependantObject<?> dependantObject) {
       final DatabaseObject parent = dependantObject.getParent();
@@ -83,6 +85,9 @@ abstract class AbstractShapeBuilder {
   @SafeVarargs
   protected final <T> void addExtracted(
       final Resource node, final T object, final ShaclAnnotation<? super T>... terms) {
+    requireNonNull(node, "No node provided");
+    requireNonNull(object, "No object provided");
+    requireNonNull(terms, "No annotations provided");
     for (final ShaclAnnotation<? super T> term : terms) {
       term.extract(object).ifPresent(value -> addValue(node, sc(term), value));
     }
@@ -94,6 +99,8 @@ abstract class AbstractShapeBuilder {
    * skos:exactMatch}.
    */
   protected void addIdentifier(final Resource node, final IRIx identifier) {
+    requireNonNull(node, "No node provided");
+    requireNonNull(identifier, "No identifier provided");
     final Resource identifierNode = resource(identifier);
     node.addProperty(sc(ObjectAnnotation.identifier), identifierNode);
     if (!identifierNode.equals(node)) {
@@ -103,12 +110,15 @@ abstract class AbstractShapeBuilder {
 
   /** Adds a name as {@code sh:name} and {@code rdfs:label}, unless it is blank. */
   protected void addNameAndLabel(final Resource node, final String name) {
+    requireNonNull(node, "No node provided");
     addString(node, SHACLM.name, name);
     addString(node, RDFS.label, name);
   }
 
   /** Adds a plain string literal, unless the value is blank. */
   protected void addString(final Resource subject, final Property property, final String value) {
+    requireNonNull(subject, "No subject provided");
+    requireNonNull(property, "No property provided");
     if (!isBlank(value)) {
       subject.addProperty(property, value);
     }
@@ -116,6 +126,7 @@ abstract class AbstractShapeBuilder {
 
   /** Gets the node of an object by its SchemaCrawler identifier, or an anonymous node. */
   protected Resource identifiedOrAnonymous(final DatabaseObject object) {
+    requireNonNull(object, "No database object provided");
     return identifiers.of(object).map(this::resource).orElseGet(model::createResource);
   }
 
@@ -125,10 +136,12 @@ abstract class AbstractShapeBuilder {
   }
 
   protected Resource resource(final IRIx iri) {
+    requireNonNull(iri, "No IRI provided");
     return model.createResource(iri.str());
   }
 
   protected Property sc(final ShaclAnnotation<?> term) {
+    requireNonNull(term, "No annotation provided");
     return model.createProperty(term.iri());
   }
 

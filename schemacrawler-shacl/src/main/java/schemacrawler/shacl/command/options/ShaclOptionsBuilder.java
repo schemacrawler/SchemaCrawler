@@ -12,6 +12,7 @@ import static us.fatehi.utility.Utility.isBlank;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import org.jspecify.annotations.Nullable;
 import schemacrawler.schemacrawler.exceptions.ConfigurationException;
 import schemacrawler.tools.options.Config;
 import schemacrawler.tools.options.ConfigOptionsBuilder;
@@ -77,7 +78,7 @@ public final class ShaclOptionsBuilder
 
   /** {@inheritDoc} */
   @Override
-  public ShaclOptionsBuilder fromConfig(final Config config) {
+  public ShaclOptionsBuilder fromConfig(final @Nullable Config config) {
     if (config == null) {
       return this;
     }
@@ -89,7 +90,7 @@ public final class ShaclOptionsBuilder
 
   /** {@inheritDoc} */
   @Override
-  public ShaclOptionsBuilder fromOptions(final ShaclOptions options) {
+  public ShaclOptionsBuilder fromOptions(final @Nullable ShaclOptions options) {
     if (options == null) {
       return this;
     }

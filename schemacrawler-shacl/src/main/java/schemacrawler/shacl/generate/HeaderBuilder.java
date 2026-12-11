@@ -8,6 +8,9 @@
 
 package schemacrawler.shacl.generate;
 
+import static java.util.Objects.requireNonNull;
+import static us.fatehi.utility.Utility.trimToEmpty;
+
 import java.util.Collection;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
@@ -39,11 +42,14 @@ public class HeaderBuilder extends AbstractShapeBuilder {
    * @param title Output title, may be blank
    */
   public void build(final Catalog catalog, final Collection<Schema> schemas, final String title) {
+    requireNonNull(catalog, "No catalog provided");
+    requireNonNull(schemas, "No schemas provided");
+    final String headerTitle = trimToEmpty(title);
     final Resource node = resource(iris.header());
     node.addProperty(RDF.type, OWL2.Ontology);
     node.addProperty(RDF.type, DCAT.Catalog);
-    addString(node, RDFS.label, title);
-    addString(node, DCTerms.title, title);
+    addString(node, RDFS.label, headerTitle);
+    addString(node, DCTerms.title, headerTitle);
     addExtracted(node, catalog, HeaderAnnotation.values());
     for (final Schema schema : schemas) {
       final Resource schemaNode = resource(iris.schema(schema));

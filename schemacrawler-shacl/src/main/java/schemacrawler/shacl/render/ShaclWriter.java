@@ -9,6 +9,7 @@
 package schemacrawler.shacl.render;
 
 import static java.util.Objects.requireNonNull;
+import static us.fatehi.utility.Utility.trimToEmpty;
 
 import java.io.ByteArrayOutputStream;
 import org.apache.jena.rdf.model.Model;
@@ -29,7 +30,7 @@ public class ShaclWriter {
 
   public ShaclWriter(final ShaclOptions options, final String title) {
     this.options = requireNonNull(options, "No options provided");
-    this.title = title;
+    this.title = trimToEmpty(title);
   }
 
   /**
@@ -41,6 +42,8 @@ public class ShaclWriter {
    * @return UTF-8 bytes of the shapes graph
    */
   public byte[] write(final Catalog catalog, final ShaclOutputFormat format) {
+    requireNonNull(catalog, "No catalog provided");
+    requireNonNull(format, "No output format provided");
     final Model model = new ShaclGenerator(options.baseIri(), title).generate(catalog);
     final ByteArrayOutputStream out = new ByteArrayOutputStream();
     new ShaclRenderer().render(model, format, out);

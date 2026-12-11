@@ -12,6 +12,7 @@ import static schemacrawler.shacl.command.ShaclCommand.COMMAND;
 import static schemacrawler.tools.executable.commandline.PluginCommand.newPluginCommand;
 import static us.fatehi.utility.Utility.isBlank;
 
+import org.jspecify.annotations.Nullable;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import schemacrawler.shacl.command.options.ShaclOptions;
 import schemacrawler.shacl.command.options.ShaclOptionsBuilder;
@@ -70,7 +71,7 @@ public final class ShaclCommandProvider extends AbstractSchemaCrawlerCommandProv
 
   /** {@inheritDoc} */
   @Override
-  public ShaclCommand newCommand(final String command, final Config config) {
+  public ShaclCommand newCommand(final String command, final @Nullable Config config) {
     if (!supportsCommand(command)) {
       throw new ExecutionRuntimeException("Unsupported command <%s>".formatted(command));
     }
@@ -82,7 +83,8 @@ public final class ShaclCommandProvider extends AbstractSchemaCrawlerCommandProv
 
   /** {@inheritDoc} */
   @Override
-  public boolean supportsOutputFormat(final String command, final OutputOptions outputOptions) {
+  public boolean supportsOutputFormat(
+      final String command, final @Nullable OutputOptions outputOptions) {
     if (outputOptions == null) {
       return false;
     }

@@ -153,10 +153,11 @@ public class DirectMappingIris {
   /**
    * Gets the IRI of a schema, which is the base IRI of the Direct Mapping of that schema.
    *
-   * @param schema Schema, may be null
+   * @param schema Schema, never null
    * @return IRI
    */
   public IRIx schema(final Schema schema) {
+    requireNonNull(schema, "No schema provided");
     return iri(base + schemaSegment(schema) + "/");
   }
 

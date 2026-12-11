@@ -8,6 +8,8 @@
 
 package schemacrawler.shacl.generate;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -52,7 +54,7 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
       final IdentifierAdapter identifiers,
       final KeyColumnBuilder keyColumns) {
     super(model, iris, identifiers);
-    this.keyColumns = keyColumns;
+    this.keyColumns = requireNonNull(keyColumns, "No key columns builder provided");
   }
 
   /**
@@ -62,6 +64,8 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
    * @param tableNode Node of the table's shape
    */
   public void build(final Table table, final Resource tableNode) {
+    requireNonNull(table, "No table provided");
+    requireNonNull(tableNode, "No table node provided");
     final Set<Set<String>> seen = new HashSet<>();
     for (final Key key : keysOf(table)) {
       if (key.columns().isEmpty() || !seen.add(columnIris(key.columns()))) {
@@ -80,6 +84,8 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
    * @return True if the columns are a key
    */
   boolean isKey(final Table table, final Collection<? extends Column> columns) {
+    requireNonNull(table, "No table provided");
+    requireNonNull(columns, "No columns provided");
     final Set<String> columnSet = columnIris(columns);
     return keysOf(table).stream()
         .anyMatch(key -> !key.columns().isEmpty() && columnSet.equals(columnIris(key.columns())));

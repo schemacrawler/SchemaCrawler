@@ -8,6 +8,8 @@
 
 package schemacrawler.shacl.generate;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -40,6 +42,7 @@ final class InsertionOrderedGraph extends GraphWrapper {
 
   @Override
   public void add(final Triple triple) {
+    requireNonNull(triple, "No triple provided");
     super.add(triple);
     insertionOrder
         .computeIfAbsent(triple.getSubject(), subject -> new LinkedHashSet<>())
@@ -54,6 +57,7 @@ final class InsertionOrderedGraph extends GraphWrapper {
 
   @Override
   public void delete(final Triple triple) {
+    requireNonNull(triple, "No triple provided");
     super.delete(triple);
     final Set<Triple> triples = insertionOrder.get(triple.getSubject());
     if (triples != null) {
@@ -81,6 +85,7 @@ final class InsertionOrderedGraph extends GraphWrapper {
 
   @Override
   public ExtendedIterator<Triple> find(final Triple triple) {
+    requireNonNull(triple, "No triple provided");
     if (Triple.ANY.equals(triple)) {
       return find();
     }

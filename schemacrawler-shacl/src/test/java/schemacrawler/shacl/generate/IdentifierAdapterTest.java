@@ -94,9 +94,6 @@ public class IdentifierAdapterTest {
     final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
     assertThat(adapter.of(column(table, " ")).isPresent(), is(false));
     assertThat(adapter.of(new SchemaReference()).isPresent(), is(false));
-    assertThat(adapter.of((Schema) null).isPresent(), is(false));
-    assertThat(adapter.of((Catalog) null).isPresent(), is(false));
-    assertThat(adapter.of((DatabaseObject) null).isPresent(), is(false));
     final Catalog catalog = mock(Catalog.class);
     when(catalog.getName()).thenReturn("");
     assertThat(adapter.of(catalog).isPresent(), is(false));

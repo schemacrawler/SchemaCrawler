@@ -8,6 +8,8 @@
 
 package schemacrawler.shacl.generate;
 
+import static java.util.Objects.requireNonNull;
+
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
@@ -38,10 +40,10 @@ public class TableBuilder extends AbstractShapeBuilder {
       final UniquenessBuilder uniqueness,
       final ConstraintBuilder constraints) {
     super(model, iris, identifiers);
-    this.columns = columns;
-    this.foreignKeys = foreignKeys;
-    this.uniqueness = uniqueness;
-    this.constraints = constraints;
+    this.columns = requireNonNull(columns, "No columns builder provided");
+    this.foreignKeys = requireNonNull(foreignKeys, "No foreign keys builder provided");
+    this.uniqueness = requireNonNull(uniqueness, "No uniqueness builder provided");
+    this.constraints = requireNonNull(constraints, "No constraints builder provided");
   }
 
   /**
@@ -50,6 +52,7 @@ public class TableBuilder extends AbstractShapeBuilder {
    * @param table Table or view
    */
   public void build(final Table table) {
+    requireNonNull(table, "No table provided");
     final Resource node = resource(iris.table(table));
     node.addProperty(RDF.type, RDFS.Class);
     node.addProperty(RDF.type, SHACLM.NodeShape);

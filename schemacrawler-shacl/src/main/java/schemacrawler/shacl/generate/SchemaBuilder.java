@@ -8,6 +8,8 @@
 
 package schemacrawler.shacl.generate;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.Collection;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
@@ -35,6 +37,8 @@ public class SchemaBuilder extends AbstractShapeBuilder {
    * @return Node of the schema
    */
   public Resource build(final Schema schema, final Collection<Table> tables) {
+    requireNonNull(schema, "No schema provided");
+    requireNonNull(tables, "No tables provided");
     final Resource node = resource(iris.schema(schema));
     node.addProperty(RDF.type, DCAT.Dataset);
     addString(node, RDFS.label, schema.getFullName());

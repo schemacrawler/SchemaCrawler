@@ -8,6 +8,8 @@
 
 package schemacrawler.shacl.generate;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.List;
 import org.apache.jena.irix.IRIx;
 import org.apache.jena.rdf.model.Model;
@@ -39,6 +41,8 @@ public class KeyColumnBuilder extends AbstractShapeBuilder {
    * @param foreignKey Foreign key
    */
   public void foreignKeyColumns(final Resource linkNode, final ForeignKey foreignKey) {
+    requireNonNull(linkNode, "No link node provided");
+    requireNonNull(foreignKey, "No foreign key provided");
     for (final ColumnReference reference : foreignKey.getColumnReferences()) {
       final int position = reference.getKeySequence();
       final Resource node = keyColumnNode(linkNode, foreignKey, position);
@@ -59,6 +63,9 @@ public class KeyColumnBuilder extends AbstractShapeBuilder {
    */
   public void keyColumns(
       final Resource keyNode, final DatabaseObject key, final List<? extends Column> columns) {
+    requireNonNull(keyNode, "No key node provided");
+    requireNonNull(key, "No key provided");
+    requireNonNull(columns, "No columns provided");
     int position = 0;
     for (final Column column : columns) {
       position++;

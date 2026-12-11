@@ -9,6 +9,7 @@
 package schemacrawler.shacl.generate;
 
 import static java.util.Objects.requireNonNull;
+import static us.fatehi.utility.Utility.trimToEmpty;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -49,7 +50,7 @@ public class ShaclGenerator {
   public ShaclGenerator(final String baseIri, final String title) {
     iris = new DirectMappingIris(requireNonNull(baseIri, "No base IRI provided"));
     identifiers = new IdentifierAdapter();
-    this.title = title == null ? "" : title;
+    this.title = trimToEmpty(title);
   }
 
   /**

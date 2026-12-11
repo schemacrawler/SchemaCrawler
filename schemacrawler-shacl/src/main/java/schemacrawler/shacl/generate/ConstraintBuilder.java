@@ -8,6 +8,8 @@
 
 package schemacrawler.shacl.generate;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.jena.rdf.model.Model;
@@ -40,6 +42,8 @@ public class ConstraintBuilder extends AbstractShapeBuilder {
    * @param tableNode Node of the table's shape
    */
   public void build(final Table table, final Resource tableNode) {
+    requireNonNull(table, "No table provided");
+    requireNonNull(tableNode, "No table node provided");
     for (final TableConstraint constraint : table.getTableConstraints()) {
       if (constraint.getType() == TableConstraintType.check) {
         addCheckConstraint(table, tableNode, constraint);
