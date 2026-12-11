@@ -1,0 +1,59 @@
+/*
+ * SchemaCrawler SHACL
+ * http://www.schemacrawler.com
+ * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
+ * All rights reserved.
+ * SPDX-License-Identifier: EPL-2.0
+ */
+
+package schemacrawler.shacl.vocabulary;
+
+import us.fatehi.utility.UtilityMarker;
+
+/**
+ * Terms of the SchemaCrawler SHACL vocabulary, as IRI strings. This class holds only strings, so
+ * that loading it never loads Jena.
+ */
+@UtilityMarker
+public final class ShaclAnnotations {
+
+  /** Namespace of the SchemaCrawler SHACL vocabulary, with the prefix {@code sc}. */
+  public static final String NAMESPACE = "https://www.schemacrawler.com/ns/shacl#";
+
+  /** Preferred prefix of the namespace. */
+  public static final String PREFIX = "sc";
+
+  // Bridge to SchemaCrawler identifiers, and full names of database objects
+  public static final String IDENTIFIER = NAMESPACE + "identifier";
+  public static final String FULL_NAME = NAMESPACE + "fullName";
+
+  // Keys and foreign keys
+  public static final String KEY_COLUMN = NAMESPACE + "keyColumn";
+  public static final String ORDINAL = NAMESPACE + "ordinal";
+  public static final String COLUMN = NAMESPACE + "column";
+  public static final String REFERENCES = NAMESPACE + "references";
+
+  // Columns
+  public static final String VENDOR_TYPE = NAMESPACE + "vendorType";
+  public static final String PRECISION = NAMESPACE + "precision";
+  public static final String SCALE = NAMESPACE + "scale";
+
+  // Tables
+  public static final String TABLE_TYPE = NAMESPACE + "tableType";
+
+  // CHECK constraints and triggers
+  public static final String CHECK_CONSTRAINT = NAMESPACE + "checkConstraint";
+  public static final String CHECK_DEFINITION = NAMESPACE + "checkDefinition";
+  public static final String TRIGGER = NAMESPACE + "trigger";
+  public static final String TRIGGER_EVENT = NAMESPACE + "triggerEvent";
+  public static final String TRIGGER_TIMING = NAMESPACE + "triggerTiming";
+
+  // Foreign key rules
+  public static final String UPDATE_RULE = NAMESPACE + "updateRule";
+  public static final String DELETE_RULE = NAMESPACE + "deleteRule";
+  public static final String DEFERRABILITY = NAMESPACE + "deferrability";
+
+  private ShaclAnnotations() {
+    // Prevent instantiation
+  }
+}
