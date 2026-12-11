@@ -23,9 +23,16 @@ public final class ShaclAnnotations {
   /** Preferred prefix of the namespace. */
   public static final String PREFIX = "sc";
 
-  // Bridge to SchemaCrawler identifiers, and full names of database objects
-  public static final String IDENTIFIER = NAMESPACE + "identifier";
+  // Annotations of every database object, listed in the order the builders add them. The parent
+  // terms are only for dependent objects: those that belong to a table.
+  public static final String SCHEMA = NAMESPACE + "schema";
+  public static final String PARENT = NAMESPACE + "parent";
+  public static final String PARENT_IDENTIFIER = NAMESPACE + "parentIdentifier";
+  public static final String NAME = NAMESPACE + "name";
   public static final String FULL_NAME = NAMESPACE + "fullName";
+  public static final String IDENTIFIER = NAMESPACE + "identifier";
+  public static final String SIMPLE_TYPE_NAME = NAMESPACE + "simpleTypeName";
+  public static final String DATA_TYPE = NAMESPACE + "dataType";
 
   // Header
   public static final String PRODUCT_NAME = NAMESPACE + "productName";
@@ -38,7 +45,6 @@ public final class ShaclAnnotations {
   public static final String REFERENCES = NAMESPACE + "references";
 
   // Columns
-  public static final String VENDOR_TYPE = NAMESPACE + "vendorType";
   public static final String PRECISION = NAMESPACE + "precision";
   public static final String SCALE = NAMESPACE + "scale";
 

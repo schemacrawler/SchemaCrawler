@@ -24,7 +24,6 @@ import schemacrawler.shacl.vocabulary.ShaclAnnotations;
  */
 public class TableBuilder extends AbstractShapeBuilder {
 
-  private final DirectMappingIris iris;
   private final ColumnBuilder columns;
   private final ForeignKeyBuilder foreignKeys;
   private final UniquenessBuilder uniqueness;
@@ -38,8 +37,7 @@ public class TableBuilder extends AbstractShapeBuilder {
       final ForeignKeyBuilder foreignKeys,
       final UniquenessBuilder uniqueness,
       final ConstraintBuilder constraints) {
-    super(model, identifiers);
-    this.iris = iris;
+    super(model, iris, identifiers);
     this.columns = columns;
     this.foreignKeys = foreignKeys;
     this.uniqueness = uniqueness;
@@ -59,8 +57,7 @@ public class TableBuilder extends AbstractShapeBuilder {
     addString(node, SHACLM.description, table.getRemarks());
     node.addProperty(
         sc(ShaclAnnotations.TABLE_TYPE), table.getTableType().isView() ? "view" : "table");
-    addString(node, sc(ShaclAnnotations.FULL_NAME), table.getFullName());
-    addIdentifier(node, table);
+    addAnnotations(node, table);
     node.addProperty(DCTerms.isPartOf, resource(iris.schema(table.getSchema())));
 
     columns.build(table, node);

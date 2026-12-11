@@ -21,12 +21,12 @@ import schemacrawler.tools.options.OutputFormatState;
  * the name of the Jena format as a string and no Jena type, so that it loads on a Java 17 runtime.
  */
 public enum ShaclOutputFormat implements OutputFormat {
-  turtle("Turtle (default)", "TURTLE_PRETTY", "ttl"),
+  turtle("Turtle (default)", "TURTLE_BLOCKS", "ttl"),
   ntriples("N-Triples", "NTRIPLES_UTF8", "nt"),
   rdfxml("RDF/XML", "RDFXML_PRETTY", "rdf", "xml"),
   jsonld("JSON-LD", "JSONLD_PRETTY"),
   rdfjson("RDF/JSON", "RDFJSON", "rj"),
-  trig("TriG, with the shapes in the default graph", "TRIG_PRETTY"),
+  trig("TriG, with the shapes in the default graph", "TRIG_BLOCKS"),
   nquads("N-Quads, with the shapes in the default graph", "NQUADS_UTF8", "nq");
 
   /**

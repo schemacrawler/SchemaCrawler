@@ -42,7 +42,6 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
 
   private static final Logger LOGGER = Logger.getLogger(UniquenessBuilder.class.getName());
 
-  private final DirectMappingIris iris;
   private final KeyColumnBuilder keyColumns;
 
   public UniquenessBuilder(
@@ -50,8 +49,7 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
       final DirectMappingIris iris,
       final IdentifierAdapter identifiers,
       final KeyColumnBuilder keyColumns) {
-    super(model, identifiers);
-    this.iris = iris;
+    super(model, iris, identifiers);
     this.keyColumns = keyColumns;
   }
 
@@ -80,13 +78,14 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
 
   private void addConstraint(final Table table, final Resource tableNode, final Key key) {
     final Resource node = identifiedOrAnonymous(key.object());
+    addAnnotations(node, key.object());
     if (identifiers.of(key.object()).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
           "A key on table <%s> has no name, so its uniqueness constraint is anonymous"
               .formatted(table.getFullName()));
     } else {
-      addNames(node, key.object());
+      addNameAndLabel(node, key.object().getName());
     }
     node.addProperty(RDF.type, SHACLM.SPARQLConstraint);
     node.addProperty(SHACLM.message, message(key));

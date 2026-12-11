@@ -18,6 +18,7 @@ import static schemacrawler.shacl.generate.MockMetadata.table;
 
 import java.sql.JDBCType;
 import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
@@ -60,7 +61,30 @@ public class TableBuilderTest {
             new ColumnBuilder(model, iris, identifiers),
             new ForeignKeyBuilder(model, iris, identifiers, keyColumns),
             new UniquenessBuilder(model, iris, identifiers, keyColumns),
-            new ConstraintBuilder(model, identifiers));
+            new ConstraintBuilder(model, iris, identifiers));
+  }
+
+  @Test
+  public void simpleTypeNameAndSchema() {
+    final Table view = table("PUBLIC", "BOOK_TITLES");
+    when(view.getTableType()).thenReturn(new TableType("view"));
+    builder.build(table("PUBLIC", "BOOKS"));
+    builder.build(view);
+
+    final Property typeName = model.createProperty(ShaclAnnotations.SIMPLE_TYPE_NAME);
+    final Property schema = model.createProperty(ShaclAnnotations.SCHEMA);
+    final Resource books = model.getResource(BASE + "PUBLIC/BOOKS");
+    assertThat(books.getProperty(typeName).getString(), is("table"));
+    assertThat(books.getProperty(schema).getString(), is("PUBLIC"));
+    // A table is not a dependent object
+    assertThat(books.hasProperty(model.createProperty(ShaclAnnotations.PARENT)), is(false));
+    assertThat(
+        books.hasProperty(model.createProperty(ShaclAnnotations.PARENT_IDENTIFIER)), is(false));
+    assertThat(
+        books.getProperty(model.createProperty(ShaclAnnotations.NAME)).getString(), is("BOOKS"));
+    assertThat(
+        model.getResource(BASE + "PUBLIC/BOOK_TITLES").getProperty(typeName).getString(),
+        is("view"));
   }
 
   @Test

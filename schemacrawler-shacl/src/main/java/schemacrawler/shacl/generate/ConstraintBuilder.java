@@ -27,8 +27,9 @@ public class ConstraintBuilder extends AbstractShapeBuilder {
 
   private static final Logger LOGGER = Logger.getLogger(ConstraintBuilder.class.getName());
 
-  public ConstraintBuilder(final Model model, final IdentifierAdapter identifiers) {
-    super(model, identifiers);
+  public ConstraintBuilder(
+      final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
+    super(model, iris, identifiers);
   }
 
   /**
@@ -58,7 +59,8 @@ public class ConstraintBuilder extends AbstractShapeBuilder {
       return;
     }
     final Resource node = identifiedOrAnonymous(constraint);
-    addNames(node, constraint);
+    addNameAndLabel(node, constraint.getName());
+    addAnnotations(node, constraint);
     if (constraint.hasDefinition()) {
       addString(node, sc(ShaclAnnotations.CHECK_DEFINITION), constraint.getDefinition());
     }
@@ -74,7 +76,8 @@ public class ConstraintBuilder extends AbstractShapeBuilder {
       return;
     }
     final Resource node = identifiedOrAnonymous(trigger);
-    addNames(node, trigger);
+    addNameAndLabel(node, trigger.getName());
+    addAnnotations(node, trigger);
     if (trigger.getEventManipulationTypes() != null) {
       for (final EventManipulationType event : trigger.getEventManipulationTypes()) {
         node.addProperty(sc(ShaclAnnotations.TRIGGER_EVENT), event.toString());

@@ -30,12 +30,9 @@ public class ColumnBuilder extends AbstractShapeBuilder {
 
   private static final Logger LOGGER = Logger.getLogger(ColumnBuilder.class.getName());
 
-  private final DirectMappingIris iris;
-
   public ColumnBuilder(
       final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
-    super(model, identifiers);
-    this.iris = iris;
+    super(model, iris, identifiers);
   }
 
   /**
@@ -60,13 +57,12 @@ public class ColumnBuilder extends AbstractShapeBuilder {
       addString(node, SHACLM.description, column.getRemarks());
       addString(node, SHACLM.defaultValue, column.getDefaultValue());
       addAnnotations(node, column);
-      addString(node, sc(ShaclAnnotations.FULL_NAME), column.getFullName());
-      addIdentifier(node, column);
+      addColumnTypeAnnotations(node, column);
     }
   }
 
-  private void addAnnotations(final Resource node, final Column column) {
-    addString(node, sc(ShaclAnnotations.VENDOR_TYPE), vendorTypeName(column));
+  private void addColumnTypeAnnotations(final Resource node, final Column column) {
+    addString(node, sc(ShaclAnnotations.DATA_TYPE), vendorTypeName(column));
     final int type = javaSqlType(column);
     if (JavaSqlTypeGroup.valueOf(type) == JavaSqlTypeGroup.real && column.getSize() > 0) {
       node.addLiteral(sc(ShaclAnnotations.PRECISION), integer(column.getSize()));

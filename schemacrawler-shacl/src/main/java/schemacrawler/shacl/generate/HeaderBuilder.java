@@ -27,12 +27,9 @@ import schemacrawler.shacl.vocabulary.ShaclAnnotations;
  */
 public class HeaderBuilder extends AbstractShapeBuilder {
 
-  private final DirectMappingIris iris;
-
   public HeaderBuilder(
       final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
-    super(model, identifiers);
-    this.iris = iris;
+    super(model, iris, identifiers);
   }
 
   /**

@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.logging.Level;
 import org.apache.jena.query.QueryFactory;
 import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
@@ -134,6 +135,24 @@ public class UniquenessBuilderTest {
             model, iris, identifiers, new KeyColumnBuilder(model, iris, identifiers));
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
+  }
+
+  @Test
+  public void simpleTypeNameAndSchema() {
+    final Column id = column(table, "ID", JDBCType.INTEGER, false);
+    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    primaryKey(table, "PK_BOOKS", id);
+    index(table, "UQ_ISBN_IDX", true, isbn);
+    builder.build(table, tableNode);
+
+    final Property typeName = model.createProperty(ShaclAnnotations.SIMPLE_TYPE_NAME);
+    final Property schema = model.createProperty(ShaclAnnotations.SCHEMA);
+    final Resource pk = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
+    final Resource idx = model.getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_ISBN_IDX");
+    assertThat(pk.getProperty(typeName).getString(), is("table_constraint"));
+    assertThat(idx.getProperty(typeName).getString(), is("index"));
+    assertThat(pk.getProperty(schema).getString(), is("PUBLIC"));
+    assertThat(idx.getProperty(schema).getString(), is("PUBLIC"));
   }
 
   @Test

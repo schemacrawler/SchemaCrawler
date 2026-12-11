@@ -21,8 +21,14 @@ import java.io.StringWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
 import java.util.logging.Level;
+import org.apache.jena.graph.Node;
+import org.apache.jena.graph.NodeFactory;
+import org.apache.jena.graph.Triple;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
@@ -99,6 +105,30 @@ public class ShaclGeneratorTest {
   }
 
   @Test
+  public void nodesAreWrittenInTheOrderTheyWereCreated(
+      final DatabaseConnectionSource connectionSource) {
+    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+    final Model model = new ShaclGenerator(BASE, "T").generate(catalog);
+
+    final List<Node> subjects = new ArrayList<>();
+    final Iterator<Triple> triples = model.getGraph().find();
+    while (triples.hasNext()) {
+      final Node subject = triples.next().getSubject();
+      if (!subjects.contains(subject)) {
+        subjects.add(subject);
+      }
+    }
+    final Node header = NodeFactory.createURI(BASE);
+    final Node books = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/");
+    final Node authors = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS");
+    final Node authorId = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS#ID");
+    assertThat(subjects.get(0), is(header));
+    assertThat(subjects.indexOf(books) > subjects.indexOf(header), is(true));
+    assertThat(subjects.indexOf(authors) > subjects.indexOf(books), is(true));
+    assertThat(subjects.indexOf(authorId) > subjects.indexOf(authors), is(true));
+  }
+
+  @Test
   public void projectionKeepsOnlySelectedTablesAndTheirSchemas(
       final DatabaseConnectionSource connectionSource) {
     final SchemaCrawlerOptions options =
@@ -128,7 +158,7 @@ public class ShaclGeneratorTest {
 
     final Path actualFile = Path.of("target", "unit_tests_results_output", "test-database.ttl");
     Files.createDirectories(actualFile.getParent());
-    RDFDataMgr.write(Files.newOutputStream(actualFile), actual, RDFFormat.TURTLE_PRETTY);
+    RDFDataMgr.write(Files.newOutputStream(actualFile), actual, RDFFormat.TURTLE_BLOCKS);
 
     try (InputStream in = ShaclGeneratorTest.class.getResourceAsStream(EXPECTED)) {
       assertThat(

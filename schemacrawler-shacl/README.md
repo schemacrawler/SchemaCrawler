@@ -26,7 +26,7 @@ The shapes graph uses two families of IRIs.
 
 **SchemaCrawler identifiers** (the `catalog://` URIs of SchemaCrawler Core, unchanged) identify the nodes that only describe the schema: primary keys, unique constraints, unique indexes, CHECK constraints, triggers and key columns, for example `catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS` and `catalog://tables/PUBLIC.ORDER_LINES/constraints/FK_LINES_ORDERS/1`.
 
-Each table, view, column, named foreign key and named schema also carries `sc:identifier`, whose object is its SchemaCrawler identifier (for example `catalog://tables/PUBLIC.BOOKS`), and every node that represents a database object carries its full name as `sc:fullName`.
+Each table, view, column, named foreign key and named schema also carries `sc:identifier`, whose object is its SchemaCrawler identifier (for example `catalog://tables/PUBLIC.BOOKS`), and every node that represents a database object carries its full name as `sc:fullName`. Dependent objects also carry `sc:parent`, the Direct Mapping IRI of their table, and `sc:parentIdentifier`, its SchemaCrawler identifier. It also carries `sc:name`, `sc:simpleTypeName` (for example `table`, `view`, `column`, `table_constraint`, `index`, `table_reference` or `trigger`) and `sc:schema`, the full name of its schema. Nodes are written in the order they were created, where the output format allows it.
 
 ## Contract for data
 

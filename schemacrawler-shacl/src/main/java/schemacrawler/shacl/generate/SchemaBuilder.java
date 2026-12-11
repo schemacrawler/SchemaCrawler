@@ -22,12 +22,9 @@ import schemacrawler.shacl.vocabulary.ShaclAnnotations;
 /** Writes each schema as a {@code dcat:Dataset} that has its tables as parts. */
 public class SchemaBuilder extends AbstractShapeBuilder {
 
-  private final DirectMappingIris iris;
-
   public SchemaBuilder(
       final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
-    super(model, identifiers);
-    this.iris = iris;
+    super(model, iris, identifiers);
   }
 
   /**

@@ -25,12 +25,9 @@ import schemacrawler.shacl.vocabulary.ShaclAnnotations;
  */
 public class KeyColumnBuilder extends AbstractShapeBuilder {
 
-  private final DirectMappingIris iris;
-
   public KeyColumnBuilder(
       final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
-    super(model, identifiers);
-    this.iris = iris;
+    super(model, iris, identifiers);
   }
 
   /**

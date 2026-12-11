@@ -206,6 +206,23 @@ public class ForeignKeyBuilderTest {
   }
 
   @Test
+  public void simpleTypeNameAndSchemaEvenWithoutAName() {
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, null, authors, authorId, id);
+    builder.build(books, tableNode);
+
+    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    assertThat(
+        node.getProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME)).getString(), is("table_reference"));
+    assertThat(node.getProperty(sc(ShaclAnnotations.SCHEMA)).getString(), is("PUBLIC"));
+    assertThat(node.getProperty(sc(ShaclAnnotations.PARENT)).getResource().getURI(), is(BOOKS));
+    // No name, so no name, full name or identifier
+    assertThat(node.hasProperty(sc(ShaclAnnotations.NAME)), is(false));
+    assertThat(node.hasProperty(sc(ShaclAnnotations.FULL_NAME)), is(false));
+  }
+
+  @Test
   public void singleColumnForeignKey() {
     final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
     final Column id = column(authors, "ID", JDBCType.INTEGER, false);

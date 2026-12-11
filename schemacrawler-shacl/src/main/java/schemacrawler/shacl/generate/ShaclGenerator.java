@@ -12,7 +12,9 @@ import static java.util.Objects.requireNonNull;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.shacl.vocabulary.SHACLM;
@@ -57,8 +59,20 @@ public class ShaclGenerator {
    */
   public Model generate(final Catalog catalog) {
     requireNonNull(catalog, "No catalog provided");
-    final Model model = ModelFactory.createDefaultModel();
+    // Nodes are written in the order they are created: header, then each schema
+    // with its tables
+    final Model model = ModelFactory.createModelForGraph(new InsertionOrderedGraph());
     declarePrefixes(model);
+
+    final List<Schema> schemas = new ArrayList<>();
+    final Map<Schema, Collection<Table>> tablesBySchema = new LinkedHashMap<>();
+    for (final Schema schema : catalog.getSchemas()) {
+      final Collection<Table> tables = catalog.getTables(schema);
+      if (!tables.isEmpty()) {
+        schemas.add(schema);
+        tablesBySchema.put(schema, tables);
+      }
+    }
 
     final KeyColumnBuilder keyColumns = new KeyColumnBuilder(model, iris, identifiers);
     final TableBuilder tableBuilder =
@@ -69,22 +83,16 @@ public class ShaclGenerator {
             new ColumnBuilder(model, iris, identifiers),
             new ForeignKeyBuilder(model, iris, identifiers, keyColumns),
             new UniquenessBuilder(model, iris, identifiers, keyColumns),
-            new ConstraintBuilder(model, identifiers));
+            new ConstraintBuilder(model, iris, identifiers));
     final SchemaBuilder schemaBuilder = new SchemaBuilder(model, iris, identifiers);
 
-    final List<Schema> schemas = new ArrayList<>();
-    for (final Schema schema : catalog.getSchemas()) {
-      final Collection<Table> tables = catalog.getTables(schema);
-      if (tables.isEmpty()) {
-        continue;
-      }
-      schemas.add(schema);
-      schemaBuilder.build(schema, tables);
-      for (final Table table : tables) {
+    new HeaderBuilder(model, iris, identifiers).build(catalog, schemas, title);
+    for (final Map.Entry<Schema, Collection<Table>> entry : tablesBySchema.entrySet()) {
+      schemaBuilder.build(entry.getKey(), entry.getValue());
+      for (final Table table : entry.getValue()) {
         tableBuilder.build(table);
       }
     }
-    new HeaderBuilder(model, iris, identifiers).build(catalog, schemas, title);
     return model;
   }
 

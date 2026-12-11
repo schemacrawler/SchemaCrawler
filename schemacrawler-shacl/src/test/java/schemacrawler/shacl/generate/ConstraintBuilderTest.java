@@ -96,9 +96,28 @@ public class ConstraintBuilderTest {
   @BeforeEach
   public void setUp() {
     model = model();
-    builder = new ConstraintBuilder(model, new IdentifierAdapter());
+    builder = new ConstraintBuilder(model, new DirectMappingIris(BASE), new IdentifierAdapter());
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
+  }
+
+  @Test
+  public void simpleTypeNameAndSchema() {
+    tableConstraint(table, "CK_X", TableConstraintType.check, "PRICE > 0");
+    trigger(table, "TRG_X");
+    builder.build(table, tableNode);
+
+    final Resource check = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
+    final Resource trigger = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_X");
+    assertThat(
+        check.getProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME)).getString(),
+        is("table_constraint"));
+    assertThat(
+        trigger.getProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME)).getString(), is("trigger"));
+    assertThat(check.getProperty(sc(ShaclAnnotations.SCHEMA)).getString(), is("PUBLIC"));
+    assertThat(check.getProperty(sc(ShaclAnnotations.PARENT)).getResource().getURI(), is(BOOKS));
+    assertThat(trigger.getProperty(sc(ShaclAnnotations.PARENT)).getResource().getURI(), is(BOOKS));
+    assertThat(trigger.getProperty(sc(ShaclAnnotations.SCHEMA)).getString(), is("PUBLIC"));
   }
 
   @Test

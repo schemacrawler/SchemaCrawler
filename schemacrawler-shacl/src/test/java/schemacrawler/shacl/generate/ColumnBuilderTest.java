@@ -143,7 +143,7 @@ public class ColumnBuilderTest {
     final Resource node = node("PRICE");
     assertThat(node.getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "decimal"));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.VENDOR_TYPE)).getString(),
+        node.getProperty(model.createProperty(ShaclAnnotations.DATA_TYPE)).getString(),
         is("DECIMAL"));
     assertThat(node.getProperty(model.createProperty(ShaclAnnotations.PRECISION)).getInt(), is(10));
     assertThat(node.getProperty(model.createProperty(ShaclAnnotations.SCALE)).getInt(), is(2));
@@ -184,6 +184,36 @@ public class ColumnBuilderTest {
     builder = new ColumnBuilder(model, iris, new IdentifierAdapter());
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
+  }
+
+  @Test
+  public void parentAndNameAnnotations() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    builder.build(table, tableNode);
+
+    final Resource node = node("ID");
+    assertThat(
+        node.getProperty(model.createProperty(ShaclAnnotations.PARENT)).getResource().getURI(),
+        is(BOOKS));
+    assertThat(
+        node.getProperty(model.createProperty(ShaclAnnotations.PARENT_IDENTIFIER))
+            .getResource()
+            .getURI(),
+        is("catalog://tables/PUBLIC.BOOKS"));
+    assertThat(node.getProperty(model.createProperty(ShaclAnnotations.NAME)).getString(), is("ID"));
+  }
+
+  @Test
+  public void simpleTypeNameAndSchema() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    builder.build(table, tableNode);
+
+    final Resource node = node("ID");
+    assertThat(
+        node.getProperty(model.createProperty(ShaclAnnotations.SIMPLE_TYPE_NAME)).getString(),
+        is("column"));
+    assertThat(
+        node.getProperty(model.createProperty(ShaclAnnotations.SCHEMA)).getString(), is("PUBLIC"));
   }
 
   @Test

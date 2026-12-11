@@ -38,7 +38,6 @@ public class ForeignKeyBuilder extends AbstractShapeBuilder {
 
   private static final Logger LOGGER = Logger.getLogger(ForeignKeyBuilder.class.getName());
 
-  private final DirectMappingIris iris;
   private final KeyColumnBuilder keyColumns;
 
   public ForeignKeyBuilder(
@@ -46,8 +45,7 @@ public class ForeignKeyBuilder extends AbstractShapeBuilder {
       final DirectMappingIris iris,
       final IdentifierAdapter identifiers,
       final KeyColumnBuilder keyColumns) {
-    super(model, identifiers);
-    this.iris = iris;
+    super(model, iris, identifiers);
     this.keyColumns = keyColumns;
   }
 
@@ -72,14 +70,14 @@ public class ForeignKeyBuilder extends AbstractShapeBuilder {
   }
 
   private void addForeignKey(final Table table, final Resource node, final ForeignKey foreignKey) {
+    addAnnotations(node, foreignKey);
     if (identifiers.of(foreignKey).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
           "A foreign key on table <%s> has no name; its link property has no name or identifier"
               .formatted(table.getFullName()));
     } else {
-      addNames(node, foreignKey);
-      addIdentifier(node, foreignKey);
+      addNameAndLabel(node, foreignKey.getName());
     }
     final ForeignKeyUpdateRule updateRule = foreignKey.getUpdateRule();
     if (updateRule != null && updateRule != ForeignKeyUpdateRule.unknown) {

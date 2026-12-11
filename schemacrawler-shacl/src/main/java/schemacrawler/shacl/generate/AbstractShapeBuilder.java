@@ -20,26 +20,24 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.RDFS;
 import schemacrawler.schema.DatabaseObject;
+import schemacrawler.schema.DependantObject;
+import schemacrawler.schema.Schema;
+import schemacrawler.schema.Table;
 import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.utility.MetaDataUtility;
 
 /** Shared helpers for the builders, which each add the triples for one kind of object. */
 abstract class AbstractShapeBuilder {
 
   protected final Model model;
+  protected final DirectMappingIris iris;
   protected final IdentifierAdapter identifiers;
 
-  protected AbstractShapeBuilder(final Model model, final IdentifierAdapter identifiers) {
+  protected AbstractShapeBuilder(
+      final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
     this.model = requireNonNull(model, "No model provided");
+    this.iris = requireNonNull(iris, "No Direct Mapping IRIs provided");
     this.identifiers = requireNonNull(identifiers, "No identifier adapter provided");
-  }
-
-  /** Adds the SchemaCrawler identifier of an object, if it has one. */
-  protected void addIdentifier(final Resource node, final DatabaseObject object) {
-    identifiers
-        .of(object)
-        .ifPresent(
-            iri ->
-                node.addProperty(sc(ShaclAnnotations.IDENTIFIER), model.createResource(iri.str())));
   }
 
   /** Adds a name as {@code sh:name} and {@code rdfs:label}, unless it is blank. */
@@ -48,16 +46,72 @@ abstract class AbstractShapeBuilder {
     addString(node, RDFS.label, name);
   }
 
-  /** Adds the name as {@code sh:name} and {@code rdfs:label}, and the full name. */
-  protected void addNames(final Resource node, final DatabaseObject object) {
-    addNameAndLabel(node, object.getName());
-    addString(node, sc(ShaclAnnotations.FULL_NAME), object.getFullName());
+  /**
+   * Adds the annotations of a database object, in the order of their names: the full name of its
+   * schema, for a dependent object its parent table (the Direct Mapping IRI) and the SchemaCrawler
+   * identifier of its parent, then the name, the full name, its SchemaCrawler identifier, and its
+   * simple type name. The name, full name and identifier are left out for an object that has no
+   * name, and the simple type name is left out when it is unknown.
+   */
+  protected void addAnnotations(final Resource node, final DatabaseObject object) {
+    final Schema schema = object.getSchema();
+    if (schema != null) {
+      addString(node, sc(ShaclAnnotations.SCHEMA), schema.getFullName());
+    }
+    if (object instanceof final DependantObject<?> dependantObject) {
+      final DatabaseObject parent = dependantObject.getParent();
+      if (parent != null) {
+        if (parent instanceof final Table table) {
+          node.addProperty(sc(ShaclAnnotations.PARENT), resource(iris.table(table)));
+        }
+        identifiers
+            .of(parent)
+            .ifPresent(
+                iri -> node.addProperty(sc(ShaclAnnotations.PARENT_IDENTIFIER), resource(iri)));
+      }
+    }
+    if (!isBlank(object.getName())) {
+      addString(node, sc(ShaclAnnotations.NAME), object.getName());
+      addString(node, sc(ShaclAnnotations.FULL_NAME), object.getFullName());
+      identifiers
+          .of(object)
+          .ifPresent(iri -> node.addProperty(sc(ShaclAnnotations.IDENTIFIER), resource(iri)));
+    }
+    final String typeName;
+    if (object instanceof final DependantObject<?> dependantObject) {
+      typeName = MetaDataUtility.getSimpleDependantObjectType(dependantObject).name();
+    } else {
+      typeName = MetaDataUtility.getSimpleTypeName(object).name();
+    }
+    if (!"unknown".equals(typeName)) {
+      node.addProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME), typeName);
+    }
   }
 
   /** Adds a plain string literal, unless the value is blank. */
   protected void addString(final Resource subject, final Property property, final String value) {
     if (!isBlank(value)) {
       subject.addProperty(property, value);
+    }
+  }
+
+  /**
+   * Adds the simple type name of an object, such as {@code table} or {@code column}, and the full
+   * name of its schema, unless they are unknown or blank.
+   */
+  protected void addTypeAndSchema(final Resource node, final DatabaseObject object) {
+    final String typeName;
+    if (object instanceof final DependantObject<?> dependantObject) {
+      typeName = MetaDataUtility.getSimpleDependantObjectType(dependantObject).name();
+    } else {
+      typeName = MetaDataUtility.getSimpleTypeName(object).name();
+    }
+    if (!"unknown".equals(typeName)) {
+      node.addProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME), typeName);
+    }
+    final Schema schema = object.getSchema();
+    if (schema != null) {
+      addString(node, sc(ShaclAnnotations.SCHEMA), schema.getFullName());
     }
   }
 
