@@ -130,4 +130,28 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <!-- Apache Jena 6 needs Java 21. On Java 17 the ArchUnit JUnit engine fails to discover tests
+      in this module, which fails the build before later modules are tested. Exclude the engine
+      on Java 17 only; ArchUnit stays registered on Java 21 and later. -->
+    <profile>
+      <id>no-archunit-engine-before-java-21</id>
+      <activation>
+        <jdk>[17,21)</jdk>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <excludeJUnit5Engines>
+                <engine>archunit</engine>
+              </excludeJUnit5Engines>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
