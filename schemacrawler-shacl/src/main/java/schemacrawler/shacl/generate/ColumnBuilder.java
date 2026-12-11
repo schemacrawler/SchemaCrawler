@@ -63,6 +63,9 @@ public class ColumnBuilder extends AbstractShapeBuilder {
 
   private void addColumnTypeAnnotations(final Resource node, final Column column) {
     addString(node, sc(ShaclAnnotations.DATA_TYPE), vendorTypeName(column));
+    node.addLiteral(sc(ShaclAnnotations.NULLABLE), column.isNullable());
+    node.addLiteral(sc(ShaclAnnotations.AUTO_INCREMENTED), column.isAutoIncremented());
+    node.addLiteral(sc(ShaclAnnotations.IS_SIGNIFICANT), column.isSignificant());
     final int type = javaSqlType(column);
     if (JavaSqlTypeGroup.valueOf(type) == JavaSqlTypeGroup.real && column.getSize() > 0) {
       node.addLiteral(sc(ShaclAnnotations.PRECISION), integer(column.getSize()));

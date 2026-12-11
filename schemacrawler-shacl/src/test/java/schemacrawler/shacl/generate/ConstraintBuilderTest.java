@@ -23,6 +23,7 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
+import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDFS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -117,6 +118,9 @@ public class ConstraintBuilderTest {
     assertThat(check.getProperty(sc(ShaclAnnotations.SCHEMA)).getString(), is("PUBLIC"));
     assertThat(check.getProperty(sc(ShaclAnnotations.PARENT)).getResource().getURI(), is(BOOKS));
     assertThat(trigger.getProperty(sc(ShaclAnnotations.PARENT)).getResource().getURI(), is(BOOKS));
+    assertThat(trigger.getProperty(DCTerms.isPartOf).getResource().getURI(), is(BOOKS));
+    // A CHECK constraint is not listed for isPartOf
+    assertThat(check.hasProperty(DCTerms.isPartOf), is(false));
     assertThat(trigger.getProperty(sc(ShaclAnnotations.SCHEMA)).getString(), is("PUBLIC"));
   }
 

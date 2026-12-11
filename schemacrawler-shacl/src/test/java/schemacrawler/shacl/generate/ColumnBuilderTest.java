@@ -25,6 +25,7 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
+import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDF;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -47,6 +48,22 @@ public class ColumnBuilderTest {
   private Table table;
 
   @Test
+  public void booleanAnnotations() {
+    final Column id = column(table, "ID", JDBCType.INTEGER, false);
+    when(id.isAutoIncremented()).thenReturn(true);
+    when(id.isSignificant()).thenReturn(true);
+    column(table, "NOTE", JDBCType.VARCHAR, true);
+    builder.build(table, tableNode);
+
+    assertThat(bool(node("ID"), ShaclAnnotations.NULLABLE), is(false));
+    assertThat(bool(node("ID"), ShaclAnnotations.AUTO_INCREMENTED), is(true));
+    assertThat(bool(node("ID"), ShaclAnnotations.IS_SIGNIFICANT), is(true));
+    assertThat(bool(node("NOTE"), ShaclAnnotations.NULLABLE), is(true));
+    assertThat(bool(node("NOTE"), ShaclAnnotations.AUTO_INCREMENTED), is(false));
+    assertThat(bool(node("NOTE"), ShaclAnnotations.IS_SIGNIFICANT), is(false));
+  }
+
+  @Test
   public void characterColumn() {
     final Column title = column(table, "TITLE", JDBCType.VARCHAR, false);
     when(title.getSize()).thenReturn(100);
@@ -64,6 +81,14 @@ public class ColumnBuilderTest {
     assertThat(node("NOTES").hasProperty(SHACLM.maxLength), is(false));
     assertThat(node("CODE").hasProperty(SHACLM.maxLength), is(false));
     assertThat(node("PRICE").hasProperty(SHACLM.maxLength), is(false));
+  }
+
+  @Test
+  public void columnIsPartOfItsTable() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    builder.build(table, tableNode);
+
+    assertThat(node("ID").getProperty(DCTerms.isPartOf).getResource().getURI(), is(BOOKS));
   }
 
   @Test
@@ -153,6 +178,23 @@ public class ColumnBuilderTest {
   }
 
   @Test
+  public void parentAndNameAnnotations() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    builder.build(table, tableNode);
+
+    final Resource node = node("ID");
+    assertThat(
+        node.getProperty(model.createProperty(ShaclAnnotations.PARENT)).getResource().getURI(),
+        is(BOOKS));
+    assertThat(
+        node.getProperty(model.createProperty(ShaclAnnotations.PARENT_IDENTIFIER))
+            .getResource()
+            .getURI(),
+        is("catalog://tables/PUBLIC.BOOKS"));
+    assertThat(node.getProperty(model.createProperty(ShaclAnnotations.NAME)).getString(), is("ID"));
+  }
+
+  @Test
   public void primaryKeyColumnRequiresAValue() {
     final Column id = column(table, "ID", JDBCType.INTEGER, true);
     primaryKey(table, "PK_BOOKS", id);
@@ -187,23 +229,6 @@ public class ColumnBuilderTest {
   }
 
   @Test
-  public void parentAndNameAnnotations() {
-    column(table, "ID", JDBCType.INTEGER, false);
-    builder.build(table, tableNode);
-
-    final Resource node = node("ID");
-    assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.PARENT)).getResource().getURI(),
-        is(BOOKS));
-    assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.PARENT_IDENTIFIER))
-            .getResource()
-            .getURI(),
-        is("catalog://tables/PUBLIC.BOOKS"));
-    assertThat(node.getProperty(model.createProperty(ShaclAnnotations.NAME)).getString(), is("ID"));
-  }
-
-  @Test
   public void simpleTypeNameAndSchema() {
     column(table, "ID", JDBCType.INTEGER, false);
     builder.build(table, tableNode);
@@ -227,6 +252,10 @@ public class ColumnBuilderTest {
         node("PAYLOAD").getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "string"));
     assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS.PAYLOAD"), is(true));
     assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS.TITLE"), is(false));
+  }
+
+  private boolean bool(final Resource node, final String term) {
+    return node.getProperty(model.createProperty(term)).getBoolean();
   }
 
   private Resource node(final String column) {

@@ -30,7 +30,8 @@ import org.apache.jena.util.iterator.WrappedIterator;
  */
 final class InsertionOrderedGraph extends GraphWrapper {
 
-  // Subjects in the order they first appeared, each with its triples in the order they were added
+  // Subjects in the order they first appeared, each with its triples in the order
+  // they were added
   private final Map<Node, Set<Triple>> insertionOrder = new LinkedHashMap<>();
 
   InsertionOrderedGraph() {

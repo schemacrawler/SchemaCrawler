@@ -18,11 +18,15 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
+import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDFS;
+import schemacrawler.schema.Column;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.DependantObject;
+import schemacrawler.schema.Index;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
+import schemacrawler.schema.Trigger;
 import schemacrawler.shacl.vocabulary.ShaclAnnotations;
 import schemacrawler.utility.MetaDataUtility;
 
@@ -38,12 +42,6 @@ abstract class AbstractShapeBuilder {
     this.model = requireNonNull(model, "No model provided");
     this.iris = requireNonNull(iris, "No Direct Mapping IRIs provided");
     this.identifiers = requireNonNull(identifiers, "No identifier adapter provided");
-  }
-
-  /** Adds a name as {@code sh:name} and {@code rdfs:label}, unless it is blank. */
-  protected void addNameAndLabel(final Resource node, final String name) {
-    addString(node, SHACLM.name, name);
-    addString(node, RDFS.label, name);
   }
 
   /**
@@ -63,6 +61,9 @@ abstract class AbstractShapeBuilder {
       if (parent != null) {
         if (parent instanceof final Table table) {
           node.addProperty(sc(ShaclAnnotations.PARENT), resource(iris.table(table)));
+          if (object instanceof Column || object instanceof Index || object instanceof Trigger) {
+            node.addProperty(DCTerms.isPartOf, resource(iris.table(table)));
+          }
         }
         identifiers
             .of(parent)
@@ -86,6 +87,12 @@ abstract class AbstractShapeBuilder {
     if (!"unknown".equals(typeName)) {
       node.addProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME), typeName);
     }
+  }
+
+  /** Adds a name as {@code sh:name} and {@code rdfs:label}, unless it is blank. */
+  protected void addNameAndLabel(final Resource node, final String name) {
+    addString(node, SHACLM.name, name);
+    addString(node, RDFS.label, name);
   }
 
   /** Adds a plain string literal, unless the value is blank. */

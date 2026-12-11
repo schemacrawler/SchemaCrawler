@@ -29,6 +29,7 @@ import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
+import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import org.junit.jupiter.api.BeforeEach;
@@ -177,6 +178,19 @@ public class UniquenessBuilderTest {
   }
 
   @Test
+  public void uniqueConstraintHasNoIndexType() {
+    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    tableConstraint(table, "UQ_BOOKS_ISBN", TableConstraintType.unique, null, isbn);
+    builder.build(table, tableNode);
+
+    assertThat(
+        model
+            .getResource("catalog://tables/PUBLIC.BOOKS/constraints/UQ_BOOKS_ISBN")
+            .hasProperty(model.createProperty(ShaclAnnotations.INDEX_TYPE)),
+        is(false));
+  }
+
+  @Test
   public void uniqueConstraintIsVisitedBeforeAUniqueIndex() {
     final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     index(table, null, true, isbn);
@@ -217,6 +231,19 @@ public class UniquenessBuilderTest {
             model.createProperty(ShaclAnnotations.COLUMN),
             model.getResource(BOOKS + "#ISBN")),
         is(true));
+    assertThat(
+        model
+            .getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_BOOKS_ISBN_IDX")
+            .getProperty(model.createProperty(ShaclAnnotations.INDEX_TYPE))
+            .getString(),
+        is("hashed"));
+    assertThat(
+        model
+            .getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_BOOKS_ISBN_IDX")
+            .getProperty(DCTerms.isPartOf)
+            .getResource()
+            .getURI(),
+        is(BOOKS));
   }
 
   private List<RDFNode> constraints() {

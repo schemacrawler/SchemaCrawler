@@ -22,6 +22,7 @@ import schemacrawler.schema.ColumnReference;
 import schemacrawler.schema.ForeignKey;
 import schemacrawler.schema.Index;
 import schemacrawler.schema.IndexColumn;
+import schemacrawler.schema.IndexType;
 import schemacrawler.schema.JavaSqlType;
 import schemacrawler.schema.JavaSqlTypeGroup;
 import schemacrawler.schema.PrimaryKey;
@@ -105,6 +106,7 @@ final class MockMetadata {
   static Index index(
       final Table table, final String name, final boolean unique, final Column... columns) {
     final Index index = mock(Index.class);
+    when(index.getIndexType()).thenReturn(IndexType.hashed);
     final List<IndexColumn> indexColumns = new ArrayList<>();
     int position = 0;
     for (final Column column : columns) {

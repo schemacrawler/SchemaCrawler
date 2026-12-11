@@ -23,7 +23,8 @@ public final class ShaclAnnotations {
   /** Preferred prefix of the namespace. */
   public static final String PREFIX = "sc";
 
-  // Annotations of every database object, listed in the order the builders add them. The parent
+  // Annotations of every database object, listed in the order the builders add
+  // them. The parent
   // terms are only for dependent objects: those that belong to a table.
   public static final String SCHEMA = NAMESPACE + "schema";
   public static final String PARENT = NAMESPACE + "parent";
@@ -45,8 +46,14 @@ public final class ShaclAnnotations {
   public static final String REFERENCES = NAMESPACE + "references";
 
   // Columns
+  public static final String NULLABLE = NAMESPACE + "nullable";
+  public static final String AUTO_INCREMENTED = NAMESPACE + "autoIncremented";
+  public static final String IS_SIGNIFICANT = NAMESPACE + "isSignificant";
   public static final String PRECISION = NAMESPACE + "precision";
   public static final String SCALE = NAMESPACE + "scale";
+
+  // Indexes
+  public static final String INDEX_TYPE = NAMESPACE + "indexType";
 
   // Tables
   public static final String TABLE_TYPE = NAMESPACE + "tableType";
