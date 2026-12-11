@@ -32,7 +32,9 @@ import schemacrawler.schema.Index;
 import schemacrawler.schema.PrimaryKey;
 import schemacrawler.schema.Table;
 import schemacrawler.shacl.EnabledOnJava21;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.ForeignKeyAnnotation;
+import schemacrawler.shacl.annotations.KeyAnnotation;
+import schemacrawler.shacl.annotations.ShaclAnnotation;
 
 @EnabledOnJava21
 public class KeyColumnBuilderTest {
@@ -51,7 +53,7 @@ public class KeyColumnBuilderTest {
     builder.keyColumns(keyNode, key, List.of(orderId, lineNo));
 
     final List<RDFNode> nodes =
-        model.listObjectsOfProperty(keyNode, sc(ShaclAnnotations.KEY_COLUMN)).toList();
+        model.listObjectsOfProperty(keyNode, sc(KeyAnnotation.keyColumn)).toList();
     assertThat(nodes.size(), is(2));
     final Resource first =
         model.getResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/PK_LINES/1");
@@ -59,12 +61,12 @@ public class KeyColumnBuilderTest {
         model.getResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/PK_LINES/2");
     assertThat(nodes.contains(first), is(true));
     assertThat(nodes.contains(second), is(true));
-    assertThat(first.getProperty(sc(ShaclAnnotations.ORDINAL)).getInt(), is(1));
-    assertThat(second.getProperty(sc(ShaclAnnotations.ORDINAL)).getInt(), is(2));
+    assertThat(first.getProperty(sc(KeyAnnotation.ordinal)).getInt(), is(1));
+    assertThat(second.getProperty(sc(KeyAnnotation.ordinal)).getInt(), is(2));
     assertThat(
-        first.getProperty(sc(ShaclAnnotations.COLUMN)).getResource().getURI(),
+        first.getProperty(sc(KeyAnnotation.column)).getResource().getURI(),
         is(BASE + "PUBLIC/ORDER_LINES#ORDER_ID"));
-    assertThat(first.hasProperty(sc(ShaclAnnotations.REFERENCES)), is(false));
+    assertThat(first.hasProperty(sc(ForeignKeyAnnotation.references)), is(false));
     assertThat(first.getProperty(SHACLM.name).getString(), is("ORDER_ID"));
     assertThat(first.hasProperty(SHACLM.path), is(false));
     // The identifier carries the position and no column name
@@ -78,7 +80,7 @@ public class KeyColumnBuilderTest {
     final Resource keyNode = model.createResource();
     builder.keyColumns(keyNode, index, List.of(isbn));
 
-    final RDFNode node = keyNode.getProperty(sc(ShaclAnnotations.KEY_COLUMN)).getObject();
+    final RDFNode node = keyNode.getProperty(sc(KeyAnnotation.keyColumn)).getObject();
     assertThat(node.isAnon(), is(true));
     assertThat(node.isAnon() && !node.asResource().hasProperty(SHACLM.path), is(true));
     assertThat(node.toString(), not(""));
@@ -102,12 +104,12 @@ public class KeyColumnBuilderTest {
     assertThat(
         model.contains(
             keyNode,
-            sc(ShaclAnnotations.KEY_COLUMN),
+            sc(KeyAnnotation.keyColumn),
             model.getResource("catalog://tables/PUBLIC.ORDER_LINES/indexes/UQ_IDX/1")),
         is(true));
   }
 
-  private Property sc(final String term) {
-    return model.createProperty(term);
+  private Property sc(final ShaclAnnotation term) {
+    return model.createProperty(term.iri());
   }
 }

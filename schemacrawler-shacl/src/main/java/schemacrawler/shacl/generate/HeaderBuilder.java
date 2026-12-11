@@ -17,9 +17,8 @@ import org.apache.jena.vocabulary.OWL2;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import schemacrawler.schema.Catalog;
-import schemacrawler.schema.DatabaseInfo;
 import schemacrawler.schema.Schema;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.HeaderAnnotation;
 
 /**
  * Writes the header node of the database, which is both an {@code owl:Ontology} and a {@code
@@ -45,11 +44,7 @@ public class HeaderBuilder extends AbstractShapeBuilder {
     node.addProperty(RDF.type, DCAT.Catalog);
     addString(node, RDFS.label, title);
     addString(node, DCTerms.title, title);
-    final DatabaseInfo databaseInfo = catalog.getDatabaseInfo();
-    if (databaseInfo != null) {
-      addString(node, sc(ShaclAnnotations.PRODUCT_NAME), databaseInfo.getProductName());
-      addString(node, sc(ShaclAnnotations.PRODUCT_VERSION), databaseInfo.getProductVersion());
-    }
+    addExtracted(node, catalog, HeaderAnnotation.values());
     for (final Schema schema : schemas) {
       final Resource schemaNode = resource(iris.schema(schema));
       node.addProperty(DCAT.dataset, schemaNode);

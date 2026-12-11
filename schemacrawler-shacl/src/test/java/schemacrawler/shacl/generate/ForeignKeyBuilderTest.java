@@ -36,7 +36,10 @@ import schemacrawler.schema.ForeignKeyDeferrability;
 import schemacrawler.schema.ForeignKeyUpdateRule;
 import schemacrawler.schema.Table;
 import schemacrawler.shacl.EnabledOnJava21;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.ForeignKeyAnnotation;
+import schemacrawler.shacl.annotations.KeyAnnotation;
+import schemacrawler.shacl.annotations.ObjectAnnotation;
+import schemacrawler.shacl.annotations.ShaclAnnotation;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
@@ -68,7 +71,7 @@ public class ForeignKeyBuilderTest {
     assertThat(model.listObjectsOfProperty(linesNode, SHACLM.property).toList().size(), is(1));
     final Resource node = model.getResource(link);
     final List<RDFNode> pairs =
-        model.listObjectsOfProperty(node, sc(ShaclAnnotations.KEY_COLUMN)).toList();
+        model.listObjectsOfProperty(node, sc(KeyAnnotation.keyColumn)).toList();
     assertThat(pairs.size(), is(2));
 
     final Resource pair1 =
@@ -79,15 +82,15 @@ public class ForeignKeyBuilderTest {
     assertThat(pairs.contains(pair2), is(true));
     assertThat(pair1.getProperty(SHACLM.name).getString(), is("ORDER_ID"));
     assertThat(pair1.getProperty(RDFS.label).getString(), is("ORDER_ID"));
-    assertThat(pair1.getProperty(sc(ShaclAnnotations.ORDINAL)).getInt(), is(1));
+    assertThat(pair1.getProperty(sc(KeyAnnotation.ordinal)).getInt(), is(1));
     assertThat(
-        pair1.getProperty(sc(ShaclAnnotations.COLUMN)).getResource().getURI(),
+        pair1.getProperty(sc(KeyAnnotation.column)).getResource().getURI(),
         is(BASE + "PUBLIC/ORDER_LINES#ORDER_ID"));
     assertThat(
-        pair1.getProperty(sc(ShaclAnnotations.REFERENCES)).getResource().getURI(),
+        pair1.getProperty(sc(ForeignKeyAnnotation.references)).getResource().getURI(),
         is(BASE + "PUBLIC/ORDERS#ID"));
     assertThat(
-        pair2.getProperty(sc(ShaclAnnotations.REFERENCES)).getResource().getURI(),
+        pair2.getProperty(sc(ForeignKeyAnnotation.references)).getResource().getURI(),
         is(BASE + "PUBLIC/ORDERS#LINE"));
     assertThat(pair1.hasProperty(SHACLM.path), is(false));
     assertThat(pair2.hasProperty(SHACLM.path), is(false));
@@ -104,8 +107,8 @@ public class ForeignKeyBuilderTest {
     final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
     assertThat(node.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
     assertThat(node.hasProperty(SHACLM.name), is(false));
-    assertThat(node.hasProperty(sc(ShaclAnnotations.IDENTIFIER)), is(false));
-    final RDFNode pair = node.getProperty(sc(ShaclAnnotations.KEY_COLUMN)).getObject();
+    assertThat(node.hasProperty(sc(ObjectAnnotation.identifier)), is(false));
+    final RDFNode pair = node.getProperty(sc(KeyAnnotation.keyColumn)).getObject();
     assertThat(pair.isAnon(), is(true));
     assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
   }
@@ -171,7 +174,7 @@ public class ForeignKeyBuilderTest {
     final Resource node = model.getResource(BOOKS + "#ref-PERSON_ID");
     assertThat(node.hasProperty(SHACLM.class_), is(false));
     assertThat(node.listProperties(SHACLM.name).toList().size(), is(2));
-    assertThat(node.listProperties(sc(ShaclAnnotations.IDENTIFIER)).toList().size(), is(2));
+    assertThat(node.listProperties(sc(ObjectAnnotation.identifier)).toList().size(), is(2));
     assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
   }
 
@@ -214,12 +217,12 @@ public class ForeignKeyBuilderTest {
 
     final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
     assertThat(
-        node.getProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME)).getString(), is("table_reference"));
-    assertThat(node.getProperty(sc(ShaclAnnotations.SCHEMA)).getString(), is("PUBLIC"));
-    assertThat(node.getProperty(sc(ShaclAnnotations.PARENT)).getResource().getURI(), is(BOOKS));
+        node.getProperty(sc(ObjectAnnotation.simpleTypeName)).getString(), is("table_reference"));
+    assertThat(node.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
+    assertThat(node.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
     // No name, so no name, full name or identifier
-    assertThat(node.hasProperty(sc(ShaclAnnotations.NAME)), is(false));
-    assertThat(node.hasProperty(sc(ShaclAnnotations.FULL_NAME)), is(false));
+    assertThat(node.hasProperty(sc(ObjectAnnotation.name)), is(false));
+    assertThat(node.hasProperty(sc(ObjectAnnotation.fullName)), is(false));
   }
 
   @Test
@@ -244,12 +247,12 @@ public class ForeignKeyBuilderTest {
     assertThat(node.getProperty(SHACLM.message).getString(), containsString("AUTHOR_ID"));
     assertThat(node.getProperty(SHACLM.message).getString(), containsString("PUBLIC.AUTHORS"));
     assertThat(
-        node.getProperty(sc(ShaclAnnotations.IDENTIFIER)).getResource().getURI(),
+        node.getProperty(sc(ObjectAnnotation.identifier)).getResource().getURI(),
         is("catalog://tables/PUBLIC.BOOKS/constraints/FK_BOOKS_AUTHORS"));
-    assertThat(node.getProperty(sc(ShaclAnnotations.DELETE_RULE)).getString(), is("cascade"));
-    assertThat(node.hasProperty(sc(ShaclAnnotations.UPDATE_RULE)), is(false));
+    assertThat(node.getProperty(sc(ForeignKeyAnnotation.deleteRule)).getString(), is("cascade"));
+    assertThat(node.hasProperty(sc(ForeignKeyAnnotation.updateRule)), is(false));
     assertThat(
-        node.getProperty(sc(ShaclAnnotations.DEFERRABILITY)).getString(), is("not deferrable"));
+        node.getProperty(sc(ForeignKeyAnnotation.deferrability)).getString(), is("not deferrable"));
   }
 
   @Test
@@ -262,12 +265,12 @@ public class ForeignKeyBuilderTest {
     assertThat(
         model.contains(
             model.getResource(BOOKS + "#ref-AUTHOR_ID"),
-            sc(ShaclAnnotations.KEY_COLUMN),
+            sc(KeyAnnotation.keyColumn),
             model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/A%2F1/1")),
         is(true));
   }
 
-  private Property sc(final String term) {
-    return model.createProperty(term);
+  private Property sc(final ShaclAnnotation term) {
+    return model.createProperty(term.iri());
   }
 }

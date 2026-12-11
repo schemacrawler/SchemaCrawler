@@ -33,7 +33,8 @@ import schemacrawler.schema.DatabaseInfo;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
 import schemacrawler.shacl.EnabledOnJava21;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.HeaderAnnotation;
+import schemacrawler.shacl.annotations.ObjectAnnotation;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
@@ -54,7 +55,8 @@ public class SchemaAndHeaderBuilderTest {
     assertThat(node.hasProperty(RDF.type, DCAT.Dataset), is(true));
     assertThat(node.hasProperty(RDFS.label), is(false));
     assertThat(node.hasProperty(DCTerms.title), is(false));
-    assertThat(node.hasProperty(model.createProperty(ShaclAnnotations.IDENTIFIER)), is(false));
+    assertThat(
+        node.hasProperty(model.createProperty(ObjectAnnotation.identifier.iri())), is(false));
     assertThat(logs.contains(Level.WARNING, ""), is(false));
   }
 
@@ -76,10 +78,10 @@ public class SchemaAndHeaderBuilderTest {
     assertThat(node.hasProperty(DCAT.dataset, model.getResource(BASE + "PUBLIC/")), is(true));
     assertThat(node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/")), is(true));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.PRODUCT_NAME)).getString(),
+        node.getProperty(model.createProperty(HeaderAnnotation.productName.iri())).getString(),
         is("HSQL Database Engine"));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.PRODUCT_VERSION)).getString(),
+        node.getProperty(model.createProperty(HeaderAnnotation.productVersion.iri())).getString(),
         is("2.7.4"));
   }
 
@@ -108,7 +110,9 @@ public class SchemaAndHeaderBuilderTest {
     assertThat(node.getProperty(RDFS.label).getString(), is("PUBLIC"));
     assertThat(node.getProperty(DCTerms.title).getString(), is("PUBLIC"));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.IDENTIFIER)).getResource().getURI(),
+        node.getProperty(model.createProperty(ObjectAnnotation.identifier.iri()))
+            .getResource()
+            .getURI(),
         is("catalog://schemas/PUBLIC"));
     assertThat(
         node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/BOOKS")), is(true));

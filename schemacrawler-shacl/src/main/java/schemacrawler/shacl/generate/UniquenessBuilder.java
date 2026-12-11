@@ -29,7 +29,7 @@ import schemacrawler.schema.Table;
 import schemacrawler.schema.TableConstraint;
 import schemacrawler.schema.TableConstraintColumn;
 import schemacrawler.schema.TableConstraintType;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.IndexAnnotation;
 
 /**
  * Writes a SHACL-SPARQL uniqueness constraint for the primary key, each unique constraint and each
@@ -89,7 +89,7 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
       addNameAndLabel(node, key.object().getName());
     }
     if (key.object() instanceof final Index index) {
-      addString(node, sc(ShaclAnnotations.INDEX_TYPE), index.getIndexType().name());
+      addExtracted(node, index, IndexAnnotation.values());
     }
     node.addProperty(RDF.type, SHACLM.SPARQLConstraint);
     node.addProperty(SHACLM.message, message(key));

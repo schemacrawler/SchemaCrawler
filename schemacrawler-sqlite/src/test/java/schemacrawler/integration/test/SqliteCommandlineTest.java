@@ -91,6 +91,7 @@ public class SqliteCommandlineTest extends BaseSqliteTest {
       argsMap.put("--database", sqliteDbFile.toString());
       argsMap.put("--no-info", Boolean.FALSE.toString());
       argsMap.put("--command", "details");
+      argsMap.put("--table-types", "TABLE,VIEW,VIRTUAL TABLE");
       argsMap.put("--info-level", InfoLevel.maximum.name());
       argsMap.put("--output-file", out.toString());
 
@@ -111,6 +112,7 @@ public class SqliteCommandlineTest extends BaseSqliteTest {
       argsMap.put("--database", sqliteDbFile.toString());
       argsMap.put("--no-info", Boolean.TRUE.toString());
       argsMap.put("--command", "list");
+      argsMap.put("--table-types", "TABLE,VIEW,VIRTUAL TABLE");
       argsMap.put("--info-level", InfoLevel.minimum.name());
       argsMap.put("--output-file", out.toString());
 
@@ -170,6 +172,7 @@ public class SqliteCommandlineTest extends BaseSqliteTest {
       argsMap.put("--database", sqliteDbFile.toString());
       argsMap.put("--no-info", Boolean.TRUE.toString());
       argsMap.put("--command", "schema");
+      argsMap.put("--table-types", "TABLE,VIEW,VIRTUAL TABLE");
       argsMap.put("--info-level", InfoLevel.maximum.name());
       argsMap.put("--portable", PortableType.names.name());
       argsMap.put("--output-file", out.toString());

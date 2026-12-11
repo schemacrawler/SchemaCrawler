@@ -11,6 +11,7 @@ package schemacrawler.shacl.generate;
 import static java.util.Objects.requireNonNull;
 import static us.fatehi.utility.Utility.isBlank;
 
+import java.util.Collection;
 import org.apache.jena.datatypes.xsd.XSDDatatype;
 import org.apache.jena.irix.IRIx;
 import org.apache.jena.rdf.model.Literal;
@@ -24,11 +25,10 @@ import schemacrawler.schema.Column;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.DependantObject;
 import schemacrawler.schema.Index;
-import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.Trigger;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
-import schemacrawler.utility.MetaDataUtility;
+import schemacrawler.shacl.annotations.ObjectAnnotation;
+import schemacrawler.shacl.annotations.ShaclAnnotation;
 
 /** Shared helpers for the builders, which each add the triples for one kind of object. */
 abstract class AbstractShapeBuilder {
@@ -45,22 +45,18 @@ abstract class AbstractShapeBuilder {
   }
 
   /**
-   * Adds the annotations of a database object, in the order of their names: the full name of its
-   * schema, for a dependent object its parent table (the Direct Mapping IRI) and the SchemaCrawler
-   * identifier of its parent, then the name, the full name, its SchemaCrawler identifier, and its
-   * simple type name. The name, full name and identifier are left out for an object that has no
-   * name, and the simple type name is left out when it is unknown.
+   * Adds the annotations of a database object, in the order of the terms: the full name of its
+   * schema, for a dependent object its parent table and the SchemaCrawler identifier of its parent,
+   * then the name, the full name, its SchemaCrawler identifier, and its simple type name. A value
+   * that is unknown or blank is left out.
    */
   protected void addAnnotations(final Resource node, final DatabaseObject object) {
-    final Schema schema = object.getSchema();
-    if (schema != null) {
-      addString(node, sc(ShaclAnnotations.SCHEMA), schema.getFullName());
-    }
+    addExtracted(node, object, ObjectAnnotation.schema);
     if (object instanceof final DependantObject<?> dependantObject) {
       final DatabaseObject parent = dependantObject.getParent();
       if (parent != null) {
         if (parent instanceof final Table table) {
-          node.addProperty(sc(ShaclAnnotations.PARENT), resource(iris.table(table)));
+          node.addProperty(sc(ObjectAnnotation.parent), resource(iris.table(table)));
           if (object instanceof Column || object instanceof Index || object instanceof Trigger) {
             node.addProperty(DCTerms.isPartOf, resource(iris.table(table)));
           }
@@ -68,24 +64,28 @@ abstract class AbstractShapeBuilder {
         identifiers
             .of(parent)
             .ifPresent(
-                iri -> node.addProperty(sc(ShaclAnnotations.PARENT_IDENTIFIER), resource(iri)));
+                iri -> node.addProperty(sc(ObjectAnnotation.parentIdentifier), resource(iri)));
       }
     }
+    addExtracted(node, object, ObjectAnnotation.name, ObjectAnnotation.fullName);
     if (!isBlank(object.getName())) {
-      addString(node, sc(ShaclAnnotations.NAME), object.getName());
-      addString(node, sc(ShaclAnnotations.FULL_NAME), object.getFullName());
       identifiers
           .of(object)
-          .ifPresent(iri -> node.addProperty(sc(ShaclAnnotations.IDENTIFIER), resource(iri)));
+          .ifPresent(iri -> node.addProperty(sc(ObjectAnnotation.identifier), resource(iri)));
     }
-    final String typeName;
-    if (object instanceof final DependantObject<?> dependantObject) {
-      typeName = MetaDataUtility.getSimpleDependantObjectType(dependantObject).name();
-    } else {
-      typeName = MetaDataUtility.getSimpleTypeName(object).name();
-    }
-    if (!"unknown".equals(typeName)) {
-      node.addProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME), typeName);
+    addExtracted(node, object, ObjectAnnotation.simpleTypeName);
+  }
+
+  /**
+   * Adds the value of each term that has one for the object. A string is a plain literal, a boolean
+   * is an xsd:boolean, a number is an xsd:integer, and a collection adds one literal for each of
+   * its members. A term without an extractor is skipped.
+   */
+  @SafeVarargs
+  protected final <T> void addExtracted(
+      final Resource node, final T object, final ShaclAnnotation<? super T>... terms) {
+    for (final ShaclAnnotation<? super T> term : terms) {
+      term.extract(object).ifPresent(value -> addValue(node, sc(term), value));
     }
   }
 
@@ -99,26 +99,6 @@ abstract class AbstractShapeBuilder {
   protected void addString(final Resource subject, final Property property, final String value) {
     if (!isBlank(value)) {
       subject.addProperty(property, value);
-    }
-  }
-
-  /**
-   * Adds the simple type name of an object, such as {@code table} or {@code column}, and the full
-   * name of its schema, unless they are unknown or blank.
-   */
-  protected void addTypeAndSchema(final Resource node, final DatabaseObject object) {
-    final String typeName;
-    if (object instanceof final DependantObject<?> dependantObject) {
-      typeName = MetaDataUtility.getSimpleDependantObjectType(dependantObject).name();
-    } else {
-      typeName = MetaDataUtility.getSimpleTypeName(object).name();
-    }
-    if (!"unknown".equals(typeName)) {
-      node.addProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME), typeName);
-    }
-    final Schema schema = object.getSchema();
-    if (schema != null) {
-      addString(node, sc(ShaclAnnotations.SCHEMA), schema.getFullName());
     }
   }
 
@@ -136,7 +116,19 @@ abstract class AbstractShapeBuilder {
     return model.createResource(iri.str());
   }
 
-  protected Property sc(final String term) {
-    return model.createProperty(term);
+  protected Property sc(final ShaclAnnotation<?> term) {
+    return model.createProperty(term.iri());
+  }
+
+  private void addValue(final Resource node, final Property property, final Object value) {
+    if (value instanceof final Collection<?> values) {
+      values.forEach(member -> addValue(node, property, member));
+    } else if (value instanceof final Boolean flag) {
+      node.addLiteral(property, flag.booleanValue());
+    } else if (value instanceof final Number number) {
+      node.addLiteral(property, integer(number.longValue()));
+    } else {
+      addString(node, property, value.toString());
+    }
   }
 }

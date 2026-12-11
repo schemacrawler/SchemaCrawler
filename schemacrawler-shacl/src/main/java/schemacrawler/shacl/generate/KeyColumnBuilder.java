@@ -16,7 +16,8 @@ import schemacrawler.schema.Column;
 import schemacrawler.schema.ColumnReference;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.ForeignKey;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.ForeignKeyAnnotation;
+import schemacrawler.shacl.annotations.KeyAnnotation;
 
 /**
  * Writes the ordered key-column nodes of primary keys, unique constraints, unique indexes and
@@ -44,7 +45,8 @@ public class KeyColumnBuilder extends AbstractShapeBuilder {
       final Column column = reference.getForeignKeyColumn();
       describe(node, column, position);
       node.addProperty(
-          sc(ShaclAnnotations.REFERENCES), resource(iris.column(reference.getPrimaryKeyColumn())));
+          sc(ForeignKeyAnnotation.references),
+          resource(iris.column(reference.getPrimaryKeyColumn())));
     }
   }
 
@@ -67,15 +69,15 @@ public class KeyColumnBuilder extends AbstractShapeBuilder {
   private void describe(final Resource node, final Column column, final int position) {
     final IRIx columnIri = iris.column(column);
     addNameAndLabel(node, column.getName());
-    node.addLiteral(sc(ShaclAnnotations.ORDINAL), integer(position));
-    node.addProperty(sc(ShaclAnnotations.COLUMN), resource(columnIri));
+    node.addLiteral(sc(KeyAnnotation.ordinal), integer(position));
+    node.addProperty(sc(KeyAnnotation.column), resource(columnIri));
   }
 
   private Resource keyColumnNode(
       final Resource keyNode, final DatabaseObject key, final int position) {
     final Resource node =
         identifiers.ofKeyColumn(key, position).map(this::resource).orElseGet(model::createResource);
-    keyNode.addProperty(sc(ShaclAnnotations.KEY_COLUMN), node);
+    keyNode.addProperty(sc(KeyAnnotation.keyColumn), node);
     return node;
   }
 }

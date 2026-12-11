@@ -17,7 +17,7 @@ import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.ObjectAnnotation;
 
 /** Writes each schema as a {@code dcat:Dataset} that has its tables as parts. */
 public class SchemaBuilder extends AbstractShapeBuilder {
@@ -39,10 +39,10 @@ public class SchemaBuilder extends AbstractShapeBuilder {
     node.addProperty(RDF.type, DCAT.Dataset);
     addString(node, RDFS.label, schema.getFullName());
     addString(node, DCTerms.title, schema.getFullName());
-    addString(node, sc(ShaclAnnotations.FULL_NAME), schema.getFullName());
+    addString(node, sc(ObjectAnnotation.fullName), schema.getFullName());
     identifiers
         .of(schema)
-        .ifPresent(iri -> node.addProperty(sc(ShaclAnnotations.IDENTIFIER), resource(iri)));
+        .ifPresent(iri -> node.addProperty(sc(ObjectAnnotation.identifier), resource(iri)));
     for (final Table table : tables) {
       node.addProperty(DCTerms.hasPart, resource(iris.table(table)));
     }

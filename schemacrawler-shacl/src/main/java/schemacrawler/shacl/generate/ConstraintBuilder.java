@@ -12,12 +12,13 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
-import schemacrawler.schema.EventManipulationType;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.TableConstraint;
 import schemacrawler.schema.TableConstraintType;
 import schemacrawler.schema.Trigger;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.CheckConstraintAnnotation;
+import schemacrawler.shacl.annotations.TableAnnotation;
+import schemacrawler.shacl.annotations.TriggerAnnotation;
 
 /**
  * Writes CHECK constraints and triggers as named nodes below their table. They only describe the
@@ -61,10 +62,8 @@ public class ConstraintBuilder extends AbstractShapeBuilder {
     final Resource node = identifiedOrAnonymous(constraint);
     addNameAndLabel(node, constraint.getName());
     addAnnotations(node, constraint);
-    if (constraint.hasDefinition()) {
-      addString(node, sc(ShaclAnnotations.CHECK_DEFINITION), constraint.getDefinition());
-    }
-    tableNode.addProperty(sc(ShaclAnnotations.CHECK_CONSTRAINT), node);
+    addExtracted(node, constraint, CheckConstraintAnnotation.values());
+    tableNode.addProperty(sc(TableAnnotation.checkConstraint), node);
   }
 
   private void addTrigger(final Table table, final Resource tableNode, final Trigger trigger) {
@@ -78,17 +77,7 @@ public class ConstraintBuilder extends AbstractShapeBuilder {
     final Resource node = identifiedOrAnonymous(trigger);
     addNameAndLabel(node, trigger.getName());
     addAnnotations(node, trigger);
-    if (trigger.getEventManipulationTypes() != null) {
-      for (final EventManipulationType event : trigger.getEventManipulationTypes()) {
-        node.addProperty(sc(ShaclAnnotations.TRIGGER_EVENT), event.toString());
-      }
-    }
-    if (trigger.getConditionTiming() != null
-        && trigger.getConditionTiming().toString() != null
-        && !"unknown".equalsIgnoreCase(trigger.getConditionTiming().toString())) {
-      node.addProperty(
-          sc(ShaclAnnotations.TRIGGER_TIMING), trigger.getConditionTiming().toString());
-    }
-    tableNode.addProperty(sc(ShaclAnnotations.TRIGGER), node);
+    addExtracted(node, trigger, TriggerAnnotation.values());
+    tableNode.addProperty(sc(TableAnnotation.trigger), node);
   }
 }

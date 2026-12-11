@@ -26,7 +26,7 @@ import org.apache.jena.vocabulary.XSD;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.ShaclAnnotation;
 
 /**
  * Generates a SHACL shapes graph from a catalog. It uses only the catalog, so it works on a
@@ -103,6 +103,6 @@ public class ShaclGenerator {
     model.setNsPrefix("dcterms", DCTerms.NS);
     model.setNsPrefix("dcat", DCAT.NS);
     model.setNsPrefix("owl", OWL2.NS);
-    model.setNsPrefix(ShaclAnnotations.PREFIX, ShaclAnnotations.NAMESPACE);
+    model.setNsPrefix(ShaclAnnotation.PREFIX, ShaclAnnotation.NAMESPACE);
   }
 }

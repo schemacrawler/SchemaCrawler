@@ -30,7 +30,8 @@ import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.TableType;
 import schemacrawler.shacl.EnabledOnJava21;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.ObjectAnnotation;
+import schemacrawler.shacl.annotations.TableAnnotation;
 
 @EnabledOnJava21
 public class TableBuilderTest {
@@ -71,17 +72,19 @@ public class TableBuilderTest {
     builder.build(table("PUBLIC", "BOOKS"));
     builder.build(view);
 
-    final Property typeName = model.createProperty(ShaclAnnotations.SIMPLE_TYPE_NAME);
-    final Property schema = model.createProperty(ShaclAnnotations.SCHEMA);
+    final Property typeName = model.createProperty(ObjectAnnotation.simpleTypeName.iri());
+    final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
     final Resource books = model.getResource(BASE + "PUBLIC/BOOKS");
     assertThat(books.getProperty(typeName).getString(), is("table"));
     assertThat(books.getProperty(schema).getString(), is("PUBLIC"));
     // A table is not a dependent object
-    assertThat(books.hasProperty(model.createProperty(ShaclAnnotations.PARENT)), is(false));
+    assertThat(books.hasProperty(model.createProperty(ObjectAnnotation.parent.iri())), is(false));
     assertThat(
-        books.hasProperty(model.createProperty(ShaclAnnotations.PARENT_IDENTIFIER)), is(false));
+        books.hasProperty(model.createProperty(ObjectAnnotation.parentIdentifier.iri())),
+        is(false));
     assertThat(
-        books.getProperty(model.createProperty(ShaclAnnotations.NAME)).getString(), is("BOOKS"));
+        books.getProperty(model.createProperty(ObjectAnnotation.name.iri())).getString(),
+        is("BOOKS"));
     assertThat(
         model.getResource(BASE + "PUBLIC/BOOK_TITLES").getProperty(typeName).getString(),
         is("view"));
@@ -101,13 +104,13 @@ public class TableBuilderTest {
     assertThat(
         model
             .getResource(BASE + "PUBLIC/BOOK_TITLES")
-            .getProperty(model.createProperty(ShaclAnnotations.TABLE_TYPE))
+            .getProperty(model.createProperty(TableAnnotation.tableType.iri()))
             .getString(),
         is("view"));
     assertThat(
         model
             .getResource(BASE + "PUBLIC/AUTHORS")
-            .getProperty(model.createProperty(ShaclAnnotations.TABLE_TYPE))
+            .getProperty(model.createProperty(TableAnnotation.tableType.iri()))
             .getString(),
         is("table"));
   }
@@ -125,13 +128,15 @@ public class TableBuilderTest {
     assertThat(node.getProperty(SHACLM.name).getString(), is("BOOKS"));
     assertThat(node.getProperty(SHACLM.description).getString(), is("Books in the catalog"));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.TABLE_TYPE)).getString(),
+        node.getProperty(model.createProperty(TableAnnotation.tableType.iri())).getString(),
         is("table"));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.IDENTIFIER)).getResource().getURI(),
+        node.getProperty(model.createProperty(ObjectAnnotation.identifier.iri()))
+            .getResource()
+            .getURI(),
         is("catalog://tables/PUBLIC.BOOKS"));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.FULL_NAME)).getString(),
+        node.getProperty(model.createProperty(ObjectAnnotation.fullName.iri())).getString(),
         is("PUBLIC.BOOKS"));
     assertThat(node.getProperty(DCTerms.isPartOf).getResource().getURI(), is(BASE + "PUBLIC/"));
     assertThat(node.listProperties(SHACLM.property).toList().size(), is(1));

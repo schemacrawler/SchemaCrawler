@@ -38,7 +38,9 @@ import schemacrawler.schema.Column;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.TableConstraintType;
 import schemacrawler.shacl.EnabledOnJava21;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.IndexAnnotation;
+import schemacrawler.shacl.annotations.KeyAnnotation;
+import schemacrawler.shacl.annotations.ObjectAnnotation;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
@@ -72,7 +74,7 @@ public class UniquenessBuilderTest {
     assertThat(query, containsString("#LINE_NO> ?v2"));
     assertThat(
         model
-            .listObjectsOfProperty(node, model.createProperty(ShaclAnnotations.KEY_COLUMN))
+            .listObjectsOfProperty(node, model.createProperty(KeyAnnotation.keyColumn.iri()))
             .toList()
             .size(),
         is(2));
@@ -146,8 +148,8 @@ public class UniquenessBuilderTest {
     index(table, "UQ_ISBN_IDX", true, isbn);
     builder.build(table, tableNode);
 
-    final Property typeName = model.createProperty(ShaclAnnotations.SIMPLE_TYPE_NAME);
-    final Property schema = model.createProperty(ShaclAnnotations.SCHEMA);
+    final Property typeName = model.createProperty(ObjectAnnotation.simpleTypeName.iri());
+    final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
     final Resource pk = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
     final Resource idx = model.getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_ISBN_IDX");
     assertThat(pk.getProperty(typeName).getString(), is("table_constraint"));
@@ -186,7 +188,7 @@ public class UniquenessBuilderTest {
     assertThat(
         model
             .getResource("catalog://tables/PUBLIC.BOOKS/constraints/UQ_BOOKS_ISBN")
-            .hasProperty(model.createProperty(ShaclAnnotations.INDEX_TYPE)),
+            .hasProperty(model.createProperty(IndexAnnotation.indexType.iri())),
         is(false));
   }
 
@@ -228,13 +230,13 @@ public class UniquenessBuilderTest {
     assertThat(
         model.contains(
             model.getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_BOOKS_ISBN_IDX/1"),
-            model.createProperty(ShaclAnnotations.COLUMN),
+            model.createProperty(KeyAnnotation.column.iri()),
             model.getResource(BOOKS + "#ISBN")),
         is(true));
     assertThat(
         model
             .getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_BOOKS_ISBN_IDX")
-            .getProperty(model.createProperty(ShaclAnnotations.INDEX_TYPE))
+            .getProperty(model.createProperty(IndexAnnotation.indexType.iri()))
             .getString(),
         is("hashed"));
     assertThat(

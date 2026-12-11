@@ -19,9 +19,11 @@ import static us.fatehi.test.utility.extensions.FileHasContent.outputOf;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
 import java.util.function.Consumer;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schemacrawler.InfoLevel;
+import schemacrawler.schemacrawler.LimitOptionsBuilder;
 import schemacrawler.schemacrawler.LoadOptionsBuilder;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.schemacrawler.SchemaCrawlerOptionsBuilder;
@@ -33,6 +35,7 @@ import schemacrawler.tools.command.text.schema.options.SchemaTextOptionsBuilder;
 import schemacrawler.tools.executable.SchemaCrawlerExecutable;
 import us.fatehi.test.utility.extensions.ResolveTestContext;
 import us.fatehi.test.utility.extensions.TestContext;
+import us.fatehi.utility.database.SqlScript;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 
 @DisableLogging
@@ -67,10 +70,19 @@ public class SQLiteExecutableTest extends BaseSqliteTest {
     final Path sqliteDbFile = createTestDatabase();
     final DatabaseConnectionSource connectionSource = createDataSourceFromFile(sqliteDbFile);
 
+    // Temporary tables do not persist beyond a connection, so create one on this connection
+    try (final Connection connection = connectionSource.get()) {
+      SqlScript.executeScriptFromResource("/db/books/33_temp_tables_B.sql", connection);
+    }
+
     final LoadOptionsBuilder loadOptionsBuilder =
         LoadOptionsBuilder.builder().withSchemaInfoLevel(infoLevel.toSchemaInfoLevel());
     final SchemaCrawlerOptions options =
         SchemaCrawlerOptionsBuilder.newSchemaCrawlerOptions()
+            .withLimitOptions(
+                LimitOptionsBuilder.builder()
+                    .tableTypes("TABLE", "VIEW", "VIRTUAL TABLE", "GLOBAL TEMPORARY")
+                    .toOptions())
             .withLoadOptions(loadOptionsBuilder.toOptions());
 
     final SchemaTextOptions textOptions = SchemaTextOptionsBuilder.builder().noInfo().toOptions();

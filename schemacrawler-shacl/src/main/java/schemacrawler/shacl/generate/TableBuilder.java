@@ -15,7 +15,7 @@ import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import schemacrawler.schema.Table;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.TableAnnotation;
 
 /**
  * Writes each table or view as one node that is both an {@code rdfs:Class} and an {@code
@@ -55,8 +55,7 @@ public class TableBuilder extends AbstractShapeBuilder {
     node.addProperty(RDF.type, SHACLM.NodeShape);
     addString(node, SHACLM.name, table.getName());
     addString(node, SHACLM.description, table.getRemarks());
-    node.addProperty(
-        sc(ShaclAnnotations.TABLE_TYPE), table.getTableType().isView() ? "view" : "table");
+    addExtracted(node, table, TableAnnotation.tableType);
     addAnnotations(node, table);
     node.addProperty(DCTerms.isPartOf, resource(iris.schema(table.getSchema())));
 

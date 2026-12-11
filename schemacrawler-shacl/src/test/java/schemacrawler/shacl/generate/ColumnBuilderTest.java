@@ -32,7 +32,8 @@ import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.Table;
 import schemacrawler.shacl.EnabledOnJava21;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.ColumnAnnotation;
+import schemacrawler.shacl.annotations.ObjectAnnotation;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
@@ -55,12 +56,12 @@ public class ColumnBuilderTest {
     column(table, "NOTE", JDBCType.VARCHAR, true);
     builder.build(table, tableNode);
 
-    assertThat(bool(node("ID"), ShaclAnnotations.NULLABLE), is(false));
-    assertThat(bool(node("ID"), ShaclAnnotations.AUTO_INCREMENTED), is(true));
-    assertThat(bool(node("ID"), ShaclAnnotations.IS_SIGNIFICANT), is(true));
-    assertThat(bool(node("NOTE"), ShaclAnnotations.NULLABLE), is(true));
-    assertThat(bool(node("NOTE"), ShaclAnnotations.AUTO_INCREMENTED), is(false));
-    assertThat(bool(node("NOTE"), ShaclAnnotations.IS_SIGNIFICANT), is(false));
+    assertThat(bool(node("ID"), ColumnAnnotation.nullable.iri()), is(false));
+    assertThat(bool(node("ID"), ColumnAnnotation.autoIncremented.iri()), is(true));
+    assertThat(bool(node("ID"), ColumnAnnotation.isSignificant.iri()), is(true));
+    assertThat(bool(node("NOTE"), ColumnAnnotation.nullable.iri()), is(true));
+    assertThat(bool(node("NOTE"), ColumnAnnotation.autoIncremented.iri()), is(false));
+    assertThat(bool(node("NOTE"), ColumnAnnotation.isSignificant.iri()), is(false));
   }
 
   @Test
@@ -168,11 +169,14 @@ public class ColumnBuilderTest {
     final Resource node = node("PRICE");
     assertThat(node.getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "decimal"));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.DATA_TYPE)).getString(),
+        node.getProperty(model.createProperty(ColumnAnnotation.dataType.iri())).getString(),
         is("DECIMAL"));
-    assertThat(node.getProperty(model.createProperty(ShaclAnnotations.PRECISION)).getInt(), is(10));
-    assertThat(node.getProperty(model.createProperty(ShaclAnnotations.SCALE)).getInt(), is(2));
-    assertThat(node("RATIO").hasProperty(model.createProperty(ShaclAnnotations.SCALE)), is(false));
+    assertThat(
+        node.getProperty(model.createProperty(ColumnAnnotation.precision.iri())).getInt(), is(10));
+    assertThat(
+        node.getProperty(model.createProperty(ColumnAnnotation.scale.iri())).getInt(), is(2));
+    assertThat(
+        node("RATIO").hasProperty(model.createProperty(ColumnAnnotation.scale.iri())), is(false));
     assertThat(
         node("RATIO").getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "double"));
   }
@@ -184,14 +188,17 @@ public class ColumnBuilderTest {
 
     final Resource node = node("ID");
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.PARENT)).getResource().getURI(),
+        node.getProperty(model.createProperty(ObjectAnnotation.parent.iri()))
+            .getResource()
+            .getURI(),
         is(BOOKS));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.PARENT_IDENTIFIER))
+        node.getProperty(model.createProperty(ObjectAnnotation.parentIdentifier.iri()))
             .getResource()
             .getURI(),
         is("catalog://tables/PUBLIC.BOOKS"));
-    assertThat(node.getProperty(model.createProperty(ShaclAnnotations.NAME)).getString(), is("ID"));
+    assertThat(
+        node.getProperty(model.createProperty(ObjectAnnotation.name.iri())).getString(), is("ID"));
   }
 
   @Test
@@ -212,10 +219,12 @@ public class ColumnBuilderTest {
     final Resource node = node("TITLE");
     assertThat(node.getProperty(SHACLM.description).getString(), is("The title"));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.FULL_NAME)).getString(),
+        node.getProperty(model.createProperty(ObjectAnnotation.fullName.iri())).getString(),
         is("PUBLIC.BOOKS.TITLE"));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.IDENTIFIER)).getResource().getURI(),
+        node.getProperty(model.createProperty(ObjectAnnotation.identifier.iri()))
+            .getResource()
+            .getURI(),
         is("catalog://tables/PUBLIC.BOOKS/columns/TITLE"));
   }
 
@@ -235,10 +244,11 @@ public class ColumnBuilderTest {
 
     final Resource node = node("ID");
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.SIMPLE_TYPE_NAME)).getString(),
+        node.getProperty(model.createProperty(ObjectAnnotation.simpleTypeName.iri())).getString(),
         is("column"));
     assertThat(
-        node.getProperty(model.createProperty(ShaclAnnotations.SCHEMA)).getString(), is("PUBLIC"));
+        node.getProperty(model.createProperty(ObjectAnnotation.schema.iri())).getString(),
+        is("PUBLIC"));
   }
 
   @Test

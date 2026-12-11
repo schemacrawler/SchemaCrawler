@@ -8,8 +8,6 @@
 
 package schemacrawler.shacl.generate;
 
-import static us.fatehi.utility.Utility.isBlank;
-
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.jena.irix.IRIx;
@@ -18,12 +16,10 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.RDF;
 import schemacrawler.schema.Column;
-import schemacrawler.schema.ColumnDataType;
-import schemacrawler.schema.JavaSqlType;
-import schemacrawler.schema.JavaSqlTypeGroup;
 import schemacrawler.schema.Table;
+import schemacrawler.shacl.annotations.ColumnAnnotation;
+import schemacrawler.shacl.datatype.ColumnTypes;
 import schemacrawler.shacl.datatype.XsdType;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
 
 /** Writes one property shape for each column of a table. The node is the column's IRI. */
 public class ColumnBuilder extends AbstractShapeBuilder {
@@ -57,32 +53,18 @@ public class ColumnBuilder extends AbstractShapeBuilder {
       addString(node, SHACLM.description, column.getRemarks());
       addString(node, SHACLM.defaultValue, column.getDefaultValue());
       addAnnotations(node, column);
-      addColumnTypeAnnotations(node, column);
-    }
-  }
-
-  private void addColumnTypeAnnotations(final Resource node, final Column column) {
-    addString(node, sc(ShaclAnnotations.DATA_TYPE), vendorTypeName(column));
-    node.addLiteral(sc(ShaclAnnotations.NULLABLE), column.isNullable());
-    node.addLiteral(sc(ShaclAnnotations.AUTO_INCREMENTED), column.isAutoIncremented());
-    node.addLiteral(sc(ShaclAnnotations.IS_SIGNIFICANT), column.isSignificant());
-    final int type = javaSqlType(column);
-    if (JavaSqlTypeGroup.valueOf(type) == JavaSqlTypeGroup.real && column.getSize() > 0) {
-      node.addLiteral(sc(ShaclAnnotations.PRECISION), integer(column.getSize()));
-      if (XsdType.valueOf(type) == XsdType.decimal && column.getDecimalDigits() >= 0) {
-        node.addLiteral(sc(ShaclAnnotations.SCALE), integer(column.getDecimalDigits()));
-      }
+      addExtracted(node, column, ColumnAnnotation.values());
     }
   }
 
   private void addDatatype(final Resource node, final Column column) {
-    final int type = javaSqlType(column);
+    final int type = ColumnTypes.javaSqlType(column);
     node.addProperty(SHACLM.datatype, model.createResource(XsdType.valueOf(type).iri()));
     if (XsdType.isFallback(type)) {
       LOGGER.log(
           Level.WARNING,
           "Column <%s> has the type <%s>, which has no XSD datatype; using xsd:string"
-              .formatted(column.getFullName(), vendorTypeName(column)));
+              .formatted(column.getFullName(), ColumnTypes.vendorTypeName(column)));
     }
     final int size = column.getSize();
     if (XsdType.isCharacterType(type) && size > 0 && size < Integer.MAX_VALUE) {
@@ -98,21 +80,5 @@ public class ColumnBuilder extends AbstractShapeBuilder {
       node.addLiteral(SHACLM.minCount, integer(1));
       node.addProperty(SHACLM.message, "%s is required (primary key)".formatted(column.getName()));
     }
-  }
-
-  private int javaSqlType(final Column column) {
-    final ColumnDataType dataType = column.getColumnDataType();
-    if (dataType == null) {
-      return JavaSqlType.UNKNOWN.getVendorTypeNumber();
-    }
-    return dataType.getJavaSqlType().getVendorTypeNumber();
-  }
-
-  private String vendorTypeName(final Column column) {
-    final ColumnDataType dataType = column.getColumnDataType();
-    if (dataType == null || isBlank(dataType.getName())) {
-      return "";
-    }
-    return dataType.getName();
   }
 }

@@ -33,7 +33,11 @@ import schemacrawler.schema.Table;
 import schemacrawler.schema.TableConstraintType;
 import schemacrawler.schema.Trigger;
 import schemacrawler.shacl.EnabledOnJava21;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.CheckConstraintAnnotation;
+import schemacrawler.shacl.annotations.ObjectAnnotation;
+import schemacrawler.shacl.annotations.ShaclAnnotation;
+import schemacrawler.shacl.annotations.TableAnnotation;
+import schemacrawler.shacl.annotations.TriggerAnnotation;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
@@ -54,13 +58,14 @@ public class ConstraintBuilderTest {
 
     final Resource node =
         model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_PRICE_POSITIVE");
-    assertThat(tableNode.hasProperty(sc(ShaclAnnotations.CHECK_CONSTRAINT), node), is(true));
+    assertThat(tableNode.hasProperty(sc(TableAnnotation.checkConstraint), node), is(true));
     assertThat(node.getProperty(SHACLM.name).getString(), is("CK_PRICE_POSITIVE"));
     assertThat(node.getProperty(RDFS.label).getString(), is("CK_PRICE_POSITIVE"));
     assertThat(
-        node.getProperty(sc(ShaclAnnotations.CHECK_DEFINITION)).getString(), is("PRICE > 0"));
+        node.getProperty(sc(CheckConstraintAnnotation.checkDefinition)).getString(),
+        is("PRICE > 0"));
     assertThat(
-        node.getProperty(sc(ShaclAnnotations.FULL_NAME)).getString(),
+        node.getProperty(sc(ObjectAnnotation.fullName)).getString(),
         is("PUBLIC.BOOKS.CK_PRICE_POSITIVE"));
     // Nothing that SHACL validates is added
     assertThat(model.listStatements(null, SHACLM.sparql, (Resource) null).hasNext(), is(false));
@@ -73,7 +78,7 @@ public class ConstraintBuilderTest {
     builder.build(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
-    assertThat(node.hasProperty(sc(ShaclAnnotations.CHECK_DEFINITION)), is(false));
+    assertThat(node.hasProperty(sc(CheckConstraintAnnotation.checkDefinition)), is(false));
     assertThat(node.hasProperty(SHACLM.name), is(true));
   }
 
@@ -111,17 +116,15 @@ public class ConstraintBuilderTest {
     final Resource check = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
     final Resource trigger = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_X");
     assertThat(
-        check.getProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME)).getString(),
-        is("table_constraint"));
-    assertThat(
-        trigger.getProperty(sc(ShaclAnnotations.SIMPLE_TYPE_NAME)).getString(), is("trigger"));
-    assertThat(check.getProperty(sc(ShaclAnnotations.SCHEMA)).getString(), is("PUBLIC"));
-    assertThat(check.getProperty(sc(ShaclAnnotations.PARENT)).getResource().getURI(), is(BOOKS));
-    assertThat(trigger.getProperty(sc(ShaclAnnotations.PARENT)).getResource().getURI(), is(BOOKS));
+        check.getProperty(sc(ObjectAnnotation.simpleTypeName)).getString(), is("table_constraint"));
+    assertThat(trigger.getProperty(sc(ObjectAnnotation.simpleTypeName)).getString(), is("trigger"));
+    assertThat(check.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
+    assertThat(check.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
+    assertThat(trigger.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
     assertThat(trigger.getProperty(DCTerms.isPartOf).getResource().getURI(), is(BOOKS));
     // A CHECK constraint is not listed for isPartOf
     assertThat(check.hasProperty(DCTerms.isPartOf), is(false));
-    assertThat(trigger.getProperty(sc(ShaclAnnotations.SCHEMA)).getString(), is("PUBLIC"));
+    assertThat(trigger.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
   }
 
   @Test
@@ -132,14 +135,14 @@ public class ConstraintBuilderTest {
     builder.build(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_AUDIT");
-    assertThat(tableNode.hasProperty(sc(ShaclAnnotations.TRIGGER), node), is(true));
+    assertThat(tableNode.hasProperty(sc(TableAnnotation.trigger), node), is(true));
     assertThat(node.getProperty(SHACLM.name).getString(), is("TRG_AUDIT"));
     assertThat(node.getProperty(RDFS.label).getString(), is("TRG_AUDIT"));
     assertThat(
-        node.getProperty(sc(ShaclAnnotations.TRIGGER_EVENT)).getString(),
+        node.getProperty(sc(TriggerAnnotation.triggerEvent)).getString(),
         is(EventManipulationType.insert.toString()));
     assertThat(
-        node.getProperty(sc(ShaclAnnotations.TRIGGER_TIMING)).getString(),
+        node.getProperty(sc(TriggerAnnotation.triggerTiming)).getString(),
         is(ConditionTimingType.before.toString()));
   }
 
@@ -150,11 +153,11 @@ public class ConstraintBuilderTest {
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_PLAIN");
     assertThat(node.hasProperty(SHACLM.name), is(true));
-    assertThat(node.hasProperty(sc(ShaclAnnotations.TRIGGER_EVENT)), is(false));
-    assertThat(node.hasProperty(sc(ShaclAnnotations.TRIGGER_TIMING)), is(false));
+    assertThat(node.hasProperty(sc(TriggerAnnotation.triggerEvent)), is(false));
+    assertThat(node.hasProperty(sc(TriggerAnnotation.triggerTiming)), is(false));
   }
 
-  private Property sc(final String term) {
-    return model.createProperty(term);
+  private Property sc(final ShaclAnnotation term) {
+    return model.createProperty(term.iri());
   }
 }

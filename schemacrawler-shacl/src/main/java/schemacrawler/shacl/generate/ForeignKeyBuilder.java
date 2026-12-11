@@ -23,10 +23,8 @@ import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.RDF;
 import schemacrawler.schema.ColumnReference;
 import schemacrawler.schema.ForeignKey;
-import schemacrawler.schema.ForeignKeyDeferrability;
-import schemacrawler.schema.ForeignKeyUpdateRule;
 import schemacrawler.schema.Table;
-import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import schemacrawler.shacl.annotations.ForeignKeyAnnotation;
 
 /**
  * Writes one link property shape for each distinct list of referencing columns of the imported
@@ -79,18 +77,7 @@ public class ForeignKeyBuilder extends AbstractShapeBuilder {
     } else {
       addNameAndLabel(node, foreignKey.getName());
     }
-    final ForeignKeyUpdateRule updateRule = foreignKey.getUpdateRule();
-    if (updateRule != null && updateRule != ForeignKeyUpdateRule.unknown) {
-      node.addProperty(sc(ShaclAnnotations.UPDATE_RULE), updateRule.toString());
-    }
-    final ForeignKeyUpdateRule deleteRule = foreignKey.getDeleteRule();
-    if (deleteRule != null && deleteRule != ForeignKeyUpdateRule.unknown) {
-      node.addProperty(sc(ShaclAnnotations.DELETE_RULE), deleteRule.toString());
-    }
-    final ForeignKeyDeferrability deferrability = foreignKey.getDeferrability();
-    if (deferrability != null && deferrability != ForeignKeyDeferrability.unknown) {
-      node.addProperty(sc(ShaclAnnotations.DEFERRABILITY), deferrability.toString());
-    }
+    addExtracted(node, foreignKey, ForeignKeyAnnotation.values());
     keyColumns.foreignKeyColumns(node, foreignKey);
   }
 
