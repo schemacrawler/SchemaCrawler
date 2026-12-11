@@ -1,0 +1,2038 @@
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sc:      <https://www.schemacrawler.com/ns/shacl#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+<https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "ID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "ID";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ID>;
+        sc:fullName    "PUBLIC.FOR_LINT.EXTRA_PK.ID";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/columns/ID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS>
+        a                 rdfs:Class , sh:NodeShape;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/FOR_LINT/>;
+        sh:name           "PUBLICATIONWRITERS";
+        sh:property       <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#PUBLICATIONID> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#ref-PUBLICATIONID> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#ref-WRITERID> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#WRITERID>;
+        sc:fullName       "PUBLIC.FOR_LINT.PUBLICATIONWRITERS";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONWRITERS>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKS#PUBLICATIONDATE>
+        a               sh:PropertyShape;
+        sh:datatype     xsd:date;
+        sh:description  "Book publication date";
+        sh:maxCount     1;
+        sh:name         "PUBLICATIONDATE";
+        sh:order        5;
+        sh:path         <https://example.org/db/PUBLIC/BOOKS/BOOKS#PUBLICATIONDATE>;
+        sc:fullName     "PUBLIC.BOOKS.BOOKS.PUBLICATIONDATE";
+        sc:identifier   <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PUBLICATIONDATE>;
+        sc:vendorType   "DATE" .
+
+<catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA/2>
+        rdfs:label  "DATAID";
+        sh:name     "DATAID";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID>;
+        sc:ordinal  2 .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#SALESDATAID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:name        "SALESDATAID";
+        sh:order       7;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#SALESDATAID>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".SALES.SALESDATAID";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/columns/SALESDATAID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#SOMEDATA>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   30;
+        sh:name        "SOMEDATA";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#SOMEDATA>;
+        sc:fullName    "PUBLIC.BOOKS.BOOKAUTHORS.SOMEDATA";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/columns/SOMEDATA>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#PHONE1>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   10;
+        sh:name        "PHONE1";
+        sh:order       10;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#PHONE1>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.PHONE1";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/PHONE1>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#HOMEEMAIL12>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   10;
+        sh:name        "HOMEEMAIL12";
+        sh:order       17;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#HOMEEMAIL12>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.HOMEEMAIL12";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/HOMEEMAIL12>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST>
+        a                 rdfs:Class , sh:NodeShape;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:name           "AUTHORSLIST";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#FIRSTNAME> , <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#ID> , <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#LASTNAME>;
+        sc:fullName       "PUBLIC.BOOKS.AUTHORSLIST";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST>;
+        sc:tableType      "view" .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKS>
+        a                 rdfs:Class , sh:NodeShape;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:description    "Details for published books";
+        sh:name           "BOOKS";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/BOOKS#PRICE> , <https://example.org/db/PUBLIC/BOOKS/BOOKS#TITLE> , <https://example.org/db/PUBLIC/BOOKS/BOOKS#PUBLICATIONDATE> , <https://example.org/db/PUBLIC/BOOKS/BOOKS#PUBLISHERID> , <https://example.org/db/PUBLIC/BOOKS/BOOKS#DESCRIPTION> , <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID> , <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> , <https://example.org/db/PUBLIC/BOOKS/BOOKS#ref-PREVIOUSEDITIONID>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/PK_BOOKS> , <catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION>;
+        sc:fullName       "PUBLIC.BOOKS.BOOKS";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.BOOKS>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:description    "List of book publishers";
+        sh:name           "PUBLISHERS";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#PUBLISHER> , <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10127>;
+        sc:fullName       "PUBLIC.BOOKS.PUBLISHERS";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.PUBLISHERS>;
+        sc:tableType      "table" .
+
+<catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_CUSTOMERDATA";
+        sh:message    "The primary key PK_CUSTOMERDATA (CUSTOMERID, DATAID) must be unique";
+        sh:name       "PK_CUSTOMERDATA";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID> ?v1 .\n  $this <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID> ?v1 .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID> ?v2 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.CUSTOMERDATA.PK_CUSTOMERDATA";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA/2> , <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA/1> .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/>;
+        sh:name           "SALES";
+        sh:property       <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#SALESDATAID> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#PERIODENDDATE> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#TOTALAMOUNT> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-POSTALCODE;COUNTRY> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-SALESDATAID> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#BOOKID> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#COUPON_ID> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#POSTALCODE> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#COUNTRY> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-BOOKID>;
+        sc:fullName       "PUBLIC.\"PUBLISHER SALES\".SALES";
+        sc:identifier     <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORS#LASTNAME>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   20;
+        sh:message     "LASTNAME is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "LASTNAME";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#LASTNAME>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORS.LASTNAME";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/LASTNAME>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/constraints/PK_EXTRA_PK>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_EXTRA_PK";
+        sh:message    "The primary key PK_EXTRA_PK (ID) must be unique";
+        sh:name       "PK_EXTRA_PK";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK> .\n  ?other <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.FOR_LINT.EXTRA_PK.PK_EXTRA_PK";
+        sc:keyColumn  <catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/constraints/PK_EXTRA_PK/1> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#PUBLICATIONID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "PUBLICATIONID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "PUBLICATIONID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#PUBLICATIONID>;
+        sc:fullName    "PUBLIC.FOR_LINT.PUBLICATIONWRITERS.PUBLICATIONID";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONWRITERS/columns/PUBLICATIONID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>
+        a                 rdfs:Class , sh:NodeShape;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:name           "ΒΙΒΛΊΑ";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ref-ΕΚΔΌΤΗΣ> , <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΕΚΔΌΤΗΣ> , <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ> , <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΠΕΡΙΓΡΑΦΉ> , <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΤΊΤΛΟΣ>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/PK_ΒΙΒΛΊΑ>;
+        sc:fullName       "PUBLIC.BOOKS.ΒΙΒΛΊΑ";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "ID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "ID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ID>;
+        sc:fullName    "PUBLIC.FOR_LINT.PUBLICATIONS.ID";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/columns/ID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#COUNTRY>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   50;
+        sh:message     "COUNTRY is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "COUNTRY";
+        sh:order       4;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#COUNTRY>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".REGIONS.COUNTRY";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/columns/COUNTRY>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/BOOKS/COUPONS#ID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "ID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "ID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID>;
+        sc:fullName    "PUBLIC.BOOKS.COUPONS.ID";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/ID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#ref-CUSTOMERID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_CUSTOMER";
+        sh:class          <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
+        sh:maxCount       1;
+        sh:message        "The link (CUSTOMERID) must refer to a row of PUBLIC.BOOKS.CUSTOMERS";
+        sh:minCount       1;
+        sh:name           "FK_CUSTOMER";
+        sh:path           <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#ref-CUSTOMERID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.BOOKS.CUSTOMERDATA.FK_CUSTOMER";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/FK_CUSTOMER>;
+        sc:keyColumn      <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/FK_CUSTOMER/1>;
+        sc:updateRule     "no action" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#TOTALAMOUNT>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:double;
+        sh:maxCount    1;
+        sh:name        "TOTALAMOUNT";
+        sh:order       6;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#TOTALAMOUNT>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".SALES.TOTALAMOUNT";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/columns/TOTALAMOUNT>;
+        sc:precision   64;
+        sc:vendorType  "DOUBLE" .
+
+<catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/constraints/PK_CUSTOMERS>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_CUSTOMERS";
+        sh:message    "The primary key PK_CUSTOMERS (POSTALCODE, COUNTRY) must be unique";
+        sh:name       "PK_CUSTOMERS";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#POSTALCODE> ?v1 .\n  $this <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#COUNTRY> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS> .\n  ?other <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#POSTALCODE> ?v1 .\n  ?other <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#COUNTRY> ?v2 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.\"PUBLISHER SALES\".REGIONS.PK_CUSTOMERS";
+        sc:keyColumn  <catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/constraints/PK_CUSTOMERS/2> , <catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/constraints/PK_CUSTOMERS/1> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#PRESS_RELEASE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:name        "PRESS_RELEASE";
+        sh:order       8;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#PRESS_RELEASE>;
+        sc:fullName    "PUBLIC.FOR_LINT.PUBLICATIONS.PRESS_RELEASE";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/columns/PRESS_RELEASE>;
+        sc:vendorType  "CLOB" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/>
+        a                dcat:Dataset;
+        rdfs:label       "PUBLIC.\"PUBLISHER SALES\"";
+        dcterms:hasPart  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS>;
+        dcterms:title    "PUBLIC.\"PUBLISHER SALES\"";
+        sc:fullName      "PUBLIC.\"PUBLISHER SALES\"";
+        sc:identifier    <catalog://schemas/PUBLIC.PUBLISHER%20SALES> .
+
+<https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "ΜΟΝΑΔΙΚΌΣ is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "ΜΟΝΑΔΙΚΌΣ";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ>;
+        sc:fullName    "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΜΟΝΑΔΙΚΌΣ";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΜΟΝΑΔΙΚΌΣ>;
+        sc:vendorType  "SMALLINT" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK>
+        a                 rdfs:Class , sh:NodeShape;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/FOR_LINT/>;
+        sh:description    "Extra table with just a primary key";
+        sh:name           "EXTRA_PK";
+        sh:property       <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#WRITERID> , <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#PUBLICATIONID> , <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ID> , <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ref-PUBLICATIONID> , <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ref-WRITERID>;
+        sh:sparql         <catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/constraints/PK_EXTRA_PK>;
+        sc:fullName       "PUBLIC.FOR_LINT.EXTRA_PK";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#LASTNAME>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   20;
+        sh:name        "LASTNAME";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#LASTNAME>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORSLIST.LASTNAME";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST/columns/LASTNAME>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#STATE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   2;
+        sh:name        "STATE";
+        sh:order       7;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#STATE>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.STATE";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/STATE>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#FIRSTNAME>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   20;
+        sh:name        "FIRSTNAME";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#FIRSTNAME>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORSLIST.FIRSTNAME";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST/columns/FIRSTNAME>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "UIDX_BOOKAUTHORS";
+        sh:message    "The unique index UIDX_BOOKAUTHORS (BOOKID, AUTHORID) must be unique";
+        sh:name       "UIDX_BOOKAUTHORS";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID> ?v1 .\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID> ?v1 .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID> ?v2 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.BOOKAUTHORS.UIDX_BOOKAUTHORS";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS/2> , <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS/1> .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:description    "Relationship between books and their authors, \nalong with the latest updated information";
+        sh:name           "BOOKAUTHORS";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-BOOKID> , <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID> , <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-AUTHORID> , <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID> , <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#SOMEDATA>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS>;
+        sc:fullName       "PUBLIC.BOOKS.BOOKAUTHORS";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS>;
+        sc:tableType      "table" .
+
+<catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10131/1>
+        rdfs:label     "Celebrity Id";
+        sh:name        "Celebrity Id";
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORS#COUNTRY>
+        a                sh:PropertyShape;
+        sh:datatype      xsd:string;
+        sh:defaultValue  "'USA'";
+        sh:maxCount      1;
+        sh:maxLength     50;
+        sh:name          "COUNTRY";
+        sh:order         9;
+        sh:path          <https://example.org/db/PUBLIC/BOOKS/AUTHORS#COUNTRY>;
+        sc:fullName      "PUBLIC.BOOKS.AUTHORS.COUNTRY";
+        sc:identifier    <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/COUNTRY>;
+        sc:vendorType    "VARCHAR" .
+
+<catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS/1>
+        rdfs:label  "ID";
+        sh:name     "ID";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID>;
+        sc:ordinal  1 .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORS#STATE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   2;
+        sh:name        "STATE";
+        sh:order       7;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#STATE>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORS.STATE";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/STATE>;
+        sc:vendorType  "CHARACTER" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#TITLE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   255;
+        sh:message     "TITLE is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "TITLE";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#TITLE>;
+        sc:fullName    "PUBLIC.FOR_LINT.SELFREFERENCE.TITLE";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE/columns/TITLE>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/constraints/FK_WRITER_JOIN/1>
+        rdfs:label     "WRITERID";
+        sh:name        "WRITERID";
+        sc:column      <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#WRITERID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ID> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "ID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "ID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ID>;
+        sc:fullName    "PUBLIC.FOR_LINT.SELFREFERENCE.ID";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE/columns/ID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#FIRSTNAME>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:message     "FIRSTNAME is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "FIRSTNAME";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#FIRSTNAME>;
+        sc:fullName    "PUBLIC.BOOKS.CUSTOMERS.FIRSTNAME";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/FIRSTNAME>;
+        sc:vendorType  "NAME_TYPE" .
+
+<catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/constraints/PK_PUBLICATIONS>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_PUBLICATIONS";
+        sh:message    "The primary key PK_PUBLICATIONS (ID) must be unique";
+        sh:name       "PK_PUBLICATIONS";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS> .\n  ?other <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.FOR_LINT.PUBLICATIONS.PK_PUBLICATIONS";
+        sc:keyColumn  <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/constraints/PK_PUBLICATIONS/1> .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKS#TITLE>
+        a               sh:PropertyShape;
+        sh:datatype     xsd:string;
+        sh:description  "Book title";
+        sh:maxCount     1;
+        sh:maxLength    255;
+        sh:message      "TITLE is required (NOT NULL)";
+        sh:minCount     1;
+        sh:name         "TITLE";
+        sh:order        2;
+        sh:path         <https://example.org/db/PUBLIC/BOOKS/BOOKS#TITLE>;
+        sc:fullName     "PUBLIC.BOOKS.BOOKS.TITLE";
+        sc:identifier   <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/TITLE>;
+        sc:vendorType   "VARCHAR" .
+
+<catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_CUSTOMERS";
+        sh:message    "The primary key PK_CUSTOMERS (ID) must be unique";
+        sh:name       "PK_CUSTOMERS";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.CUSTOMERS.PK_CUSTOMERS";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS/1> .
+
+<https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>
+        a                 rdfs:Class , sh:NodeShape;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:name           "Celebrity Updates";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#UPDATE> , <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id> , <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#ref-Celebrity%20Id>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/PK%20Celebrity%20Updates>;
+        sc:fullName       "PUBLIC.BOOKS.\"Celebrity Updates\"";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-BOOKID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_SALES_BOOK";
+        sh:class          <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
+        sh:maxCount       1;
+        sh:message        "The link (BOOKID) must refer to a row of PUBLIC.BOOKS.BOOKS";
+        sh:name           "FK_SALES_BOOK";
+        sh:path           <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-BOOKID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.\"PUBLISHER SALES\".SALES.FK_SALES_BOOK";
+        sc:identifier     <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_BOOK>;
+        sc:keyColumn      <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_BOOK/1>;
+        sc:updateRule     "no action" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#PUBLICATIONID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "PUBLICATIONID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "PUBLICATIONID";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#PUBLICATIONID>;
+        sc:fullName    "PUBLIC.FOR_LINT.EXTRA_PK.PUBLICATIONID";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/columns/PUBLICATIONID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/Global%20Counts>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/FOR_LINT/>;
+        sh:name           "Global Counts";
+        sh:property       <https://example.org/db/PUBLIC/FOR_LINT/Global%20Counts#Global%20Count>;
+        sc:fullName       "PUBLIC.FOR_LINT.\"Global Counts\"";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.Global%20Counts>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/BOOKS/COUPONS#COUPONS>
+        a                sh:PropertyShape;
+        sh:datatype      xsd:string;
+        sh:defaultValue  "ARRAY[]";
+        sh:maxCount      1;
+        sh:name          "COUPONS";
+        sh:order         3;
+        sh:path          <https://example.org/db/PUBLIC/BOOKS/COUPONS#COUPONS>;
+        sc:fullName      "PUBLIC.BOOKS.COUPONS.COUPONS";
+        sc:identifier    <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/COUPONS>;
+        sc:vendorType    "INTEGER ARRAY" .
+
+<catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA/1>
+        rdfs:label  "CUSTOMERID";
+        sh:name     "CUSTOMERID";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID>;
+        sc:ordinal  1 .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "ID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "ID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORS.ID";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/ID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#PUBLICATIONDATE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:date;
+        sh:maxCount    1;
+        sh:name        "PUBLICATIONDATE";
+        sh:order       5;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#PUBLICATIONDATE>;
+        sc:fullName    "PUBLIC.FOR_LINT.PUBLICATIONS.PUBLICATIONDATE";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/columns/PUBLICATIONDATE>;
+        sc:vendorType  "DATE" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#HOMEEMAIL11>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   10;
+        sh:name        "HOMEEMAIL11";
+        sh:order       16;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#HOMEEMAIL11>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.HOMEEMAIL11";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/HOMEEMAIL11>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.BOOKS.COUPONS/constraints/PK_COUPONS/1>
+        rdfs:label  "ID";
+        sh:name     "ID";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID>;
+        sc:ordinal  1 .
+
+<catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/constraints/FK_PUBLICATION_JOIN/1>
+        rdfs:label     "PUBLICATIONID";
+        sh:name        "PUBLICATIONID";
+        sc:column      <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#PUBLICATIONID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ID> .
+
+<catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE/constraints/PK_SELFREFERENCE>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_SELFREFERENCE";
+        sh:message    "The primary key PK_SELFREFERENCE (ID) must be unique";
+        sh:name       "PK_SELFREFERENCE";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE> .\n  ?other <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.FOR_LINT.SELFREFERENCE.PK_SELFREFERENCE";
+        sc:keyColumn  <catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE/constraints/PK_SELFREFERENCE/1> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#TITLE>
+        a               sh:PropertyShape;
+        sh:datatype     xsd:string;
+        sh:description  "Publication title";
+        sh:maxCount     1;
+        sh:maxLength    255;
+        sh:message      "TITLE is required (NOT NULL)";
+        sh:minCount     1;
+        sh:name         "TITLE";
+        sh:order        2;
+        sh:path         <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#TITLE>;
+        sc:fullName     "PUBLIC.FOR_LINT.PUBLICATIONS.TITLE";
+        sc:identifier   <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/columns/TITLE>;
+        sc:vendorType   "VARCHAR" .
+
+<catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE/constraints/FK_SELFREFERENCE/1>
+        rdfs:label     "ID";
+        sh:name        "ID";
+        sc:column      <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ID> .
+
+<catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION/1>
+        rdfs:label  "PREVIOUSEDITIONID";
+        sh:name     "PREVIOUSEDITIONID";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID>;
+        sc:ordinal  1 .
+
+<https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "CUSTOMERID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "CUSTOMERID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID>;
+        sc:fullName    "PUBLIC.BOOKS.CUSTOMERDATA.CUSTOMERID";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/columns/CUSTOMERID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#COUPON_ID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:name        "COUPON_ID";
+        sh:order       4;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#COUPON_ID>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".SALES.COUPON_ID";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/columns/COUPON_ID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#LASTNAME>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:message     "LASTNAME is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "LASTNAME";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#LASTNAME>;
+        sc:fullName    "PUBLIC.BOOKS.CUSTOMERS.LASTNAME";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/LASTNAME>;
+        sc:vendorType  "NAME_TYPE" .
+
+<https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΕΚΔΌΤΗΣ>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "ΕΚΔΌΤΗΣ is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "ΕΚΔΌΤΗΣ";
+        sh:order       4;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΕΚΔΌΤΗΣ>;
+        sc:fullName    "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΕΚΔΌΤΗΣ";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΕΚΔΌΤΗΣ>;
+        sc:vendorType  "SMALLINT" .
+
+<catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONWRITERS/constraints/FK_WRITER/1>
+        rdfs:label     "WRITERID";
+        sh:name        "WRITERID";
+        sc:column      <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#WRITERID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ID> .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-POSTALCODE;COUNTRY>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_SALES_REGIONS";
+        sh:class          <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS>;
+        sh:maxCount       1;
+        sh:message        "The link (POSTALCODE, COUNTRY) must refer to a row of PUBLIC.\"PUBLISHER SALES\".REGIONS";
+        sh:minCount       1;
+        sh:name           "FK_SALES_REGIONS";
+        sh:path           <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-POSTALCODE;COUNTRY>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.\"PUBLISHER SALES\".SALES.FK_SALES_REGIONS";
+        sc:identifier     <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_REGIONS>;
+        sc:keyColumn      <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_REGIONS/2> , <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_REGIONS/1>;
+        sc:updateRule     "no action" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#YEARLYAMOUNT>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:double;
+        sh:maxCount    1;
+        sh:name        "YEARLYAMOUNT";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#YEARLYAMOUNT>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".SALESDATA.YEARLYAMOUNT";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALESDATA/columns/YEARLYAMOUNT>;
+        sc:precision   64;
+        sc:vendorType  "DOUBLE" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#FIRSTNAME>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   20;
+        sh:message     "FIRSTNAME is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "FIRSTNAME";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#FIRSTNAME>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.FIRSTNAME";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/FIRSTNAME>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.FOR_LINT.WRITERS/constraints/PK_WRITERS>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_WRITERS";
+        sh:message    "The primary key PK_WRITERS (ID) must be unique";
+        sh:name       "PK_WRITERS";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/FOR_LINT/WRITERS> .\n  ?other <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.FOR_LINT.WRITERS.PK_WRITERS";
+        sc:keyColumn  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/constraints/PK_WRITERS/1> .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#POSTALCODE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   10;
+        sh:message     "POSTALCODE is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "POSTALCODE";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#POSTALCODE>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".REGIONS.POSTALCODE";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/columns/POSTALCODE>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#POSTALCODE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   10;
+        sh:name        "POSTALCODE";
+        sh:order       8;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#POSTALCODE>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.POSTALCODE";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/POSTALCODE>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/>;
+        sh:name           "REGIONS";
+        sh:property       <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#CITY> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#POSTALCODE> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#STATE> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#COUNTRY>;
+        sh:sparql         <catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/constraints/PK_CUSTOMERS>;
+        sc:fullName       "PUBLIC.\"PUBLISHER SALES\".REGIONS";
+        sc:identifier     <catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/>;
+        sh:name           "SALESDATA";
+        sh:property       <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#SALESDATAID> , <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#YEARLYAMOUNT>;
+        sh:sparql         <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALESDATA/indexes/UQ_CUSTOMERS>;
+        sc:fullName       "PUBLIC.\"PUBLISHER SALES\".SALESDATA";
+        sc:identifier     <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALESDATA>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#LASTNAME>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   20;
+        sh:message     "LASTNAME is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "LASTNAME";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#LASTNAME>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.LASTNAME";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/LASTNAME>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:name        "PREVIOUSEDITIONID";
+        sh:order       7;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID>;
+        sc:fullName    "PUBLIC.BOOKS.BOOKS.PREVIOUSEDITIONID";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PREVIOUSEDITIONID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#ref-Celebrity%20Id>
+        a                 sh:PropertyShape;
+        rdfs:label        "SYS_FK_10131";
+        sh:class          <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
+        sh:maxCount       1;
+        sh:message        "The link (Celebrity Id) must refer to a row of PUBLIC.BOOKS.\"Celebrities\"";
+        sh:minCount       1;
+        sh:name           "SYS_FK_10131";
+        sh:path           <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#ref-Celebrity%20Id>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.BOOKS.\"Celebrity Updates\".SYS_FK_10131";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10131>;
+        sc:keyColumn      <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10131/1>;
+        sc:updateRule     "no action" .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORS>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:description    "Contact details for book authors";
+        sh:name           "AUTHORS";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/AUTHORS#COUNTRY> , <https://example.org/db/PUBLIC/BOOKS/AUTHORS#STATE> , <https://example.org/db/PUBLIC/BOOKS/AUTHORS#LASTNAME> , <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> , <https://example.org/db/PUBLIC/BOOKS/AUTHORS#CITY> , <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ADDRESS2> , <https://example.org/db/PUBLIC/BOOKS/AUTHORS#POSTALCODE> , <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ADDRESS1> , <https://example.org/db/PUBLIC/BOOKS/AUTHORS#FIRSTNAME>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS>;
+        sc:fullName       "PUBLIC.BOOKS.AUTHORS";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.AUTHORS>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#ID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:name        "ID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#ID>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORSLIST.ID";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST/columns/ID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORS#FIRSTNAME>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   20;
+        sh:message     "FIRSTNAME is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "FIRSTNAME";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#FIRSTNAME>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORS.FIRSTNAME";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/FIRSTNAME>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#STATE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   2;
+        sh:message     "STATE is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "STATE";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#STATE>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".REGIONS.STATE";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/columns/STATE>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.FOR_LINT.WRITERS/indexes/IDX_U_WRITERS/2>
+        rdfs:label  "COUNTRY";
+        sh:name     "COUNTRY";
+        sc:column   <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#COUNTRY>;
+        sc:ordinal  2 .
+
+<https://example.org/db/>
+        a                  owl:Ontology , dcat:Catalog;
+        rdfs:label         "Test database";
+        dcterms:hasPart    <https://example.org/db/PUBLIC/PUBLISHER%20SALES/> , <https://example.org/db/PUBLIC/BOOKS/> , <https://example.org/db/PUBLIC/FOR_LINT/>;
+        dcterms:title      "Test database";
+        dcat:dataset       <https://example.org/db/PUBLIC/PUBLISHER%20SALES/> , <https://example.org/db/PUBLIC/FOR_LINT/> , <https://example.org/db/PUBLIC/BOOKS/>;
+        sc:productName     "HSQL Database Engine";
+        sc:productVersion  "2.7.4" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#CITY>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   50;
+        sh:message     "CITY is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "CITY";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#CITY>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".REGIONS.CITY";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/columns/CITY>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#SALESDATAID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:name        "SALESDATAID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#SALESDATAID>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".SALESDATA.SALESDATAID";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALESDATA/columns/SALESDATAID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "ID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "ID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID>;
+        sc:fullName    "PUBLIC.BOOKS.CUSTOMERS.ID";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/ID>;
+        sc:vendorType  "INTEGER" .
+
+<catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/PK_BOOKS>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_BOOKS";
+        sh:message    "The primary key PK_BOOKS (ID) must be unique";
+        sh:name       "PK_BOOKS";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/BOOKS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.BOOKS.PK_BOOKS";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/PK_BOOKS/1> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#WRITERID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "WRITERID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "WRITERID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#WRITERID>;
+        sc:fullName    "PUBLIC.FOR_LINT.EXTRA_PK.WRITERID";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/columns/WRITERID>;
+        sc:vendorType  "BIGINT" .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKS#ID>
+        a               sh:PropertyShape;
+        sh:datatype     xsd:integer;
+        sh:description  "Unique (internal) id for book";
+        sh:maxCount     1;
+        sh:message      "ID is required (NOT NULL)";
+        sh:minCount     1;
+        sh:name         "ID";
+        sh:order        1;
+        sh:path         <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID>;
+        sc:fullName     "PUBLIC.BOOKS.BOOKS.ID";
+        sc:identifier   <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/ID>;
+        sc:vendorType   "INTEGER" .
+
+<catalog://tables/PUBLIC.FOR_LINT.WRITERS/indexes/IDX_U_WRITERS>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "IDX_U_WRITERS";
+        sh:message    "The unique index IDX_U_WRITERS (EMAIL1, COUNTRY) must be unique";
+        sh:name       "IDX_U_WRITERS";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#EMAIL1> ?v1 .\n  $this <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#COUNTRY> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/FOR_LINT/WRITERS> .\n  ?other <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#EMAIL1> ?v1 .\n  ?other <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#COUNTRY> ?v2 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.FOR_LINT.WRITERS.IDX_U_WRITERS";
+        sc:keyColumn  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/indexes/IDX_U_WRITERS/2> , <catalog://tables/PUBLIC.FOR_LINT.WRITERS/indexes/IDX_U_WRITERS/1> .
+
+<catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/FK_ΒΙΒΛΊΑ_PUBLISHERS/1>
+        rdfs:label     "ΕΚΔΌΤΗΣ";
+        sh:name        "ΕΚΔΌΤΗΣ";
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΕΚΔΌΤΗΣ>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#FAX3>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:name        "FAX3";
+        sh:order       15;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#FAX3>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.FAX3";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/FAX3>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#POSTALCODE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   10;
+        sh:message     "POSTALCODE is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "POSTALCODE";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#POSTALCODE>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".SALES.POSTALCODE";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/columns/POSTALCODE>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#ref-PUBLICATIONID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_PUBLICATION";
+        sh:class          <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS>;
+        sh:maxCount       1;
+        sh:message        "The link (PUBLICATIONID) must refer to a row of PUBLIC.FOR_LINT.PUBLICATIONS";
+        sh:minCount       1;
+        sh:name           "FK_PUBLICATION";
+        sh:path           <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#ref-PUBLICATIONID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.FOR_LINT.PUBLICATIONWRITERS.FK_PUBLICATION";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONWRITERS/constraints/FK_PUBLICATION>;
+        sc:keyColumn      <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONWRITERS/constraints/FK_PUBLICATION/1>;
+        sc:updateRule     "no action" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#EMAIL2>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:name        "EMAIL2";
+        sh:order       13;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#EMAIL2>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.EMAIL2";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/EMAIL2>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#COUNTRY>
+        a                sh:PropertyShape;
+        sh:datatype      xsd:string;
+        sh:defaultValue  "NULL";
+        sh:maxCount      1;
+        sh:maxLength     50;
+        sh:name          "COUNTRY";
+        sh:order         9;
+        sh:path          <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#COUNTRY>;
+        sc:fullName      "PUBLIC.FOR_LINT.WRITERS.COUNTRY";
+        sc:identifier    <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/COUNTRY>;
+        sc:vendorType    "VARCHAR" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#BOOKID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:name        "BOOKID";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#BOOKID>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".SALES.BOOKID";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/columns/BOOKID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-SALESDATAID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_SALES_SALESDATA";
+        sh:class          <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA>;
+        sh:maxCount       1;
+        sh:message        "The link (SALESDATAID) must refer to a row of PUBLIC.\"PUBLISHER SALES\".SALESDATA";
+        sh:name           "FK_SALES_SALESDATA";
+        sh:path           <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-SALESDATAID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.\"PUBLISHER SALES\".SALES.FK_SALES_SALESDATA";
+        sc:identifier     <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_SALESDATA>;
+        sc:keyColumn      <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_SALESDATA/1>;
+        sc:updateRule     "no action" .
+
+<catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/Z_FK_AUTHOR/1>
+        rdfs:label     "AUTHORID";
+        sh:name        "AUTHORID";
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ADDRESS2>
+        a                sh:PropertyShape;
+        sh:datatype      xsd:string;
+        sh:defaultValue  "NULL";
+        sh:maxCount      1;
+        sh:maxLength     255;
+        sh:message       "ADDRESS2 is required (NOT NULL)";
+        sh:minCount      1;
+        sh:name          "ADDRESS2";
+        sh:order         5;
+        sh:path          <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ADDRESS2>;
+        sc:fullName      "PUBLIC.FOR_LINT.WRITERS.ADDRESS2";
+        sc:identifier    <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/ADDRESS2>;
+        sc:vendorType    "VARCHAR" .
+
+<https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ref-ΕΚΔΌΤΗΣ>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_ΒΙΒΛΊΑ_PUBLISHERS";
+        sh:class          <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>;
+        sh:maxCount       1;
+        sh:message        "The link (ΕΚΔΌΤΗΣ) must refer to a row of PUBLIC.BOOKS.PUBLISHERS";
+        sh:minCount       1;
+        sh:name           "FK_ΒΙΒΛΊΑ_PUBLISHERS";
+        sh:path           <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ref-ΕΚΔΌΤΗΣ>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.BOOKS.ΒΙΒΛΊΑ.FK_ΒΙΒΛΊΑ_PUBLISHERS";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/FK_ΒΙΒΛΊΑ_PUBLISHERS>;
+        sc:keyColumn      <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/FK_ΒΙΒΛΊΑ_PUBLISHERS/1>;
+        sc:updateRule     "no action" .
+
+<https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>
+        a               sh:PropertyShape;
+        sh:datatype     xsd:integer;
+        sh:description  "Unique (internal) id for book publisher";
+        sh:maxCount     1;
+        sh:message      "ID is required (NOT NULL)";
+        sh:minCount     1;
+        sh:name         "ID";
+        sh:order        1;
+        sh:path         <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>;
+        sc:fullName     "PUBLIC.BOOKS.PUBLISHERS.ID";
+        sc:identifier   <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/columns/ID>;
+        sc:vendorType   "INTEGER" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#DESCRIPTION>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   255;
+        sh:name        "DESCRIPTION";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#DESCRIPTION>;
+        sc:fullName    "PUBLIC.FOR_LINT.PUBLICATIONS.DESCRIPTION";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/columns/DESCRIPTION>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ref-PUBLICATION_ID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_WRITERS_PUBLICATION";
+        sh:class          <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS>;
+        sh:maxCount       1;
+        sh:message        "The link (PUBLICATION_ID) must refer to a row of PUBLIC.FOR_LINT.PUBLICATIONS";
+        sh:minCount       1;
+        sh:name           "FK_WRITERS_PUBLICATION";
+        sh:path           <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ref-PUBLICATION_ID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.FOR_LINT.WRITERS.FK_WRITERS_PUBLICATION";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.WRITERS/constraints/FK_WRITERS_PUBLICATION>;
+        sc:keyColumn      <catalog://tables/PUBLIC.FOR_LINT.WRITERS/constraints/FK_WRITERS_PUBLICATION/1>;
+        sc:updateRule     "no action" .
+
+<catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_AUTHORS";
+        sh:message    "The primary key PK_AUTHORS (ID) must be unique";
+        sh:name       "PK_AUTHORS";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/AUTHORS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.AUTHORS.PK_AUTHORS";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS/1> .
+
+<https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#PUBLISHER>
+        a               sh:PropertyShape;
+        sh:datatype     xsd:string;
+        sh:description  "Name of book publisher";
+        sh:maxCount     1;
+        sh:maxLength    255;
+        sh:name         "PUBLISHER";
+        sh:order        2;
+        sh:path         <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#PUBLISHER>;
+        sc:fullName     "PUBLIC.BOOKS.PUBLISHERS.PUBLISHER";
+        sc:identifier   <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/columns/PUBLISHER>;
+        sc:vendorType   "VARCHAR" .
+
+<catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONWRITERS/constraints/FK_PUBLICATION/1>
+        rdfs:label     "PUBLICATIONID";
+        sh:name        "PUBLICATIONID";
+        sc:column      <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#PUBLICATIONID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ID> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ref-PUBLICATIONID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_PUBLICATION_JOIN";
+        sh:class          <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS>;
+        sh:maxCount       1;
+        sh:message        "The link (PUBLICATIONID) must refer to a row of PUBLIC.FOR_LINT.PUBLICATIONS";
+        sh:minCount       1;
+        sh:name           "FK_PUBLICATION_JOIN";
+        sh:path           <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ref-PUBLICATIONID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.FOR_LINT.EXTRA_PK.FK_PUBLICATION_JOIN";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/constraints/FK_PUBLICATION_JOIN>;
+        sc:keyColumn      <catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/constraints/FK_PUBLICATION_JOIN/1>;
+        sc:updateRule     "no action" .
+
+<https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "DATAID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "DATAID";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID>;
+        sc:fullName    "PUBLIC.BOOKS.CUSTOMERDATA.DATAID";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/columns/DATAID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#AGE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:name        "AGE";
+        sh:order       4;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#AGE>;
+        sc:fullName    "PUBLIC.BOOKS.CUSTOMERS.AGE";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/AGE>;
+        sc:vendorType  "AGE_TYPE" .
+
+<https://example.org/db/PUBLIC/BOOKS/COUPONS>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:name           "COUPONS";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/COUPONS#COUPONS> , <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID> , <https://example.org/db/PUBLIC/BOOKS/COUPONS#DATA> , <https://example.org/db/PUBLIC/BOOKS/COUPONS#BOOKS>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.COUPONS/constraints/PK_COUPONS>;
+        sc:fullName       "PUBLIC.BOOKS.COUPONS";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.COUPONS>;
+        sc:tableType      "table" .
+
+<catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS/2>
+        rdfs:label  "AUTHORID";
+        sh:name     "AUTHORID";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID>;
+        sc:ordinal  2 .
+
+<catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "U_PREVIOUSEDITION";
+        sh:message    "The unique index U_PREVIOUSEDITION (PREVIOUSEDITIONID) must be unique";
+        sh:name       "U_PREVIOUSEDITION";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/BOOKS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.BOOKS.U_PREVIOUSEDITION";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION/1> .
+
+<catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_SALESDATA/1>
+        rdfs:label     "SALESDATAID";
+        sh:name        "SALESDATAID";
+        sc:column      <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#SALESDATAID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#SALESDATAID> .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKS#ref-PREVIOUSEDITIONID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_PREVIOUSEDITION";
+        sh:class          <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
+        sh:maxCount       1;
+        sh:message        "The link (PREVIOUSEDITIONID) must refer to a row of PUBLIC.BOOKS.BOOKS";
+        sh:name           "FK_PREVIOUSEDITION";
+        sh:path           <https://example.org/db/PUBLIC/BOOKS/BOOKS#ref-PREVIOUSEDITIONID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.BOOKS.BOOKS.FK_PREVIOUSEDITION";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/FK_PREVIOUSEDITION>;
+        sc:keyColumn      <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/FK_PREVIOUSEDITION/1>;
+        sc:updateRule     "no action" .
+
+<catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10127>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "SYS_PK_10127";
+        sh:message    "The primary key SYS_PK_10127 (ID) must be unique";
+        sh:name       "SYS_PK_10127";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.PUBLISHERS.SYS_PK_10127";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10127/1> .
+
+<https://example.org/db/PUBLIC/BOOKS/Celebrities#Id>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "Id is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "Id";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id>;
+        sc:fullName    "PUBLIC.BOOKS.\"Celebrities\".\"Id\"";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.Celebrities/columns/Id>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORS#ADDRESS2>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   255;
+        sh:name        "ADDRESS2";
+        sh:order       5;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ADDRESS2>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORS.ADDRESS2";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/ADDRESS2>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#WRITERID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "WRITERID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "WRITERID";
+        sh:order       4;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#WRITERID>;
+        sc:fullName    "PUBLIC.FOR_LINT.PUBLICATIONS.WRITERID";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/columns/WRITERID>;
+        sc:vendorType  "BIGINT" .
+
+<https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΠΕΡΙΓΡΑΦΉ>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   255;
+        sh:name        "ΠΕΡΙΓΡΑΦΉ";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΠΕΡΙΓΡΑΦΉ>;
+        sc:fullName    "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΠΕΡΙΓΡΑΦΉ";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΠΕΡΙΓΡΑΦΉ>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/FOR_LINT/>;
+        sh:name           "SELFREFERENCE";
+        sh:property       <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ID> , <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#TITLE> , <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ref-ID>;
+        sh:sparql         <catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE/constraints/PK_SELFREFERENCE>;
+        sc:fullName       "PUBLIC.FOR_LINT.SELFREFERENCE";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE>;
+        sc:tableType      "table" .
+
+<catalog://tables/PUBLIC.FOR_LINT.WRITERS/indexes/IDX_U_WRITERS/1>
+        rdfs:label  "EMAIL1";
+        sh:name     "EMAIL1";
+        sc:column   <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#EMAIL1>;
+        sc:ordinal  1 .
+
+<catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_REGIONS/2>
+        rdfs:label     "COUNTRY";
+        sh:name        "COUNTRY";
+        sc:column      <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#COUNTRY>;
+        sc:ordinal     2;
+        sc:references  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#COUNTRY> .
+
+<catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/PK%20Celebrity%20Updates>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK Celebrity Updates";
+        sh:message    "The primary key PK Celebrity Updates (Celebrity Id) must be unique";
+        sh:name       "PK Celebrity Updates";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.\"Celebrity Updates\".\"PK Celebrity Updates\"";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/PK%20Celebrity%20Updates/1> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/FOR_LINT/>;
+        sh:name           "PUBLICATIONS";
+        sh:property       <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#DESCRIPTION> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ID> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#TITLE> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#WRITERID> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#PUBLICATIONDATE> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ref-WRITERID> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#PRICE> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#PRESS_RELEASE> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#UPDATE>;
+        sh:sparql         <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/constraints/PK_PUBLICATIONS>;
+        sc:fullName       "PUBLIC.FOR_LINT.PUBLICATIONS";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKS#PUBLISHERID>
+        a               sh:PropertyShape;
+        sh:datatype     xsd:integer;
+        sh:description  "Foreign key to the book publisher";
+        sh:maxCount     1;
+        sh:message      "PUBLISHERID is required (NOT NULL)";
+        sh:minCount     1;
+        sh:name         "PUBLISHERID";
+        sh:order        4;
+        sh:path         <https://example.org/db/PUBLIC/BOOKS/BOOKS#PUBLISHERID>;
+        sc:fullName     "PUBLIC.BOOKS.BOOKS.PUBLISHERID";
+        sc:identifier   <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PUBLISHERID>;
+        sc:vendorType   "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΤΊΤΛΟΣ>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   255;
+        sh:message     "ΤΊΤΛΟΣ is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "ΤΊΤΛΟΣ";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΤΊΤΛΟΣ>;
+        sc:fullName    "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΤΊΤΛΟΣ";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΤΊΤΛΟΣ>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:name           "CUSTOMERS";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#FIRSTNAME> , <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#AGE> , <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#LASTNAME> , <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS>;
+        sc:fullName       "PUBLIC.BOOKS.CUSTOMERS";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.CUSTOMERS>;
+        sc:tableType      "table" .
+
+<catalog://tables/PUBLIC.FOR_LINT.WRITERS/constraints/FK_WRITERS_PUBLICATION/1>
+        rdfs:label     "PUBLICATION_ID";
+        sh:name        "PUBLICATION_ID";
+        sc:column      <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#PUBLICATION_ID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ID> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#ref-WRITERID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_WRITER";
+        sh:class          <https://example.org/db/PUBLIC/FOR_LINT/WRITERS>;
+        sh:maxCount       1;
+        sh:message        "The link (WRITERID) must refer to a row of PUBLIC.FOR_LINT.WRITERS";
+        sh:minCount       1;
+        sh:name           "FK_WRITER";
+        sh:path           <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#ref-WRITERID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.FOR_LINT.PUBLICATIONWRITERS.FK_WRITER";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONWRITERS/constraints/FK_WRITER>;
+        sc:keyColumn      <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONWRITERS/constraints/FK_WRITER/1>;
+        sc:updateRule     "no action" .
+
+<catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS/1>
+        rdfs:label  "ID";
+        sh:name     "ID";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID>;
+        sc:ordinal  1 .
+
+<catalog://tables/PUBLIC.PUBLISHER%20SALES.SALESDATA/indexes/UQ_CUSTOMERS/1>
+        rdfs:label  "SALESDATAID";
+        sh:name     "SALESDATAID";
+        sc:column   <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#SALESDATAID>;
+        sc:ordinal  1 .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#EMAIL1>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   10;
+        sh:name        "EMAIL1";
+        sh:order       12;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#EMAIL1>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.EMAIL1";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/EMAIL1>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#COUNTRY>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   50;
+        sh:message     "COUNTRY is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "COUNTRY";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#COUNTRY>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".SALES.COUNTRY";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/columns/COUNTRY>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ref-ID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_SELFREFERENCE";
+        sh:class          <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE>;
+        sh:maxCount       1;
+        sh:message        "The link (ID) must refer to a row of PUBLIC.FOR_LINT.SELFREFERENCE";
+        sh:minCount       1;
+        sh:name           "FK_SELFREFERENCE";
+        sh:path           <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ref-ID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.FOR_LINT.SELFREFERENCE.FK_SELFREFERENCE";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE/constraints/FK_SELFREFERENCE>;
+        sc:keyColumn      <catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE/constraints/FK_SELFREFERENCE/1>;
+        sc:updateRule     "no action" .
+
+<catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities/1>
+        rdfs:label  "Id";
+        sh:name     "Id";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id>;
+        sc:ordinal  1 .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ADDRESS1>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   255;
+        sh:name        "ADDRESS1";
+        sh:order       4;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ADDRESS1>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.ADDRESS1";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/ADDRESS1>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/BOOKS/>
+        a                dcat:Dataset;
+        rdfs:label       "PUBLIC.BOOKS";
+        dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS> , <https://example.org/db/PUBLIC/BOOKS/COUPONS> , <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA> , <https://example.org/db/PUBLIC/BOOKS/BOOKS> , <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS> , <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST> , <https://example.org/db/PUBLIC/BOOKS/Celebrities> , <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS> , <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates> , <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ> , <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
+        dcterms:title    "PUBLIC.BOOKS";
+        sc:fullName      "PUBLIC.BOOKS";
+        sc:identifier    <catalog://schemas/PUBLIC.BOOKS> .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORS#CITY>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   50;
+        sh:name        "CITY";
+        sh:order       6;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#CITY>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORS.CITY";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/CITY>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/constraints/PK_CUSTOMERS/2>
+        rdfs:label  "COUNTRY";
+        sh:name     "COUNTRY";
+        sc:column   <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#COUNTRY>;
+        sc:ordinal  2 .
+
+<catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE/constraints/PK_SELFREFERENCE/1>
+        rdfs:label  "ID";
+        sh:name     "ID";
+        sc:column   <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ID>;
+        sc:ordinal  1 .
+
+<https://example.org/db/PUBLIC/BOOKS/Celebrities#NAME>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   20;
+        sh:name        "NAME";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/Celebrities#NAME>;
+        sc:fullName    "PUBLIC.BOOKS.\"Celebrities\".NAME";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.Celebrities/columns/NAME>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#PUBLICATION_ID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "PUBLICATION_ID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "PUBLICATION_ID";
+        sh:order       18;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#PUBLICATION_ID>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.PUBLICATION_ID";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/PUBLICATION_ID>;
+        sc:vendorType  "BIGINT" .
+
+<https://example.org/db/PUBLIC/BOOKS/Celebrities>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:name           "Celebrities";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> , <https://example.org/db/PUBLIC/BOOKS/Celebrities#NAME>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities>;
+        sc:fullName       "PUBLIC.BOOKS.\"Celebrities\"";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.Celebrities>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#WRITERID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "WRITERID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "WRITERID";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#WRITERID>;
+        sc:fullName    "PUBLIC.FOR_LINT.PUBLICATIONWRITERS.WRITERID";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONWRITERS/columns/WRITERID>;
+        sc:vendorType  "BIGINT" .
+
+<https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#PERIODENDDATE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:date;
+        sh:maxCount    1;
+        sh:name        "PERIODENDDATE";
+        sh:order       5;
+        sh:path        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#PERIODENDDATE>;
+        sc:fullName    "PUBLIC.\"PUBLISHER SALES\".SALES.PERIODENDDATE";
+        sc:identifier  <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/columns/PERIODENDDATE>;
+        sc:vendorType  "DATE" .
+
+<catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS/1>
+        rdfs:label  "BOOKID";
+        sh:name     "BOOKID";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID>;
+        sc:ordinal  1 .
+
+<catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/PK_ΒΙΒΛΊΑ>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_ΒΙΒΛΊΑ";
+        sh:message    "The primary key PK_ΒΙΒΛΊΑ (ΜΟΝΑΔΙΚΌΣ) must be unique";
+        sh:name       "PK_ΒΙΒΛΊΑ";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.ΒΙΒΛΊΑ.PK_ΒΙΒΛΊΑ";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/PK_ΒΙΒΛΊΑ/1> .
+
+<https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "Celebrity Id is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "Celebrity Id";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id>;
+        sc:fullName    "PUBLIC.BOOKS.\"Celebrity Updates\".\"Celebrity Id\"";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/columns/Celebrity%20Id>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-AUTHORID>
+        a                 sh:PropertyShape;
+        rdfs:label        "Z_FK_AUTHOR";
+        sh:class          <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
+        sh:maxCount       1;
+        sh:message        "The link (AUTHORID) must refer to a row of PUBLIC.BOOKS.AUTHORS";
+        sh:minCount       1;
+        sh:name           "Z_FK_AUTHOR";
+        sh:path           <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-AUTHORID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.BOOKS.BOOKAUTHORS.Z_FK_AUTHOR";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/Z_FK_AUTHOR>;
+        sc:keyColumn      <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/Z_FK_AUTHOR/1>;
+        sc:updateRule     "no action" .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "AUTHORID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "AUTHORID";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID>;
+        sc:fullName    "PUBLIC.BOOKS.BOOKAUTHORS.AUTHORID";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/columns/AUTHORID>;
+        sc:vendorType  "INTEGER" .
+
+<https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATA>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   20;
+        sh:name        "DATA";
+        sh:order       3;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATA>;
+        sc:fullName    "PUBLIC.BOOKS.CUSTOMERDATA.DATA";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/columns/DATA>;
+        sc:vendorType  "VALID_STRING" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#CITY>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   50;
+        sh:name        "CITY";
+        sh:order       6;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#CITY>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.CITY";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/CITY>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10121/1>
+        rdfs:label     "BOOKID";
+        sh:name        "BOOKID";
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
+
+<https://example.org/db/PUBLIC/BOOKS/COUPONS#BOOKS>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:name        "BOOKS";
+        sh:order       4;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/COUPONS#BOOKS>;
+        sc:fullName    "PUBLIC.BOOKS.COUPONS.BOOKS";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/BOOKS>;
+        sc:vendorType  "VARCHAR(20) ARRAY[10]" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/>
+        a                dcat:Dataset;
+        rdfs:label       "PUBLIC.FOR_LINT";
+        dcterms:hasPart  <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS> , <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS> , <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS> , <https://example.org/db/PUBLIC/FOR_LINT/Global%20Counts> , <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE>;
+        dcterms:title    "PUBLIC.FOR_LINT";
+        sc:fullName      "PUBLIC.FOR_LINT";
+        sc:identifier    <catalog://schemas/PUBLIC.FOR_LINT> .
+
+<catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_BOOK/1>
+        rdfs:label     "BOOKID";
+        sh:name        "BOOKID";
+        sc:column      <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#BOOKID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#PHONE2>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   15;
+        sh:name        "PHONE2";
+        sh:order       11;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#PHONE2>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.PHONE2";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/PHONE2>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORS#ADDRESS1>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   255;
+        sh:name        "ADDRESS1";
+        sh:order       4;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ADDRESS1>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORS.ADDRESS1";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/ADDRESS1>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/constraints/PK_PUBLICATIONS/1>
+        rdfs:label  "ID";
+        sh:name     "ID";
+        sc:column   <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ID>;
+        sc:ordinal  1 .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "BOOKID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "BOOKID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID>;
+        sc:fullName    "PUBLIC.BOOKS.BOOKAUTHORS.BOOKID";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/columns/BOOKID>;
+        sc:vendorType  "INTEGER" .
+
+<catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/FK_CUSTOMER/1>
+        rdfs:label     "CUSTOMERID";
+        sh:name        "CUSTOMERID";
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#UPDATE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:name        "UPDATE";
+        sh:order       7;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#UPDATE>;
+        sc:fullName    "PUBLIC.FOR_LINT.PUBLICATIONS.\"UPDATE\"";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/columns/UPDATE>;
+        sc:vendorType  "CLOB" .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-BOOKID>
+        a                 sh:PropertyShape;
+        rdfs:label        "SYS_FK_10121";
+        sh:class          <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
+        sh:maxCount       1;
+        sh:message        "The link (BOOKID) must refer to a row of PUBLIC.BOOKS.BOOKS";
+        sh:minCount       1;
+        sh:name           "SYS_FK_10121";
+        sh:path           <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-BOOKID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.BOOKS.BOOKAUTHORS.SYS_FK_10121";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10121>;
+        sc:keyColumn      <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10121/1>;
+        sc:updateRule     "no action" .
+
+<catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/PK_BOOKS/1>
+        rdfs:label  "ID";
+        sh:name     "ID";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID>;
+        sc:ordinal  1 .
+
+<catalog://tables/PUBLIC.PUBLISHER%20SALES.SALES/constraints/FK_SALES_REGIONS/1>
+        rdfs:label     "POSTALCODE";
+        sh:name        "POSTALCODE";
+        sc:column      <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#POSTALCODE>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#POSTALCODE> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#FAX>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   10;
+        sh:name        "FAX";
+        sh:order       14;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#FAX>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.FAX";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/FAX>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/FK_PREVIOUSEDITION/1>
+        rdfs:label     "PREVIOUSEDITIONID";
+        sh:name        "PREVIOUSEDITIONID";
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKS#DESCRIPTION>
+        a               sh:PropertyShape;
+        sh:datatype     xsd:string;
+        sh:description  "Book description\n(Usually the blurb from the book jacket or promotional materials)";
+        sh:maxCount     1;
+        sh:maxLength    255;
+        sh:name         "DESCRIPTION";
+        sh:order        3;
+        sh:path         <https://example.org/db/PUBLIC/BOOKS/BOOKS#DESCRIPTION>;
+        sc:fullName     "PUBLIC.BOOKS.BOOKS.DESCRIPTION";
+        sc:identifier   <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/DESCRIPTION>;
+        sc:vendorType   "VARCHAR" .
+
+<catalog://tables/PUBLIC.PUBLISHER%20SALES.SALESDATA/indexes/UQ_CUSTOMERS>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "UQ_CUSTOMERS";
+        sh:message    "The unique index UQ_CUSTOMERS (SALESDATAID) must be unique";
+        sh:name       "UQ_CUSTOMERS";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#SALESDATAID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA> .\n  ?other <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#SALESDATAID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.\"PUBLISHER SALES\".SALESDATA.UQ_CUSTOMERS";
+        sc:keyColumn  <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALESDATA/indexes/UQ_CUSTOMERS/1> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ref-WRITERID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_PUBLICATIONS_WRITER";
+        sh:class          <https://example.org/db/PUBLIC/FOR_LINT/WRITERS>;
+        sh:maxCount       1;
+        sh:message        "The link (WRITERID) must refer to a row of PUBLIC.FOR_LINT.WRITERS";
+        sh:minCount       1;
+        sh:name           "FK_PUBLICATIONS_WRITER";
+        sh:path           <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ref-WRITERID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.FOR_LINT.PUBLICATIONS.FK_PUBLICATIONS_WRITER";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/constraints/FK_PUBLICATIONS_WRITER>;
+        sc:keyColumn      <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/constraints/FK_PUBLICATIONS_WRITER/1>;
+        sc:updateRule     "no action" .
+
+<catalog://tables/PUBLIC.BOOKS.COUPONS/constraints/PK_COUPONS>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_COUPONS";
+        sh:message    "The primary key PK_COUPONS (ID) must be unique";
+        sh:name       "PK_COUPONS";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/COUPONS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.COUPONS.PK_COUPONS";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.COUPONS/constraints/PK_COUPONS/1> .
+
+<catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10127/1>
+        rdfs:label  "ID";
+        sh:name     "ID";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>;
+        sc:ordinal  1 .
+
+<https://example.org/db/PUBLIC/BOOKS/COUPONS#DATA>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:name        "DATA";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/COUPONS#DATA>;
+        sc:fullName    "PUBLIC.BOOKS.COUPONS.DATA";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/DATA>;
+        sc:vendorType  "CLOB" .
+
+<catalog://tables/PUBLIC.FOR_LINT.WRITERS/constraints/PK_WRITERS/1>
+        rdfs:label  "ID";
+        sh:name     "ID";
+        sc:column   <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ID>;
+        sc:ordinal  1 .
+
+<catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/constraints/FK_PUBLICATIONS_WRITER/1>
+        rdfs:label     "WRITERID";
+        sh:name        "WRITERID";
+        sc:column      <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#WRITERID>;
+        sc:ordinal     1;
+        sc:references  <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ID> .
+
+<catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/constraints/PK_EXTRA_PK/1>
+        rdfs:label  "ID";
+        sh:name     "ID";
+        sc:column   <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ID>;
+        sc:ordinal  1 .
+
+<catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/constraints/PK_CUSTOMERS/1>
+        rdfs:label  "POSTALCODE";
+        sh:name     "POSTALCODE";
+        sc:column   <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#POSTALCODE>;
+        sc:ordinal  1 .
+
+<https://example.org/db/PUBLIC/BOOKS/BOOKS#PRICE>
+        a               sh:PropertyShape;
+        sh:datatype     xsd:double;
+        sh:description  "Current price for the book";
+        sh:maxCount     1;
+        sh:name         "PRICE";
+        sh:order        6;
+        sh:path         <https://example.org/db/PUBLIC/BOOKS/BOOKS#PRICE>;
+        sc:fullName     "PUBLIC.BOOKS.BOOKS.PRICE";
+        sc:identifier   <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PRICE>;
+        sc:precision    64;
+        sc:vendorType   "DOUBLE" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/Global%20Counts#Global%20Count>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:name        "Global Count";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/Global%20Counts#Global%20Count>;
+        sc:fullName    "PUBLIC.FOR_LINT.\"Global Counts\".\"Global Count\"";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.Global%20Counts/columns/Global%20Count>;
+        sc:vendorType  "INTEGER" .
+
+<catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/PK%20Celebrity%20Updates/1>
+        rdfs:label  "Celebrity Id";
+        sh:name     "Celebrity Id";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id>;
+        sc:ordinal  1 .
+
+<https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#UPDATE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   20;
+        sh:name        "UPDATE";
+        sh:order       2;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#UPDATE>;
+        sc:fullName    "PUBLIC.BOOKS.\"Celebrity Updates\".\"UPDATE\"";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/columns/UPDATE>;
+        sc:vendorType  "VARCHAR" .
+
+<catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/PK_ΒΙΒΛΊΑ/1>
+        rdfs:label  "ΜΟΝΑΔΙΚΌΣ";
+        sh:name     "ΜΟΝΑΔΙΚΌΣ";
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ>;
+        sc:ordinal  1 .
+
+<catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities>
+        a             sh:SPARQLConstraint;
+        rdfs:label    "PK_Celebrities";
+        sh:message    "The primary key PK_Celebrities (Id) must be unique";
+        sh:name       "PK_Celebrities";
+        sh:select     "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/Celebrities> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> ?v1 .\n  FILTER ( ?other != $this )\n}";
+        sc:fullName   "PUBLIC.BOOKS.\"Celebrities\".\"PK_Celebrities\"";
+        sc:keyColumn  <catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities/1> .
+
+<https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ref-WRITERID>
+        a                 sh:PropertyShape;
+        rdfs:label        "FK_WRITER_JOIN";
+        sh:class          <https://example.org/db/PUBLIC/FOR_LINT/WRITERS>;
+        sh:maxCount       1;
+        sh:message        "The link (WRITERID) must refer to a row of PUBLIC.FOR_LINT.WRITERS";
+        sh:minCount       1;
+        sh:name           "FK_WRITER_JOIN";
+        sh:path           <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ref-WRITERID>;
+        sc:deferrability  "not deferrable";
+        sc:deleteRule     "no action";
+        sc:fullName       "PUBLIC.FOR_LINT.EXTRA_PK.FK_WRITER_JOIN";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/constraints/FK_WRITER_JOIN>;
+        sc:keyColumn      <catalog://tables/PUBLIC.FOR_LINT.EXTRA_PK/constraints/FK_WRITER_JOIN/1>;
+        sc:updateRule     "no action" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ID>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:integer;
+        sh:maxCount    1;
+        sh:message     "ID is required (NOT NULL)";
+        sh:minCount    1;
+        sh:name        "ID";
+        sh:order       1;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ID>;
+        sc:fullName    "PUBLIC.FOR_LINT.WRITERS.ID";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.WRITERS/columns/ID>;
+        sc:vendorType  "BIGINT" .
+
+<https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>
+        a                 sh:NodeShape , rdfs:Class;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:name           "CUSTOMERDATA";
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID> , <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#ref-CUSTOMERID> , <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATA> , <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA>;
+        sc:fullName       "PUBLIC.BOOKS.CUSTOMERDATA";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA>;
+        sc:tableType      "table" .
+
+<https://example.org/db/PUBLIC/BOOKS/AUTHORS#POSTALCODE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:string;
+        sh:maxCount    1;
+        sh:maxLength   10;
+        sh:name        "POSTALCODE";
+        sh:order       8;
+        sh:path        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#POSTALCODE>;
+        sc:fullName    "PUBLIC.BOOKS.AUTHORS.POSTALCODE";
+        sc:identifier  <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/POSTALCODE>;
+        sc:vendorType  "VARCHAR" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#PRICE>
+        a              sh:PropertyShape;
+        sh:datatype    xsd:double;
+        sh:maxCount    1;
+        sh:name        "PRICE";
+        sh:order       6;
+        sh:path        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#PRICE>;
+        sc:fullName    "PUBLIC.FOR_LINT.PUBLICATIONS.PRICE";
+        sc:identifier  <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/columns/PRICE>;
+        sc:precision   64;
+        sc:vendorType  "DOUBLE" .
+
+<https://example.org/db/PUBLIC/FOR_LINT/WRITERS>
+        a                 rdfs:Class , sh:NodeShape;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/FOR_LINT/>;
+        sh:name           "WRITERS";
+        sh:property       <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#FAX> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#PHONE1> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#PHONE2> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#FAX3> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ID> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#EMAIL1> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#LASTNAME> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#STATE> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ADDRESS1> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#COUNTRY> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#HOMEEMAIL11> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ref-PUBLICATION_ID> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#FIRSTNAME> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#EMAIL2> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#CITY> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#POSTALCODE> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ADDRESS2> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#HOMEEMAIL12> , <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#PUBLICATION_ID>;
+        sh:sparql         <catalog://tables/PUBLIC.FOR_LINT.WRITERS/constraints/PK_WRITERS> , <catalog://tables/PUBLIC.FOR_LINT.WRITERS/indexes/IDX_U_WRITERS>;
+        sc:fullName       "PUBLIC.FOR_LINT.WRITERS";
+        sc:identifier     <catalog://tables/PUBLIC.FOR_LINT.WRITERS>;
+        sc:tableType      "table" .

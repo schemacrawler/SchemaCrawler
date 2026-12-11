@@ -1,0 +1,256 @@
+/*
+ * SchemaCrawler SHACL
+ * http://www.schemacrawler.com
+ * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
+ * All rights reserved.
+ * SPDX-License-Identifier: EPL-2.0
+ */
+
+package schemacrawler.shacl.generate;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.is;
+import static org.mockito.Mockito.when;
+import static schemacrawler.shacl.generate.MockMetadata.BASE;
+import static schemacrawler.shacl.generate.MockMetadata.column;
+import static schemacrawler.shacl.generate.MockMetadata.foreignKey;
+import static schemacrawler.shacl.generate.MockMetadata.model;
+import static schemacrawler.shacl.generate.MockMetadata.table;
+
+import java.sql.JDBCType;
+import java.util.List;
+import java.util.logging.Level;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.shacl.vocabulary.SHACLM;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import schemacrawler.schema.Column;
+import schemacrawler.schema.ForeignKey;
+import schemacrawler.schema.ForeignKeyDeferrability;
+import schemacrawler.schema.ForeignKeyUpdateRule;
+import schemacrawler.schema.Table;
+import schemacrawler.shacl.EnabledOnJava21;
+import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import us.fatehi.test.utility.extensions.CaptureLogs;
+import us.fatehi.test.utility.extensions.CapturedLogs;
+
+@EnabledOnJava21
+public class ForeignKeyBuilderTest {
+
+  private static final String BOOKS = BASE + "PUBLIC/BOOKS";
+  private static final String AUTHORS = BASE + "PUBLIC/AUTHORS";
+
+  private Model model;
+  private ForeignKeyBuilder builder;
+  private Resource tableNode;
+  private Table books;
+  private Table authors;
+
+  @Test
+  public void compositeKeyIsOneLinkWithOrderedPairs() {
+    final Table lines = table("PUBLIC", "ORDER_LINES");
+    final Table orders = table("PUBLIC", "ORDERS");
+    final Column orderId = column(lines, "ORDER_ID", JDBCType.INTEGER, false);
+    final Column lineNo = column(lines, "LINE_NO", JDBCType.INTEGER, false);
+    final Column id = column(orders, "ID", JDBCType.INTEGER, false);
+    final Column line = column(orders, "LINE", JDBCType.INTEGER, false);
+    foreignKey(lines, "FK_LINES_ORDERS", orders, new Column[][] {{orderId, id}, {lineNo, line}});
+    final Resource linesNode = model.createResource(BASE + "PUBLIC/ORDER_LINES");
+    builder.build(lines, linesNode);
+
+    final String link = BASE + "PUBLIC/ORDER_LINES#ref-ORDER_ID;LINE_NO";
+    assertThat(model.listObjectsOfProperty(linesNode, SHACLM.property).toList().size(), is(1));
+    final Resource node = model.getResource(link);
+    final List<RDFNode> pairs =
+        model.listObjectsOfProperty(node, sc(ShaclAnnotations.KEY_COLUMN)).toList();
+    assertThat(pairs.size(), is(2));
+
+    final Resource pair1 =
+        model.getResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/FK_LINES_ORDERS/1");
+    final Resource pair2 =
+        model.getResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/FK_LINES_ORDERS/2");
+    assertThat(pairs.contains(pair1), is(true));
+    assertThat(pairs.contains(pair2), is(true));
+    assertThat(pair1.getProperty(SHACLM.name).getString(), is("ORDER_ID"));
+    assertThat(pair1.getProperty(RDFS.label).getString(), is("ORDER_ID"));
+    assertThat(pair1.getProperty(sc(ShaclAnnotations.ORDINAL)).getInt(), is(1));
+    assertThat(
+        pair1.getProperty(sc(ShaclAnnotations.COLUMN)).getResource().getURI(),
+        is(BASE + "PUBLIC/ORDER_LINES#ORDER_ID"));
+    assertThat(
+        pair1.getProperty(sc(ShaclAnnotations.REFERENCES)).getResource().getURI(),
+        is(BASE + "PUBLIC/ORDERS#ID"));
+    assertThat(
+        pair2.getProperty(sc(ShaclAnnotations.REFERENCES)).getResource().getURI(),
+        is(BASE + "PUBLIC/ORDERS#LINE"));
+    assertThat(pair1.hasProperty(SHACLM.path), is(false));
+    assertThat(pair2.hasProperty(SHACLM.path), is(false));
+  }
+
+  @Test
+  @CaptureLogs
+  public void namelessForeignKeyKeepsItsIriWithAnonymousPairs(final CapturedLogs logs) {
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, null, authors, authorId, id);
+    builder.build(books, tableNode);
+
+    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    assertThat(node.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
+    assertThat(node.hasProperty(SHACLM.name), is(false));
+    assertThat(node.hasProperty(sc(ShaclAnnotations.IDENTIFIER)), is(false));
+    final RDFNode pair = node.getProperty(sc(ShaclAnnotations.KEY_COLUMN)).getObject();
+    assertThat(pair.isAnon(), is(true));
+    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
+  }
+
+  @Test
+  public void nullableColumnGivesNoMinCount() {
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, true);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    builder.build(books, tableNode);
+
+    assertThat(model.getResource(BOOKS + "#ref-AUTHOR_ID").hasProperty(SHACLM.minCount), is(false));
+  }
+
+  @Test
+  public void partiallyNullableCompositeKeyHasNoMinCount() {
+    final Table lines = table("PUBLIC", "ORDER_LINES");
+    final Table orders = table("PUBLIC", "ORDERS");
+    final Column orderId = column(lines, "ORDER_ID", JDBCType.INTEGER, false);
+    final Column lineNo = column(lines, "LINE_NO", JDBCType.INTEGER, true);
+    final Column id = column(orders, "ID", JDBCType.INTEGER, false);
+    final Column line = column(orders, "LINE", JDBCType.INTEGER, false);
+    foreignKey(lines, "FK", orders, new Column[][] {{orderId, id}, {lineNo, line}});
+    builder.build(lines, model.createResource(BASE + "PUBLIC/ORDER_LINES"));
+
+    assertThat(
+        model
+            .getResource(BASE + "PUBLIC/ORDER_LINES#ref-ORDER_ID;LINE_NO")
+            .hasProperty(SHACLM.minCount),
+        is(false));
+  }
+
+  @Test
+  public void referencedTableOutsideTheProjectionKeepsItsClass() {
+    // The referenced table is not part of any catalog here, only of the foreign key
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Table elsewhere = table("OTHER", "PEOPLE");
+    final Column id = column(elsewhere, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "FK_BOOKS_PEOPLE", elsewhere, authorId, id);
+    builder.build(books, tableNode);
+
+    assertThat(
+        model
+            .getResource(BOOKS + "#ref-AUTHOR_ID")
+            .getProperty(SHACLM.class_)
+            .getResource()
+            .getURI(),
+        is(BASE + "OTHER/PEOPLE"));
+  }
+
+  @Test
+  @CaptureLogs
+  public void sameColumnsToDifferentTablesShareOneLinkWithoutAClass(final CapturedLogs logs) {
+    final Table editors = table("PUBLIC", "EDITORS");
+    final Column personId = column(books, "PERSON_ID", JDBCType.INTEGER, false);
+    final Column authorKey = column(authors, "ID", JDBCType.INTEGER, false);
+    final Column editorKey = column(editors, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "FK_A", authors, personId, authorKey);
+    foreignKey(books, "FK_B", editors, personId, editorKey);
+    builder.build(books, tableNode);
+
+    assertThat(model.listObjectsOfProperty(tableNode, SHACLM.property).toList().size(), is(1));
+    final Resource node = model.getResource(BOOKS + "#ref-PERSON_ID");
+    assertThat(node.hasProperty(SHACLM.class_), is(false));
+    assertThat(node.listProperties(SHACLM.name).toList().size(), is(2));
+    assertThat(node.listProperties(sc(ShaclAnnotations.IDENTIFIER)).toList().size(), is(2));
+    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
+  }
+
+  @Test
+  public void sameColumnsToTheSameTableKeepTheClass() {
+    final Column personId = column(books, "PERSON_ID", JDBCType.INTEGER, false);
+    final Column authorKey = column(authors, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "FK_A", authors, personId, authorKey);
+    foreignKey(books, "FK_B", authors, personId, authorKey);
+    builder.build(books, tableNode);
+
+    assertThat(
+        model
+            .getResource(BOOKS + "#ref-PERSON_ID")
+            .getProperty(SHACLM.class_)
+            .getResource()
+            .getURI(),
+        is(AUTHORS));
+  }
+
+  @BeforeEach
+  public void setUp() {
+    model = model();
+    final DirectMappingIris iris = new DirectMappingIris(BASE);
+    final IdentifierAdapter identifiers = new IdentifierAdapter();
+    builder =
+        new ForeignKeyBuilder(
+            model, iris, identifiers, new KeyColumnBuilder(model, iris, identifiers));
+    books = table("PUBLIC", "BOOKS");
+    authors = table("PUBLIC", "AUTHORS");
+    tableNode = model.createResource(BOOKS);
+  }
+
+  @Test
+  public void singleColumnForeignKey() {
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final ForeignKey fk = foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    when(fk.getDeleteRule()).thenReturn(ForeignKeyUpdateRule.cascade);
+    when(fk.getUpdateRule()).thenReturn(ForeignKeyUpdateRule.unknown);
+    when(fk.getDeferrability()).thenReturn(ForeignKeyDeferrability.keyNotDeferrable);
+    builder.build(books, tableNode);
+
+    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    assertThat(tableNode.hasProperty(SHACLM.property, node), is(true));
+    assertThat(node.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
+    assertThat(node.hasProperty(SHACLM.path, node), is(true));
+    assertThat(node.getProperty(SHACLM.name).getString(), is("FK_BOOKS_AUTHORS"));
+    assertThat(node.getProperty(RDFS.label).getString(), is("FK_BOOKS_AUTHORS"));
+    assertThat(node.getProperty(SHACLM.class_).getResource().getURI(), is(AUTHORS));
+    assertThat(node.getProperty(SHACLM.maxCount).getInt(), is(1));
+    assertThat(node.getProperty(SHACLM.minCount).getInt(), is(1));
+    assertThat(node.getProperty(SHACLM.message).getString(), containsString("AUTHOR_ID"));
+    assertThat(node.getProperty(SHACLM.message).getString(), containsString("PUBLIC.AUTHORS"));
+    assertThat(
+        node.getProperty(sc(ShaclAnnotations.IDENTIFIER)).getResource().getURI(),
+        is("catalog://tables/PUBLIC.BOOKS/constraints/FK_BOOKS_AUTHORS"));
+    assertThat(node.getProperty(sc(ShaclAnnotations.DELETE_RULE)).getString(), is("cascade"));
+    assertThat(node.hasProperty(sc(ShaclAnnotations.UPDATE_RULE)), is(false));
+    assertThat(
+        node.getProperty(sc(ShaclAnnotations.DEFERRABILITY)).getString(), is("not deferrable"));
+  }
+
+  @Test
+  public void slashInTheForeignKeyNameIsEncodedInPairIdentifiers() {
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "A/1", authors, authorId, id);
+    builder.build(books, tableNode);
+
+    assertThat(
+        model.contains(
+            model.getResource(BOOKS + "#ref-AUTHOR_ID"),
+            sc(ShaclAnnotations.KEY_COLUMN),
+            model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/A%2F1/1")),
+        is(true));
+  }
+
+  private Property sc(final String term) {
+    return model.createProperty(term);
+  }
+}

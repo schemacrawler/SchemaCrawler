@@ -27,6 +27,10 @@ public final class ShaclAnnotations {
   public static final String IDENTIFIER = NAMESPACE + "identifier";
   public static final String FULL_NAME = NAMESPACE + "fullName";
 
+  // Header
+  public static final String PRODUCT_NAME = NAMESPACE + "productName";
+  public static final String PRODUCT_VERSION = NAMESPACE + "productVersion";
+
   // Keys and foreign keys
   public static final String KEY_COLUMN = NAMESPACE + "keyColumn";
   public static final String ORDINAL = NAMESPACE + "ordinal";

@@ -1,0 +1,206 @@
+/*
+ * SchemaCrawler SHACL
+ * http://www.schemacrawler.com
+ * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
+ * All rights reserved.
+ * SPDX-License-Identifier: EPL-2.0
+ */
+
+package schemacrawler.shacl.generate;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
+import static schemacrawler.shacl.generate.MockMetadata.BASE;
+import static schemacrawler.shacl.generate.MockMetadata.column;
+import static schemacrawler.shacl.generate.MockMetadata.index;
+import static schemacrawler.shacl.generate.MockMetadata.model;
+import static schemacrawler.shacl.generate.MockMetadata.primaryKey;
+import static schemacrawler.shacl.generate.MockMetadata.table;
+import static schemacrawler.shacl.generate.MockMetadata.tableConstraint;
+
+import java.sql.JDBCType;
+import java.util.List;
+import java.util.logging.Level;
+import org.apache.jena.query.QueryFactory;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.shacl.vocabulary.SHACLM;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import schemacrawler.schema.Column;
+import schemacrawler.schema.Table;
+import schemacrawler.schema.TableConstraintType;
+import schemacrawler.shacl.EnabledOnJava21;
+import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+import us.fatehi.test.utility.extensions.CaptureLogs;
+import us.fatehi.test.utility.extensions.CapturedLogs;
+
+@EnabledOnJava21
+public class UniquenessBuilderTest {
+
+  private static final String BOOKS = BASE + "PUBLIC/BOOKS";
+
+  private static Resource constraint(final RDFNode node) {
+    return node.asResource();
+  }
+
+  private Model model;
+  private UniquenessBuilder builder;
+  private Resource tableNode;
+
+  private Table table;
+
+  @Test
+  public void compositeUniqueConstraint() {
+    final Column orderId = column(table, "ORDER_ID", JDBCType.INTEGER, false);
+    final Column lineNo = column(table, "LINE_NO", JDBCType.INTEGER, false);
+    tableConstraint(table, "UQ_LINES", TableConstraintType.unique, null, orderId, lineNo);
+    builder.build(table, tableNode);
+
+    final Resource node = constraint(constraints().get(0));
+    assertThat(constraints().size(), is(1));
+    assertThat(node.getURI(), is("catalog://tables/PUBLIC.BOOKS/constraints/UQ_LINES"));
+    final String query = node.getProperty(SHACLM.select).getString();
+    assertThat(query, containsString("#ORDER_ID> ?v1"));
+    assertThat(query, containsString("#LINE_NO> ?v2"));
+    assertThat(
+        model
+            .listObjectsOfProperty(node, model.createProperty(ShaclAnnotations.KEY_COLUMN))
+            .toList()
+            .size(),
+        is(2));
+  }
+
+  @Test
+  public void hostileColumnNameCannotBreakOutOfTheIriBrackets() {
+    final Column hostile = column(table, "a> . } # \"x\" \\ b", JDBCType.VARCHAR, false);
+    primaryKey(table, "PK_BOOKS", hostile);
+    builder.build(table, tableNode);
+
+    final Resource node = constraint(constraints().get(0));
+    final String query = node.getProperty(SHACLM.select).getString();
+    assertThat(query, not(containsString("a> .")));
+    assertThat(query, containsString("#a%3E%20.%20%7D%20%23%20%22x%22%20%5C%20b>"));
+    QueryFactory.create(query.replace("$this", "?this"));
+  }
+
+  @Test
+  @CaptureLogs
+  public void namelessWinningKeyIsAnonymousAndALaterKeyDoesNotReplaceIt(final CapturedLogs logs) {
+    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    index(table, null, true, isbn);
+    index(table, "UQ_LATER", true, isbn);
+    builder.build(table, tableNode);
+
+    assertThat(constraints().size(), is(1));
+    assertThat(constraint(constraints().get(0)).isAnon(), is(true));
+    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
+  }
+
+  @Test
+  public void nonUniqueIndexTableWithoutKeysAndNullableColumn() {
+    final Column title = column(table, "TITLE", JDBCType.VARCHAR, true);
+    index(table, "IDX_TITLE", false, title);
+    builder.build(table, tableNode);
+    assertThat(constraints().isEmpty(), is(true));
+  }
+
+  @Test
+  public void primaryKeyWinsOverDuplicateDefinitions() {
+    final Column id = column(table, "ID", JDBCType.INTEGER, false);
+    primaryKey(table, "PK_BOOKS", id);
+    tableConstraint(table, "UQ_ID", TableConstraintType.unique, null, id);
+    index(table, "IDX_ID", true, id);
+    builder.build(table, tableNode);
+
+    assertThat(constraints().size(), is(1));
+    assertThat(
+        constraint(constraints().get(0)).getURI(),
+        is("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS"));
+  }
+
+  @BeforeEach
+  public void setUp() {
+    model = model();
+    final DirectMappingIris iris = new DirectMappingIris(BASE);
+    final IdentifierAdapter identifiers = new IdentifierAdapter();
+    builder =
+        new UniquenessBuilder(
+            model, iris, identifiers, new KeyColumnBuilder(model, iris, identifiers));
+    table = table("PUBLIC", "BOOKS");
+    tableNode = model.createResource(BOOKS);
+  }
+
+  @Test
+  public void singleColumnPrimaryKey() {
+    final Column id = column(table, "ID", JDBCType.INTEGER, false);
+    primaryKey(table, "PK_BOOKS", id);
+    builder.build(table, tableNode);
+
+    final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
+    assertThat(constraints(), is(List.of(node)));
+    assertThat(node.hasProperty(RDF.type, SHACLM.SPARQLConstraint), is(true));
+    assertThat(node.getProperty(SHACLM.name).getString(), is("PK_BOOKS"));
+    assertThat(node.getProperty(RDFS.label).getString(), is("PK_BOOKS"));
+    assertThat(node.getProperty(SHACLM.message).getString(), containsString("primary key"));
+    assertThat(node.getProperty(SHACLM.message).getString(), containsString("(ID)"));
+    final String query = node.getProperty(SHACLM.select).getString();
+    assertThat(query, containsString("$this <" + BOOKS + "#ID> ?v1"));
+    assertThat(query, containsString("?other a <" + BOOKS + ">"));
+    assertThat(query, containsString("FILTER ( ?other != $this )"));
+    // The query must parse as SPARQL once $this is read as a variable
+    QueryFactory.create(query.replace("$this", "?this"));
+  }
+
+  @Test
+  public void uniqueConstraintIsVisitedBeforeAUniqueIndex() {
+    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    index(table, null, true, isbn);
+    tableConstraint(table, "UQ_ISBN", TableConstraintType.unique, null, isbn);
+    builder.build(table, tableNode);
+
+    assertThat(constraints().size(), is(1));
+    assertThat(
+        constraint(constraints().get(0)).getURI(),
+        is("catalog://tables/PUBLIC.BOOKS/constraints/UQ_ISBN"));
+  }
+
+  @Test
+  public void uniqueConstraintWinsOverBackingIndexOfTheSameName() {
+    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    tableConstraint(table, "UQ_BOOKS_ISBN", TableConstraintType.unique, null, isbn);
+    index(table, "UQ_BOOKS_ISBN", true, isbn);
+    builder.build(table, tableNode);
+
+    assertThat(constraints().size(), is(1));
+    assertThat(
+        constraint(constraints().get(0)).getURI(),
+        is("catalog://tables/PUBLIC.BOOKS/constraints/UQ_BOOKS_ISBN"));
+  }
+
+  @Test
+  public void uniqueIndex() {
+    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    index(table, "UQ_BOOKS_ISBN_IDX", true, isbn);
+    builder.build(table, tableNode);
+
+    assertThat(
+        constraint(constraints().get(0)).getURI(),
+        is("catalog://tables/PUBLIC.BOOKS/indexes/UQ_BOOKS_ISBN_IDX"));
+    assertThat(
+        model.contains(
+            model.getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_BOOKS_ISBN_IDX/1"),
+            model.createProperty(ShaclAnnotations.COLUMN),
+            model.getResource(BOOKS + "#ISBN")),
+        is(true));
+  }
+
+  private List<RDFNode> constraints() {
+    return model.listObjectsOfProperty(tableNode, SHACLM.sparql).toList();
+  }
+}

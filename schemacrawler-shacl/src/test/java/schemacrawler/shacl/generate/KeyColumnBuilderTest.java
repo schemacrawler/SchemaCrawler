@@ -1,0 +1,113 @@
+/*
+ * SchemaCrawler SHACL
+ * http://www.schemacrawler.com
+ * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
+ * All rights reserved.
+ * SPDX-License-Identifier: EPL-2.0
+ */
+
+package schemacrawler.shacl.generate;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
+import static schemacrawler.shacl.generate.MockMetadata.BASE;
+import static schemacrawler.shacl.generate.MockMetadata.column;
+import static schemacrawler.shacl.generate.MockMetadata.index;
+import static schemacrawler.shacl.generate.MockMetadata.model;
+import static schemacrawler.shacl.generate.MockMetadata.primaryKey;
+import static schemacrawler.shacl.generate.MockMetadata.table;
+
+import java.sql.JDBCType;
+import java.util.List;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.shacl.vocabulary.SHACLM;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import schemacrawler.schema.Column;
+import schemacrawler.schema.Index;
+import schemacrawler.schema.PrimaryKey;
+import schemacrawler.schema.Table;
+import schemacrawler.shacl.EnabledOnJava21;
+import schemacrawler.shacl.vocabulary.ShaclAnnotations;
+
+@EnabledOnJava21
+public class KeyColumnBuilderTest {
+
+  private Model model;
+  private KeyColumnBuilder builder;
+  private Table table;
+
+  @Test
+  public void compositePrimaryKey() {
+    final Column orderId = column(table, "ORDER_ID", JDBCType.INTEGER, false);
+    final Column lineNo = column(table, "LINE_NO", JDBCType.INTEGER, false);
+    final PrimaryKey key = primaryKey(table, "PK_LINES", orderId, lineNo);
+    final Resource keyNode =
+        model.createResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/PK_LINES");
+    builder.keyColumns(keyNode, key, List.of(orderId, lineNo));
+
+    final List<RDFNode> nodes =
+        model.listObjectsOfProperty(keyNode, sc(ShaclAnnotations.KEY_COLUMN)).toList();
+    assertThat(nodes.size(), is(2));
+    final Resource first =
+        model.getResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/PK_LINES/1");
+    final Resource second =
+        model.getResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/PK_LINES/2");
+    assertThat(nodes.contains(first), is(true));
+    assertThat(nodes.contains(second), is(true));
+    assertThat(first.getProperty(sc(ShaclAnnotations.ORDINAL)).getInt(), is(1));
+    assertThat(second.getProperty(sc(ShaclAnnotations.ORDINAL)).getInt(), is(2));
+    assertThat(
+        first.getProperty(sc(ShaclAnnotations.COLUMN)).getResource().getURI(),
+        is(BASE + "PUBLIC/ORDER_LINES#ORDER_ID"));
+    assertThat(first.hasProperty(sc(ShaclAnnotations.REFERENCES)), is(false));
+    assertThat(first.getProperty(SHACLM.name).getString(), is("ORDER_ID"));
+    assertThat(first.hasProperty(SHACLM.path), is(false));
+    // The identifier carries the position and no column name
+    assertThat(first.getURI().contains("ORDER_ID"), is(false));
+  }
+
+  @Test
+  public void keyWithoutANameGivesAnonymousNodes() {
+    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    final Index index = index(table, null, true, isbn);
+    final Resource keyNode = model.createResource();
+    builder.keyColumns(keyNode, index, List.of(isbn));
+
+    final RDFNode node = keyNode.getProperty(sc(ShaclAnnotations.KEY_COLUMN)).getObject();
+    assertThat(node.isAnon(), is(true));
+    assertThat(node.isAnon() && !node.asResource().hasProperty(SHACLM.path), is(true));
+    assertThat(node.toString(), not(""));
+  }
+
+  @BeforeEach
+  public void setUp() {
+    model = model();
+    builder = new KeyColumnBuilder(model, new DirectMappingIris(BASE), new IdentifierAdapter());
+    table = table("PUBLIC", "ORDER_LINES");
+  }
+
+  @Test
+  public void singleColumnUniqueIndex() {
+    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    final Index index = index(table, "UQ_IDX", true, isbn);
+    final Resource keyNode =
+        model.createResource("catalog://tables/PUBLIC.ORDER_LINES/indexes/UQ_IDX");
+    builder.keyColumns(keyNode, index, List.of(isbn));
+
+    assertThat(
+        model.contains(
+            keyNode,
+            sc(ShaclAnnotations.KEY_COLUMN),
+            model.getResource("catalog://tables/PUBLIC.ORDER_LINES/indexes/UQ_IDX/1")),
+        is(true));
+  }
+
+  private Property sc(final String term) {
+    return model.createProperty(term);
+  }
+}

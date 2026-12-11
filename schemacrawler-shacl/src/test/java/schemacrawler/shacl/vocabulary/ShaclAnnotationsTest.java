@@ -34,7 +34,7 @@ public class ShaclAnnotationsTest {
       assertThat(term, startsWith(ShaclAnnotations.NAMESPACE));
       assertThat(field.getName(), terms.add(term), is(true));
     }
-    assertThat(terms.size(), is(18));
+    assertThat(terms.size(), is(20));
   }
 
   @Test

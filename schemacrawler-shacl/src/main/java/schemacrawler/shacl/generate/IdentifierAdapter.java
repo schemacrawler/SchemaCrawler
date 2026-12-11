@@ -15,6 +15,7 @@ import org.apache.jena.irix.IRIx;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Schema;
+import schemacrawler.utility.identity.KeyId;
 import schemacrawler.utility.identity.ObjectId;
 import schemacrawler.utility.identity.ObjectIds;
 
@@ -63,5 +64,20 @@ public class IdentifierAdapter {
    */
   public Optional<IRIx> of(final Schema schema) {
     return ObjectIds.of(schema).map(this::iri);
+  }
+
+  /**
+   * Gets the IRI of a column of a primary key, unique constraint, unique index or foreign key.
+   *
+   * @param key Primary key, unique constraint, unique index or foreign key, may be null
+   * @param position Position of the column in the key, counting from 1
+   * @return IRI, or empty if the key has no identifier
+   */
+  public Optional<IRIx> ofKeyColumn(final DatabaseObject key, final int position) {
+    return ObjectIds.of(key)
+        .filter(KeyId.class::isInstance)
+        .map(KeyId.class::cast)
+        .flatMap(keyId -> ObjectIds.keyColumn(keyId, position))
+        .map(this::iri);
   }
 }
