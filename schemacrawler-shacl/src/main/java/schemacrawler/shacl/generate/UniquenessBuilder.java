@@ -9,6 +9,7 @@
 package schemacrawler.shacl.generate;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -63,18 +64,25 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
   public void build(final Table table, final Resource tableNode) {
     final Set<Set<String>> seen = new HashSet<>();
     for (final Key key : keysOf(table)) {
-      if (key.columns().isEmpty()) {
-        continue;
-      }
-      final Set<String> columnSet =
-          key.columns().stream()
-              .map(column -> iris.column(column).str())
-              .collect(Collectors.toCollection(TreeSet::new));
-      if (!seen.add(columnSet)) {
+      if (key.columns().isEmpty() || !seen.add(columnIris(key.columns()))) {
         continue;
       }
       addConstraint(table, tableNode, key);
     }
+  }
+
+  /**
+   * Checks whether the primary key, a unique constraint or a unique index of a table consists of
+   * exactly the given columns, in any order.
+   *
+   * @param table Table
+   * @param columns Columns of the table
+   * @return True if the columns are a key
+   */
+  boolean isKey(final Table table, final Collection<? extends Column> columns) {
+    final Set<String> columnSet = columnIris(columns);
+    return keysOf(table).stream()
+        .anyMatch(key -> !key.columns().isEmpty() && columnSet.equals(columnIris(key.columns())));
   }
 
   private void addConstraint(final Table table, final Resource tableNode, final Key key) {
@@ -96,6 +104,12 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
     node.addProperty(SHACLM.select, query(table, key));
     tableNode.addProperty(SHACLM.sparql, node);
     keyColumns.keyColumns(node, key.object(), key.columns());
+  }
+
+  private Set<String> columnIris(final Collection<? extends Column> columns) {
+    return columns.stream()
+        .map(column -> iris.column(column).str())
+        .collect(Collectors.toCollection(TreeSet::new));
   }
 
   private List<TableConstraintColumn> constrained(final TableConstraint constraint) {

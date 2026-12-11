@@ -40,9 +40,7 @@ public class SchemaBuilder extends AbstractShapeBuilder {
     addString(node, RDFS.label, schema.getFullName());
     addString(node, DCTerms.title, schema.getFullName());
     addString(node, sc(ObjectAnnotation.fullName), schema.getFullName());
-    identifiers
-        .of(schema)
-        .ifPresent(iri -> node.addProperty(sc(ObjectAnnotation.identifier), resource(iri)));
+    identifiers.of(schema).ifPresent(iri -> addIdentifier(node, iri));
     for (final Table table : tables) {
       node.addProperty(DCTerms.hasPart, resource(iris.table(table)));
     }

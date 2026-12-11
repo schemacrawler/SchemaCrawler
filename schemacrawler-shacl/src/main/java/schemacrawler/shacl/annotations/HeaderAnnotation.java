@@ -17,6 +17,14 @@ public enum HeaderAnnotation implements ShaclAnnotation<Catalog> {
   productName(catalog -> productInfo(catalog, true)),
   productVersion(catalog -> productInfo(catalog, false));
 
+  private static Object productInfo(final Catalog catalog, final boolean name) {
+    final DatabaseInfo databaseInfo = catalog.getDatabaseInfo();
+    if (databaseInfo == null) {
+      return null;
+    }
+    return name ? databaseInfo.getProductName() : databaseInfo.getProductVersion();
+  }
+
   private final Function<Catalog, Object> extractor;
 
   HeaderAnnotation() {
@@ -30,13 +38,5 @@ public enum HeaderAnnotation implements ShaclAnnotation<Catalog> {
   @Override
   public Function<Catalog, Object> extractor() {
     return extractor;
-  }
-
-  private static Object productInfo(final Catalog catalog, final boolean name) {
-    final DatabaseInfo databaseInfo = catalog.getDatabaseInfo();
-    if (databaseInfo == null) {
-      return null;
-    }
-    return name ? databaseInfo.getProductName() : databaseInfo.getProductVersion();
   }
 }

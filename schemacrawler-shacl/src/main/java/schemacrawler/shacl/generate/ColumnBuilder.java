@@ -45,6 +45,7 @@ public class ColumnBuilder extends AbstractShapeBuilder {
 
       node.addProperty(RDF.type, SHACLM.PropertyShape);
       node.addProperty(SHACLM.path, node);
+      node.addProperty(SHACLM.nodeKind, SHACLM.Literal);
       addString(node, SHACLM.name, column.getName());
       node.addLiteral(SHACLM.order, integer(column.getOrdinalPosition()));
       node.addLiteral(SHACLM.maxCount, integer(1));

@@ -21,6 +21,7 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDFS;
+import org.apache.jena.vocabulary.SKOS;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.DependantObject;
@@ -69,9 +70,7 @@ abstract class AbstractShapeBuilder {
     }
     addExtracted(node, object, ObjectAnnotation.name, ObjectAnnotation.fullName);
     if (!isBlank(object.getName())) {
-      identifiers
-          .of(object)
-          .ifPresent(iri -> node.addProperty(sc(ObjectAnnotation.identifier), resource(iri)));
+      identifiers.of(object).ifPresent(iri -> addIdentifier(node, iri));
     }
     addExtracted(node, object, ObjectAnnotation.simpleTypeName);
   }
@@ -86,6 +85,19 @@ abstract class AbstractShapeBuilder {
       final Resource node, final T object, final ShaclAnnotation<? super T>... terms) {
     for (final ShaclAnnotation<? super T> term : terms) {
       term.extract(object).ifPresent(value -> addValue(node, sc(term), value));
+    }
+  }
+
+  /**
+   * Adds the SchemaCrawler identifier of a node as {@code sc:identifier}, and, when the node is
+   * identified by a Direct Mapping IRI and not by the identifier itself, links the two with {@code
+   * skos:exactMatch}.
+   */
+  protected void addIdentifier(final Resource node, final IRIx identifier) {
+    final Resource identifierNode = resource(identifier);
+    node.addProperty(sc(ObjectAnnotation.identifier), identifierNode);
+    if (!identifierNode.equals(node)) {
+      node.addProperty(SKOS.exactMatch, identifierNode);
     }
   }
 

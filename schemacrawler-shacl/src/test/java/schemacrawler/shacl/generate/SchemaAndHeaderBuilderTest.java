@@ -26,6 +26,7 @@ import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.OWL2;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
+import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
@@ -118,6 +119,17 @@ public class SchemaAndHeaderBuilderTest {
         node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/BOOKS")), is(true));
     assertThat(
         node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/AUTHORS")), is(true));
+  }
+
+  @Test
+  public void schemaIsMatchedToItsIdentifierByExactMatch() {
+    schemaBuilder.build(schema(null, "PUBLIC"), List.of(table("PUBLIC", "BOOKS")));
+
+    assertThat(
+        model
+            .getResource(BASE + "PUBLIC/")
+            .hasProperty(SKOS.exactMatch, model.getResource("catalog://schemas/PUBLIC")),
+        is(true));
   }
 
   @BeforeEach

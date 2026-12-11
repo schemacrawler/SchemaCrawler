@@ -16,6 +16,7 @@ import static schemacrawler.shacl.generate.MockMetadata.BASE;
 import static schemacrawler.shacl.generate.MockMetadata.column;
 import static schemacrawler.shacl.generate.MockMetadata.foreignKey;
 import static schemacrawler.shacl.generate.MockMetadata.model;
+import static schemacrawler.shacl.generate.MockMetadata.primaryKey;
 import static schemacrawler.shacl.generate.MockMetadata.table;
 
 import java.sql.JDBCType;
@@ -28,6 +29,7 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
+import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Column;
@@ -94,6 +96,63 @@ public class ForeignKeyBuilderTest {
         is(BASE + "PUBLIC/ORDERS#LINE"));
     assertThat(pair1.hasProperty(SHACLM.path), is(false));
     assertThat(pair2.hasProperty(SHACLM.path), is(false));
+  }
+
+  @Test
+  public void linkIsMatchedToItsIdentifierByExactMatch() {
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    builder.build(books, tableNode);
+
+    final Resource identifier =
+        model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/FK_BOOKS_AUTHORS");
+    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    assertThat(node.hasProperty(sc(ObjectAnnotation.identifier), identifier), is(true));
+    assertThat(node.hasProperty(SKOS.exactMatch, identifier), is(true));
+  }
+
+  @Test
+  public void linkShapedByKeysToTablesWithAndWithoutAPrimaryKeyAllowsBothNodeKinds() {
+    final Table editors = table("PUBLIC", "EDITORS");
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final Column editorsId = column(editors, "ID", JDBCType.INTEGER, false);
+    primaryKey(authors, "PK_AUTHORS", id);
+    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    foreignKey(books, "FK_BOOKS_EDITORS", editors, authorId, editorsId);
+    builder.build(books, tableNode);
+
+    assertThat(
+        model
+            .getResource(BOOKS + "#ref-AUTHOR_ID")
+            .hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI),
+        is(true));
+  }
+
+  @Test
+  public void linkToATableWithAPrimaryKeyHasIriValues() {
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    primaryKey(authors, "PK_AUTHORS", id);
+    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    builder.build(books, tableNode);
+
+    assertThat(
+        model.getResource(BOOKS + "#ref-AUTHOR_ID").hasProperty(SHACLM.nodeKind, SHACLM.IRI),
+        is(true));
+  }
+
+  @Test
+  public void linkToATableWithoutAPrimaryKeyHasBlankNodeValues() {
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    builder.build(books, tableNode);
+
+    assertThat(
+        model.getResource(BOOKS + "#ref-AUTHOR_ID").hasProperty(SHACLM.nodeKind, SHACLM.BlankNode),
+        is(true));
   }
 
   @Test

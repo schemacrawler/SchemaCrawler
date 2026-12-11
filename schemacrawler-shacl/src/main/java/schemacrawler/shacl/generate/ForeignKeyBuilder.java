@@ -85,6 +85,7 @@ public class ForeignKeyBuilder extends AbstractShapeBuilder {
     node.addProperty(RDF.type, SHACLM.PropertyShape);
     node.addProperty(SHACLM.path, node);
     node.addLiteral(SHACLM.maxCount, integer(1));
+    node.addProperty(SHACLM.nodeKind, nodeKind(foreignKeys));
 
     final ForeignKey first = foreignKeys.get(0);
     if (foreignKeys.size() > 1) {
@@ -127,5 +128,20 @@ public class ForeignKeyBuilder extends AbstractShapeBuilder {
           .formatted(columns, foreignKey.getPrimaryKeyTable().getFullName());
     }
     return "The link (%s) must refer to a row of a referenced table".formatted(columns);
+  }
+
+  /**
+   * The value of a link is the row of a referenced table, which the Direct Mapping identifies by an
+   * IRI when the table has a primary key, and by a blank node when it has none.
+   */
+  private Resource nodeKind(final List<ForeignKey> foreignKeys) {
+    final Set<Boolean> hasPrimaryKey =
+        foreignKeys.stream()
+            .map(foreignKey -> foreignKey.getPrimaryKeyTable().getPrimaryKey() != null)
+            .collect(Collectors.toSet());
+    if (hasPrimaryKey.size() > 1) {
+      return SHACLM.BlankNodeOrIRI;
+    }
+    return hasPrimaryKey.contains(Boolean.TRUE) ? SHACLM.IRI : SHACLM.BlankNode;
   }
 }

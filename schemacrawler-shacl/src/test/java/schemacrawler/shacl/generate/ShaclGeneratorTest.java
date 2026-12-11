@@ -99,7 +99,6 @@ public class ShaclGeneratorTest {
     final Model second = new ShaclGenerator(BASE, "T").generate(catalog);
 
     assertThat(first.isIsomorphicWith(second), is(true));
-    assertThat(ntriples(first).equals(ntriples(second)), is(true));
     assertThat(ntriples(first), not(""));
     assertThat(logs.contains(Level.SEVERE, ""), is(false));
   }

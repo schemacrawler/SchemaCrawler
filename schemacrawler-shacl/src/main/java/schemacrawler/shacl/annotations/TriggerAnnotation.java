@@ -17,6 +17,19 @@ public enum TriggerAnnotation implements ShaclAnnotation<Trigger> {
   triggerEvent(TriggerAnnotation::events),
   triggerTiming(TriggerAnnotation::timing);
 
+  private static Object events(final Trigger trigger) {
+    if (trigger.getEventManipulationTypes() == null) {
+      return null;
+    }
+    return trigger.getEventManipulationTypes().stream()
+        .map(EventManipulationType::toString)
+        .toList();
+  }
+
+  private static Object timing(final Trigger trigger) {
+    return ShaclAnnotation.knownValue(trigger.getConditionTiming());
+  }
+
   private final Function<Trigger, Object> extractor;
 
   TriggerAnnotation() {
@@ -30,18 +43,5 @@ public enum TriggerAnnotation implements ShaclAnnotation<Trigger> {
   @Override
   public Function<Trigger, Object> extractor() {
     return extractor;
-  }
-
-  private static Object events(final Trigger trigger) {
-    if (trigger.getEventManipulationTypes() == null) {
-      return null;
-    }
-    return trigger.getEventManipulationTypes().stream()
-        .map(EventManipulationType::toString)
-        .toList();
-  }
-
-  private static Object timing(final Trigger trigger) {
-    return ShaclAnnotation.knownValue(trigger.getConditionTiming());
   }
 }

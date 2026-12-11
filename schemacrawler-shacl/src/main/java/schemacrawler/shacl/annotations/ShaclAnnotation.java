@@ -41,17 +41,6 @@ public interface ShaclAnnotation<T> {
     return value.toString();
   }
 
-  /** Local name of the term, which is the name of the enum constant. */
-  String name();
-
-  /** Function that reads the value of the term from an object, or null if the term has none. */
-  Function<T, Object> extractor();
-
-  /** Full IRI of the term. */
-  default String iri() {
-    return NAMESPACE + name();
-  }
-
   /**
    * Reads the value of the term from an object. The value is a {@link String}, {@link Boolean},
    * {@link Number}, or a {@link Collection} of those. It is empty if the term has no extractor, or
@@ -64,10 +53,21 @@ public interface ShaclAnnotation<T> {
     }
     final Object value = extractor.apply(object);
     if (value == null
-        || (value instanceof final String text && text.isBlank())
-        || (value instanceof final Collection<?> collection && collection.isEmpty())) {
+        || value instanceof final String text && text.isBlank()
+        || value instanceof final Collection<?> collection && collection.isEmpty()) {
       return Optional.empty();
     }
     return Optional.of(value);
   }
+
+  /** Function that reads the value of the term from an object, or null if the term has none. */
+  Function<T, Object> extractor();
+
+  /** Full IRI of the term. */
+  default String iri() {
+    return NAMESPACE + name();
+  }
+
+  /** Local name of the term, which is the name of the enum constant. */
+  String name();
 }

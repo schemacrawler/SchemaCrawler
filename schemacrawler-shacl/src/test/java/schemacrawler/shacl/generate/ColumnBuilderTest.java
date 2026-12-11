@@ -27,6 +27,7 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Column;
@@ -85,11 +86,30 @@ public class ColumnBuilderTest {
   }
 
   @Test
+  public void columnIsMatchedToItsIdentifierByExactMatch() {
+    column(table, "TITLE", JDBCType.VARCHAR, false);
+    builder.build(table, tableNode);
+
+    final Resource node = model.getResource(BOOKS + "#TITLE");
+    final Resource identifier = model.getResource("catalog://tables/PUBLIC.BOOKS/columns/TITLE");
+    assertThat(node.hasProperty(SKOS.exactMatch, identifier), is(true));
+  }
+
+  @Test
   public void columnIsPartOfItsTable() {
     column(table, "ID", JDBCType.INTEGER, false);
     builder.build(table, tableNode);
 
     assertThat(node("ID").getProperty(DCTerms.isPartOf).getResource().getURI(), is(BOOKS));
+  }
+
+  @Test
+  public void columnValuesAreLiterals() {
+    column(table, "TITLE", JDBCType.VARCHAR, false);
+    builder.build(table, tableNode);
+
+    assertThat(
+        model.getResource(BOOKS + "#TITLE").hasProperty(SHACLM.nodeKind, SHACLM.Literal), is(true));
   }
 
   @Test

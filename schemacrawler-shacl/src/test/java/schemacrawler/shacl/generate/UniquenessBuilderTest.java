@@ -32,6 +32,7 @@ import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
+import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Column;
@@ -91,6 +92,18 @@ public class UniquenessBuilderTest {
     assertThat(query, not(containsString("a> .")));
     assertThat(query, containsString("#a%3E%20.%20%7D%20%23%20%22x%22%20%5C%20b>"));
     QueryFactory.create(query.replace("$this", "?this"));
+  }
+
+  @Test
+  public void keyNodeNamesItselfAndHasNoExactMatch() {
+    final Column id = column(table, "ID", JDBCType.INTEGER, false);
+    primaryKey(table, "PK_BOOKS", id);
+    builder.build(table, tableNode);
+
+    final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
+    final Property identifier = model.createProperty(ObjectAnnotation.identifier.iri());
+    assertThat(node.hasProperty(identifier, node), is(true));
+    assertThat(node.hasProperty(SKOS.exactMatch), is(false));
   }
 
   @Test

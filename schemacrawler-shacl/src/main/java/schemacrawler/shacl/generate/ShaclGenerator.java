@@ -22,6 +22,7 @@ import org.apache.jena.vocabulary.DCAT;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.OWL2;
 import org.apache.jena.vocabulary.RDFS;
+import org.apache.jena.vocabulary.SKOS;
 import org.apache.jena.vocabulary.XSD;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
@@ -75,6 +76,8 @@ public class ShaclGenerator {
     }
 
     final KeyColumnBuilder keyColumns = new KeyColumnBuilder(model, iris, identifiers);
+    final UniquenessBuilder uniquenessBuilder =
+        new UniquenessBuilder(model, iris, identifiers, keyColumns);
     final TableBuilder tableBuilder =
         new TableBuilder(
             model,
@@ -82,7 +85,7 @@ public class ShaclGenerator {
             identifiers,
             new ColumnBuilder(model, iris, identifiers),
             new ForeignKeyBuilder(model, iris, identifiers, keyColumns),
-            new UniquenessBuilder(model, iris, identifiers, keyColumns),
+            uniquenessBuilder,
             new ConstraintBuilder(model, iris, identifiers));
     final SchemaBuilder schemaBuilder = new SchemaBuilder(model, iris, identifiers);
 
@@ -93,6 +96,11 @@ public class ShaclGenerator {
         tableBuilder.build(table);
       }
     }
+    // The inverse shapes go on the shapes of the referenced tables, so they come
+    // after all tables
+    final List<Table> allTables =
+        tablesBySchema.values().stream().flatMap(Collection::stream).toList();
+    new InverseLinkBuilder(model, iris, identifiers, uniquenessBuilder).build(allTables);
     return model;
   }
 
@@ -103,6 +111,7 @@ public class ShaclGenerator {
     model.setNsPrefix("dcterms", DCTerms.NS);
     model.setNsPrefix("dcat", DCAT.NS);
     model.setNsPrefix("owl", OWL2.NS);
+    model.setNsPrefix("skos", SKOS.getURI());
     model.setNsPrefix(ShaclAnnotation.PREFIX, ShaclAnnotation.NAMESPACE);
   }
 }

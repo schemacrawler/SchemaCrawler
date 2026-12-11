@@ -29,21 +29,6 @@ public enum ObjectAnnotation implements ShaclAnnotation<DatabaseObject> {
   identifier(),
   simpleTypeName(ObjectAnnotation::simpleTypeName);
 
-  private final Function<DatabaseObject, Object> extractor;
-
-  ObjectAnnotation() {
-    this(null);
-  }
-
-  ObjectAnnotation(final Function<DatabaseObject, Object> extractor) {
-    this.extractor = extractor;
-  }
-
-  @Override
-  public Function<DatabaseObject, Object> extractor() {
-    return extractor;
-  }
-
   private static Object schemaName(final DatabaseObject object) {
     final Schema schema = object.getSchema();
     return schema == null ? null : schema.getFullName();
@@ -57,5 +42,20 @@ public enum ObjectAnnotation implements ShaclAnnotation<DatabaseObject> {
       typeName = MetaDataUtility.getSimpleTypeName(object).name();
     }
     return "unknown".equals(typeName) ? null : typeName;
+  }
+
+  private final Function<DatabaseObject, Object> extractor;
+
+  ObjectAnnotation() {
+    this(null);
+  }
+
+  ObjectAnnotation(final Function<DatabaseObject, Object> extractor) {
+    this.extractor = extractor;
+  }
+
+  @Override
+  public Function<DatabaseObject, Object> extractor() {
+    return extractor;
   }
 }
