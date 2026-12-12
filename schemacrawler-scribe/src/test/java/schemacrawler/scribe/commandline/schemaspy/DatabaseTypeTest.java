@@ -31,4 +31,13 @@ public class DatabaseTypeTest {
   public void rejectsUnknownType() {
     assertThat(DatabaseType.fromType("not-real").isPresent(), is(false));
   }
+
+  @Test
+  public void rejectsRemovedDerbyTypes() {
+    assertThat(DatabaseType.fromType("derby").isPresent(), is(false));
+    assertThat(DatabaseType.fromType("derbynet").isPresent(), is(false));
+
+    final String supportedDatabaseTypes = DatabaseType.supportedDatabaseTypes();
+    assertThat(supportedDatabaseTypes.contains("derby"), is(false));
+  }
 }
