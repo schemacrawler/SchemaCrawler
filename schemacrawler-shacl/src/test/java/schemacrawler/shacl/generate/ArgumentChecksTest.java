@@ -19,7 +19,9 @@ import org.apache.jena.rdf.model.Resource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.Column;
 import schemacrawler.schema.DatabaseObject;
+import schemacrawler.schema.ForeignKey;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
 import schemacrawler.shacl.EnabledOnJava21;
@@ -100,10 +102,10 @@ public class ArgumentChecksTest {
     assertThrows(NullPointerException.class, () -> identifiers.of((DatabaseObject) null));
     assertThrows(NullPointerException.class, () -> identifiers.of((Schema) null));
     assertThrows(NullPointerException.class, () -> identifiers.ofKeyColumn(null, 1));
-    assertThrows(NullPointerException.class, () -> iris.schema(null));
-    assertThrows(NullPointerException.class, () -> iris.table(null));
-    assertThrows(NullPointerException.class, () -> iris.column(null));
-    assertThrows(NullPointerException.class, () -> iris.foreignKey(null));
+    assertThrows(NullPointerException.class, () -> iris.schema((Schema) null));
+    assertThrows(NullPointerException.class, () -> iris.table((Table) null));
+    assertThrows(NullPointerException.class, () -> iris.column((Column) null));
+    assertThrows(NullPointerException.class, () -> iris.foreignKey((ForeignKey) null));
   }
 
   @Test

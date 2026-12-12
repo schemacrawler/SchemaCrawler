@@ -27,9 +27,9 @@ import schemacrawler.shacl.annotations.HeaderAnnotation;
  * Writes the header node of the database, which is both an {@code owl:Ontology} and a {@code
  * dcat:Catalog}. It has no generation timestamp.
  */
-public class HeaderBuilder extends AbstractShapeBuilder {
+class HeaderBuilder extends AbstractShapeBuilder {
 
-  public HeaderBuilder(
+  HeaderBuilder(
       final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
     super(model, iris, identifiers);
   }
@@ -41,7 +41,7 @@ public class HeaderBuilder extends AbstractShapeBuilder {
    * @param schemas Schemas that have tables in the catalog
    * @param title Output title, may be blank
    */
-  public void build(final Catalog catalog, final Collection<Schema> schemas, final String title) {
+  void build(final Catalog catalog, final Collection<Schema> schemas, final String title) {
     requireNonNull(catalog, "No catalog provided");
     requireNonNull(schemas, "No schemas provided");
     final String headerTitle = trimToEmpty(title);

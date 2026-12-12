@@ -38,7 +38,7 @@ public final class ShaclCommand extends AbstractSchemaCrawlerCommand<ShaclOption
   private final IntSupplier javaVersion;
 
   /** Creates the command, which checks the version of the running Java. */
-  public ShaclCommand() {
+  ShaclCommand() {
     this(() -> Runtime.version().feature());
   }
 

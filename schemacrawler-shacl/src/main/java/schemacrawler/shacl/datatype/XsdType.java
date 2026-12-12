@@ -45,7 +45,7 @@ public enum XsdType {
   hexBinary;
 
   /** The XSD namespace. */
-  public static final String NAMESPACE = "http://www.w3.org/2001/XMLSchema#";
+  static final String NAMESPACE = "http://www.w3.org/2001/XMLSchema#";
 
   private static final Map<Integer, XsdType> TYPE_MAP = new HashMap<>();
 
@@ -122,7 +122,7 @@ public enum XsdType {
    *
    * @return Local name, such as {@code dateTime} or {@code boolean}
    */
-  public String localName() {
+  String localName() {
     return switch (this) {
       case double_ -> "double";
       case boolean_ -> "boolean";

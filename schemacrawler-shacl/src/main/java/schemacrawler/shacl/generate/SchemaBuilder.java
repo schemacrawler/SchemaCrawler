@@ -22,9 +22,9 @@ import schemacrawler.schema.Table;
 import schemacrawler.shacl.annotations.ObjectAnnotation;
 
 /** Writes each schema as a {@code dcat:Dataset} that has its tables as parts. */
-public class SchemaBuilder extends AbstractShapeBuilder {
+class SchemaBuilder extends AbstractShapeBuilder {
 
-  public SchemaBuilder(
+  SchemaBuilder(
       final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
     super(model, iris, identifiers);
   }
@@ -36,7 +36,7 @@ public class SchemaBuilder extends AbstractShapeBuilder {
    * @param tables Tables of the schema that are in the catalog
    * @return Node of the schema
    */
-  public Resource build(final Schema schema, final Collection<Table> tables) {
+  Resource build(final Schema schema, final Collection<Table> tables) {
     requireNonNull(schema, "No schema provided");
     requireNonNull(tables, "No tables provided");
     final Resource node = resource(iris.schema(schema));

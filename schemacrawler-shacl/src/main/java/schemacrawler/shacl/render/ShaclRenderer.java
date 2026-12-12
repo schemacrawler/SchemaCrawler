@@ -23,7 +23,7 @@ import schemacrawler.shacl.command.ShaclOutputFormat;
  * Checks that a generated graph is valid SHACL, and then writes it. Nothing is written when the
  * graph is not valid.
  */
-public class ShaclRenderer {
+class ShaclRenderer {
 
   /**
    * Resolves the Jena format of an output format.
@@ -49,7 +49,7 @@ public class ShaclRenderer {
    * @param format Output format
    * @param out Stream to write to, which this method does not close
    */
-  public void render(final Model model, final ShaclOutputFormat format, final OutputStream out) {
+  void render(final Model model, final ShaclOutputFormat format, final OutputStream out) {
     requireNonNull(model, "No model provided");
     requireNonNull(format, "No output format provided");
     requireNonNull(out, "No output stream provided");

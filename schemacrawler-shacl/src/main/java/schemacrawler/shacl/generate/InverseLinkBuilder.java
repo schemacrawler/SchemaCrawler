@@ -32,11 +32,11 @@ import schemacrawler.schema.Table;
  * the link is a row of the referencing table. The property shape is a blank node, because its path
  * is a blank path expression, and an IRI invented for it would sit among the Direct Mapping IRIs.
  */
-public class InverseLinkBuilder extends AbstractShapeBuilder {
+class InverseLinkBuilder extends AbstractShapeBuilder {
 
   private final UniquenessBuilder uniqueness;
 
-  public InverseLinkBuilder(
+  InverseLinkBuilder(
       final Model model,
       final DirectMappingIris iris,
       final IdentifierAdapter identifiers,
@@ -51,7 +51,7 @@ public class InverseLinkBuilder extends AbstractShapeBuilder {
    *
    * @param tables Tables that have shapes
    */
-  public void build(final Collection<Table> tables) {
+  void build(final Collection<Table> tables) {
     requireNonNull(tables, "No tables provided");
     final Set<String> shaped =
         tables.stream().map(table -> iris.table(table).str()).collect(Collectors.toSet());

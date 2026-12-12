@@ -39,7 +39,7 @@ import schemacrawler.shacl.annotations.IndexAnnotation;
  * unique index of a table. A column set that appears in several keys gets one constraint, named by
  * the first key, in that order.
  */
-public class UniquenessBuilder extends AbstractShapeBuilder {
+class UniquenessBuilder extends AbstractShapeBuilder {
 
   /** A key that implies uniqueness. */
   private record Key(DatabaseObject object, String kind, List<? extends Column> columns) {}
@@ -48,7 +48,7 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
 
   private final KeyColumnBuilder keyColumns;
 
-  public UniquenessBuilder(
+  UniquenessBuilder(
       final Model model,
       final DirectMappingIris iris,
       final IdentifierAdapter identifiers,
@@ -63,7 +63,7 @@ public class UniquenessBuilder extends AbstractShapeBuilder {
    * @param table Table
    * @param tableNode Node of the table's shape
    */
-  public void build(final Table table, final Resource tableNode) {
+  void build(final Table table, final Resource tableNode) {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     final Set<Set<String>> seen = new HashSet<>();

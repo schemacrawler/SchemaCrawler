@@ -26,9 +26,9 @@ import schemacrawler.shacl.annotations.KeyAnnotation;
  * foreign keys. A key-column node is identified by the SchemaCrawler identifier of the key column,
  * and is anonymous when its key has no identifier. It is descriptive and is not a property shape.
  */
-public class KeyColumnBuilder extends AbstractShapeBuilder {
+class KeyColumnBuilder extends AbstractShapeBuilder {
 
-  public KeyColumnBuilder(
+  KeyColumnBuilder(
       final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
     super(model, iris, identifiers);
   }
@@ -40,7 +40,7 @@ public class KeyColumnBuilder extends AbstractShapeBuilder {
    * @param linkNode Node to attach the key columns to
    * @param foreignKey Foreign key
    */
-  public void foreignKeyColumns(final Resource linkNode, final ForeignKey foreignKey) {
+  void foreignKeyColumns(final Resource linkNode, final ForeignKey foreignKey) {
     requireNonNull(linkNode, "No link node provided");
     requireNonNull(foreignKey, "No foreign key provided");
     for (final ColumnReference reference : foreignKey.getColumnReferences()) {
@@ -61,7 +61,7 @@ public class KeyColumnBuilder extends AbstractShapeBuilder {
    * @param key Primary key, unique constraint or unique index
    * @param columns Columns of the key, in order
    */
-  public void keyColumns(
+  void keyColumns(
       final Resource keyNode, final DatabaseObject key, final List<? extends Column> columns) {
     requireNonNull(keyNode, "No key node provided");
     requireNonNull(key, "No key provided");

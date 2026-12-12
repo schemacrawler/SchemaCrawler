@@ -21,6 +21,7 @@ import schemacrawler.schema.ColumnReference;
 import schemacrawler.schema.ForeignKey;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
+import schemacrawler.schema.TableType;
 import schemacrawler.schemacrawler.SchemaReference;
 import schemacrawler.shacl.EnabledOnJava21;
 
@@ -36,6 +37,12 @@ public class DirectMappingIrisTest {
     return column;
   }
 
+  private static void named(final ForeignKey foreignKey, final Table table) {
+    when(foreignKey.getName()).thenReturn("FK_NAME");
+    when(foreignKey.getParent()).thenReturn(table);
+    when(foreignKey.getForeignKeyTable()).thenReturn(table);
+  }
+
   private static ColumnReference reference(final Column column, final int sequence) {
     final ColumnReference reference = mock(ColumnReference.class);
     when(reference.getForeignKeyColumn()).thenReturn(column);
@@ -47,6 +54,7 @@ public class DirectMappingIrisTest {
     final Table table = mock(Table.class);
     when(table.getName()).thenReturn(name);
     when(table.getSchema()).thenReturn(schema);
+    when(table.getTableType()).thenReturn(new TableType("table"));
     return table;
   }
 
@@ -73,7 +81,7 @@ public class DirectMappingIrisTest {
     final ForeignKey foreignKey = mock(ForeignKey.class);
     final ColumnReference second = reference(column(table, "LINE_NO"), 2);
     final ColumnReference first = reference(column(table, "ORDER_ID"), 1);
-    when(foreignKey.getForeignKeyTable()).thenReturn(table);
+    named(foreignKey, table);
     when(foreignKey.getColumnReferences()).thenReturn(List.of(second, first));
     assertThat(
         iris.foreignKey(foreignKey).str(), is(BASE + "PUBLIC/ORDER_LINES#ref-ORDER_ID;LINE_NO"));
@@ -141,7 +149,7 @@ public class DirectMappingIrisTest {
     final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
     final ForeignKey foreignKey = mock(ForeignKey.class);
     final ColumnReference only = reference(column(table, "AUTHOR_ID"), 1);
-    when(foreignKey.getForeignKeyTable()).thenReturn(table);
+    named(foreignKey, table);
     when(foreignKey.getColumnReferences()).thenReturn(List.of(only));
     assertThat(iris.foreignKey(foreignKey).str(), is(BASE + "PUBLIC/BOOKS#ref-AUTHOR_ID"));
   }

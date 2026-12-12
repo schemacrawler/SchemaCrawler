@@ -24,14 +24,14 @@ import schemacrawler.shacl.annotations.TableAnnotation;
  * sh:NodeShape}, so that every instance of the class is validated against the shape, and has the
  * builders of its columns, foreign keys, keys and constraints add their own triples.
  */
-public class TableBuilder extends AbstractShapeBuilder {
+class TableBuilder extends AbstractShapeBuilder {
 
   private final ColumnBuilder columns;
   private final ForeignKeyBuilder foreignKeys;
   private final UniquenessBuilder uniqueness;
   private final ConstraintBuilder constraints;
 
-  public TableBuilder(
+  TableBuilder(
       final Model model,
       final DirectMappingIris iris,
       final IdentifierAdapter identifiers,
@@ -51,7 +51,7 @@ public class TableBuilder extends AbstractShapeBuilder {
    *
    * @param table Table or view
    */
-  public void build(final Table table) {
+  void build(final Table table) {
     requireNonNull(table, "No table provided");
     final Resource node = resource(iris.table(table));
     node.addProperty(RDF.type, RDFS.Class);

@@ -34,7 +34,7 @@ public enum ShaclOutputFormat implements OutputFormat {
    *
    * @return Aliases
    */
-  public static List<String> aliases() {
+  static List<String> aliases() {
     return Arrays.stream(values())
         .flatMap(
             format ->
@@ -48,7 +48,7 @@ public enum ShaclOutputFormat implements OutputFormat {
    * @param format Output format value
    * @return Output format, or null for a nonblank value that is not supported
    */
-  public static ShaclOutputFormat fromFormatOrNull(final String format) {
+  static ShaclOutputFormat fromFormatOrNull(final String format) {
     if (isBlank(format) || "text".equalsIgnoreCase(format.trim())) {
       return turtle;
     }
@@ -60,11 +60,11 @@ public enum ShaclOutputFormat implements OutputFormat {
     return null;
   }
 
-  public static boolean isSupportedFormat(final String format) {
+  static boolean isSupportedFormat(final String format) {
     return fromFormatOrNull(format) != null;
   }
 
-  public static List<String> supportedFormats() {
+  static List<String> supportedFormats() {
     return Arrays.stream(values()).map(ShaclOutputFormat::name).toList();
   }
 

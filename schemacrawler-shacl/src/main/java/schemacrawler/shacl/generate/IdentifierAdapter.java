@@ -23,7 +23,7 @@ import schemacrawler.utility.identity.ObjectIds;
  * Adapts the identifiers of the Core identity package to Jena IRIs. The IRI is the identifier's own
  * URI, unchanged; this class does no encoding of its own, so it cannot drift from Core.
  */
-public class IdentifierAdapter {
+class IdentifierAdapter {
 
   /**
    * Gets the IRI of an identifier, which is its URI.
@@ -31,7 +31,7 @@ public class IdentifierAdapter {
    * @param id Identifier, never null
    * @return IRI
    */
-  public IRIx iri(final ObjectId id) {
+  IRIx iri(final ObjectId id) {
     requireNonNull(id, "No identifier provided");
     return IRIx.create(id.toUri().toString());
   }
@@ -42,7 +42,7 @@ public class IdentifierAdapter {
    * @param catalog Catalog
    * @return IRI, or empty if the catalog has no name
    */
-  public Optional<IRIx> of(final Catalog catalog) {
+  Optional<IRIx> of(final Catalog catalog) {
     requireNonNull(catalog, "No catalog provided");
     return ObjectIds.of(catalog).map(this::iri);
   }
@@ -53,7 +53,7 @@ public class IdentifierAdapter {
    * @param databaseObject Database object
    * @return IRI, or empty if the object has no identifier, such as a key with no name
    */
-  public Optional<IRIx> of(final DatabaseObject databaseObject) {
+  Optional<IRIx> of(final DatabaseObject databaseObject) {
     requireNonNull(databaseObject, "No database object provided");
     return ObjectIds.of(databaseObject).map(this::iri);
   }
@@ -64,7 +64,7 @@ public class IdentifierAdapter {
    * @param schema Schema
    * @return IRI, or empty if the schema has no name
    */
-  public Optional<IRIx> of(final Schema schema) {
+  Optional<IRIx> of(final Schema schema) {
     requireNonNull(schema, "No schema provided");
     return ObjectIds.of(schema).map(this::iri);
   }
@@ -76,7 +76,7 @@ public class IdentifierAdapter {
    * @param position Position of the column in the key, counting from 1
    * @return IRI, or empty if the key has no identifier
    */
-  public Optional<IRIx> ofKeyColumn(final DatabaseObject key, final int position) {
+  Optional<IRIx> ofKeyColumn(final DatabaseObject key, final int position) {
     requireNonNull(key, "No key provided");
     return ObjectIds.of(key)
         .filter(KeyId.class::isInstance)
