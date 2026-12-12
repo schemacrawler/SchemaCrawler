@@ -9,10 +9,16 @@ Authors                                                          20 rows
 AuthorsList                                                      20 rows
 BookAuthors                                                      20 rows
 Books                                                            20 rows
+BookSearch                                                       20 rows
+BookSearch_config                                                 1 rows
+BookSearch_data                                                   2 rows
+BookSearch_docsize                                                 empty
+BookSearch_idx                                                     empty
 Celebrities                                                       5 rows
 "Celebrity Updates"                                               5 rows
 Coupons                                                          10 rows
 Publishers                                                       20 rows
+TEMP_AUTHOR_LIST                                                   empty
 X_EMPLOYEES                                                        empty
 Βιβλία                                                             empty
 

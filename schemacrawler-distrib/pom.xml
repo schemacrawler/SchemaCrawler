@@ -16,6 +16,34 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
+  <dependencyManagement>
+    <dependencies>
+      <!-- The dependency management of schemacrawler-shacl is not inherited through the
+        dependency, so the Jena transitive versions are pinned here too, at the highest version
+        that any dependency requests, so that dependencyConvergence passes for the distribution. -->
+      <dependency>
+        <groupId>commons-codec</groupId>
+        <artifactId>commons-codec</artifactId>
+        <version>1.23.0</version>
+      </dependency>
+      <dependency>
+        <groupId>commons-io</groupId>
+        <artifactId>commons-io</artifactId>
+        <version>2.22.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>3.22.0</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.code.gson</groupId>
+        <artifactId>gson</artifactId>
+        <version>2.15.0</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
   <dependencies>
 
     <!-- Add explicit dependencies (do not rely on transitive)
@@ -66,6 +94,11 @@
     <dependency>
       <groupId>us.fatehi</groupId>
       <artifactId>schemacrawler-scribe</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>us.fatehi</groupId>
+      <artifactId>schemacrawler-shacl</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>

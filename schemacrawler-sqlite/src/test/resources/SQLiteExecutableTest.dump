@@ -109,6 +109,59 @@ Id	Title	Description	PublisherId	PublicationDate	Price	PreviousEditionId
 
 
 
+BookSearch                                                              
+------------------------------------------------------------------------
+Title	Description	BookSearch	rank
+Auctor Quis, Tristique	Vel, Faucibus Id, Libero. Donec Consectetuer Mauris Id Sapien. Cras Dolor Dolor, Tempus Non, Lacinia	1	NULL
+Auctor Vitae,	Suspendisse Dui. Fusce Diam Nunc, Ullamcorper Eu, Euismod Ac, Fermentum Vel, Mauris. Integer Sem Elit, Pharetra	1	NULL
+Dui, In Sodales Elit Erat	Sociis Natoque Penatibus Et Magnis Dis Parturient	1	NULL
+Duis Dignissim Tempor Arcu.	Eu, Euismod Ac, Fermentum Vel,	1	NULL
+Gravida Mauris Ut Mi. Duis	Fusce Mollis. Duis Sit Amet Diam Eu Dolor Egestas Rhoncus. Proin Nisl Sem, Consequat Nec,	1	NULL
+Lacinia Orci, Consectetuer Euismod Est	Sem Ut Cursus Luctus, Ipsum Leo Elementum Sem, Vitae Aliquam Eros Turpis Non Enim.	1	NULL
+Lacus. Etiam Bibendum	Facilisi. Sed Neque. Sed	1	NULL
+Lobortis Ultrices. Vivamus Rhoncus.	Est, Mollis Non, Cursus Non, Egestas A, Dui. Cras Pellentesque. Sed Dictum.	1	NULL
+Luctus Lobortis.	Rutrum. Fusce Dolor Quam, Elementum At, Egestas A, Scelerisque Sed, Sapien.	1	NULL
+Neque. In Ornare Sagittis	Dis Parturient Montes, Nascetur Ridiculus Mus.	1	NULL
+Non Massa Non	Est Mauris, Rhoncus Id, Mollis	1	NULL
+Parturient Montes, Nascetur Ridiculus	Ornare, Lectus Ante Dictum Mi, Ac Mattis Velit Justo Nec Ante. Maecenas Mi Felis, Adipiscing Fringilla, Porttitor Vulputate, Posuere Vulputate,	1	NULL
+Phasellus	Egestas. Duis Ac Arcu. Nunc Mauris.	1	NULL
+Posuere Cubilia Curae Phasellus Ornare.	Risus A Ultricies Adipiscing, Enim Mi Tempor Lorem, Eget Mollis Lectus Pede	1	NULL
+Quisque Purus Sapien, Gravida	Et Ultrices Posuere Cubilia Curae Phasellus Ornare. Fusce Mollis. Duis Sit Amet Diam Eu Dolor Egestas Rhoncus.	1	NULL
+Sem. Nulla Interdum. Curabitur	Turpis. Nulla Aliquet. Proin Velit. Sed Malesuada Augue Ut	1	NULL
+Tincidunt Aliquam Arcu.	Tristique Pellentesque, Tellus Sem Mollis Dui,	1	NULL
+Ultrices Posuere Cubilia	Elit, Pellentesque A, Facilisis Non, Bibendum Sed, Est. Nunc Laoreet Lectus Quis Massa. Mauris Vestibulum, Neque Sed	1	NULL
+Vitae Sodales	Rhoncus. Nullam Velit Dui, Semper Et, Lacinia Vitae, Sodales At,	1	NULL
+Vitae, Aliquet Nec, Imperdiet	Cursus Purus. Nullam	1	NULL
+
+
+
+BookSearch_config                                                       
+------------------------------------------------------------------------
+k	v
+version	4
+
+
+
+BookSearch_data                                                         
+------------------------------------------------------------------------
+id	block
+1	<binary>
+10	<binary>
+
+
+
+BookSearch_docsize                                                      
+------------------------------------------------------------------------
+id	sz
+
+
+
+BookSearch_idx                                                          
+------------------------------------------------------------------------
+segid	term	pgno
+
+
+
 Celebrities                                                             
 ------------------------------------------------------------------------
 Id	Name
@@ -170,6 +223,12 @@ Id	Publisher
 18	Neville Cardenas
 19	Allistair Gilbert
 20	Cooper Chapman
+
+
+
+TEMP_AUTHOR_LIST                                                        
+------------------------------------------------------------------------
+Id	FirstName	LastName
 
 
 

@@ -1,0 +1,294 @@
+/*
+ * SchemaCrawler
+ * http://www.schemacrawler.com
+ * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
+ * All rights reserved.
+ * SPDX-License-Identifier: EPL-2.0
+ */
+
+package schemacrawler.shacl.generate;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.nullValue;
+import static org.mockito.Mockito.when;
+import static schemacrawler.shacl.generate.MockMetadata.BASE;
+import static schemacrawler.shacl.generate.MockMetadata.column;
+import static schemacrawler.shacl.generate.MockMetadata.model;
+import static schemacrawler.shacl.generate.MockMetadata.primaryKey;
+import static schemacrawler.shacl.generate.MockMetadata.table;
+
+import java.sql.JDBCType;
+import java.util.logging.Level;
+import org.apache.jena.datatypes.xsd.XSDDatatype;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.shacl.vocabulary.SHACLM;
+import org.apache.jena.vocabulary.DCTerms;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.SKOS;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import schemacrawler.schema.Column;
+import schemacrawler.schema.Table;
+import schemacrawler.shacl.EnabledOnJava21;
+import schemacrawler.shacl.annotations.ColumnAnnotation;
+import schemacrawler.shacl.annotations.ObjectAnnotation;
+import us.fatehi.test.utility.extensions.CaptureLogs;
+import us.fatehi.test.utility.extensions.CapturedLogs;
+
+@EnabledOnJava21
+public class ColumnBuilderTest {
+
+  private static final String BOOKS = BASE + "PUBLIC/BOOKS";
+  private static final String XSD = "http://www.w3.org/2001/XMLSchema#";
+
+  private Model model;
+  private ColumnBuilder builder;
+  private Resource tableNode;
+  private Table table;
+
+  @Test
+  public void booleanAnnotations() {
+    final Column id = column(table, "ID", JDBCType.INTEGER, false);
+    when(id.isAutoIncremented()).thenReturn(true);
+    when(id.isSignificant()).thenReturn(true);
+    column(table, "NOTE", JDBCType.VARCHAR, true);
+    builder.build(table, tableNode);
+
+    assertThat(bool(node("ID"), ColumnAnnotation.nullable.iri()), is(false));
+    assertThat(bool(node("ID"), ColumnAnnotation.autoIncremented.iri()), is(true));
+    assertThat(bool(node("ID"), ColumnAnnotation.isSignificant.iri()), is(true));
+    assertThat(bool(node("NOTE"), ColumnAnnotation.nullable.iri()), is(true));
+    assertThat(bool(node("NOTE"), ColumnAnnotation.autoIncremented.iri()), is(false));
+    assertThat(bool(node("NOTE"), ColumnAnnotation.isSignificant.iri()), is(false));
+  }
+
+  @Test
+  public void characterColumn() {
+    final Column title = column(table, "TITLE", JDBCType.VARCHAR, false);
+    when(title.getSize()).thenReturn(100);
+    final Column unbounded = column(table, "NOTES", JDBCType.VARCHAR, true);
+    when(unbounded.getSize()).thenReturn(Integer.MAX_VALUE);
+    final Column zero = column(table, "CODE", JDBCType.CHAR, true);
+    when(zero.getSize()).thenReturn(0);
+    final Column number = column(table, "PRICE", JDBCType.INTEGER, true);
+    when(number.getSize()).thenReturn(10);
+    builder.build(table, tableNode);
+
+    assertThat(node("TITLE").getProperty(SHACLM.maxLength).getInt(), is(100));
+    assertThat(
+        node("TITLE").getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "string"));
+    assertThat(node("NOTES").hasProperty(SHACLM.maxLength), is(false));
+    assertThat(node("CODE").hasProperty(SHACLM.maxLength), is(false));
+    assertThat(node("PRICE").hasProperty(SHACLM.maxLength), is(false));
+  }
+
+  @Test
+  public void columnIsMatchedToItsIdentifierByExactMatch() {
+    column(table, "TITLE", JDBCType.VARCHAR, false);
+    builder.build(table, tableNode);
+
+    final Resource node = model.getResource(BOOKS + "#TITLE");
+    final Resource identifier = model.getResource("catalog://tables/PUBLIC.BOOKS/columns/TITLE");
+    assertThat(node.hasProperty(SKOS.exactMatch, identifier), is(true));
+  }
+
+  @Test
+  public void columnIsPartOfItsTable() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    builder.build(table, tableNode);
+
+    assertThat(node("ID").getProperty(DCTerms.isPartOf).getResource().getURI(), is(BOOKS));
+  }
+
+  @Test
+  public void columnValuesAreLiterals() {
+    column(table, "TITLE", JDBCType.VARCHAR, false);
+    builder.build(table, tableNode);
+
+    assertThat(
+        model.getResource(BOOKS + "#TITLE").hasProperty(SHACLM.nodeKind, SHACLM.Literal), is(true));
+  }
+
+  @Test
+  public void countsAndOrdersAreIntegers() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    builder.build(table, tableNode);
+
+    final Resource node = node("ID");
+    assertThat(
+        node.getProperty(SHACLM.minCount).getLiteral().getDatatype(), is(XSDDatatype.XSDinteger));
+    assertThat(
+        node.getProperty(SHACLM.maxCount).getLiteral().getDatatype(), is(XSDDatatype.XSDinteger));
+    assertThat(
+        node.getProperty(SHACLM.order).getLiteral().getDatatype(), is(XSDDatatype.XSDinteger));
+  }
+
+  @Test
+  public void defaultValueIsAPlainString() {
+    final Column created = column(table, "CREATED", JDBCType.TIMESTAMP, true);
+    when(created.getDefaultValue()).thenReturn("now()");
+    column(table, "NO_DEFAULT", JDBCType.TIMESTAMP, true);
+    builder.build(table, tableNode);
+
+    assertThat(node("CREATED").getProperty(SHACLM.defaultValue).getString(), is("now()"));
+    assertThat(
+        node("CREATED").getProperty(SHACLM.defaultValue).getLiteral().getDatatype(),
+        is(XSDDatatype.XSDstring));
+    assertThat(node("NO_DEFAULT").hasProperty(SHACLM.defaultValue), is(false));
+    assertThat(node("NO_DEFAULT").hasProperty(SHACLM.description), is(false));
+  }
+
+  @Test
+  public void noTargetClassIsWritten() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    builder.build(table, tableNode);
+    assertThat(model.listStatements(null, SHACLM.targetClass, (RDFNode) null).hasNext(), is(false));
+    assertThat(node("NOPE").hasProperty(SHACLM.path), is(false));
+    assertThat(model.getProperty(node("NOPE"), SHACLM.path), is(nullValue()));
+  }
+
+  @Test
+  public void notNullColumn() {
+    column(table, "TITLE", JDBCType.VARCHAR, false);
+    builder.build(table, tableNode);
+
+    final Resource node = node("TITLE");
+    assertThat(node.getProperty(SHACLM.minCount).getInt(), is(1));
+    assertThat(node.getProperty(SHACLM.message).getString(), is("TITLE is required (NOT NULL)"));
+  }
+
+  @Test
+  public void nullableColumn() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    column(table, "SUBTITLE", JDBCType.VARCHAR, true);
+    builder.build(table, tableNode);
+
+    final Resource node = node("SUBTITLE");
+    assertThat(node.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
+    assertThat(node.hasProperty(SHACLM.path, node), is(true));
+    assertThat(tableNode.hasProperty(SHACLM.property, node), is(true));
+    assertThat(node.getProperty(SHACLM.name).getString(), is("SUBTITLE"));
+    assertThat(node.getProperty(SHACLM.order).getLiteral().getLexicalForm(), is("2"));
+    assertThat(node.getProperty(SHACLM.maxCount).getInt(), is(1));
+    assertThat(node.hasProperty(SHACLM.minCount), is(false));
+    assertThat(node.isAnon(), is(false));
+  }
+
+  @Test
+  public void numericColumn() {
+    final Column price = column(table, "PRICE", JDBCType.DECIMAL, true);
+    when(price.getSize()).thenReturn(10);
+    when(price.getDecimalDigits()).thenReturn(2);
+    final Column ratio = column(table, "RATIO", JDBCType.DOUBLE, true);
+    when(ratio.getSize()).thenReturn(53);
+    builder.build(table, tableNode);
+
+    final Resource node = node("PRICE");
+    assertThat(node.getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "decimal"));
+    assertThat(
+        node.getProperty(model.createProperty(ColumnAnnotation.dataType.iri())).getString(),
+        is("DECIMAL"));
+    assertThat(
+        node.getProperty(model.createProperty(ColumnAnnotation.precision.iri())).getInt(), is(10));
+    assertThat(
+        node.getProperty(model.createProperty(ColumnAnnotation.scale.iri())).getInt(), is(2));
+    assertThat(
+        node("RATIO").hasProperty(model.createProperty(ColumnAnnotation.scale.iri())), is(false));
+    assertThat(
+        node("RATIO").getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "double"));
+  }
+
+  @Test
+  public void parentAndNameAnnotations() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    builder.build(table, tableNode);
+
+    final Resource node = node("ID");
+    assertThat(
+        node.getProperty(model.createProperty(ObjectAnnotation.parent.iri()))
+            .getResource()
+            .getURI(),
+        is(BOOKS));
+    assertThat(
+        node.getProperty(model.createProperty(ObjectAnnotation.parentIdentifier.iri()))
+            .getResource()
+            .getURI(),
+        is("catalog://tables/PUBLIC.BOOKS"));
+    assertThat(
+        node.getProperty(model.createProperty(ObjectAnnotation.name.iri())).getString(), is("ID"));
+  }
+
+  @Test
+  public void primaryKeyColumnRequiresAValue() {
+    final Column id = column(table, "ID", JDBCType.INTEGER, true);
+    primaryKey(table, "PK_BOOKS", id);
+    builder.build(table, tableNode);
+
+    assertThat(node("ID").getProperty(SHACLM.minCount).getInt(), is(1));
+  }
+
+  @Test
+  public void remarksIdentifierAndFullName() {
+    final Column title = column(table, "TITLE", JDBCType.VARCHAR, false);
+    when(title.getRemarks()).thenReturn("The title");
+    builder.build(table, tableNode);
+
+    final Resource node = node("TITLE");
+    assertThat(node.getProperty(SHACLM.description).getString(), is("The title"));
+    assertThat(
+        node.getProperty(model.createProperty(ObjectAnnotation.fullName.iri())).getString(),
+        is("PUBLIC.BOOKS.TITLE"));
+    assertThat(
+        node.getProperty(model.createProperty(ObjectAnnotation.identifier.iri()))
+            .getResource()
+            .getURI(),
+        is("catalog://tables/PUBLIC.BOOKS/columns/TITLE"));
+  }
+
+  @BeforeEach
+  public void setUp() {
+    model = model();
+    final DirectMappingIris iris = new DirectMappingIris(BASE);
+    builder = new ColumnBuilder(model, iris, new IdentifierAdapter());
+    table = table("PUBLIC", "BOOKS");
+    tableNode = model.createResource(BOOKS);
+  }
+
+  @Test
+  public void simpleTypeNameAndSchema() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    builder.build(table, tableNode);
+
+    final Resource node = node("ID");
+    assertThat(
+        node.getProperty(model.createProperty(ObjectAnnotation.simpleTypeName.iri())).getString(),
+        is("column"));
+    assertThat(
+        node.getProperty(model.createProperty(ObjectAnnotation.schema.iri())).getString(),
+        is("PUBLIC"));
+  }
+
+  @Test
+  @CaptureLogs
+  public void unmappedTypeLogsAWarning(final CapturedLogs logs) {
+    column(table, "PAYLOAD", JDBCType.OTHER, true);
+    column(table, "TITLE", JDBCType.VARCHAR, true);
+    builder.build(table, tableNode);
+
+    assertThat(
+        node("PAYLOAD").getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "string"));
+    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS.PAYLOAD"), is(true));
+    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS.TITLE"), is(false));
+  }
+
+  private boolean bool(final Resource node, final String term) {
+    return node.getProperty(model.createProperty(term)).getBoolean();
+  }
+
+  private Resource node(final String column) {
+    return model.getResource(BOOKS + "#" + column);
+  }
+}

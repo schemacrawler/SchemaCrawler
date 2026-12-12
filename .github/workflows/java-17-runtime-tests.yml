@@ -144,7 +144,11 @@ jobs:
         java -version
         echo "Test JDK:"
         "$TEST_JAVA_HOME/bin/java" -version
-        # Run the tests of the already built jars, without compiling.
+        # Run the tests of the already built jars.
+        # The test-compile phase is run first, and finds everything up to date, so that Maven
+        # resolves the test-jar dependencies between modules to the target directories of the
+        # reactor. Without it, Maven takes them from the local repository, and the test utility,
+        # which looks for the "target" directory of the test classes, fails.
         # Calling the surefire goal directly skips the coverage agent that sets the argLine
         # property, which the parent POM refers to as @{argLine}, so define it here.
         mvn \
@@ -152,4 +156,5 @@ jobs:
           --batch-mode \
           -Djvm="$TEST_JAVA_HOME/bin/java" \
           -DargLine="-Dfile.encoding=UTF-8" \
+          test-compile \
           surefire:test

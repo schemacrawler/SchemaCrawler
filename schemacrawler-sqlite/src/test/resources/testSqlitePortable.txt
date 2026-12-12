@@ -120,6 +120,76 @@ Indexes
 
 
 
+BookSearch                                               [virtual table]
+------------------------------------------------------------------------
+  Title                                                         
+  Description                                                   
+  BookSearch                        BLOB                        
+  rank                                                          
+
+
+
+BookSearch_config                                                [table]
+------------------------------------------------------------------------
+  k                                  not null                   
+  v                                                             
+
+Primary Key
+
+                                                           [primary key]
+  k                                                             
+
+Indexes
+
+                                                          [unique index]
+  k                                 unknown                     
+
+
+
+BookSearch_data                                                  [table]
+------------------------------------------------------------------------
+  id                                INTEGER                     
+  block                             BLOB                        
+
+Primary Key
+
+                                                           [primary key]
+  id                                                            
+
+
+
+BookSearch_docsize                                               [table]
+------------------------------------------------------------------------
+  id                                INTEGER                     
+  sz                                BLOB                        
+
+Primary Key
+
+                                                           [primary key]
+  id                                                            
+
+
+
+BookSearch_idx                                                   [table]
+------------------------------------------------------------------------
+  segid                              not null                   
+  term                               not null                   
+  pgno                                                          
+
+Primary Key
+
+                                                           [primary key]
+  segid                                                         
+  term                                                          
+
+Indexes
+
+                                                          [unique index]
+  segid                             unknown                     
+  term                              unknown                     
+
+
+
 Celebrities                                                      [table]
 ------------------------------------------------------------------------
   Id                                INTEGER NOT NULL            

@@ -16,32 +16,10 @@ permissions: read-all
 jobs:
   build:
     name: Build, run single-threaded database integration tests
-    strategy:
-      fail-fast: false
-      matrix:
-        java:
-          - 17
-          - 25
     runs-on: ubuntu-latest
     steps:
 
 # SETUP BUILD ENVIRONMENT
-    # The build always runs on JDK 25, since Jena 6 class files need JDK 21 or later to compile.
-    # The tests are forked onto the JDK of the matrix leg (17 or 25), to verify that the
-    # library jars (Java 17 bytecode) still run on a Java 17 runtime.
-    # The test JDK is installed first, so that the build JDK is left as the default.
-    - id: setup-test-java
-      name: Set up test JDK ${{ matrix.java }}
-      uses: actions/setup-java@v6
-      with:
-        distribution: temurin
-        java-version: ${{ matrix.java }}
-    - id: record-test-java
-      name: Record the path of the test JDK
-      shell: bash
-      run: |
-        # Record the path of the test JDK
-        echo "TEST_JAVA_HOME=${{ steps.setup-test-java.outputs.path }}" >> "$GITHUB_ENV"
     - id: prepare-maven-build
       name: Prepare Maven build
       uses: sualeh/prepare-maven-build@v1.8.2
@@ -67,17 +45,13 @@ jobs:
         SC_SINGLE_THREADED: true
       shell: bash
       run: |
-        # Show the build JDK and the JDK that the tests are forked onto
-        echo "Build JDK:"
+        # Show the JDK
         java -version
-        echo "Test JDK:"
-        "$TEST_JAVA_HOME/bin/java" -version
-        # Build, forking tests onto the test JDK
+        # Build and test
         mvn \
           --no-transfer-progress \
           --batch-mode \
           -Dreactor.printOrder \
-          -Djvm="$TEST_JAVA_HOME/bin/java" \
           clean verify
     - id: gather-expected-results
       name: Gather expected results for failed tests
@@ -99,6 +73,6 @@ jobs:
       uses: actions/upload-artifact@v7
       if: always()
       with:
-        name: expected-results-java-${{ matrix.java }}
+        name: expected-results
         path: ./unit_tests_results_output.zip
         retention-days: 5

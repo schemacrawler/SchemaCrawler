@@ -69,7 +69,7 @@ public class VirtualTablesTest extends BaseSqliteTest {
     assertThat(
         exception.getMessage(),
         endsWith(
-            "Could not retrieve table columns for table <demo>: "
+            "Could not retrieve table columns for virtual table <demo>: "
                 + "[SQLITE_ERROR] SQL error or missing database (no such module: spellfix1)"));
   }
 
@@ -93,7 +93,9 @@ public class VirtualTablesTest extends BaseSqliteTest {
         createDataSourceFromResource("with_spellfix1_tables.db");
 
     final LimitOptionsBuilder limitOptionsBuilder =
-        LimitOptionsBuilder.builder().includeTables(tableInclusionRule);
+        LimitOptionsBuilder.builder()
+            .tableTypes("TABLE", "VIEW", "VIRTUAL TABLE")
+            .includeTables(tableInclusionRule);
     final LoadOptionsBuilder loadOptionsBuilder =
         LoadOptionsBuilder.builder().withSchemaInfoLevel(infoLevel.toSchemaInfoLevel());
     final SchemaCrawlerOptions options =
