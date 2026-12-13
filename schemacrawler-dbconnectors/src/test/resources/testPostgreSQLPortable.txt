@@ -124,6 +124,9 @@ Foreign Keys
                                            [foreign key, with no action]
   id <--(1..many) bookauthors.bookid                              
 
+                                           [foreign key, with no action]
+  id <--(1..many) chapters.bookid                               
+
 Indexes
 
                                                           [unique index]
@@ -175,6 +178,36 @@ Indexes
 
                                                           [unique index]
   "Celebrity Id"                    ascending                   
+
+
+
+chapters                                                         [table]
+------------------------------------------------------------------------
+  bookid                            INTEGER NOT NULL            
+  chapternumber                     INTEGER NOT NULL            
+  title                             VARCHAR(255)                
+  citedchapternumber                INTEGER                     
+
+Primary Key
+
+                                                           [primary key]
+  bookid                                                        
+  chapternumber                                                 
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  bookid (1..many)--> books.id                                  
+
+                                           [foreign key, with no action]
+  bookid <--(0..many) bookid                                    
+  chapternumber <--(0..many) citedchapternumber                              
+
+Indexes
+
+                                                          [unique index]
+  bookid                            ascending                   
+  chapternumber                     ascending                   
 
 
 
