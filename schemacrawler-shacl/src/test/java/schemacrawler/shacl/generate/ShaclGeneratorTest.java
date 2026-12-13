@@ -8,7 +8,6 @@
 
 package schemacrawler.shacl.generate;
 
-import static java.nio.file.Files.createDirectories;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
@@ -16,11 +15,10 @@ import static org.junit.jupiter.api.Assertions.fail;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
-import static us.fatehi.test.utility.TestUtility.buildDirectory;
 import static us.fatehi.test.utility.TestUtility.deleteIfPossible;
+import static us.fatehi.test.utility.TestUtility.moveTestOutputToExpected;
 
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.io.StringWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -173,38 +171,34 @@ public class ShaclGeneratorTest {
       RDFDataMgr.write(out, generatedModel, RDFFormat.TURTLE_BLOCKS);
     }
 
-    try (final InputStream in = Files.newInputStream(out.getFilePath())) {
-      final Model actualModel = ModelFactory.createDefaultModel();
-      RDFDataMgr.read(actualModel, in, Lang.TURTLE);
-      assertThat(
-          "Generated Turtle round-trip", generatedModel.isIsomorphicWith(actualModel), is(true));
+    try {
+      try (final InputStream in = Files.newInputStream(out.getFilePath())) {
+        final Model actualModel = ModelFactory.createDefaultModel();
+        RDFDataMgr.read(actualModel, in, Lang.TURTLE);
+        assertThat(
+            "Generated Turtle round-trip", generatedModel.isIsomorphicWith(actualModel), is(true));
+      }
+
+      // Test 2: Compare the reviewed model and regenerate output under target on
+      // mismatch.
+      final String expectedResultsResource = "expected/books-database.ttl";
+      final Model expectedModel = ModelFactory.createDefaultModel();
+      boolean matches = false;
+      try (final InputStream in =
+          new ClasspathInputResource(expectedResultsResource).openNewInputStream()) {
+        RDFDataMgr.read(expectedModel, in, Lang.TURTLE);
+        matches = generatedModel.isIsomorphicWith(expectedModel);
+      } catch (final Exception e) {
+        // Ignore
+      } finally {
+        if (!matches) {
+          final Path testOutputTargetFilePath =
+              moveTestOutputToExpected(out.getFilePath(), expectedResultsResource);
+          fail("Expected results in " + testOutputTargetFilePath);
+        }
+      }
     } finally {
       deleteIfPossible(out.getFilePath());
-    }
-
-    // Test 2: Compare the reviewed model and regenerate output under target on
-    // mismatch.
-    final String expectedResultsResource = "expected/books-database.ttl";
-    final Model expectedModel = ModelFactory.createDefaultModel();
-    boolean matches = false;
-    try (final InputStream in =
-        new ClasspathInputResource(expectedResultsResource).openNewInputStream()) {
-      RDFDataMgr.read(expectedModel, in, Lang.TURTLE);
-      matches = generatedModel.isIsomorphicWith(expectedModel);
-    } catch (final Exception e) {
-      // Ignore
-    } finally {
-      if (!matches) {
-        final Path buildDirectory = buildDirectory();
-        final Path testOutputTargetFilePath =
-            buildDirectory.resolve("unit_tests_results_output").resolve(expectedResultsResource);
-        createDirectories(testOutputTargetFilePath.getParent());
-        deleteIfPossible(testOutputTargetFilePath);
-        try (final OutputStream regeneratedOut = Files.newOutputStream(testOutputTargetFilePath)) {
-          RDFDataMgr.write(regeneratedOut, generatedModel, RDFFormat.TURTLE_BLOCKS);
-        }
-        fail("Expected results in " + testOutputTargetFilePath);
-      }
     }
   }
 }
