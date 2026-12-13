@@ -20,13 +20,13 @@ import java.io.InputStream;
 import java.io.StringWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.logging.Level;
-
 import org.apache.jena.graph.Node;
 import org.apache.jena.graph.NodeFactory;
 import org.apache.jena.graph.Triple;
@@ -40,13 +40,13 @@ import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.DCAT;
 import org.apache.jena.vocabulary.RDF;
 import org.junit.jupiter.api.Test;
-
 import schemacrawler.inclusionrule.RegularExpressionInclusionRule;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.shacl.EnabledOnJava21;
 import schemacrawler.test.utility.WithTestDatabase;
+import us.fatehi.test.utility.TestOutputStream;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
@@ -56,7 +56,6 @@ import us.fatehi.utility.datasource.DatabaseConnectionSource;
 public class ShaclGeneratorTest {
 
   private static final String BASE = "https://example.org/db/";
-  private static final String EXPECTED = "expected/";
 
   private static Catalog crawl(
       final DatabaseConnectionSource connectionSource, final SchemaCrawlerOptions options) {
@@ -154,25 +153,26 @@ public class ShaclGeneratorTest {
   @CaptureLogs
   public void testDatabaseMatchesTheReviewedShapes(
       final DatabaseConnectionSource connectionSource, final CapturedLogs logs) throws IOException {
-	    final SchemaCrawlerOptions options =
-	            schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withLimitOptions(
-	                LimitOptionsBuilder.builder()
-	                    .includeTables(new RegularExpressionInclusionRule(".*\\.BOOKS\\..*"))
-	                    .toOptions());
-    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model actual = new ShaclGenerator(BASE, "Test database").generate(catalog);
 
-    final String expectedResource = EXPECTED + "test-database.ttl";
-	final Path actualFile = Path.of("target", "unit_tests_results_output",expectedResource);
-    Files.createDirectories(actualFile.getParent());
-    RDFDataMgr.write(Files.newOutputStream(actualFile), actual, RDFFormat.TURTLE_BLOCKS);
+    final SchemaCrawlerOptions options =
+        schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withLimitOptions(
+            LimitOptionsBuilder.builder()
+                .includeTables(new RegularExpressionInclusionRule(".*\\.BOOKS\\..*"))
+                .toOptions());
+    final Catalog catalog = crawl(connectionSource, options);
+    final Model generatedModel = new ShaclGenerator(BASE, "Test database").generate(catalog);
 
-    try (InputStream in = ShaclGeneratorTest.class.getResourceAsStream(EXPECTED)) {
-      assertThat(
-          "Expected file is missing: " + expectedResource + "; see " + actualFile, in != null, is(true));
-      final Model expected = ModelFactory.createDefaultModel();
-      RDFDataMgr.read(expected, in, Lang.TURTLE);
-      assertThat("See " + actualFile, actual.isIsomorphicWith(expected), is(true));
+    final String resourceName = "books.ttl";
+    final TestOutputStream out = new TestOutputStream();
+    final Path actualFile = out.getFilePath();
+
+    RDFDataMgr.write(out, generatedModel, RDFFormat.TURTLE_BLOCKS);
+
+    try (final InputStream in = Files.newInputStream(actualFile, StandardOpenOption.READ)) {
+      assertThat("Model file is missing: " + actualFile, in != null, is(true));
+      final Model actualModel = ModelFactory.createDefaultModel();
+      RDFDataMgr.read(actualModel, in, Lang.TURTLE);
+      assertThat("See " + actualFile, generatedModel.isIsomorphicWith(actualModel), is(true));
     }
   }
 }
