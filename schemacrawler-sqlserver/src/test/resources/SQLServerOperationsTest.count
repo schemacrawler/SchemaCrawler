@@ -12,6 +12,7 @@ BOOKS.dbo.BookAuthors                                            20 rows
 BOOKS.dbo.Books                                                  20 rows
 BOOKS.dbo.Celebrities                                             5 rows
 BOOKS.dbo."Celebrity Updates"                                     5 rows
+BOOKS.dbo.Chapters                                                9 rows
 BOOKS.dbo.Customers                                                empty
 BOOKS.dbo.Publishers                                             20 rows
 BOOKS.dbo.X_EMPLOYEES                                              empty
