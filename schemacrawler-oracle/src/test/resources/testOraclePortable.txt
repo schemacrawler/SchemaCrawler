@@ -167,6 +167,9 @@ Foreign Keys
                                        [foreign key, on delete restrict]
   ID <--(1..many) BOOKAUTHORS.BOOKID                              
 
+                                       [foreign key, on delete restrict]
+  ID <--(1..many) CHAPTERS.BOOKID                               
+
 Indexes
 
                                                           [unique index]
@@ -245,6 +248,44 @@ Table Constraints
 
 
 
+CHAPTERS                                                         [table]
+------------------------------------------------------------------------
+  BOOKID                            NUMERIC(38, 0) NOT NULL     
+  CHAPTERNUMBER                     NUMERIC(38, 0) NOT NULL     
+  TITLE                             VARCHAR(255)                
+  CITEDCHAPTERNUMBER                NUMERIC(38, 0)              
+
+Primary Key
+
+                                                           [primary key]
+  BOOKID                                                        
+  CHAPTERNUMBER                                                 
+
+Foreign Keys
+
+                                       [foreign key, on delete restrict]
+  BOOKID (1..many)--> BOOKS.ID                                  
+
+                                       [foreign key, on delete restrict]
+  BOOKID <--(0..many) BOOKID                                    
+  CHAPTERNUMBER <--(0..many) CITEDCHAPTERNUMBER                              
+
+Indexes
+
+                                                          [unique index]
+  BOOKID                            ascending                   
+  CHAPTERNUMBER                     ascending                   
+
+Table Constraints
+
+                                                      [check constraint]
+  BOOKID                                                        
+
+                                                      [check constraint]
+  CHAPTERNUMBER                                                 
+
+
+
 COUPONS                                                          [table]
 ------------------------------------------------------------------------
   ID                                NUMERIC(38, 0) NOT NULL     
@@ -279,7 +320,7 @@ PUBLISHERS                                                       [table]
 ------------------------------------------------------------------------
 List of book publishers
   ID                                NUMERIC(38, 0) NOT NULL     
-                                    default "BOOKS"."ISEQ$$_72426".nextval
+                                    default "BOOKS"."ISEQ$$_72428".nextval
                                     auto-incremented            
                                     Unique (internal) id for book publisher
   PUBLISHER                         VARCHAR(255)                
@@ -434,7 +475,7 @@ Sequences
 
 
 
-"ISEQ$$_72426"                                                [sequence]
+"ISEQ$$_72428"                                                [sequence]
 ------------------------------------------------------------------------
   increment                         1                           
   start value                                                   

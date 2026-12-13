@@ -135,15 +135,15 @@ CREATE UNIQUE INDEX "SYS_C_SNAP$_1PK_AUTHORS" ON "AUTHORSCOUNTRIES" ("ID")
 
 Table Constraints
 
-SYS_C008779                                           [check constraint]
+SYS_C008784                                           [check constraint]
   ID                                                            
 ALTER TABLE "AUTHORSCOUNTRIES" MODIFY ("ID" NOT NULL ENABLE);
 
-SYS_C008780                                           [check constraint]
+SYS_C008785                                           [check constraint]
   FIRSTNAME                                                     
 ALTER TABLE "AUTHORSCOUNTRIES" MODIFY ("FIRSTNAME" NOT NULL ENABLE);
 
-SYS_C008781                                           [check constraint]
+SYS_C008786                                           [check constraint]
   LASTNAME                                                      
 ALTER TABLE "AUTHORSCOUNTRIES" MODIFY ("LASTNAME" NOT NULL ENABLE);
 
@@ -179,7 +179,7 @@ along with the latest updated information
 
 Foreign Keys
 
-SYS_C008765                            [foreign key, on delete restrict]
+SYS_C008770                            [foreign key, on delete restrict]
   BOOKID (1..many)--> BOOKS.BOOKS.ID                              
 
 Z_FK_AUTHOR                            [foreign key, on delete restrict]
@@ -195,11 +195,11 @@ CREATE UNIQUE INDEX "UIDX_BOOKAUTHORS" ON "BOOKAUTHORS" ("BOOKID", "AUTHORID")
 
 Table Constraints
 
-SYS_C008763                                           [check constraint]
+SYS_C008768                                           [check constraint]
   BOOKID                                                        
 ALTER TABLE "BOOKAUTHORS" MODIFY ("BOOKID" NOT NULL ENABLE);
 
-SYS_C008764                                           [check constraint]
+SYS_C008769                                           [check constraint]
   AUTHORID                                                      
 ALTER TABLE "BOOKAUTHORS" MODIFY ("AUTHORID" NOT NULL ENABLE);
 
@@ -249,8 +249,11 @@ Foreign Keys
 FK_PREVIOUSEDITION                     [foreign key, on delete restrict]
   ID <--(0..1) PREVIOUSEDITIONID                                
 
-SYS_C008765                            [foreign key, on delete restrict]
+SYS_C008770                            [foreign key, on delete restrict]
   ID <--(1..many) BOOKS.BOOKAUTHORS.BOOKID                              
+
+FK_CHAPTERS_BOOK                       [foreign key, on delete restrict]
+  ID <--(1..many) BOOKS.CHAPTERS.BOOKID                              
 
 Indexes
 
@@ -305,6 +308,7 @@ Used By Objects
 
 BOOKS.BOOKS                                                      [table]
 BOOKS.BOOKAUTHORS                                                [table]
+BOOKS.CHAPTERS                                                   [table]
 BOOKS.JSON_BOOKS                                                  [view]
 BOOKS.GETBOOKSCOUNT                                          [procedure]
 BOOKS.PUBLICATIONS                                             [synonym]
@@ -328,7 +332,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_C008773                            [foreign key, on delete restrict]
+SYS_C008778                            [foreign key, on delete restrict]
   "Id" <--(1..1) BOOKS."Celebrity Updates"."Celebrity Id"                              
 
 Indexes
@@ -340,7 +344,7 @@ CREATE UNIQUE INDEX "PK_Celebrities" ON "Celebrities" ("Id")
 
 Table Constraints
 
-SYS_C008769                                           [check constraint]
+SYS_C008774                                           [check constraint]
   "Id"                                                          
 ALTER TABLE "Celebrities" MODIFY ("Id" NOT NULL ENABLE);
 
@@ -371,7 +375,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_C008773                            [foreign key, on delete restrict]
+SYS_C008778                            [foreign key, on delete restrict]
   "Celebrity Id" (1..1)--> BOOKS."Celebrities"."Id"                              
 
 Indexes
@@ -383,7 +387,7 @@ CREATE UNIQUE INDEX "PK Celebrity Updates" ON "Celebrity Updates" ("Celebrity Id
 
 Table Constraints
 
-SYS_C008771                                           [check constraint]
+SYS_C008776                                           [check constraint]
   "Celebrity Id"                                                
 ALTER TABLE "Celebrity Updates" MODIFY ("Celebrity Id" NOT NULL ENABLE);
 
@@ -397,6 +401,67 @@ CREATE TABLE "Celebrity Updates"
 	 FOREIGN KEY ("Celebrity Id")
 	  REFERENCES "Celebrities" ("Id") ENABLE
    ) ;
+
+
+
+BOOKS.CHAPTERS                                                   [table]
+------------------------------------------------------------------------
+  BOOKID                            NUMBER(38, 0) NOT NULL      
+  CHAPTERNUMBER                     NUMBER(38, 0) NOT NULL      
+  TITLE                             VARCHAR2(255)               
+  CITEDCHAPTERNUMBER                NUMBER(38, 0)               
+
+Primary Key
+
+PK_CHAPTERS                                                [primary key]
+  BOOKID                                                        
+  CHAPTERNUMBER                                                 
+
+Foreign Keys
+
+FK_CHAPTERS_BOOK                       [foreign key, on delete restrict]
+  BOOKID (1..many)--> BOOKS.BOOKS.ID                              
+
+FK_CHAPTERS_CITED                      [foreign key, on delete restrict]
+  BOOKID <--(0..many) BOOKID                                    
+  CHAPTERNUMBER <--(0..many) CITEDCHAPTERNUMBER                              
+
+Indexes
+
+PK_CHAPTERS                                               [unique index]
+  BOOKID                            ascending                   
+  CHAPTERNUMBER                     ascending                   
+CREATE UNIQUE INDEX "PK_CHAPTERS" ON "CHAPTERS" ("BOOKID", "CHAPTERNUMBER") 
+  ;
+
+Table Constraints
+
+SYS_C008763                                           [check constraint]
+  BOOKID                                                        
+ALTER TABLE "CHAPTERS" MODIFY ("BOOKID" NOT NULL ENABLE);
+
+SYS_C008764                                           [check constraint]
+  CHAPTERNUMBER                                                 
+ALTER TABLE "CHAPTERS" MODIFY ("CHAPTERNUMBER" NOT NULL ENABLE);
+
+Definition
+                                                            [definition]
+CREATE TABLE "CHAPTERS" 
+   (	"BOOKID" NUMBER(*,0) NOT NULL ENABLE, 
+	"CHAPTERNUMBER" NUMBER(*,0) NOT NULL ENABLE, 
+	"TITLE" VARCHAR2(255 BYTE), 
+	"CITEDCHAPTERNUMBER" NUMBER(*,0), 
+	 CONSTRAINT "PK_CHAPTERS" PRIMARY KEY ("BOOKID", "CHAPTERNUMBER")
+  USING INDEX  ENABLE, 
+	 CONSTRAINT "FK_CHAPTERS_BOOK" FOREIGN KEY ("BOOKID")
+	  REFERENCES "BOOKS" ("ID") ENABLE, 
+	 CONSTRAINT "FK_CHAPTERS_CITED" FOREIGN KEY ("BOOKID", "CITEDCHAPTERNUMBER")
+	  REFERENCES "CHAPTERS" ("BOOKID", "CHAPTERNUMBER") ENABLE
+   ) ;
+
+Used By Objects
+
+BOOKS.CHAPTERS                                                   [table]
 
 
 
@@ -493,7 +558,7 @@ BOOKS.PUBLISHERS                                                 [table]
 ------------------------------------------------------------------------
 List of book publishers
   ID                                NUMBER(38, 0) NOT NULL      
-                                    default "BOOKS"."ISEQ$$_72426".nextval
+                                    default "BOOKS"."ISEQ$$_72428".nextval
                                     auto-incremented            
                                     Unique (internal) id for book publisher
   PUBLISHER                         VARCHAR2(255)               
@@ -501,7 +566,7 @@ List of book publishers
 
 Primary Key
 
-SYS_C008768                                                [primary key]
+SYS_C008773                                                [primary key]
   ID                                                            
 
 Foreign Keys
@@ -511,14 +576,14 @@ FK_ΒΙΒΛΊΑ_PUBLISHERS                   [foreign key, on delete restrict]
 
 Indexes
 
-SYS_C008768                                               [unique index]
+SYS_C008773                                               [unique index]
   ID                                ascending                   
-CREATE UNIQUE INDEX "SYS_C008768" ON "PUBLISHERS" ("ID") 
+CREATE UNIQUE INDEX "SYS_C008773" ON "PUBLISHERS" ("ID") 
   ;
 
 Table Constraints
 
-SYS_C008767                                           [check constraint]
+SYS_C008772                                           [check constraint]
   ID                                                            
 ALTER TABLE "PUBLISHERS" MODIFY ("ID" NOT NULL ENABLE);
 
@@ -556,15 +621,15 @@ CREATE UNIQUE INDEX "PK_TMP_AUTHORS" ON "TEMP_AUTHOR_LIST" ("ID") ;
 
 Table Constraints
 
-SYS_C008783                                           [check constraint]
+SYS_C008788                                           [check constraint]
   ID                                                            
 ALTER TABLE "TEMP_AUTHOR_LIST" MODIFY ("ID" NOT NULL ENABLE);
 
-SYS_C008784                                           [check constraint]
+SYS_C008789                                           [check constraint]
   FIRSTNAME                                                     
 ALTER TABLE "TEMP_AUTHOR_LIST" MODIFY ("FIRSTNAME" NOT NULL ENABLE);
 
-SYS_C008785                                           [check constraint]
+SYS_C008790                                           [check constraint]
   LASTNAME                                                      
 ALTER TABLE "TEMP_AUTHOR_LIST" MODIFY ("LASTNAME" NOT NULL ENABLE);
 
@@ -588,7 +653,7 @@ BOOKS.X_CUSTOMERS                                                [table]
 
 Table Constraints
 
-SYS_C008788                                           [check constraint]
+SYS_C008793                                           [check constraint]
   CUSTOMERID                                                    
 ALTER TABLE "X_CUSTOMERS" MODIFY ("CUSTOMERID" NOT NULL ENABLE);
 
@@ -618,7 +683,7 @@ BOOKS.X_EMPLOYEES                                                [table]
 
 Table Constraints
 
-SYS_C008787                                           [check constraint]
+SYS_C008792                                           [check constraint]
   EMPLOYEEID                                                    
 ALTER TABLE "X_EMPLOYEES" MODIFY ("EMPLOYEEID" NOT NULL ENABLE);
 
@@ -662,15 +727,15 @@ CREATE UNIQUE INDEX "PK_ΒΙΒΛΊΑ" ON "ΒΙΒΛΊΑ" ("ΜΟΝΑΔΙΚΌΣ")
 
 Table Constraints
 
-SYS_C008774                                           [check constraint]
+SYS_C008779                                           [check constraint]
   ΜΟΝΑΔΙΚΌΣ                                                     
 ALTER TABLE "ΒΙΒΛΊΑ" MODIFY ("ΜΟΝΑΔΙΚΌΣ" NOT NULL ENABLE);
 
-SYS_C008775                                           [check constraint]
+SYS_C008780                                           [check constraint]
   ΤΊΤΛΟΣ                                                        
 ALTER TABLE "ΒΙΒΛΊΑ" MODIFY ("ΤΊΤΛΟΣ" NOT NULL ENABLE);
 
-SYS_C008776                                           [check constraint]
+SYS_C008781                                           [check constraint]
   ΕΚΔΌΤΗΣ                                                       
 ALTER TABLE "ΒΙΒΛΊΑ" MODIFY ("ΕΚΔΌΤΗΣ" NOT NULL ENABLE);
 
@@ -752,7 +817,7 @@ Sequences
 
 
 
-BOOKS."ISEQ$$_72426"                                          [sequence]
+BOOKS."ISEQ$$_72428"                                          [sequence]
 ------------------------------------------------------------------------
   increment                         1                           
   start value                                                   
