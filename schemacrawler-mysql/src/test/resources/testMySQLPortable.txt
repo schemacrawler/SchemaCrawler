@@ -125,6 +125,9 @@ Foreign Keys
                                             [foreign key, with restrict]
   `Id` <--(1..many) bookauthors.`BookId`                              
 
+                                            [foreign key, with restrict]
+  `Id` <--(1..many) chapters.`BookId`                              
+
 Indexes
 
                                                           [unique index]
@@ -181,6 +184,40 @@ Indexes
 
                                                           [unique index]
   `Celebrity Id`                    ascending                   
+
+
+
+chapters                                                         [table]
+------------------------------------------------------------------------
+  `BookId`                          INTEGER NOT NULL            
+  `ChapterNumber`                   INTEGER NOT NULL            
+  `Title`                           VARCHAR(255)                
+  `CitedChapterNumber`              INTEGER                     
+
+Primary Key
+
+                                                           [primary key]
+  `BookId`                                                      
+  `ChapterNumber`                                               
+
+Foreign Keys
+
+                                            [foreign key, with restrict]
+  `BookId` (1..many)--> books.`Id`                              
+
+                                            [foreign key, with restrict]
+  `BookId` <--(0..many) `BookId`                                
+  `ChapterNumber` <--(0..many) `CitedChapterNumber`                              
+
+Indexes
+
+                                                          [unique index]
+  `BookId`                          ascending                   
+  `ChapterNumber`                   ascending                   
+
+                                                      [non-unique index]
+  `BookId`                          ascending                   
+  `CitedChapterNumber`              ascending                   
 
 
 

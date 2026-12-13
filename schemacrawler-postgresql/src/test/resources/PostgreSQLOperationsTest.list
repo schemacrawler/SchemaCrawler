@@ -13,6 +13,7 @@ books.books                                                      [table]
   Details for published books
 books."Celebrities"                                              [table]
 books."Celebrity Updates"                                        [table]
+books.chapters                                                   [table]
 books.coupons                                                    [table]
 books.customerdata                                               [table]
 books.customers                                                  [table]

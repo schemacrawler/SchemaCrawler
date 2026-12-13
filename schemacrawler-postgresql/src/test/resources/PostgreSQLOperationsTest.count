@@ -11,6 +11,7 @@ books.bookauthors                                                20 rows
 books.books                                                      20 rows
 books."Celebrities"                                               5 rows
 books."Celebrity Updates"                                         5 rows
+books.chapters                                                    9 rows
 books.coupons                                                    10 rows
 books.customerdata                                                 empty
 books.customers                                                    empty
