@@ -237,256 +237,314 @@ td.section {
 <p>&#160;</p>
 
 <svg
- viewBox="0.00 0.00 2183.00 947.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 943)">
+ viewBox="0.00 0.00 2183.00 1025.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1021)">
 <title>SchemaCrawler_Diagram</title>
-<polygon fill="white" stroke="none" points="-4,4 -4,-943 2178.75,-943 2178.75,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1021 2178.75,-1021 2178.75,4 -4,4"/>
 <!-- authors_f521e766 -->
 <g id="node1" class="node">
 <title>authors_f521e766</title>
-<polygon fill="none" stroke="#888888" points="8,-224.88 8,-424.38 354.75,-424.38 354.75,-224.88 8,-224.88"/>
-<polygon fill="#c2dcf2" stroke="none" points="9,-403.62 9,-423.38 189.25,-423.38 189.25,-403.62 9,-403.62"/>
-<text xml:space="preserve" text-anchor="start" x="11" y="-409.07" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.AUTHORS</text>
-<polygon fill="#c2dcf2" stroke="none" points="189.25,-403.62 189.25,-423.38 353.75,-423.38 353.75,-403.62 189.25,-403.62"/>
-<text xml:space="preserve" text-anchor="start" x="315" y="-408.62" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-389.32" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ID</text>
-<text xml:space="preserve" text-anchor="start" x="145.75" y="-388.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="191.25" y="-388.88" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-369.12" font-family="Helvetica,sans-Serif" font-size="14.00">FIRSTNAME</text>
-<text xml:space="preserve" text-anchor="start" x="145.75" y="-369.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="191.25" y="-369.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20) NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-349.38" font-family="Helvetica,sans-Serif" font-size="14.00">LASTNAME</text>
-<text xml:space="preserve" text-anchor="start" x="145.75" y="-349.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="191.25" y="-349.38" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20) NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-329.62" font-family="Helvetica,sans-Serif" font-size="14.00">ADDRESS1</text>
-<text xml:space="preserve" text-anchor="start" x="145.75" y="-329.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="191.25" y="-329.62" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-309.88" font-family="Helvetica,sans-Serif" font-size="14.00">ADDRESS2</text>
-<text xml:space="preserve" text-anchor="start" x="145.75" y="-309.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="191.25" y="-309.88" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-290.12" font-family="Helvetica,sans-Serif" font-size="14.00">CITY</text>
-<text xml:space="preserve" text-anchor="start" x="145.75" y="-290.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="191.25" y="-290.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50)</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-270.38" font-family="Helvetica,sans-Serif" font-size="14.00">STATE</text>
-<text xml:space="preserve" text-anchor="start" x="145.75" y="-270.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="191.25" y="-270.38" font-family="Helvetica,sans-Serif" font-size="14.00">CHARACTER(2)</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-250.62" font-family="Helvetica,sans-Serif" font-size="14.00">POSTALCODE</text>
-<text xml:space="preserve" text-anchor="start" x="145.75" y="-250.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="191.25" y="-250.62" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(10)</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-230.88" font-family="Helvetica,sans-Serif" font-size="14.00">COUNTRY</text>
-<text xml:space="preserve" text-anchor="start" x="145.75" y="-230.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="191.25" y="-230.88" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50)</text>
+<polygon fill="none" stroke="#888888" points="8,-266.88 8,-466.38 354.75,-466.38 354.75,-266.88 8,-266.88"/>
+<polygon fill="#c2dcf2" stroke="none" points="9,-445.62 9,-465.38 189.25,-465.38 189.25,-445.62 9,-445.62"/>
+<text xml:space="preserve" text-anchor="start" x="11" y="-451.07" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.AUTHORS</text>
+<polygon fill="#c2dcf2" stroke="none" points="189.25,-445.62 189.25,-465.38 353.75,-465.38 353.75,-445.62 189.25,-445.62"/>
+<text xml:space="preserve" text-anchor="start" x="315" y="-450.62" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-431.32" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ID</text>
+<text xml:space="preserve" text-anchor="start" x="145.75" y="-430.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="191.25" y="-430.88" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-411.12" font-family="Helvetica,sans-Serif" font-size="14.00">FIRSTNAME</text>
+<text xml:space="preserve" text-anchor="start" x="145.75" y="-411.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="191.25" y="-411.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20) NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-391.38" font-family="Helvetica,sans-Serif" font-size="14.00">LASTNAME</text>
+<text xml:space="preserve" text-anchor="start" x="145.75" y="-391.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="191.25" y="-391.38" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20) NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-371.62" font-family="Helvetica,sans-Serif" font-size="14.00">ADDRESS1</text>
+<text xml:space="preserve" text-anchor="start" x="145.75" y="-371.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="191.25" y="-371.62" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-351.88" font-family="Helvetica,sans-Serif" font-size="14.00">ADDRESS2</text>
+<text xml:space="preserve" text-anchor="start" x="145.75" y="-351.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="191.25" y="-351.88" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-332.12" font-family="Helvetica,sans-Serif" font-size="14.00">CITY</text>
+<text xml:space="preserve" text-anchor="start" x="145.75" y="-332.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="191.25" y="-332.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50)</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-312.38" font-family="Helvetica,sans-Serif" font-size="14.00">STATE</text>
+<text xml:space="preserve" text-anchor="start" x="145.75" y="-312.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="191.25" y="-312.38" font-family="Helvetica,sans-Serif" font-size="14.00">CHARACTER(2)</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-292.62" font-family="Helvetica,sans-Serif" font-size="14.00">POSTALCODE</text>
+<text xml:space="preserve" text-anchor="start" x="145.75" y="-292.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="191.25" y="-292.62" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(10)</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-272.88" font-family="Helvetica,sans-Serif" font-size="14.00">COUNTRY</text>
+<text xml:space="preserve" text-anchor="start" x="145.75" y="-272.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="191.25" y="-272.88" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50)</text>
 </g>
 <!-- bookauthors_ead84c5d -->
 <g id="node2" class="node">
 <title>bookauthors_ead84c5d</title>
-<polygon fill="none" stroke="#888888" points="1186.12,-368.12 1186.12,-449.12 1546.38,-449.12 1546.38,-368.12 1186.12,-368.12"/>
-<polygon fill="#c2dcf2" stroke="none" points="1187.12,-428.38 1187.12,-448.12 1409.38,-448.12 1409.38,-428.38 1187.12,-428.38"/>
-<text xml:space="preserve" text-anchor="start" x="1189.12" y="-433.82" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.BOOKAUTHORS</text>
-<polygon fill="#c2dcf2" stroke="none" points="1409.38,-428.38 1409.38,-448.12 1545.38,-448.12 1545.38,-428.38 1409.38,-428.38"/>
-<text xml:space="preserve" text-anchor="start" x="1506.62" y="-433.38" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="1189.12" y="-413.62" font-family="Helvetica,sans-Serif" font-size="14.00">BOOKID</text>
-<text xml:space="preserve" text-anchor="start" x="1336.25" y="-413.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1411.38" y="-413.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1189.12" y="-393.88" font-family="Helvetica,sans-Serif" font-size="14.00">AUTHORID</text>
-<text xml:space="preserve" text-anchor="start" x="1336.25" y="-393.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1411.38" y="-393.88" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1189.12" y="-374.12" font-family="Helvetica,sans-Serif" font-size="14.00">SOMEDATA</text>
-<text xml:space="preserve" text-anchor="start" x="1336.25" y="-374.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1411.38" y="-374.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(30)</text>
+<polygon fill="none" stroke="#888888" points="1186.12,-446.12 1186.12,-527.12 1546.38,-527.12 1546.38,-446.12 1186.12,-446.12"/>
+<polygon fill="#c2dcf2" stroke="none" points="1187.12,-506.38 1187.12,-526.12 1409.38,-526.12 1409.38,-506.38 1187.12,-506.38"/>
+<text xml:space="preserve" text-anchor="start" x="1189.12" y="-511.82" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.BOOKAUTHORS</text>
+<polygon fill="#c2dcf2" stroke="none" points="1409.38,-506.38 1409.38,-526.12 1545.38,-526.12 1545.38,-506.38 1409.38,-506.38"/>
+<text xml:space="preserve" text-anchor="start" x="1506.62" y="-511.38" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1189.12" y="-491.62" font-family="Helvetica,sans-Serif" font-size="14.00">BOOKID</text>
+<text xml:space="preserve" text-anchor="start" x="1336.25" y="-491.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1411.38" y="-491.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1189.12" y="-471.88" font-family="Helvetica,sans-Serif" font-size="14.00">AUTHORID</text>
+<text xml:space="preserve" text-anchor="start" x="1336.25" y="-471.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1411.38" y="-471.88" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1189.12" y="-452.12" font-family="Helvetica,sans-Serif" font-size="14.00">SOMEDATA</text>
+<text xml:space="preserve" text-anchor="start" x="1336.25" y="-452.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1411.38" y="-452.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(30)</text>
 </g>
 <!-- bookauthors_ead84c5d&#45;&gt;authors_f521e766 -->
 <g id="edge1" class="edge">
 <title>bookauthors_ead84c5d:w&#45;&gt;authors_f521e766:e</title>
-<path fill="none" stroke="black" d="M1170.86,-398.91C1083.02,-400.83 1056.68,-419.17 961.75,-424.62 762.86,-436.06 712.45,-435.09 513.5,-424.62 454.25,-421.51 436.67,-430.43 380.75,-410.62 371.82,-407.46 369.39,-400.67 364.27,-396.74"/>
-<polygon fill="black" stroke="black" points="1175.79,-398.86 1185.84,-403.25 1181.13,-398.8 1185.46,-398.76 1185.46,-398.76 1185.46,-398.76 1181.13,-398.8 1185.74,-394.25 1175.79,-398.86"/>
-<polygon fill="black" stroke="black" points="1173.52,-393.88 1173.63,-403.88 1171.63,-403.9 1171.52,-393.91 1173.52,-393.88"/>
-<polyline fill="none" stroke="black" points="1174.57,-398.87 1169.57,-398.93"/>
-<polygon fill="black" stroke="black" points="354.21,-398.82 357.2,-389.28 359.11,-389.88 356.12,-399.42 354.21,-398.82"/>
-<polyline fill="none" stroke="black" points="354.75,-393.75 359.52,-395.25"/>
-<polygon fill="black" stroke="black" points="358.98,-400.32 361.97,-390.78 363.88,-391.38 360.89,-400.92 358.98,-400.32"/>
-<polyline fill="none" stroke="black" points="359.52,-395.25 364.29,-396.74"/>
-<text xml:space="preserve" text-anchor="start" x="688.5" y="-435.84" font-family="Helvetica,sans-Serif" font-size="14.00">Z_FK_AUTHOR</text>
+<path fill="none" stroke="black" d="M1170.89,-476.71C1041.17,-476.16 463.67,-469.56 380.75,-448.62 372.35,-446.5 369.32,-441.42 364.33,-438.31"/>
+<polygon fill="black" stroke="black" points="1175.79,-476.72 1185.78,-481.25 1181.13,-476.74 1185.46,-476.75 1185.46,-476.75 1185.46,-476.75 1181.13,-476.74 1185.8,-472.25 1175.79,-476.72"/>
+<polygon fill="black" stroke="black" points="1173.58,-471.72 1173.56,-481.72 1171.56,-481.71 1171.58,-471.71 1173.58,-471.72"/>
+<polyline fill="none" stroke="black" points="1174.57,-476.72 1169.57,-476.71"/>
+<polygon fill="black" stroke="black" points="354.42,-440.84 357.01,-431.18 358.94,-431.7 356.36,-441.36 354.42,-440.84"/>
+<polyline fill="none" stroke="black" points="354.75,-435.75 359.58,-437.04"/>
+<polygon fill="black" stroke="black" points="359.25,-442.13 361.84,-432.47 363.77,-432.99 361.18,-442.65 359.25,-442.13"/>
+<polyline fill="none" stroke="black" points="359.58,-437.04 364.41,-438.34"/>
+<text xml:space="preserve" text-anchor="start" x="688.5" y="-477.33" font-family="Helvetica,sans-Serif" font-size="14.00">Z_FK_AUTHOR</text>
 </g>
 <!-- books_f4a675c8 -->
 <g id="node3" class="node">
 <title>books_f4a675c8</title>
-<polygon fill="none" stroke="#888888" points="568.75,-91.62 568.75,-251.62 906.5,-251.62 906.5,-91.62 568.75,-91.62"/>
-<polygon fill="#c2dcf2" stroke="none" points="569.75,-230.88 569.75,-250.62 733.5,-250.62 733.5,-230.88 569.75,-230.88"/>
-<text xml:space="preserve" text-anchor="start" x="571.75" y="-236.32" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.BOOKS</text>
-<polygon fill="#c2dcf2" stroke="none" points="733.5,-230.88 733.5,-250.62 905.5,-250.62 905.5,-230.88 733.5,-230.88"/>
-<text xml:space="preserve" text-anchor="start" x="866.75" y="-235.88" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="571.75" y="-216.57" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ID</text>
-<text xml:space="preserve" text-anchor="start" x="721.5" y="-216.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="735.5" y="-216.12" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="571.75" y="-196.38" font-family="Helvetica,sans-Serif" font-size="14.00">TITLE</text>
-<text xml:space="preserve" text-anchor="start" x="721.5" y="-196.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="735.5" y="-196.38" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255) NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="571.75" y="-176.62" font-family="Helvetica,sans-Serif" font-size="14.00">DESCRIPTION</text>
-<text xml:space="preserve" text-anchor="start" x="721.5" y="-176.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="735.5" y="-176.62" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
-<text xml:space="preserve" text-anchor="start" x="571.75" y="-156.88" font-family="Helvetica,sans-Serif" font-size="14.00">PUBLISHERID</text>
-<text xml:space="preserve" text-anchor="start" x="721.5" y="-156.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="735.5" y="-156.88" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="571.75" y="-137.12" font-family="Helvetica,sans-Serif" font-size="14.00">PUBLICATIONDATE</text>
-<text xml:space="preserve" text-anchor="start" x="721.5" y="-137.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="735.5" y="-137.12" font-family="Helvetica,sans-Serif" font-size="14.00">DATE</text>
-<text xml:space="preserve" text-anchor="start" x="571.75" y="-117.38" font-family="Helvetica,sans-Serif" font-size="14.00">PRICE</text>
-<text xml:space="preserve" text-anchor="start" x="721.5" y="-117.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="735.5" y="-117.38" font-family="Helvetica,sans-Serif" font-size="14.00">DOUBLE(64, 0)</text>
-<text xml:space="preserve" text-anchor="start" x="571.75" y="-97.62" font-family="Helvetica,sans-Serif" font-size="14.00">PREVIOUSEDITIONID</text>
-<text xml:space="preserve" text-anchor="start" x="721.5" y="-97.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="735.5" y="-97.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
+<polygon fill="none" stroke="#888888" points="568.75,-228.62 568.75,-388.62 906.5,-388.62 906.5,-228.62 568.75,-228.62"/>
+<polygon fill="#c2dcf2" stroke="none" points="569.75,-367.88 569.75,-387.62 733.5,-387.62 733.5,-367.88 569.75,-367.88"/>
+<text xml:space="preserve" text-anchor="start" x="571.75" y="-373.32" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.BOOKS</text>
+<polygon fill="#c2dcf2" stroke="none" points="733.5,-367.88 733.5,-387.62 905.5,-387.62 905.5,-367.88 733.5,-367.88"/>
+<text xml:space="preserve" text-anchor="start" x="866.75" y="-372.88" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="571.75" y="-353.57" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ID</text>
+<text xml:space="preserve" text-anchor="start" x="721.5" y="-353.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="735.5" y="-353.12" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="571.75" y="-333.38" font-family="Helvetica,sans-Serif" font-size="14.00">TITLE</text>
+<text xml:space="preserve" text-anchor="start" x="721.5" y="-333.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="735.5" y="-333.38" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255) NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="571.75" y="-313.62" font-family="Helvetica,sans-Serif" font-size="14.00">DESCRIPTION</text>
+<text xml:space="preserve" text-anchor="start" x="721.5" y="-313.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="735.5" y="-313.62" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
+<text xml:space="preserve" text-anchor="start" x="571.75" y="-293.88" font-family="Helvetica,sans-Serif" font-size="14.00">PUBLISHERID</text>
+<text xml:space="preserve" text-anchor="start" x="721.5" y="-293.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="735.5" y="-293.88" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="571.75" y="-274.12" font-family="Helvetica,sans-Serif" font-size="14.00">PUBLICATIONDATE</text>
+<text xml:space="preserve" text-anchor="start" x="721.5" y="-274.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="735.5" y="-274.12" font-family="Helvetica,sans-Serif" font-size="14.00">DATE</text>
+<text xml:space="preserve" text-anchor="start" x="571.75" y="-254.38" font-family="Helvetica,sans-Serif" font-size="14.00">PRICE</text>
+<text xml:space="preserve" text-anchor="start" x="721.5" y="-254.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="735.5" y="-254.38" font-family="Helvetica,sans-Serif" font-size="14.00">DOUBLE(64, 0)</text>
+<text xml:space="preserve" text-anchor="start" x="571.75" y="-234.62" font-family="Helvetica,sans-Serif" font-size="14.00">PREVIOUSEDITIONID</text>
+<text xml:space="preserve" text-anchor="start" x="721.5" y="-234.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="735.5" y="-234.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
 </g>
 <!-- bookauthors_ead84c5d&#45;&gt;books_f4a675c8 -->
 <g id="edge4" class="edge">
 <title>bookauthors_ead84c5d:w&#45;&gt;books_f4a675c8:e</title>
-<path fill="none" stroke="black" d="M1171.18,-415.82C1137.92,-401.15 1175.16,-329.92 1133.5,-298.88 1078.28,-257.72 1043.19,-306.43 979.75,-279.62 944.64,-264.79 947.35,-228.09 916.23,-221.9"/>
-<polygon fill="black" stroke="black" points="1175.95,-416.68 1185,-422.87 1181.2,-417.62 1185.47,-418.38 1185.47,-418.38 1185.47,-418.38 1181.2,-417.62 1186.59,-414.01 1175.95,-416.68"/>
-<polygon fill="black" stroke="black" points="1174.65,-411.37 1172.89,-421.21 1170.92,-420.86 1172.68,-411.01 1174.65,-411.37"/>
-<polyline fill="none" stroke="black" points="1174.75,-416.46 1169.83,-415.58"/>
-<polygon fill="black" stroke="black" points="907.04,-226.07 907.95,-216.11 909.95,-216.3 909.03,-226.25 907.04,-226.07"/>
-<polyline fill="none" stroke="black" points="906.5,-221 911.48,-221.46"/>
-<polygon fill="black" stroke="black" points="912.02,-226.53 912.93,-216.57 914.92,-216.75 914.01,-226.71 912.02,-226.53"/>
-<polyline fill="none" stroke="black" points="911.48,-221.46 916.46,-221.92"/>
-<text xml:space="preserve" text-anchor="start" x="1008.25" y="-301.88" font-family="Helvetica,sans-Serif" font-size="14.00">SYS_FK_10121</text>
+<path fill="none" stroke="black" d="M1170.86,-495.91C1050.21,-486.4 1040.34,-364.43 916.42,-358.24"/>
+<polygon fill="black" stroke="black" points="1175.8,-496.1 1185.62,-500.98 1181.13,-496.31 1185.46,-496.47 1185.46,-496.47 1185.46,-496.47 1181.13,-496.31 1185.96,-491.99 1175.8,-496.1"/>
+<polygon fill="black" stroke="black" points="1173.77,-491.02 1173.39,-501.01 1171.39,-500.94 1171.78,-490.94 1173.77,-491.02"/>
+<polyline fill="none" stroke="black" points="1174.58,-496.06 1169.58,-495.86"/>
+<polygon fill="black" stroke="black" points="907.38,-363.02 907.62,-353.03 909.62,-353.08 909.38,-363.07 907.38,-363.02"/>
+<polyline fill="none" stroke="black" points="906.5,-358 911.5,-358.12"/>
+<polygon fill="black" stroke="black" points="912.38,-363.15 912.62,-353.15 914.62,-353.2 914.37,-363.2 912.38,-363.15"/>
+<polyline fill="none" stroke="black" points="911.5,-358.12 916.5,-358.25"/>
+<text xml:space="preserve" text-anchor="start" x="1008.25" y="-490" font-family="Helvetica,sans-Serif" font-size="14.00">SYS_FK_10127</text>
 </g>
 <!-- books_f4a675c8&#45;&gt;authors_f521e766 -->
 <g id="edge2" class="edge">
 <title>books_f4a675c8:w&#45;&gt;authors_f521e766:e</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M559.06,-221.38C451.21,-230.06 472.3,-384.62 364.51,-393.36"/>
-<polygon fill="black" stroke="black" points="567.55,-216.04 567.95,-226.04 565.95,-226.11 565.56,-216.12 567.55,-216.04"/>
-<polyline fill="none" stroke="black" points="568.75,-221 563.75,-221.2"/>
-<polygon fill="black" stroke="black" points="562.56,-216.24 562.95,-226.23 560.95,-226.31 560.56,-216.32 562.56,-216.24"/>
-<polyline fill="none" stroke="black" points="563.75,-221.2 558.76,-221.39"/>
-<polygon fill="black" stroke="black" points="355.95,-398.71 355.55,-388.71 357.55,-388.64 357.95,-398.63 355.95,-398.71"/>
-<polyline fill="none" stroke="black" points="354.75,-393.75 359.75,-393.55"/>
-<polygon fill="black" stroke="black" points="360.94,-398.51 360.55,-388.52 362.55,-388.44 362.94,-398.43 360.94,-398.51"/>
-<polyline fill="none" stroke="black" points="359.75,-393.55 364.74,-393.35"/>
-<text xml:space="preserve" text-anchor="start" x="380.75" y="-393.61" font-family="Helvetica,sans-Serif" font-size="14.00">multi_line_remarks</text>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M558.9,-358.82C508.21,-366.59 415.29,-427.15 364.6,-434.93"/>
+<polygon fill="black" stroke="black" points="567.34,-353.1 568.17,-363.07 566.18,-363.23 565.35,-353.27 567.34,-353.1"/>
+<polyline fill="none" stroke="black" points="568.75,-358 563.77,-358.42"/>
+<polygon fill="black" stroke="black" points="562.36,-353.52 563.19,-363.48 561.19,-363.65 560.36,-353.68 562.36,-353.52"/>
+<polyline fill="none" stroke="black" points="563.77,-358.42 558.78,-358.83"/>
+<polygon fill="black" stroke="black" points="356.16,-440.65 355.33,-430.68 357.32,-430.52 358.15,-440.48 356.16,-440.65"/>
+<polyline fill="none" stroke="black" points="354.75,-435.75 359.73,-435.33"/>
+<polygon fill="black" stroke="black" points="361.14,-440.23 360.31,-430.27 362.31,-430.1 363.14,-440.07 361.14,-440.23"/>
+<polyline fill="none" stroke="black" points="359.73,-435.33 364.72,-434.92"/>
+<text xml:space="preserve" text-anchor="start" x="380.75" y="-433.42" font-family="Helvetica,sans-Serif" font-size="14.00">multi_line_remarks</text>
 </g>
 <!-- books_f4a675c8&#45;&gt;books_f4a675c8 -->
 <g id="edge3" class="edge">
 <title>books_f4a675c8:w&#45;&gt;books_f4a675c8:e</title>
-<path fill="none" stroke="black" d="M557.78,-109.23C495.65,-151.59 508.62,-273.62 737.62,-273.62 970.42,-273.62 979.97,-256.5 914.32,-225.11"/>
-<polygon fill="black" stroke="black" points="566.43,-98.63 571.33,-107.35 569.58,-108.33 564.69,-99.61 566.43,-98.63"/>
-<polyline fill="none" stroke="black" points="569.75,-102.5 565.39,-104.95"/>
-<ellipse fill="none" stroke="black" cx="561.47" cy="-107.15" rx="4" ry="4"/>
-<polygon fill="black" stroke="black" points="904.3,-225.96 908.52,-216.89 910.33,-217.73 906.11,-226.8 904.3,-225.96"/>
-<polyline fill="none" stroke="black" points="905.5,-221 910.03,-223.11"/>
-<polygon fill="black" stroke="black" points="908.83,-228.06 913.05,-219 914.86,-219.84 910.64,-228.91 908.83,-228.06"/>
-<polyline fill="none" stroke="black" points="910.03,-223.11 914.57,-225.22"/>
-<text xml:space="preserve" text-anchor="start" x="662.25" y="-276.62" font-family="Helvetica,sans-Serif" font-size="14.00">FK_PREVIOUSEDITION</text>
+<path fill="none" stroke="black" d="M557.78,-246.23C495.65,-288.59 508.62,-410.62 737.62,-410.62 970.42,-410.62 979.97,-393.5 914.32,-362.11"/>
+<polygon fill="black" stroke="black" points="566.43,-235.63 571.33,-244.35 569.58,-245.33 564.69,-236.61 566.43,-235.63"/>
+<polyline fill="none" stroke="black" points="569.75,-239.5 565.39,-241.95"/>
+<ellipse fill="none" stroke="black" cx="561.47" cy="-244.15" rx="4" ry="4"/>
+<polygon fill="black" stroke="black" points="904.3,-362.96 908.52,-353.89 910.33,-354.73 906.11,-363.8 904.3,-362.96"/>
+<polyline fill="none" stroke="black" points="905.5,-358 910.03,-360.11"/>
+<polygon fill="black" stroke="black" points="908.83,-365.06 913.05,-356 914.86,-356.84 910.64,-365.91 908.83,-365.06"/>
+<polyline fill="none" stroke="black" points="910.03,-360.11 914.57,-362.22"/>
+<text xml:space="preserve" text-anchor="start" x="662.25" y="-413.62" font-family="Helvetica,sans-Serif" font-size="14.00">FK_PREVIOUSEDITION</text>
 </g>
 <!-- authorslist_9ccb3c04 -->
 <g id="node4" class="node">
 <title>authorslist_9ccb3c04</title>
-<polygon fill="none" stroke="#888888" points="1824.88,-360.12 1824.88,-441.12 2129.62,-441.12 2129.62,-360.12 1824.88,-360.12"/>
-<polygon fill="#c2dcf2" stroke="none" points="1825.88,-420.38 1825.88,-440.12 2035.38,-440.12 2035.38,-420.38 1825.88,-420.38"/>
-<text xml:space="preserve" text-anchor="start" x="1827.88" y="-425.82" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.AUTHORSLIST</text>
-<polygon fill="#c2dcf2" stroke="none" points="2035.38,-420.38 2035.38,-440.12 2128.62,-440.12 2128.62,-420.38 2035.38,-420.38"/>
-<text xml:space="preserve" text-anchor="start" x="2092.12" y="-425.38" font-family="Helvetica,sans-Serif" font-size="14.00">[view]</text>
-<text xml:space="preserve" text-anchor="start" x="1827.88" y="-405.62" font-family="Helvetica,sans-Serif" font-size="14.00">ID</text>
-<text xml:space="preserve" text-anchor="start" x="1970.12" y="-405.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2037.38" y="-405.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
-<text xml:space="preserve" text-anchor="start" x="1827.88" y="-385.88" font-family="Helvetica,sans-Serif" font-size="14.00">FIRSTNAME</text>
-<text xml:space="preserve" text-anchor="start" x="1970.12" y="-385.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2037.38" y="-385.88" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
-<text xml:space="preserve" text-anchor="start" x="1827.88" y="-366.12" font-family="Helvetica,sans-Serif" font-size="14.00">LASTNAME</text>
-<text xml:space="preserve" text-anchor="start" x="1970.12" y="-366.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2037.38" y="-366.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
+<polygon fill="none" stroke="#888888" points="1824.88,-320.12 1824.88,-401.12 2129.62,-401.12 2129.62,-320.12 1824.88,-320.12"/>
+<polygon fill="#c2dcf2" stroke="none" points="1825.88,-380.38 1825.88,-400.12 2035.38,-400.12 2035.38,-380.38 1825.88,-380.38"/>
+<text xml:space="preserve" text-anchor="start" x="1827.88" y="-385.82" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.AUTHORSLIST</text>
+<polygon fill="#c2dcf2" stroke="none" points="2035.38,-380.38 2035.38,-400.12 2128.62,-400.12 2128.62,-380.38 2035.38,-380.38"/>
+<text xml:space="preserve" text-anchor="start" x="2092.12" y="-385.38" font-family="Helvetica,sans-Serif" font-size="14.00">[view]</text>
+<text xml:space="preserve" text-anchor="start" x="1827.88" y="-365.62" font-family="Helvetica,sans-Serif" font-size="14.00">ID</text>
+<text xml:space="preserve" text-anchor="start" x="1970.12" y="-365.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2037.38" y="-365.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
+<text xml:space="preserve" text-anchor="start" x="1827.88" y="-345.88" font-family="Helvetica,sans-Serif" font-size="14.00">FIRSTNAME</text>
+<text xml:space="preserve" text-anchor="start" x="1970.12" y="-345.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2037.38" y="-345.88" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
+<text xml:space="preserve" text-anchor="start" x="1827.88" y="-326.12" font-family="Helvetica,sans-Serif" font-size="14.00">LASTNAME</text>
+<text xml:space="preserve" text-anchor="start" x="1970.12" y="-326.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2037.38" y="-326.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
+</g>
+<!-- chapters_75084904 -->
+<g id="node5" class="node">
+<title>chapters_75084904</title>
+<polygon fill="none" stroke="#888888" points="1203.75,-252.25 1203.75,-353 1528.75,-353 1528.75,-252.25 1203.75,-252.25"/>
+<polygon fill="#c2dcf2" stroke="none" points="1204.75,-332.25 1204.75,-352 1391.75,-352 1391.75,-332.25 1204.75,-332.25"/>
+<text xml:space="preserve" text-anchor="start" x="1206.75" y="-337.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.CHAPTERS</text>
+<polygon fill="#c2dcf2" stroke="none" points="1391.75,-332.25 1391.75,-352 1527.75,-352 1527.75,-332.25 1391.75,-332.25"/>
+<text xml:space="preserve" text-anchor="start" x="1489" y="-337.25" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1206.75" y="-317.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">BOOKID</text>
+<text xml:space="preserve" text-anchor="start" x="1380.5" y="-317.5" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1393.75" y="-317.5" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1206.75" y="-298.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">CHAPTERNUMBER</text>
+<text xml:space="preserve" text-anchor="start" x="1380.5" y="-297.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1393.75" y="-297.75" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1206.75" y="-278" font-family="Helvetica,sans-Serif" font-size="14.00">TITLE</text>
+<text xml:space="preserve" text-anchor="start" x="1380.5" y="-278" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1393.75" y="-278" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
+<text xml:space="preserve" text-anchor="start" x="1206.75" y="-258.25" font-family="Helvetica,sans-Serif" font-size="14.00">CITEDCHAPTERNUMBER</text>
+<text xml:space="preserve" text-anchor="start" x="1380.5" y="-258.25" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1393.75" y="-258.25" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
+</g>
+<!-- chapters_75084904&#45;&gt;books_f4a675c8 -->
+<g id="edge5" class="edge">
+<title>chapters_75084904:w&#45;&gt;books_f4a675c8:e</title>
+<path fill="none" stroke="black" d="M1188.61,-322.53C1071.28,-325.04 1036.2,-356.29 916.42,-357.93"/>
+<polygon fill="black" stroke="black" points="1193.42,-322.48 1203.46,-326.88 1198.75,-322.43 1203.08,-322.38 1203.08,-322.38 1203.08,-322.38 1198.75,-322.43 1203.37,-317.88 1193.42,-322.48"/>
+<polygon fill="black" stroke="black" points="1191.15,-317.51 1191.25,-327.51 1189.25,-327.53 1189.15,-317.53 1191.15,-317.51"/>
+<polyline fill="none" stroke="black" points="1192.2,-322.5 1187.2,-322.55"/>
+<polygon fill="black" stroke="black" points="907.53,-362.99 907.47,-352.99 909.47,-352.98 909.53,-362.98 907.53,-362.99"/>
+<polyline fill="none" stroke="black" points="906.5,-358 911.5,-357.97"/>
+<polygon fill="black" stroke="black" points="912.53,-362.96 912.47,-352.96 914.47,-352.95 914.53,-362.95 912.53,-362.96"/>
+<polyline fill="none" stroke="black" points="911.5,-357.97 916.5,-357.93"/>
+<text xml:space="preserve" text-anchor="start" x="983.5" y="-356.59" font-family="Helvetica,sans-Serif" font-size="14.00">FK_CHAPTERS_BOOK</text>
+</g>
+<!-- chapters_75084904&#45;&gt;chapters_75084904 -->
+<g id="edge8" class="edge">
+<title>chapters_75084904:w&#45;&gt;chapters_75084904:e</title>
+<path fill="none" stroke="black" d="M1186.61,-328.67C1129.11,-351.19 1147.87,-375 1366.25,-375 1595.36,-375 1604.75,-348.79 1536.87,-325.36"/>
+<polygon fill="black" stroke="black" points="1194.99,-325.76 1205.91,-326.74 1200.03,-324.01 1204.12,-322.59 1204.12,-322.59 1204.12,-322.59 1200.03,-324.01 1202.96,-318.23 1194.99,-325.76"/>
+<ellipse fill="none" stroke="black" cx="1189.58" cy="-327.64" rx="4" ry="4"/>
+<polygon fill="black" stroke="black" points="1527.14,-327.44 1530.26,-317.93 1532.16,-318.56 1529.04,-328.06 1527.14,-327.44"/>
+<polyline fill="none" stroke="black" points="1527.75,-322.38 1532.5,-323.93"/>
+<polygon fill="black" stroke="black" points="1531.9,-328.99 1535.01,-319.49 1536.91,-320.11 1533.8,-329.62 1531.9,-328.99"/>
+<polyline fill="none" stroke="black" points="1532.5,-323.93 1537.25,-325.49"/>
+<text xml:space="preserve" text-anchor="start" x="1293.12" y="-378" font-family="Helvetica,sans-Serif" font-size="14.00">FK_CHAPTERS_CITED</text>
+</g>
+<!-- chapters_75084904&#45;&gt;chapters_75084904 -->
+<g id="edge9" class="edge">
+<title>chapters_75084904:w&#45;&gt;chapters_75084904:e</title>
+<path fill="none" stroke="black" d="M1186.98,-270.46C1129.03,-301.37 1147.41,-375 1366.25,-375 1595.36,-375 1604.75,-330.63 1536.87,-305.71"/>
+<polygon fill="black" stroke="black" points="1195.2,-267.07 1206.16,-267.41 1200.13,-265.03 1204.13,-263.38 1204.13,-263.38 1204.13,-263.38 1200.13,-265.03 1202.72,-259.09 1195.2,-267.07"/>
+<ellipse fill="none" stroke="black" cx="1189.91" cy="-269.25" rx="4" ry="4"/>
+<polygon fill="black" stroke="black" points="1527.1,-307.68 1530.3,-298.21 1532.19,-298.85 1528.99,-308.32 1527.1,-307.68"/>
+<polyline fill="none" stroke="black" points="1527.75,-302.62 1532.49,-304.23"/>
+<polygon fill="black" stroke="black" points="1531.83,-309.28 1535.04,-299.81 1536.93,-300.45 1533.73,-309.92 1531.83,-309.28"/>
+<polyline fill="none" stroke="black" points="1532.49,-304.23 1537.22,-305.83"/>
+<text xml:space="preserve" text-anchor="start" x="1293.12" y="-378" font-family="Helvetica,sans-Serif" font-size="14.00">FK_CHAPTERS_CITED</text>
 </g>
 <!-- sales_751e68cc -->
-<g id="node5" class="node">
+<g id="node6" class="node">
 <title>sales_751e68cc</title>
-<polygon fill="none" stroke="#888888" points="1159.5,-142.62 1159.5,-302.62 1573,-302.62 1573,-142.62 1159.5,-142.62"/>
-<polygon fill="#f2d6c2" stroke="none" points="1160.5,-281.88 1160.5,-301.62 1407.5,-301.62 1407.5,-281.88 1160.5,-281.88"/>
-<text xml:space="preserve" text-anchor="start" x="1162.5" y="-287.32" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.&quot;PUBLISHER SALES&quot;.SALES</text>
-<polygon fill="#f2d6c2" stroke="none" points="1407.5,-281.88 1407.5,-301.62 1572,-301.62 1572,-281.88 1407.5,-281.88"/>
-<text xml:space="preserve" text-anchor="start" x="1533.25" y="-286.88" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="1162.5" y="-267.12" font-family="Helvetica,sans-Serif" font-size="14.00">POSTALCODE</text>
-<text xml:space="preserve" text-anchor="start" x="1342.25" y="-267.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1409.5" y="-267.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(10) NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1162.5" y="-247.38" font-family="Helvetica,sans-Serif" font-size="14.00">COUNTRY</text>
-<text xml:space="preserve" text-anchor="start" x="1342.25" y="-247.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1409.5" y="-247.38" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50) NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1162.5" y="-227.62" font-family="Helvetica,sans-Serif" font-size="14.00">BOOKID</text>
-<text xml:space="preserve" text-anchor="start" x="1342.25" y="-227.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1409.5" y="-227.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
-<text xml:space="preserve" text-anchor="start" x="1162.5" y="-207.88" font-family="Helvetica,sans-Serif" font-size="14.00">COUPON_ID</text>
-<text xml:space="preserve" text-anchor="start" x="1342.25" y="-207.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1409.5" y="-207.88" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
-<text xml:space="preserve" text-anchor="start" x="1162.5" y="-188.12" font-family="Helvetica,sans-Serif" font-size="14.00">PERIODENDDATE</text>
-<text xml:space="preserve" text-anchor="start" x="1342.25" y="-188.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1409.5" y="-188.12" font-family="Helvetica,sans-Serif" font-size="14.00">DATE</text>
-<text xml:space="preserve" text-anchor="start" x="1162.5" y="-168.38" font-family="Helvetica,sans-Serif" font-size="14.00">TOTALAMOUNT</text>
-<text xml:space="preserve" text-anchor="start" x="1342.25" y="-168.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1409.5" y="-168.38" font-family="Helvetica,sans-Serif" font-size="14.00">DOUBLE(64, 0)</text>
-<text xml:space="preserve" text-anchor="start" x="1162.5" y="-148.62" font-family="Helvetica,sans-Serif" font-size="14.00">SALESDATAID</text>
-<text xml:space="preserve" text-anchor="start" x="1342.25" y="-148.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1409.5" y="-148.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
+<polygon fill="none" stroke="#888888" points="1159.5,-23.62 1159.5,-183.62 1573,-183.62 1573,-23.62 1159.5,-23.62"/>
+<polygon fill="#f2d6c2" stroke="none" points="1160.5,-162.88 1160.5,-182.62 1407.5,-182.62 1407.5,-162.88 1160.5,-162.88"/>
+<text xml:space="preserve" text-anchor="start" x="1162.5" y="-168.32" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.&quot;PUBLISHER SALES&quot;.SALES</text>
+<polygon fill="#f2d6c2" stroke="none" points="1407.5,-162.88 1407.5,-182.62 1572,-182.62 1572,-162.88 1407.5,-162.88"/>
+<text xml:space="preserve" text-anchor="start" x="1533.25" y="-167.88" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1162.5" y="-148.12" font-family="Helvetica,sans-Serif" font-size="14.00">POSTALCODE</text>
+<text xml:space="preserve" text-anchor="start" x="1342.25" y="-148.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1409.5" y="-148.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(10) NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1162.5" y="-128.38" font-family="Helvetica,sans-Serif" font-size="14.00">COUNTRY</text>
+<text xml:space="preserve" text-anchor="start" x="1342.25" y="-128.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1409.5" y="-128.38" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50) NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1162.5" y="-108.62" font-family="Helvetica,sans-Serif" font-size="14.00">BOOKID</text>
+<text xml:space="preserve" text-anchor="start" x="1342.25" y="-108.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1409.5" y="-108.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
+<text xml:space="preserve" text-anchor="start" x="1162.5" y="-88.88" font-family="Helvetica,sans-Serif" font-size="14.00">COUPON_ID</text>
+<text xml:space="preserve" text-anchor="start" x="1342.25" y="-88.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1409.5" y="-88.88" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
+<text xml:space="preserve" text-anchor="start" x="1162.5" y="-69.12" font-family="Helvetica,sans-Serif" font-size="14.00">PERIODENDDATE</text>
+<text xml:space="preserve" text-anchor="start" x="1342.25" y="-69.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1409.5" y="-69.12" font-family="Helvetica,sans-Serif" font-size="14.00">DATE</text>
+<text xml:space="preserve" text-anchor="start" x="1162.5" y="-49.38" font-family="Helvetica,sans-Serif" font-size="14.00">TOTALAMOUNT</text>
+<text xml:space="preserve" text-anchor="start" x="1342.25" y="-49.38" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1409.5" y="-49.38" font-family="Helvetica,sans-Serif" font-size="14.00">DOUBLE(64, 0)</text>
+<text xml:space="preserve" text-anchor="start" x="1162.5" y="-29.62" font-family="Helvetica,sans-Serif" font-size="14.00">SALESDATAID</text>
+<text xml:space="preserve" text-anchor="start" x="1342.25" y="-29.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1409.5" y="-29.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
 </g>
 <!-- sales_751e68cc&#45;&gt;books_f4a675c8 -->
-<g id="edge5" class="edge">
+<g id="edge6" class="edge">
 <title>sales_751e68cc:w&#45;&gt;books_f4a675c8:e</title>
-<path fill="none" stroke="black" d="M1141.3,-226.24C1139.16,-225.27 1136.69,-224.41 1133.5,-223.88 1037.3,-207.71 1009.24,-220.11 916.31,-220.96"/>
-<polygon fill="black" stroke="black" points="1149.73,-229.14 1157.72,-236.65 1154.77,-230.88 1158.87,-232.28 1158.87,-232.28 1158.87,-232.28 1154.77,-230.88 1160.65,-228.14 1149.73,-229.14"/>
-<ellipse fill="none" stroke="black" cx="1144.32" cy="-227.28" rx="4" ry="4"/>
-<polygon fill="black" stroke="black" points="907.52,-226 907.48,-216 909.48,-215.99 909.52,-225.99 907.52,-226"/>
-<polyline fill="none" stroke="black" points="906.5,-221 911.5,-220.98"/>
-<polygon fill="black" stroke="black" points="912.52,-225.97 912.48,-215.97 914.48,-215.96 914.52,-225.96 912.52,-225.97"/>
-<polyline fill="none" stroke="black" points="911.5,-220.98 916.5,-220.95"/>
-<text xml:space="preserve" text-anchor="start" x="998.5" y="-226.88" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_BOOK</text>
+<path fill="none" stroke="black" d="M1143.7,-124.59C1140.36,-136.93 1144.63,-157.04 1133.5,-171.62 1124.51,-183.4 958.07,-327.52 915.37,-353.87"/>
+<polygon fill="black" stroke="black" points="1151.04,-119.44 1161.81,-117.38 1155.41,-116.37 1158.95,-113.88 1158.95,-113.88 1158.95,-113.88 1155.41,-116.37 1156.64,-110.01 1151.04,-119.44"/>
+<ellipse fill="none" stroke="black" cx="1146.36" cy="-122.72" rx="4" ry="4"/>
+<polygon fill="black" stroke="black" points="909.52,-362.11 905.3,-353.04 907.11,-352.2 911.33,-361.27 909.52,-362.11"/>
+<polyline fill="none" stroke="black" points="906.5,-358 911.03,-355.89"/>
+<polygon fill="black" stroke="black" points="914.05,-360 909.83,-350.94 911.64,-350.09 915.86,-359.16 914.05,-360"/>
+<polyline fill="none" stroke="black" points="911.03,-355.89 915.57,-353.78"/>
+<text xml:space="preserve" text-anchor="start" x="998.5" y="-304.2" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_BOOK</text>
 </g>
 <!-- regions_dbf65bbf -->
-<g id="node13" class="node">
+<g id="node14" class="node">
 <title>regions_dbf65bbf</title>
-<polygon fill="none" stroke="#888888" points="521.5,-311.25 521.5,-412 953.75,-412 953.75,-311.25 521.5,-311.25"/>
-<polygon fill="#f2d6c2" stroke="none" points="522.5,-391.25 522.5,-411 788.25,-411 788.25,-391.25 522.5,-391.25"/>
-<text xml:space="preserve" text-anchor="start" x="524.5" y="-396.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.&quot;PUBLISHER SALES&quot;.REGIONS</text>
-<polygon fill="#f2d6c2" stroke="none" points="788.25,-391.25 788.25,-411 952.75,-411 952.75,-391.25 788.25,-391.25"/>
-<text xml:space="preserve" text-anchor="start" x="914" y="-396.25" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="524.5" y="-376.5" font-family="Helvetica,sans-Serif" font-size="14.00">CITY</text>
-<text xml:space="preserve" text-anchor="start" x="702.75" y="-376.5" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="790.25" y="-376.5" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50) NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="524.5" y="-356.75" font-family="Helvetica,sans-Serif" font-size="14.00">STATE</text>
-<text xml:space="preserve" text-anchor="start" x="702.75" y="-356.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="790.25" y="-356.75" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(2) NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="524.5" y="-337.45" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">POSTALCODE</text>
-<text xml:space="preserve" text-anchor="start" x="702.75" y="-337" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="790.25" y="-337" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(10) NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="524.5" y="-317.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">COUNTRY</text>
-<text xml:space="preserve" text-anchor="start" x="702.75" y="-317.25" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="790.25" y="-317.25" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50) NOT NULL</text>
+<polygon fill="none" stroke="#888888" points="521.5,-102.25 521.5,-203 953.75,-203 953.75,-102.25 521.5,-102.25"/>
+<polygon fill="#f2d6c2" stroke="none" points="522.5,-182.25 522.5,-202 788.25,-202 788.25,-182.25 522.5,-182.25"/>
+<text xml:space="preserve" text-anchor="start" x="524.5" y="-187.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.&quot;PUBLISHER SALES&quot;.REGIONS</text>
+<polygon fill="#f2d6c2" stroke="none" points="788.25,-182.25 788.25,-202 952.75,-202 952.75,-182.25 788.25,-182.25"/>
+<text xml:space="preserve" text-anchor="start" x="914" y="-187.25" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="524.5" y="-167.5" font-family="Helvetica,sans-Serif" font-size="14.00">CITY</text>
+<text xml:space="preserve" text-anchor="start" x="702.75" y="-167.5" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="790.25" y="-167.5" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50) NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="524.5" y="-147.75" font-family="Helvetica,sans-Serif" font-size="14.00">STATE</text>
+<text xml:space="preserve" text-anchor="start" x="702.75" y="-147.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="790.25" y="-147.75" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(2) NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="524.5" y="-128.45" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">POSTALCODE</text>
+<text xml:space="preserve" text-anchor="start" x="702.75" y="-128" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="790.25" y="-128" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(10) NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="524.5" y="-108.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">COUNTRY</text>
+<text xml:space="preserve" text-anchor="start" x="702.75" y="-108.25" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="790.25" y="-108.25" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50) NOT NULL</text>
 </g>
 <!-- sales_751e68cc&#45;&gt;regions_dbf65bbf -->
-<g id="edge9" class="edge">
+<g id="edge12" class="edge">
 <title>sales_751e68cc:w&#45;&gt;regions_dbf65bbf:e</title>
-<path fill="none" stroke="black" d="M1146.78,-280.5C1143.1,-291.29 1146.85,-309.58 1133.5,-318.62 1069.54,-361.95 1037.03,-343.56 963.43,-341.98"/>
-<polygon fill="black" stroke="black" points="1150.91,-277.74 1161.72,-275.93 1155.34,-274.78 1158.94,-272.37 1158.94,-272.37 1158.94,-272.37 1155.34,-274.78 1156.72,-268.45 1150.91,-277.74"/>
-<polygon fill="black" stroke="black" points="1146.29,-274.82 1151.84,-283.13 1150.18,-284.25 1144.62,-275.93 1146.29,-274.82"/>
-<polyline fill="none" stroke="black" points="1149.9,-278.42 1145.74,-281.2"/>
-<polygon fill="black" stroke="black" points="954.7,-346.89 954.8,-336.89 956.8,-336.91 956.7,-346.91 954.7,-346.89"/>
-<polyline fill="none" stroke="black" points="953.75,-341.88 958.75,-341.93"/>
-<polygon fill="black" stroke="black" points="959.7,-346.94 959.8,-336.94 961.8,-336.96 961.7,-346.96 959.7,-346.94"/>
-<polyline fill="none" stroke="black" points="958.75,-341.93 963.75,-341.98"/>
-<text xml:space="preserve" text-anchor="start" x="986.88" y="-350.19" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_REGIONS</text>
+<path fill="none" stroke="black" d="M1144.53,-152.81C1068.01,-150.86 1042.42,-134.25 963.63,-132.95"/>
+<polygon fill="black" stroke="black" points="1149.17,-152.87 1159.11,-157.5 1154.5,-152.94 1158.83,-152.99 1158.83,-152.99 1158.83,-152.99 1154.5,-152.94 1159.22,-148.5 1149.17,-152.87"/>
+<polygon fill="black" stroke="black" points="1147.01,-147.84 1146.89,-157.84 1144.89,-157.82 1145.01,-147.82 1147.01,-147.84"/>
+<polyline fill="none" stroke="black" points="1147.95,-152.86 1142.95,-152.79"/>
+<polygon fill="black" stroke="black" points="954.71,-137.88 954.79,-127.88 956.79,-127.9 956.71,-137.9 954.71,-137.88"/>
+<polyline fill="none" stroke="black" points="953.75,-132.88 958.75,-132.92"/>
+<polygon fill="black" stroke="black" points="959.71,-137.92 959.79,-127.92 961.79,-127.94 961.71,-137.94 959.71,-137.92"/>
+<polyline fill="none" stroke="black" points="958.75,-132.92 963.75,-132.96"/>
+<text xml:space="preserve" text-anchor="start" x="986.88" y="-155.2" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_REGIONS</text>
 </g>
 <!-- sales_751e68cc&#45;&gt;regions_dbf65bbf -->
-<g id="edge10" class="edge">
+<g id="edge13" class="edge">
 <title>sales_751e68cc:w&#45;&gt;regions_dbf65bbf:e</title>
-<path fill="none" stroke="black" d="M1144.14,-251.83C1074.79,-248.07 1041.1,-221.2 979.75,-263.88 959.93,-277.66 975.57,-310.21 963.14,-319.57"/>
-<polygon fill="black" stroke="black" points="1149.17,-251.97 1159.04,-256.74 1154.5,-252.11 1158.83,-252.23 1158.83,-252.23 1158.83,-252.23 1154.5,-252.11 1159.29,-247.74 1149.17,-251.97"/>
-<polygon fill="black" stroke="black" points="1147.09,-246.91 1146.82,-256.91 1144.82,-256.85 1145.09,-246.86 1147.09,-246.91"/>
-<polyline fill="none" stroke="black" points="1147.95,-251.94 1142.95,-251.8"/>
-<polygon fill="black" stroke="black" points="956.03,-326.69 953.4,-317.04 955.33,-316.51 957.96,-326.16 956.03,-326.69"/>
-<polyline fill="none" stroke="black" points="953.75,-322.12 958.57,-320.81"/>
-<polygon fill="black" stroke="black" points="960.85,-325.37 958.23,-315.72 960.16,-315.2 962.78,-324.85 960.85,-325.37"/>
-<polyline fill="none" stroke="black" points="958.57,-320.81 963.4,-319.5"/>
-<text xml:space="preserve" text-anchor="start" x="986.88" y="-266.88" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_REGIONS</text>
+<path fill="none" stroke="black" d="M1146.5,-125.67C1143.41,-121.31 1140.55,-116.23 1133.5,-113.88 1060.98,-89.66 1035.8,-111.11 963.75,-112.99"/>
+<polygon fill="black" stroke="black" points="1150.57,-128.05 1156.94,-136.97 1155.18,-130.73 1158.92,-132.91 1158.92,-132.91 1158.92,-132.91 1155.18,-130.73 1161.48,-129.19 1150.57,-128.05"/>
+<polygon fill="black" stroke="black" points="1151.17,-122.61 1146.14,-131.25 1144.41,-130.24 1149.45,-121.6 1151.17,-122.61"/>
+<polyline fill="none" stroke="black" points="1149.52,-127.43 1145.2,-124.91"/>
+<polygon fill="black" stroke="black" points="954.82,-118.11 954.68,-108.11 956.68,-108.09 956.81,-118.09 954.82,-118.11"/>
+<polyline fill="none" stroke="black" points="953.75,-113.12 958.75,-113.06"/>
+<polygon fill="black" stroke="black" points="959.81,-118.05 959.68,-108.05 961.68,-108.02 961.81,-118.02 959.81,-118.05"/>
+<polyline fill="none" stroke="black" points="958.75,-113.06 963.75,-112.99"/>
+<text xml:space="preserve" text-anchor="start" x="986.88" y="-116.88" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_REGIONS</text>
 </g>
 <!-- salesdata_1193fa76 -->
-<g id="node16" class="node">
+<g id="node17" class="node">
 <title>salesdata_1193fa76</title>
 <polygon fill="none" stroke="#888888" points="545.5,-4 545.5,-65.25 929.75,-65.25 929.75,-4 545.5,-4"/>
 <polygon fill="#f2d6c2" stroke="none" points="546.5,-44.5 546.5,-64.25 829.5,-64.25 829.5,-44.5 546.5,-44.5"/>
@@ -501,218 +559,218 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="831.5" y="-10" font-family="Helvetica,sans-Serif" font-size="14.00">DOUBLE(64, 0)</text>
 </g>
 <!-- sales_751e68cc&#45;&gt;salesdata_1193fa76 -->
-<g id="edge13" class="edge">
+<g id="edge16" class="edge">
 <title>sales_751e68cc:w&#45;&gt;salesdata_1193fa76:e</title>
-<path fill="none" stroke="black" d="M1140.13,-152.28C1047.14,-140.15 1038.35,-41.11 939.59,-34.93"/>
-<polygon fill="black" stroke="black" points="1149.19,-152.85 1158.88,-157.97 1154.51,-153.19 1158.83,-153.46 1158.83,-153.46 1158.83,-153.46 1154.51,-153.19 1159.45,-148.99 1149.19,-152.85"/>
-<ellipse fill="none" stroke="black" cx="1143.48" cy="-152.49" rx="4" ry="4"/>
-<polygon fill="black" stroke="black" points="930.6,-39.65 930.9,-29.66 932.9,-29.72 932.6,-39.71 930.6,-39.65"/>
-<polyline fill="none" stroke="black" points="929.75,-34.62 934.75,-34.78"/>
-<polygon fill="black" stroke="black" points="935.59,-39.81 935.9,-29.81 937.9,-29.87 937.59,-39.87 935.59,-39.81"/>
-<polyline fill="none" stroke="black" points="934.75,-34.78 939.75,-34.93"/>
-<text xml:space="preserve" text-anchor="start" x="979.75" y="-153.17" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_SALESDATA</text>
+<path fill="none" stroke="black" d="M1140.13,-34.5C1056.7,-34.52 1027.16,-34.62 939.56,-34.62"/>
+<polygon fill="black" stroke="black" points="1149.17,-34.5 1159.17,-39 1154.5,-34.5 1158.83,-34.5 1158.83,-34.5 1158.83,-34.5 1154.5,-34.5 1159.17,-30 1149.17,-34.5"/>
+<ellipse fill="none" stroke="black" cx="1143.45" cy="-34.5" rx="4" ry="4"/>
+<polygon fill="black" stroke="black" points="930.75,-39.62 930.75,-29.62 932.75,-29.62 932.75,-39.62 930.75,-39.62"/>
+<polyline fill="none" stroke="black" points="929.75,-34.62 934.75,-34.62"/>
+<polygon fill="black" stroke="black" points="935.75,-39.62 935.75,-29.62 937.75,-29.62 937.75,-39.62 935.75,-39.62"/>
+<polyline fill="none" stroke="black" points="934.75,-34.62 939.75,-34.62"/>
+<text xml:space="preserve" text-anchor="start" x="979.75" y="-37.61" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_SALESDATA</text>
 </g>
 <!-- celebrities_db1258df -->
-<g id="node6" class="node">
+<g id="node7" class="node">
 <title>celebrities_db1258df</title>
-<polygon fill="none" stroke="#888888" points="1199.62,-475 1199.62,-536.25 1532.88,-536.25 1532.88,-475 1199.62,-475"/>
-<polygon fill="#c2dcf2" stroke="none" points="1200.62,-515.5 1200.62,-535.25 1395.88,-535.25 1395.88,-515.5 1200.62,-515.5"/>
-<text xml:space="preserve" text-anchor="start" x="1202.62" y="-520.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.&quot;Celebrities&quot;</text>
-<polygon fill="#c2dcf2" stroke="none" points="1395.88,-515.5 1395.88,-535.25 1531.88,-535.25 1531.88,-515.5 1395.88,-515.5"/>
-<text xml:space="preserve" text-anchor="start" x="1493.12" y="-520.5" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="1202.62" y="-501.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">&quot;Id&quot;</text>
-<text xml:space="preserve" text-anchor="start" x="1318.25" y="-500.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1397.88" y="-500.75" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1202.62" y="-481" font-family="Helvetica,sans-Serif" font-size="14.00">NAME</text>
-<text xml:space="preserve" text-anchor="start" x="1318.25" y="-481" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1397.88" y="-481" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
+<polygon fill="none" stroke="#888888" points="1199.62,-553 1199.62,-614.25 1532.88,-614.25 1532.88,-553 1199.62,-553"/>
+<polygon fill="#c2dcf2" stroke="none" points="1200.62,-593.5 1200.62,-613.25 1395.88,-613.25 1395.88,-593.5 1200.62,-593.5"/>
+<text xml:space="preserve" text-anchor="start" x="1202.62" y="-598.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.&quot;Celebrities&quot;</text>
+<polygon fill="#c2dcf2" stroke="none" points="1395.88,-593.5 1395.88,-613.25 1531.88,-613.25 1531.88,-593.5 1395.88,-593.5"/>
+<text xml:space="preserve" text-anchor="start" x="1493.12" y="-598.5" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1202.62" y="-579.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">&quot;Id&quot;</text>
+<text xml:space="preserve" text-anchor="start" x="1318.25" y="-578.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1397.88" y="-578.75" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1202.62" y="-559" font-family="Helvetica,sans-Serif" font-size="14.00">NAME</text>
+<text xml:space="preserve" text-anchor="start" x="1318.25" y="-559" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1397.88" y="-559" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
 </g>
 <!-- celebrityupdates_f5088e8b -->
-<g id="node7" class="node">
+<g id="node8" class="node">
 <title>celebrityupdates_f5088e8b</title>
-<polygon fill="none" stroke="#888888" points="1787.75,-475 1787.75,-536.25 2166.75,-536.25 2166.75,-475 1787.75,-475"/>
-<polygon fill="#c2dcf2" stroke="none" points="1788.75,-515.5 1788.75,-535.25 2029.75,-535.25 2029.75,-515.5 1788.75,-515.5"/>
-<text xml:space="preserve" text-anchor="start" x="1790.75" y="-520.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.&quot;Celebrity Updates&quot;</text>
-<polygon fill="#c2dcf2" stroke="none" points="2029.75,-515.5 2029.75,-535.25 2165.75,-535.25 2165.75,-515.5 2029.75,-515.5"/>
-<text xml:space="preserve" text-anchor="start" x="2127" y="-520.5" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="1790.75" y="-501.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">&quot;Celebrity Id&quot;</text>
-<text xml:space="preserve" text-anchor="start" x="1952.88" y="-500.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2031.75" y="-500.75" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1790.75" y="-481" font-family="Helvetica,sans-Serif" font-size="14.00">&quot;UPDATE&quot;</text>
-<text xml:space="preserve" text-anchor="start" x="1952.88" y="-481" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2031.75" y="-481" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
+<polygon fill="none" stroke="#888888" points="1787.75,-553 1787.75,-614.25 2166.75,-614.25 2166.75,-553 1787.75,-553"/>
+<polygon fill="#c2dcf2" stroke="none" points="1788.75,-593.5 1788.75,-613.25 2029.75,-613.25 2029.75,-593.5 1788.75,-593.5"/>
+<text xml:space="preserve" text-anchor="start" x="1790.75" y="-598.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.&quot;Celebrity Updates&quot;</text>
+<polygon fill="#c2dcf2" stroke="none" points="2029.75,-593.5 2029.75,-613.25 2165.75,-613.25 2165.75,-593.5 2029.75,-593.5"/>
+<text xml:space="preserve" text-anchor="start" x="2127" y="-598.5" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1790.75" y="-579.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">&quot;Celebrity Id&quot;</text>
+<text xml:space="preserve" text-anchor="start" x="1952.88" y="-578.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2031.75" y="-578.75" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1790.75" y="-559" font-family="Helvetica,sans-Serif" font-size="14.00">&quot;UPDATE&quot;</text>
+<text xml:space="preserve" text-anchor="start" x="1952.88" y="-559" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2031.75" y="-559" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
 </g>
 <!-- celebrityupdates_f5088e8b&#45;&gt;celebrities_db1258df -->
-<g id="edge6" class="edge">
+<g id="edge7" class="edge">
 <title>celebrityupdates_f5088e8b:w&#45;&gt;celebrities_db1258df:e</title>
-<path fill="none" stroke="black" d="M1778.01,-505.62C1675.93,-505.62 1644.71,-505.62 1542.65,-505.62"/>
-<polygon fill="black" stroke="black" points="1786.75,-500.63 1786.75,-510.63 1784.75,-510.63 1784.75,-500.63 1786.75,-500.63"/>
-<polyline fill="none" stroke="black" points="1787.75,-505.62 1782.75,-505.63"/>
-<polygon fill="black" stroke="black" points="1781.75,-500.63 1781.75,-510.63 1779.75,-510.63 1779.75,-500.63 1781.75,-500.63"/>
-<polyline fill="none" stroke="black" points="1782.75,-505.63 1777.75,-505.63"/>
-<polygon fill="black" stroke="black" points="1533.87,-510.63 1533.88,-500.63 1535.88,-500.63 1535.87,-510.63 1533.87,-510.63"/>
-<polyline fill="none" stroke="black" points="1532.88,-505.62 1537.88,-505.63"/>
-<polygon fill="black" stroke="black" points="1538.87,-510.63 1538.88,-500.63 1540.88,-500.63 1540.87,-510.63 1538.87,-510.63"/>
-<polyline fill="none" stroke="black" points="1537.88,-505.63 1542.88,-505.63"/>
-<text xml:space="preserve" text-anchor="start" x="1632" y="-508.62" font-family="Helvetica,sans-Serif" font-size="14.00">SYS_FK_10131</text>
+<path fill="none" stroke="black" d="M1778.01,-583.62C1675.93,-583.62 1644.71,-583.62 1542.65,-583.62"/>
+<polygon fill="black" stroke="black" points="1786.75,-578.63 1786.75,-588.63 1784.75,-588.63 1784.75,-578.63 1786.75,-578.63"/>
+<polyline fill="none" stroke="black" points="1787.75,-583.62 1782.75,-583.63"/>
+<polygon fill="black" stroke="black" points="1781.75,-578.63 1781.75,-588.63 1779.75,-588.63 1779.75,-578.63 1781.75,-578.63"/>
+<polyline fill="none" stroke="black" points="1782.75,-583.63 1777.75,-583.63"/>
+<polygon fill="black" stroke="black" points="1533.87,-588.63 1533.88,-578.63 1535.88,-578.63 1535.87,-588.63 1533.87,-588.63"/>
+<polyline fill="none" stroke="black" points="1532.88,-583.62 1537.88,-583.63"/>
+<polygon fill="black" stroke="black" points="1538.87,-588.63 1538.88,-578.63 1540.88,-578.63 1540.87,-588.63 1538.87,-588.63"/>
+<polyline fill="none" stroke="black" points="1537.88,-583.63 1542.88,-583.63"/>
+<text xml:space="preserve" text-anchor="start" x="1632" y="-586.62" font-family="Helvetica,sans-Serif" font-size="14.00">SYS_FK_10137</text>
 </g>
 <!-- coupons_54c3042b -->
-<g id="node8" class="node">
+<g id="node9" class="node">
 <title>coupons_54c3042b</title>
-<polygon fill="none" stroke="#888888" points="1802.75,-562.25 1802.75,-663 2151.75,-663 2151.75,-562.25 1802.75,-562.25"/>
-<polygon fill="#c2dcf2" stroke="none" points="1803.75,-642.25 1803.75,-662 1986.25,-662 1986.25,-642.25 1803.75,-642.25"/>
-<text xml:space="preserve" text-anchor="start" x="1805.75" y="-647.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.COUPONS</text>
-<polygon fill="#c2dcf2" stroke="none" points="1986.25,-642.25 1986.25,-662 2150.75,-662 2150.75,-642.25 1986.25,-642.25"/>
-<text xml:space="preserve" text-anchor="start" x="2112" y="-647.25" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="1805.75" y="-627.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ID</text>
-<text xml:space="preserve" text-anchor="start" x="1930" y="-627.5" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1988.25" y="-627.5" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1805.75" y="-607.75" font-family="Helvetica,sans-Serif" font-size="14.00">DATA</text>
-<text xml:space="preserve" text-anchor="start" x="1930" y="-607.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1988.25" y="-607.75" font-family="Helvetica,sans-Serif" font-size="14.00">CLOB</text>
-<text xml:space="preserve" text-anchor="start" x="1805.75" y="-588" font-family="Helvetica,sans-Serif" font-size="14.00">COUPONS</text>
-<text xml:space="preserve" text-anchor="start" x="1930" y="-588" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1988.25" y="-588" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER ARRAY</text>
-<text xml:space="preserve" text-anchor="start" x="1805.75" y="-568.25" font-family="Helvetica,sans-Serif" font-size="14.00">BOOKS</text>
-<text xml:space="preserve" text-anchor="start" x="1930" y="-568.25" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1988.25" y="-568.25" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20) ARRAY[10]</text>
+<polygon fill="none" stroke="#888888" points="1802.75,-640.25 1802.75,-741 2151.75,-741 2151.75,-640.25 1802.75,-640.25"/>
+<polygon fill="#c2dcf2" stroke="none" points="1803.75,-720.25 1803.75,-740 1986.25,-740 1986.25,-720.25 1803.75,-720.25"/>
+<text xml:space="preserve" text-anchor="start" x="1805.75" y="-725.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.COUPONS</text>
+<polygon fill="#c2dcf2" stroke="none" points="1986.25,-720.25 1986.25,-740 2150.75,-740 2150.75,-720.25 1986.25,-720.25"/>
+<text xml:space="preserve" text-anchor="start" x="2112" y="-725.25" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1805.75" y="-705.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ID</text>
+<text xml:space="preserve" text-anchor="start" x="1930" y="-705.5" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1988.25" y="-705.5" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1805.75" y="-685.75" font-family="Helvetica,sans-Serif" font-size="14.00">DATA</text>
+<text xml:space="preserve" text-anchor="start" x="1930" y="-685.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1988.25" y="-685.75" font-family="Helvetica,sans-Serif" font-size="14.00">CLOB</text>
+<text xml:space="preserve" text-anchor="start" x="1805.75" y="-666" font-family="Helvetica,sans-Serif" font-size="14.00">COUPONS</text>
+<text xml:space="preserve" text-anchor="start" x="1930" y="-666" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1988.25" y="-666" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER ARRAY</text>
+<text xml:space="preserve" text-anchor="start" x="1805.75" y="-646.25" font-family="Helvetica,sans-Serif" font-size="14.00">BOOKS</text>
+<text xml:space="preserve" text-anchor="start" x="1930" y="-646.25" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1988.25" y="-646.25" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20) ARRAY[10]</text>
 </g>
 <!-- customerdata_b0af83c6 -->
-<g id="node9" class="node">
+<g id="node10" class="node">
 <title>customerdata_b0af83c6</title>
-<polygon fill="none" stroke="#888888" points="1794.5,-689.12 1794.5,-770.12 2160,-770.12 2160,-689.12 1794.5,-689.12"/>
-<polygon fill="#c2dcf2" stroke="none" points="1795.5,-749.38 1795.5,-769.12 2023,-769.12 2023,-749.38 1795.5,-749.38"/>
-<text xml:space="preserve" text-anchor="start" x="1797.5" y="-754.83" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.CUSTOMERDATA</text>
-<polygon fill="#c2dcf2" stroke="none" points="2023,-749.38 2023,-769.12 2159,-769.12 2159,-749.38 2023,-749.38"/>
-<text xml:space="preserve" text-anchor="start" x="2120.25" y="-754.38" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="1797.5" y="-735.08" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">CUSTOMERID</text>
-<text xml:space="preserve" text-anchor="start" x="1955.5" y="-734.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2025" y="-734.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1797.5" y="-715.33" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">DATAID</text>
-<text xml:space="preserve" text-anchor="start" x="1955.5" y="-714.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2025" y="-714.88" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1797.5" y="-695.12" font-family="Helvetica,sans-Serif" font-size="14.00">DATA</text>
-<text xml:space="preserve" text-anchor="start" x="1955.5" y="-695.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="2025" y="-695.12" font-family="Helvetica,sans-Serif" font-size="14.00">VALID_STRING(20)</text>
+<polygon fill="none" stroke="#888888" points="1794.5,-767.12 1794.5,-848.12 2160,-848.12 2160,-767.12 1794.5,-767.12"/>
+<polygon fill="#c2dcf2" stroke="none" points="1795.5,-827.38 1795.5,-847.12 2023,-847.12 2023,-827.38 1795.5,-827.38"/>
+<text xml:space="preserve" text-anchor="start" x="1797.5" y="-832.83" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.CUSTOMERDATA</text>
+<polygon fill="#c2dcf2" stroke="none" points="2023,-827.38 2023,-847.12 2159,-847.12 2159,-827.38 2023,-827.38"/>
+<text xml:space="preserve" text-anchor="start" x="2120.25" y="-832.38" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1797.5" y="-813.08" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">CUSTOMERID</text>
+<text xml:space="preserve" text-anchor="start" x="1955.5" y="-812.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2025" y="-812.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1797.5" y="-793.33" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">DATAID</text>
+<text xml:space="preserve" text-anchor="start" x="1955.5" y="-792.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2025" y="-792.88" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1797.5" y="-773.12" font-family="Helvetica,sans-Serif" font-size="14.00">DATA</text>
+<text xml:space="preserve" text-anchor="start" x="1955.5" y="-773.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="2025" y="-773.12" font-family="Helvetica,sans-Serif" font-size="14.00">VALID_STRING(20)</text>
 </g>
 <!-- customers_f705d773 -->
-<g id="node10" class="node">
+<g id="node11" class="node">
 <title>customers_f705d773</title>
-<polygon fill="none" stroke="#888888" points="1186.12,-669.25 1186.12,-770 1546.38,-770 1546.38,-669.25 1186.12,-669.25"/>
-<polygon fill="#c2dcf2" stroke="none" points="1187.12,-749.25 1187.12,-769 1387.62,-769 1387.62,-749.25 1187.12,-749.25"/>
-<text xml:space="preserve" text-anchor="start" x="1189.12" y="-754.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.CUSTOMERS</text>
-<polygon fill="#c2dcf2" stroke="none" points="1387.62,-749.25 1387.62,-769 1545.38,-769 1545.38,-749.25 1387.62,-749.25"/>
-<text xml:space="preserve" text-anchor="start" x="1506.62" y="-754.25" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="1189.12" y="-734.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ID</text>
-<text xml:space="preserve" text-anchor="start" x="1326.88" y="-734.5" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1389.62" y="-734.5" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1189.12" y="-714.75" font-family="Helvetica,sans-Serif" font-size="14.00">FIRSTNAME</text>
-<text xml:space="preserve" text-anchor="start" x="1326.88" y="-714.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1389.62" y="-714.75" font-family="Helvetica,sans-Serif" font-size="14.00">NAME_TYPE NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1189.12" y="-695" font-family="Helvetica,sans-Serif" font-size="14.00">LASTNAME</text>
-<text xml:space="preserve" text-anchor="start" x="1326.88" y="-695" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1389.62" y="-695" font-family="Helvetica,sans-Serif" font-size="14.00">NAME_TYPE NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1189.12" y="-675.25" font-family="Helvetica,sans-Serif" font-size="14.00">AGE</text>
-<text xml:space="preserve" text-anchor="start" x="1326.88" y="-675.25" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1389.62" y="-675.25" font-family="Helvetica,sans-Serif" font-size="14.00">AGE_TYPE</text>
+<polygon fill="none" stroke="#888888" points="1186.12,-747.25 1186.12,-848 1546.38,-848 1546.38,-747.25 1186.12,-747.25"/>
+<polygon fill="#c2dcf2" stroke="none" points="1187.12,-827.25 1187.12,-847 1387.62,-847 1387.62,-827.25 1187.12,-827.25"/>
+<text xml:space="preserve" text-anchor="start" x="1189.12" y="-832.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.CUSTOMERS</text>
+<polygon fill="#c2dcf2" stroke="none" points="1387.62,-827.25 1387.62,-847 1545.38,-847 1545.38,-827.25 1387.62,-827.25"/>
+<text xml:space="preserve" text-anchor="start" x="1506.62" y="-832.25" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1189.12" y="-812.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ID</text>
+<text xml:space="preserve" text-anchor="start" x="1326.88" y="-812.5" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1389.62" y="-812.5" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1189.12" y="-792.75" font-family="Helvetica,sans-Serif" font-size="14.00">FIRSTNAME</text>
+<text xml:space="preserve" text-anchor="start" x="1326.88" y="-792.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1389.62" y="-792.75" font-family="Helvetica,sans-Serif" font-size="14.00">NAME_TYPE NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1189.12" y="-773" font-family="Helvetica,sans-Serif" font-size="14.00">LASTNAME</text>
+<text xml:space="preserve" text-anchor="start" x="1326.88" y="-773" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1389.62" y="-773" font-family="Helvetica,sans-Serif" font-size="14.00">NAME_TYPE NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1189.12" y="-753.25" font-family="Helvetica,sans-Serif" font-size="14.00">AGE</text>
+<text xml:space="preserve" text-anchor="start" x="1326.88" y="-753.25" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1389.62" y="-753.25" font-family="Helvetica,sans-Serif" font-size="14.00">AGE_TYPE</text>
 </g>
 <!-- customerdata_b0af83c6&#45;&gt;customers_f705d773 -->
-<g id="edge7" class="edge">
+<g id="edge10" class="edge">
 <title>customerdata_b0af83c6:w&#45;&gt;customers_f705d773:e</title>
-<path fill="none" stroke="black" d="M1779.22,-739.5C1684.55,-739.49 1653.38,-739.38 1556.3,-739.38"/>
-<polygon fill="black" stroke="black" points="1784.17,-739.5 1794.17,-744 1789.5,-739.5 1793.83,-739.5 1793.83,-739.5 1793.83,-739.5 1789.5,-739.5 1794.17,-735 1784.17,-739.5"/>
-<polygon fill="black" stroke="black" points="1781.95,-734.5 1781.95,-744.5 1779.95,-744.5 1779.95,-734.5 1781.95,-734.5"/>
-<polyline fill="none" stroke="black" points="1782.95,-739.5 1777.95,-739.5"/>
-<polygon fill="black" stroke="black" points="1547.37,-744.38 1547.38,-734.38 1549.38,-734.38 1549.37,-744.38 1547.37,-744.38"/>
-<polyline fill="none" stroke="black" points="1546.38,-739.38 1551.37,-739.38"/>
-<polygon fill="black" stroke="black" points="1552.37,-744.38 1552.38,-734.38 1554.38,-734.38 1554.37,-744.38 1552.37,-744.38"/>
-<polyline fill="none" stroke="black" points="1551.37,-739.38 1556.37,-739.38"/>
-<text xml:space="preserve" text-anchor="start" x="1628.62" y="-742.5" font-family="Helvetica,sans-Serif" font-size="14.00">FK_CUSTOMER</text>
+<path fill="none" stroke="black" d="M1779.22,-817.5C1684.55,-817.49 1653.38,-817.38 1556.3,-817.38"/>
+<polygon fill="black" stroke="black" points="1784.17,-817.5 1794.17,-822 1789.5,-817.5 1793.83,-817.5 1793.83,-817.5 1793.83,-817.5 1789.5,-817.5 1794.17,-813 1784.17,-817.5"/>
+<polygon fill="black" stroke="black" points="1781.95,-812.5 1781.95,-822.5 1779.95,-822.5 1779.95,-812.5 1781.95,-812.5"/>
+<polyline fill="none" stroke="black" points="1782.95,-817.5 1777.95,-817.5"/>
+<polygon fill="black" stroke="black" points="1547.37,-822.38 1547.38,-812.38 1549.38,-812.38 1549.37,-822.38 1547.37,-822.38"/>
+<polyline fill="none" stroke="black" points="1546.38,-817.38 1551.37,-817.38"/>
+<polygon fill="black" stroke="black" points="1552.37,-822.38 1552.38,-812.38 1554.38,-812.38 1554.37,-822.38 1552.37,-822.38"/>
+<polyline fill="none" stroke="black" points="1551.37,-817.38 1556.37,-817.38"/>
+<text xml:space="preserve" text-anchor="start" x="1628.62" y="-820.5" font-family="Helvetica,sans-Serif" font-size="14.00">FK_CUSTOMER</text>
 </g>
 <!-- publishers_8037d535 -->
-<g id="node11" class="node">
+<g id="node12" class="node">
 <title>publishers_8037d535</title>
-<polygon fill="none" stroke="#888888" points="1197.38,-796.12 1197.38,-877.12 1535.12,-877.12 1535.12,-796.12 1197.38,-796.12"/>
-<polygon fill="#c2dcf2" stroke="none" points="1198.38,-856.38 1198.38,-876.12 1398.12,-876.12 1398.12,-856.38 1198.38,-856.38"/>
-<text xml:space="preserve" text-anchor="start" x="1200.38" y="-861.83" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.PUBLISHERS</text>
-<polygon fill="#c2dcf2" stroke="none" points="1398.12,-856.38 1398.12,-876.12 1534.12,-876.12 1534.12,-856.38 1398.12,-856.38"/>
-<text xml:space="preserve" text-anchor="start" x="1495.38" y="-861.38" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="1200.38" y="-842.08" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ID</text>
-<text xml:space="preserve" text-anchor="start" x="1336.62" y="-841.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1400.12" y="-841.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1336.62" y="-821.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1400.12" y="-821.88" font-family="Helvetica,sans-Serif" font-size="14.00">auto&#45;incremented</text>
-<text xml:space="preserve" text-anchor="start" x="1200.38" y="-802.12" font-family="Helvetica,sans-Serif" font-size="14.00">PUBLISHER</text>
-<text xml:space="preserve" text-anchor="start" x="1336.62" y="-802.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1400.12" y="-802.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
+<polygon fill="none" stroke="#888888" points="1197.38,-874.12 1197.38,-955.12 1535.12,-955.12 1535.12,-874.12 1197.38,-874.12"/>
+<polygon fill="#c2dcf2" stroke="none" points="1198.38,-934.38 1198.38,-954.12 1398.12,-954.12 1398.12,-934.38 1198.38,-934.38"/>
+<text xml:space="preserve" text-anchor="start" x="1200.38" y="-939.83" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.PUBLISHERS</text>
+<polygon fill="#c2dcf2" stroke="none" points="1398.12,-934.38 1398.12,-954.12 1534.12,-954.12 1534.12,-934.38 1398.12,-934.38"/>
+<text xml:space="preserve" text-anchor="start" x="1495.38" y="-939.38" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1200.38" y="-920.08" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ID</text>
+<text xml:space="preserve" text-anchor="start" x="1336.62" y="-919.62" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1400.12" y="-919.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1336.62" y="-899.88" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1400.12" y="-899.88" font-family="Helvetica,sans-Serif" font-size="14.00">auto&#45;incremented</text>
+<text xml:space="preserve" text-anchor="start" x="1200.38" y="-880.12" font-family="Helvetica,sans-Serif" font-size="14.00">PUBLISHER</text>
+<text xml:space="preserve" text-anchor="start" x="1336.62" y="-880.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1400.12" y="-880.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
 </g>
 <!-- βιβλία_3cecb755 -->
-<g id="node12" class="node">
+<g id="node13" class="node">
 <title>βιβλία_3cecb755</title>
-<polygon fill="none" stroke="#888888" points="1809.5,-834.25 1809.5,-935 2145,-935 2145,-834.25 1809.5,-834.25"/>
-<polygon fill="#c2dcf2" stroke="none" points="1810.5,-914.25 1810.5,-934 1972,-934 1972,-914.25 1810.5,-914.25"/>
-<text xml:space="preserve" text-anchor="start" x="1812.5" y="-919.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.ΒΙΒΛΊΑ</text>
-<polygon fill="#c2dcf2" stroke="none" points="1972,-914.25 1972,-934 2144,-934 2144,-914.25 1972,-914.25"/>
-<text xml:space="preserve" text-anchor="start" x="2105.25" y="-919.25" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
-<text xml:space="preserve" text-anchor="start" x="1812.5" y="-899.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ΜΟΝΑΔΙΚΌΣ</text>
-<text xml:space="preserve" text-anchor="start" x="1934.5" y="-899.5" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1974" y="-899.5" font-family="Helvetica,sans-Serif" font-size="14.00">SMALLINT NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1812.5" y="-879.75" font-family="Helvetica,sans-Serif" font-size="14.00">ΤΊΤΛΟΣ</text>
-<text xml:space="preserve" text-anchor="start" x="1934.5" y="-879.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1974" y="-879.75" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255) NOT NULL</text>
-<text xml:space="preserve" text-anchor="start" x="1812.5" y="-860" font-family="Helvetica,sans-Serif" font-size="14.00">ΠΕΡΙΓΡΑΦΉ</text>
-<text xml:space="preserve" text-anchor="start" x="1934.5" y="-860" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1974" y="-860" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
-<text xml:space="preserve" text-anchor="start" x="1812.5" y="-840.25" font-family="Helvetica,sans-Serif" font-size="14.00">ΕΚΔΌΤΗΣ</text>
-<text xml:space="preserve" text-anchor="start" x="1934.5" y="-840.25" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="1974" y="-840.25" font-family="Helvetica,sans-Serif" font-size="14.00">SMALLINT NOT NULL</text>
+<polygon fill="none" stroke="#888888" points="1809.5,-912.25 1809.5,-1013 2145,-1013 2145,-912.25 1809.5,-912.25"/>
+<polygon fill="#c2dcf2" stroke="none" points="1810.5,-992.25 1810.5,-1012 1972,-1012 1972,-992.25 1810.5,-992.25"/>
+<text xml:space="preserve" text-anchor="start" x="1812.5" y="-997.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.ΒΙΒΛΊΑ</text>
+<polygon fill="#c2dcf2" stroke="none" points="1972,-992.25 1972,-1012 2144,-1012 2144,-992.25 1972,-992.25"/>
+<text xml:space="preserve" text-anchor="start" x="2105.25" y="-997.25" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1812.5" y="-977.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">ΜΟΝΑΔΙΚΌΣ</text>
+<text xml:space="preserve" text-anchor="start" x="1934.5" y="-977.5" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1974" y="-977.5" font-family="Helvetica,sans-Serif" font-size="14.00">SMALLINT NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1812.5" y="-957.75" font-family="Helvetica,sans-Serif" font-size="14.00">ΤΊΤΛΟΣ</text>
+<text xml:space="preserve" text-anchor="start" x="1934.5" y="-957.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1974" y="-957.75" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255) NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1812.5" y="-938" font-family="Helvetica,sans-Serif" font-size="14.00">ΠΕΡΙΓΡΑΦΉ</text>
+<text xml:space="preserve" text-anchor="start" x="1934.5" y="-938" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1974" y="-938" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
+<text xml:space="preserve" text-anchor="start" x="1812.5" y="-918.25" font-family="Helvetica,sans-Serif" font-size="14.00">ΕΚΔΌΤΗΣ</text>
+<text xml:space="preserve" text-anchor="start" x="1934.5" y="-918.25" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1974" y="-918.25" font-family="Helvetica,sans-Serif" font-size="14.00">SMALLINT NOT NULL</text>
 </g>
 <!-- βιβλία_3cecb755&#45;&gt;publishers_8037d535 -->
-<g id="edge8" class="edge">
+<g id="edge11" class="edge">
 <title>βιβλία_3cecb755:w&#45;&gt;publishers_8037d535:e</title>
-<path fill="none" stroke="black" d="M1794.27,-845.13C1687.87,-845.24 1653.76,-846.43 1544.84,-846.5"/>
-<polygon fill="black" stroke="black" points="1799.17,-845.13 1809.17,-849.63 1804.5,-845.13 1808.83,-845.13 1808.83,-845.13 1808.83,-845.13 1804.5,-845.13 1809.16,-840.63 1799.17,-845.13"/>
-<polygon fill="black" stroke="black" points="1796.94,-840.13 1796.95,-850.13 1794.95,-850.13 1794.94,-840.13 1796.94,-840.13"/>
-<polyline fill="none" stroke="black" points="1797.95,-845.13 1792.95,-845.13"/>
-<polygon fill="black" stroke="black" points="1536.13,-851.5 1536.12,-841.5 1538.12,-841.5 1538.13,-851.5 1536.13,-851.5"/>
-<polyline fill="none" stroke="black" points="1535.12,-846.5 1540.12,-846.5"/>
-<polygon fill="black" stroke="black" points="1541.13,-851.5 1541.12,-841.5 1543.12,-841.5 1543.13,-851.5 1541.13,-851.5"/>
-<polyline fill="none" stroke="black" points="1540.12,-846.5 1545.12,-846.5"/>
-<text xml:space="preserve" text-anchor="start" x="1599" y="-849.33" font-family="Helvetica,sans-Serif" font-size="14.00">FK_ΒΙΒΛΊΑ_PUBLISHERS</text>
+<path fill="none" stroke="black" d="M1794.27,-923.13C1687.87,-923.24 1653.76,-924.43 1544.84,-924.5"/>
+<polygon fill="black" stroke="black" points="1799.17,-923.13 1809.17,-927.63 1804.5,-923.13 1808.83,-923.13 1808.83,-923.13 1808.83,-923.13 1804.5,-923.13 1809.16,-918.63 1799.17,-923.13"/>
+<polygon fill="black" stroke="black" points="1796.94,-918.13 1796.95,-928.13 1794.95,-928.13 1794.94,-918.13 1796.94,-918.13"/>
+<polyline fill="none" stroke="black" points="1797.95,-923.13 1792.95,-923.13"/>
+<polygon fill="black" stroke="black" points="1536.13,-929.5 1536.12,-919.5 1538.12,-919.5 1538.13,-929.5 1536.13,-929.5"/>
+<polyline fill="none" stroke="black" points="1535.12,-924.5 1540.12,-924.5"/>
+<polygon fill="black" stroke="black" points="1541.13,-929.5 1541.12,-919.5 1543.12,-919.5 1543.13,-929.5 1541.13,-929.5"/>
+<polyline fill="none" stroke="black" points="1540.12,-924.5 1545.12,-924.5"/>
+<text xml:space="preserve" text-anchor="start" x="1599" y="-927.33" font-family="Helvetica,sans-Serif" font-size="14.00">FK_ΒΙΒΛΊΑ_PUBLISHERS</text>
 </g>
 <!-- postalcode_c32cfdc2 -->
-<g id="node14" class="node">
+<g id="node15" class="node">
 <title>postalcode_c32cfdc2</title>
-<text xml:space="preserve" text-anchor="start" x="1831.38" y="-283.75" font-family="Helvetica,sans-Serif" font-size="14.00">PRIVATE.ALLSALES.REGIONS.POSTALCODE</text>
+<text xml:space="preserve" text-anchor="start" x="1831.38" y="-164.75" font-family="Helvetica,sans-Serif" font-size="14.00">PRIVATE.ALLSALES.REGIONS.POSTALCODE</text>
 </g>
 <!-- postalcode_c32cfdc2&#45;&gt;sales_751e68cc -->
-<g id="edge11" class="edge">
+<g id="edge14" class="edge">
 <title>postalcode_c32cfdc2:w&#45;&gt;sales_751e68cc:e</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1812.03,-288.57C1712.74,-287.6 1682.44,-272.96 1582.86,-272.04"/>
-<polygon fill="black" stroke="black" points="1822.04,-284.62 1822,-292.62 1814,-292.58 1814.04,-284.58 1822.04,-284.62"/>
-<polyline fill="none" stroke="black" points="1814.02,-288.58 1812.02,-288.57"/>
-<polygon fill="black" stroke="black" points="1573.98,-277 1574.02,-267 1576.02,-267.01 1575.98,-277.01 1573.98,-277"/>
-<polyline fill="none" stroke="black" points="1573,-272 1578,-272.02"/>
-<polygon fill="black" stroke="black" points="1578.98,-277.03 1579.02,-267.03 1581.02,-267.04 1580.98,-277.04 1578.98,-277.03"/>
-<polyline fill="none" stroke="black" points="1578,-272.02 1583,-272.05"/>
-<text xml:space="preserve" text-anchor="start" x="1605" y="-289.57" font-family="Helvetica,sans-Serif" font-size="14.00">multi_reference_remarks</text>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1812.03,-169.57C1712.74,-168.6 1682.44,-153.96 1582.86,-153.04"/>
+<polygon fill="black" stroke="black" points="1822.04,-165.62 1822,-173.62 1814,-173.58 1814.04,-165.58 1822.04,-165.62"/>
+<polyline fill="none" stroke="black" points="1814.02,-169.58 1812.02,-169.57"/>
+<polygon fill="black" stroke="black" points="1573.98,-158 1574.02,-148 1576.02,-148.01 1575.98,-158.01 1573.98,-158"/>
+<polyline fill="none" stroke="black" points="1573,-153 1578,-153.02"/>
+<polygon fill="black" stroke="black" points="1578.98,-158.03 1579.02,-148.03 1581.02,-148.04 1580.98,-158.04 1578.98,-158.03"/>
+<polyline fill="none" stroke="black" points="1578,-153.02 1583,-153.05"/>
+<text xml:space="preserve" text-anchor="start" x="1605" y="-170.57" font-family="Helvetica,sans-Serif" font-size="14.00">multi_reference_remarks</text>
 </g>
 <!-- country_9237a800 -->
-<g id="node15" class="node">
+<g id="node16" class="node">
 <title>country_9237a800</title>
-<text xml:space="preserve" text-anchor="start" x="1844.12" y="-229.75" font-family="Helvetica,sans-Serif" font-size="14.00">PRIVATE.ALLSALES.REGIONS.COUNTRY</text>
+<text xml:space="preserve" text-anchor="start" x="1844.12" y="-110.75" font-family="Helvetica,sans-Serif" font-size="14.00">PRIVATE.ALLSALES.REGIONS.COUNTRY</text>
 </g>
 <!-- country_9237a800&#45;&gt;sales_751e68cc -->
-<g id="edge12" class="edge">
+<g id="edge15" class="edge">
 <title>country_9237a800:w&#45;&gt;sales_751e68cc:e</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1824.82,-235.11C1781.6,-237.66 1625.39,-249.31 1582.97,-251.79"/>
-<polygon fill="black" stroke="black" points="1834.57,-230.65 1834.95,-238.64 1826.96,-239.02 1826.58,-231.03 1834.57,-230.65"/>
-<polyline fill="none" stroke="black" points="1826.77,-235.02 1824.77,-235.12"/>
-<polygon fill="black" stroke="black" points="1574.23,-257.2 1573.77,-247.21 1575.76,-247.12 1576.23,-257.11 1574.23,-257.2"/>
-<polyline fill="none" stroke="black" points="1573,-252.25 1577.99,-252.02"/>
-<polygon fill="black" stroke="black" points="1579.23,-256.97 1578.76,-246.98 1580.76,-246.88 1581.22,-256.87 1579.23,-256.97"/>
-<polyline fill="none" stroke="black" points="1577.99,-252.02 1582.99,-251.79"/>
-<text xml:space="preserve" text-anchor="start" x="1605" y="-253.74" font-family="Helvetica,sans-Serif" font-size="14.00">multi_reference_remarks</text>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1824.82,-116.11C1781.6,-118.66 1625.39,-130.31 1582.97,-132.79"/>
+<polygon fill="black" stroke="black" points="1834.57,-111.65 1834.95,-119.64 1826.96,-120.02 1826.58,-112.03 1834.57,-111.65"/>
+<polyline fill="none" stroke="black" points="1826.77,-116.02 1824.77,-116.12"/>
+<polygon fill="black" stroke="black" points="1574.23,-138.2 1573.77,-128.21 1575.76,-128.12 1576.23,-138.11 1574.23,-138.2"/>
+<polyline fill="none" stroke="black" points="1573,-133.25 1577.99,-133.02"/>
+<polygon fill="black" stroke="black" points="1579.23,-137.97 1578.76,-127.98 1580.76,-127.88 1581.22,-137.87 1579.23,-137.97"/>
+<polyline fill="none" stroke="black" points="1577.99,-133.02 1582.99,-132.79"/>
+<text xml:space="preserve" text-anchor="start" x="1605" y="-134.74" font-family="Helvetica,sans-Serif" font-size="14.00">multi_reference_remarks</text>
 </g>
 </g>
 </svg>
@@ -955,7 +1013,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10121</td>
+		<td colspan='2' class='name'>SYS_FK_10127</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -1002,7 +1060,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10121</td>
+		<td colspan='2' class='name'>SYS_FK_10127</td>
 		<td class='description right'>[non-unique index]</td>
 	</tr>
 	<tr>
@@ -1108,12 +1166,24 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10121</td>
+		<td colspan='2' class='name'>SYS_FK_10127</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
 		<td class='spacer'></td>
 		<td class='minwidth'>ID ←(1..many) <a href='#bookauthors_ead84c5d'>PUBLIC.BOOKS.BOOKAUTHORS.BOOKID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_BOOK</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ID ←(1..many) <a href='#chapters_75084904'>PUBLIC.BOOKS.CHAPTERS.BOOKID</a></td>
 		<td class='minwidth'></td>
 	</tr>
 	<tr>
@@ -1237,7 +1307,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10131</td>
+		<td colspan='2' class='name'>SYS_FK_10137</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -1312,7 +1382,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10131</td>
+		<td colspan='2' class='name'>SYS_FK_10137</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -1342,12 +1412,153 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10131</td>
+		<td colspan='2' class='name'>SYS_FK_10137</td>
 		<td class='description right'>[non-unique index]</td>
 	</tr>
 	<tr>
 		<td class='spacer'></td>
 		<td class='minwidth'>"Celebrity Id"</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+</table>
+<p>&#160;</p>
+
+
+
+<table>
+	<caption style='background-color: #C2DCF2;'>
+		<span id='chapters_75084904' class='caption_name'>PUBLIC.BOOKS.CHAPTERS</span>
+		<span class='caption_description'>[table]</span>
+	</caption>
+
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'><b><i>BOOKID</i></b></td>
+		<td class='minwidth'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'><b><i>CHAPTERNUMBER</i></b></td>
+		<td class='minwidth'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>TITLE</td>
+		<td class='minwidth'>VARCHAR(255)</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CITEDCHAPTERNUMBER</td>
+		<td class='minwidth'>INTEGER</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Primary Key</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_CHAPTERS</td>
+		<td class='description right'>[primary key]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Foreign Keys</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_BOOK</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID (1..many)→ <a href='#books_f4a675c8'>PUBLIC.BOOKS.BOOKS.ID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_CITED</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID ←(0..many) <a href='#chapters_75084904'>BOOKID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER ←(0..many) <a href='#chapters_75084904'>CITEDCHAPTERNUMBER</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Indexes</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_CHAPTERS</td>
+		<td class='description right'>[unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_BOOK</td>
+		<td class='description right'>[non-unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_CITED</td>
+		<td class='description right'>[non-unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CITEDCHAPTERNUMBER</td>
 		<td class='minwidth'>ascending</td>
 	</tr>
 </table>
@@ -1645,7 +1856,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_PK_10127</td>
+		<td colspan='2' class='name'>SYS_PK_10133</td>
 		<td class='description right'>[primary key]</td>
 	</tr>
 	<tr>
@@ -1681,7 +1892,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_PK_10127</td>
+		<td colspan='2' class='name'>SYS_PK_10133</td>
 		<td class='description right'>[unique index]</td>
 	</tr>
 	<tr>

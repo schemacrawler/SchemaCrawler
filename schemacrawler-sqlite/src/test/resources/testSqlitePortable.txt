@@ -113,6 +113,9 @@ Foreign Keys
                                            [foreign key, with no action]
   Id <--(1..many) BookAuthors.BookId                              
 
+                                           [foreign key, with no action]
+  Id <--(1..many) Chapters.BookId                               
+
 Indexes
 
                                                           [unique index]
@@ -221,6 +224,36 @@ Foreign Keys
 
                                            [foreign key, with no action]
   "Celebrity Id" (1..1)--> Celebrities.Id                              
+
+
+
+Chapters                                                         [table]
+------------------------------------------------------------------------
+  BookId                            INTEGER NOT NULL            
+  ChapterNumber                     INTEGER NOT NULL            
+  Title                             VARCHAR(255)                
+  CitedChapterNumber                INTEGER                     
+
+Primary Key
+
+                                                           [primary key]
+  BookId                                                        
+  ChapterNumber                                                 
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BookId (1..many)--> Books.Id                                  
+
+                                           [foreign key, with no action]
+  BookId <--(0..many) BookId                                    
+  ChapterNumber <--(0..many) CitedChapterNumber                              
+
+Indexes
+
+                                                          [unique index]
+  BookId                            unknown                     
+  ChapterNumber                     unknown                     
 
 
 

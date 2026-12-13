@@ -153,7 +153,7 @@ along with the latest updated information
 
 Foreign Keys
 
-SYS_FK_10121                               [foreign key, with no action]
+SYS_FK_10127                               [foreign key, with no action]
   BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
 
 Z_FK_AUTHOR                                [foreign key, with no action]
@@ -165,7 +165,7 @@ UIDX_BOOKAUTHORS                                          [unique index]
   BOOKID                            ascending                   
   AUTHORID                          ascending                   
 
-SYS_FK_10121                                          [non-unique index]
+SYS_FK_10127                                          [non-unique index]
   BOOKID                            ascending                   
 
 Z_FK_AUTHOR                                           [non-unique index]
@@ -173,11 +173,11 @@ Z_FK_AUTHOR                                           [non-unique index]
 
 Table Constraints
 
-SYS_CT_10119                                          [check constraint]
+SYS_CT_10125                                          [check constraint]
   BOOKID                                                        
 BOOKS.BOOKAUTHORS.BOOKID IS NOT NULL
 
-SYS_CT_10120                                          [check constraint]
+SYS_CT_10126                                          [check constraint]
   AUTHORID                                                      
 BOOKS.BOOKAUTHORS.AUTHORID IS NOT NULL
 
@@ -228,11 +228,14 @@ PK_BOOKS                                                   [primary key]
 
 Foreign Keys
 
-SYS_FK_10121                               [foreign key, with no action]
+SYS_FK_10127                               [foreign key, with no action]
   ID <--(1..many) PUBLIC.BOOKS.BOOKAUTHORS.BOOKID                              
 
 FK_PREVIOUSEDITION                         [foreign key, with no action]
   ID <--(0..1) PREVIOUSEDITIONID                                
+
+FK_CHAPTERS_BOOK                           [foreign key, with no action]
+  ID <--(1..many) PUBLIC.BOOKS.CHAPTERS.BOOKID                              
 
 FK_SALES_BOOK                              [foreign key, with no action]
   ID <--(0..many) PUBLIC."PUBLISHER SALES".SALES.BOOKID                              
@@ -269,6 +272,7 @@ Used By Objects
 
 PUBLIC.BOOKS.BOOKAUTHORS                                         [table]
 PUBLIC.BOOKS.BOOKS                                               [table]
+PUBLIC.BOOKS.CHAPTERS                                            [table]
 PUBLIC.BOOKS.GETBOOKSCOUNT                                   [procedure]
 PUBLIC.BOOKS.PUBLICATIONS                                      [synonym]
 PUBLIC."PUBLISHER SALES".SALES                                   [table]
@@ -307,7 +311,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_FK_10131                               [foreign key, with no action]
+SYS_FK_10137                               [foreign key, with no action]
   "Id" <--(1..1) PUBLIC.BOOKS."Celebrity Updates"."Celebrity Id"                              
 
 Indexes
@@ -317,7 +321,7 @@ Indexes
 
 Table Constraints
 
-SYS_CT_10128                                          [check constraint]
+SYS_CT_10134                                          [check constraint]
   "Id"                                                          
 BOOKS."Celebrities"."Id" IS NOT NULL
 
@@ -359,7 +363,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_FK_10131                               [foreign key, with no action]
+SYS_FK_10137                               [foreign key, with no action]
   "Celebrity Id" (1..1)--> PUBLIC.BOOKS."Celebrities"."Id"                              
 
 Indexes
@@ -367,14 +371,85 @@ Indexes
 "PK Celebrity Updates"                                    [unique index]
   "Celebrity Id"                    ascending                   
 
-SYS_FK_10131                                          [non-unique index]
+SYS_FK_10137                                          [non-unique index]
   "Celebrity Id"                    ascending                   
 
 Table Constraints
 
-SYS_CT_10130                                          [check constraint]
+SYS_CT_10136                                          [check constraint]
   "Celebrity Id"                                                
 BOOKS."Celebrity Updates"."Celebrity Id" IS NOT NULL
+
+Privileges and Grants
+
+DELETE                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+INSERT                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+REFERENCES                                                   [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+SELECT                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+TRIGGER                                                      [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+UPDATE                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+
+
+PUBLIC.BOOKS.CHAPTERS                                            [table]
+------------------------------------------------------------------------
+  BOOKID                            INTEGER NOT NULL            
+  CHAPTERNUMBER                     INTEGER NOT NULL            
+  TITLE                             VARCHAR(255)                
+  CITEDCHAPTERNUMBER                INTEGER                     
+
+Primary Key
+
+PK_CHAPTERS                                                [primary key]
+  BOOKID                                                        
+  CHAPTERNUMBER                                                 
+
+Foreign Keys
+
+FK_CHAPTERS_BOOK                           [foreign key, with no action]
+  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
+
+FK_CHAPTERS_CITED                          [foreign key, with no action]
+  BOOKID <--(0..many) BOOKID                                    
+  CHAPTERNUMBER <--(0..many) CITEDCHAPTERNUMBER                              
+
+Indexes
+
+PK_CHAPTERS                                               [unique index]
+  BOOKID                            ascending                   
+  CHAPTERNUMBER                     ascending                   
+
+FK_CHAPTERS_BOOK                                      [non-unique index]
+  BOOKID                            ascending                   
+
+FK_CHAPTERS_CITED                                     [non-unique index]
+  BOOKID                            ascending                   
+  CITEDCHAPTERNUMBER                ascending                   
+
+Table Constraints
+
+SYS_CT_10119                                          [check constraint]
+  BOOKID                                                        
+BOOKS.CHAPTERS.BOOKID IS NOT NULL
+
+SYS_CT_10120                                          [check constraint]
+  CHAPTERNUMBER                                                 
+BOOKS.CHAPTERS.CHAPTERNUMBER IS NOT NULL
+
+Used By Objects
+
+PUBLIC.BOOKS.CHAPTERS                                            [table]
 
 Privileges and Grants
 
@@ -575,7 +650,7 @@ List of book publishers
 
 Primary Key
 
-SYS_PK_10127                                               [primary key]
+SYS_PK_10133                                               [primary key]
   ID                                                            
 
 Foreign Keys
@@ -585,7 +660,7 @@ FK_ΒΙΒΛΊΑ_PUBLISHERS                       [foreign key, with no action]
 
 Indexes
 
-SYS_PK_10127                                              [unique index]
+SYS_PK_10133                                              [unique index]
   ID                                ascending                   
 
 Used By Objects
@@ -632,15 +707,15 @@ PK_TMP_AUTHORS                                            [unique index]
 
 Table Constraints
 
-SYS_CT_10144                                          [check constraint]
+SYS_CT_10150                                          [check constraint]
   ID                                                            
 BOOKS.TEMP_AUTHOR_LIST.ID IS NOT NULL
 
-SYS_CT_10145                                          [check constraint]
+SYS_CT_10151                                          [check constraint]
   FIRSTNAME                                                     
 BOOKS.TEMP_AUTHOR_LIST.FIRSTNAME IS NOT NULL
 
-SYS_CT_10146                                          [check constraint]
+SYS_CT_10152                                          [check constraint]
   LASTNAME                                                      
 BOOKS.TEMP_AUTHOR_LIST.LASTNAME IS NOT NULL
 
@@ -693,15 +768,15 @@ FK_ΒΙΒΛΊΑ_PUBLISHERS                                  [non-unique index]
 
 Table Constraints
 
-SYS_CT_10134                                          [check constraint]
+SYS_CT_10140                                          [check constraint]
   ΜΟΝΑΔΙΚΌΣ                                                     
 BOOKS.ΒΙΒΛΊΑ.ΜΟΝΑΔΙΚΌΣ IS NOT NULL
 
-SYS_CT_10135                                          [check constraint]
+SYS_CT_10141                                          [check constraint]
   ΤΊΤΛΟΣ                                                        
 BOOKS.ΒΙΒΛΊΑ.ΤΊΤΛΟΣ IS NOT NULL
 
-SYS_CT_10136                                          [check constraint]
+SYS_CT_10142                                          [check constraint]
   ΕΚΔΌΤΗΣ                                                       
 BOOKS.ΒΙΒΛΊΑ.ΕΚΔΌΤΗΣ IS NOT NULL
 
@@ -760,15 +835,15 @@ FK_WRITER_JOIN                                        [non-unique index]
 
 Table Constraints
 
-SYS_CT_10185                                          [check constraint]
+SYS_CT_10191                                          [check constraint]
   WRITERID                                                      
 FOR_LINT.EXTRA_PK.WRITERID IS NOT NULL
 
-SYS_CT_10186                                          [check constraint]
+SYS_CT_10192                                          [check constraint]
   PUBLICATIONID                                                 
 FOR_LINT.EXTRA_PK.PUBLICATIONID IS NOT NULL
 
-SYS_CT_10187                                          [check constraint]
+SYS_CT_10193                                          [check constraint]
   ID                                                            
 FOR_LINT.EXTRA_PK.ID IS NOT NULL
 
@@ -861,15 +936,15 @@ FK_PUBLICATIONS_WRITER                                [non-unique index]
 
 Table Constraints
 
-SYS_CT_10170                                          [check constraint]
+SYS_CT_10176                                          [check constraint]
   ID                                                            
 FOR_LINT.PUBLICATIONS.ID IS NOT NULL
 
-SYS_CT_10171                                          [check constraint]
+SYS_CT_10177                                          [check constraint]
   TITLE                                                         
 FOR_LINT.PUBLICATIONS.TITLE IS NOT NULL
 
-SYS_CT_10172                                          [check constraint]
+SYS_CT_10178                                          [check constraint]
   WRITERID                                                      
 FOR_LINT.PUBLICATIONS.WRITERID IS NOT NULL
 
@@ -924,11 +999,11 @@ FK_WRITER                                             [non-unique index]
 
 Table Constraints
 
-SYS_CT_10177                                          [check constraint]
+SYS_CT_10183                                          [check constraint]
   PUBLICATIONID                                                 
 FOR_LINT.PUBLICATIONWRITERS.PUBLICATIONID IS NOT NULL
 
-SYS_CT_10178                                          [check constraint]
+SYS_CT_10184                                          [check constraint]
   WRITERID                                                      
 FOR_LINT.PUBLICATIONWRITERS.WRITERID IS NOT NULL
 
@@ -979,11 +1054,11 @@ FK_SELFREFERENCE                                      [non-unique index]
 
 Table Constraints
 
-SYS_CT_10193                                          [check constraint]
+SYS_CT_10199                                          [check constraint]
   ID                                                            
 FOR_LINT.SELFREFERENCE.ID IS NOT NULL
 
-SYS_CT_10194                                          [check constraint]
+SYS_CT_10200                                          [check constraint]
   TITLE                                                         
 FOR_LINT.SELFREFERENCE.TITLE IS NOT NULL
 
@@ -1023,12 +1098,12 @@ PUBLIC.FOR_LINT.TEMP1                                 [global temporary]
 
 Primary Key
 
-SYS_PK_10206                                               [primary key]
+SYS_PK_10212                                               [primary key]
   ID                                                            
 
 Indexes
 
-SYS_PK_10206                                              [unique index]
+SYS_PK_10212                                              [unique index]
   ID                                ascending                   
 
 Privileges and Grants
@@ -1125,23 +1200,23 @@ CHECK_UPPERCASE_STATE                                 [check constraint]
   STATE                                                         
 FOR_LINT.WRITERS.STATE=UPPER(FOR_LINT.WRITERS.STATE)
 
-SYS_CT_10159                                          [check constraint]
+SYS_CT_10165                                          [check constraint]
   ID                                                            
 FOR_LINT.WRITERS.ID IS NOT NULL
 
-SYS_CT_10160                                          [check constraint]
+SYS_CT_10166                                          [check constraint]
   FIRSTNAME                                                     
 FOR_LINT.WRITERS.FIRSTNAME IS NOT NULL
 
-SYS_CT_10161                                          [check constraint]
+SYS_CT_10167                                          [check constraint]
   LASTNAME                                                      
 FOR_LINT.WRITERS.LASTNAME IS NOT NULL
 
-SYS_CT_10162                                          [check constraint]
+SYS_CT_10168                                          [check constraint]
   ADDRESS2                                                      
 FOR_LINT.WRITERS.ADDRESS2 IS NOT NULL
 
-SYS_CT_10163                                          [check constraint]
+SYS_CT_10169                                          [check constraint]
   PUBLICATION_ID                                                
 FOR_LINT.WRITERS.PUBLICATION_ID IS NOT NULL
 
@@ -1200,19 +1275,19 @@ PK_CUSTOMERS                                              [unique index]
 
 Table Constraints
 
-SYS_CT_10207                                          [check constraint]
+SYS_CT_10213                                          [check constraint]
   CITY                                                          
 "PUBLISHER SALES".REGIONS.CITY IS NOT NULL
 
-SYS_CT_10208                                          [check constraint]
+SYS_CT_10214                                          [check constraint]
   STATE                                                         
 "PUBLISHER SALES".REGIONS.STATE IS NOT NULL
 
-SYS_CT_10209                                          [check constraint]
+SYS_CT_10215                                          [check constraint]
   POSTALCODE                                                    
 "PUBLISHER SALES".REGIONS.POSTALCODE IS NOT NULL
 
-SYS_CT_10210                                          [check constraint]
+SYS_CT_10216                                          [check constraint]
   COUNTRY                                                       
 "PUBLISHER SALES".REGIONS.COUNTRY IS NOT NULL
 
@@ -1278,11 +1353,11 @@ FK_SALES_SALESDATA                                    [non-unique index]
 
 Table Constraints
 
-SYS_CT_10216                                          [check constraint]
+SYS_CT_10222                                          [check constraint]
   POSTALCODE                                                    
 "PUBLISHER SALES".SALES.POSTALCODE IS NOT NULL
 
-SYS_CT_10217                                          [check constraint]
+SYS_CT_10223                                          [check constraint]
   COUNTRY                                                       
 "PUBLISHER SALES".SALES.COUNTRY IS NOT NULL
 
@@ -1364,7 +1439,7 @@ PUBLIC.BOOKS.GETBOOKSCOUNT                        [procedure, no result]
   BOOKSCOUNT                        INTEGER, out                
 
                                                          [specific name]
-GETBOOKSCOUNT_10158
+GETBOOKSCOUNT_10164
 
 References
 
@@ -1372,7 +1447,7 @@ PUBLIC.BOOKS.BOOKS                                               [table]
 
 Definition
                                                             [definition]
-CREATE PROCEDURE BOOKS.GETBOOKSCOUNT(OUT BOOKSCOUNT INTEGER) SPECIFIC GETBOOKSCOUNT_10158 LANGUAGE SQL NOT DETERMINISTIC READS SQL DATA NEW SAVEPOINT LEVEL BEGIN ATOMIC SELECT COUNT(*)INTO BOOKSCOUNT FROM BOOKS.BOOKS;END
+CREATE PROCEDURE BOOKS.GETBOOKSCOUNT(OUT BOOKSCOUNT INTEGER) SPECIFIC GETBOOKSCOUNT_10164 LANGUAGE SQL NOT DETERMINISTIC READS SQL DATA NEW SAVEPOINT LEVEL BEGIN ATOMIC SELECT COUNT(*)INTO BOOKSCOUNT FROM BOOKS.BOOKS;END
 
 
 
@@ -1382,11 +1457,11 @@ PUBLIC.BOOKS.NEW_PUBLISHER                        [procedure, no result]
   PUBLISHER                         CHARACTER VARYING, out      
 
                                                          [specific name]
-NEW_PUBLISHER_10154
+NEW_PUBLISHER_10160
 
 Definition
                                                             [definition]
-CREATE PROCEDURE BOOKS.NEW_PUBLISHER(IN NEWPUBLISHER VARCHAR(50),OUT PUBLISHER VARCHAR(50)) SPECIFIC NEW_PUBLISHER_10154 LANGUAGE SQL NOT DETERMINISTIC CONTAINS SQL NEW SAVEPOINT LEVEL SET PUBLISHER = NEWPUBLISHER
+CREATE PROCEDURE BOOKS.NEW_PUBLISHER(IN NEWPUBLISHER VARCHAR(50),OUT PUBLISHER VARCHAR(50)) SPECIFIC NEW_PUBLISHER_10160 LANGUAGE SQL NOT DETERMINISTIC CONTAINS SQL NEW SAVEPOINT LEVEL SET PUBLISHER = NEWPUBLISHER
 
 
 
@@ -1409,11 +1484,11 @@ PUBLIC.BOOKS.CUSTOMADD               [function, does not return a table]
   TWO                               INTEGER, in                 
 
                                                          [specific name]
-CUSTOMADD_10155
+CUSTOMADD_10161
 
 Definition
                                                             [definition]
-CREATE FUNCTION BOOKS.CUSTOMADD(IN ONE INTEGER,IN TWO INTEGER) RETURNS INTEGER SPECIFIC CUSTOMADD_10155 LANGUAGE SQL NOT DETERMINISTIC CONTAINS SQL CALLED ON NULL INPUT RETURN ONE+TWO
+CREATE FUNCTION BOOKS.CUSTOMADD(IN ONE INTEGER,IN TWO INTEGER) RETURNS INTEGER SPECIFIC CUSTOMADD_10161 LANGUAGE SQL NOT DETERMINISTIC CONTAINS SQL CALLED ON NULL INPUT RETURN ONE+TWO
 
 
 
@@ -1422,11 +1497,11 @@ PUBLIC.BOOKS.CUSTOMADD               [function, does not return a table]
   ONE                               INTEGER, in                 
 
                                                          [specific name]
-CUSTOMADD_10156
+CUSTOMADD_10162
 
 Definition
                                                             [definition]
-CREATE FUNCTION BOOKS.CUSTOMADD(IN ONE INTEGER) RETURNS INTEGER SPECIFIC CUSTOMADD_10156 LANGUAGE SQL NOT DETERMINISTIC CONTAINS SQL CALLED ON NULL INPUT RETURN BOOKS.CUSTOMADD(ONE,1)
+CREATE FUNCTION BOOKS.CUSTOMADD(IN ONE INTEGER) RETURNS INTEGER SPECIFIC CUSTOMADD_10162 LANGUAGE SQL NOT DETERMINISTIC CONTAINS SQL CALLED ON NULL INPUT RETURN BOOKS.CUSTOMADD(ONE,1)
 
 
 

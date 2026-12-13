@@ -47,7 +47,7 @@ PUBLIC.BOOKS.BOOKAUTHORS                                         [table]
 ------------------------------------------------------------------------
 
                                                             [lint, high]
-	redundant index	PUBLIC.BOOKS.BOOKAUTHORS.SYS_FK_10121
+	redundant index	PUBLIC.BOOKS.BOOKAUTHORS.SYS_FK_10127
 	no primary key	
 	primary key should not be a surrogate	
                                                              [lint, low]
@@ -86,7 +86,7 @@ PUBLIC.BOOKS."Celebrity Updates"                                 [table]
 
                                                             [lint, high]
 	redundant index	PUBLIC.BOOKS."Celebrity Updates"."PK Celebrity Updates"
-	redundant index	PUBLIC.BOOKS."Celebrity Updates".SYS_FK_10131
+	redundant index	PUBLIC.BOOKS."Celebrity Updates".SYS_FK_10137
                                                           [lint, medium]
 	no non-nullable data columns	
 	spaces in name, or reserved word	
@@ -95,6 +95,22 @@ PUBLIC.BOOKS."Celebrity Updates"                                 [table]
                                                              [lint, low]
 	should have remarks	
 	should have remarks	Celebrity Id, UPDATE
+
+
+
+PUBLIC.BOOKS.CHAPTERS                                            [table]
+------------------------------------------------------------------------
+
+                                                        [lint, critical]
+	foreign key self-references primary key	PUBLIC.BOOKS.CHAPTERS.FK_CHAPTERS_CITED
+                                                            [lint, high]
+	redundant index	PUBLIC.BOOKS.CHAPTERS.FK_CHAPTERS_BOOK
+	primary key should not be a surrogate	
+                                                          [lint, medium]
+	no non-nullable data columns	
+                                                             [lint, low]
+	should have remarks	
+	should have remarks	BOOKID, CHAPTERNUMBER, TITLE, CITEDCHAPTERNUMBER
 
 
 

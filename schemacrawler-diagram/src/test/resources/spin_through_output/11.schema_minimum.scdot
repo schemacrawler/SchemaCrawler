@@ -133,6 +133,20 @@ along with the latest updated information</td>
 
 
 
+  /* PUBLIC.BOOKS.CHAPTERS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "chapters_75084904" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='2' bgcolor='#C2DCF2' align='left'><b><i>PUBLIC.BOOKS.CHAPTERS</i></b></td>
+		<td bgcolor='#C2DCF2' align='right'>[table]</td>
+	</tr>
+      </table>
+    >
+  ];
+
+
+
   /* PUBLIC.BOOKS.COUPONS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
   "coupons_54c3042b" [
     label=<

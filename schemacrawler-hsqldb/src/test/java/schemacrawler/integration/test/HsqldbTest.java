@@ -17,6 +17,7 @@ import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
+import static schemacrawler.test.utility.DatabaseTestUtility.BOOKS_SCHEMA_TABLE_COUNT;
 import static us.fatehi.test.utility.TestUtility.flattenCommandlineArgs;
 import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
 import static us.fatehi.test.utility.extensions.FileHasContent.hasSameContentAs;
@@ -136,7 +137,7 @@ public class HsqldbTest {
     final Schema schema = catalog.lookupSchema("PUBLIC.BOOKS").orElse(null);
     assertThat(schema, notNullValue());
 
-    assertThat(catalog.getTables(schema), hasSize(11));
+    assertThat(catalog.getTables(schema), hasSize(BOOKS_SCHEMA_TABLE_COUNT));
     final Table table = catalog.lookupTable(schema, "AUTHORS").orElse(null);
     assertThat(table, notNullValue());
 

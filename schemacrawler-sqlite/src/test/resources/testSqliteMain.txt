@@ -159,6 +159,9 @@ FK_PreviousEdition                         [foreign key, with no action]
 SCHCRWLR_03D6328A_4047ACFF                 [foreign key, with no action]
   Id <--(1..many) BookAuthors.BookId                              
 
+FK_Chapters_Book                           [foreign key, with no action]
+  Id <--(1..many) Chapters.BookId                               
+
 Indexes
 
 sqlite_autoindex_Books_1                                  [unique index]
@@ -184,6 +187,7 @@ Used By Objects
 
 Books                                                            [table]
 BookAuthors                                                      [table]
+Chapters                                                         [table]
 
 
 
@@ -331,6 +335,53 @@ CREATE TABLE "Celebrity Updates"
   CONSTRAINT "PK Celebrity Updates" PRIMARY KEY ("Celebrity Id"),
   FOREIGN KEY ("Celebrity Id") REFERENCES "Celebrities" ("Id")
 )
+
+
+
+Chapters                                                         [table]
+------------------------------------------------------------------------
+  BookId                            INTEGER NOT NULL            
+  ChapterNumber                     INTEGER NOT NULL            
+  Title                             VARCHAR(255)                
+  CitedChapterNumber                INTEGER                     
+
+Primary Key
+
+PK_Chapters                                                [primary key]
+  BookId                                                        
+  ChapterNumber                                                 
+
+Foreign Keys
+
+FK_Chapters_Book                           [foreign key, with no action]
+  BookId (1..many)--> Books.Id                                  
+
+FK_Chapters_Cited                          [foreign key, with no action]
+  BookId <--(0..many) BookId                                    
+  ChapterNumber <--(0..many) CitedChapterNumber                              
+
+Indexes
+
+sqlite_autoindex_Chapters_1                               [unique index]
+  BookId                            unknown                     
+  ChapterNumber                     unknown                     
+
+Definition
+                                                            [definition]
+CREATE TABLE Chapters
+(
+  BookId INTEGER NOT NULL,
+  ChapterNumber INTEGER NOT NULL,
+  Title VARCHAR(255),
+  CitedChapterNumber INTEGER,
+  CONSTRAINT PK_Chapters PRIMARY KEY (BookId, ChapterNumber),
+  CONSTRAINT FK_Chapters_Book FOREIGN KEY (BookId) REFERENCES Books (Id),
+  CONSTRAINT FK_Chapters_Cited FOREIGN KEY (BookId, CitedChapterNumber) REFERENCES Chapters (BookId, ChapterNumber)
+)
+
+Used By Objects
+
+Chapters                                                         [table]
 
 
 

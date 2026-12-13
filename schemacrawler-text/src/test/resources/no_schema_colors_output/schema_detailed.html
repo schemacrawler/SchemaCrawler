@@ -455,7 +455,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10121</td>
+		<td colspan='2' class='name'>SYS_FK_10127</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -502,7 +502,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10121</td>
+		<td colspan='2' class='name'>SYS_FK_10127</td>
 		<td class='description right'>[non-unique index]</td>
 	</tr>
 	<tr>
@@ -608,12 +608,24 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10121</td>
+		<td colspan='2' class='name'>SYS_FK_10127</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
 		<td class='spacer'></td>
 		<td class='minwidth'>ID ←(1..many) <a href='#bookauthors_ead84c5d'>PUBLIC.BOOKS.BOOKAUTHORS.BOOKID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_BOOK</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ID ←(1..many) <a href='#chapters_75084904'>PUBLIC.BOOKS.CHAPTERS.BOOKID</a></td>
 		<td class='minwidth'></td>
 	</tr>
 	<tr>
@@ -719,7 +731,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10131</td>
+		<td colspan='2' class='name'>SYS_FK_10137</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -794,7 +806,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10131</td>
+		<td colspan='2' class='name'>SYS_FK_10137</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -824,12 +836,153 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10131</td>
+		<td colspan='2' class='name'>SYS_FK_10137</td>
 		<td class='description right'>[non-unique index]</td>
 	</tr>
 	<tr>
 		<td class='spacer'></td>
 		<td class='minwidth'>"Celebrity Id"</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+</table>
+<p>&#160;</p>
+
+
+
+<table>
+	<caption style='background-color: #F2F2F2;'>
+		<span id='chapters_75084904' class='caption_name'>PUBLIC.BOOKS.CHAPTERS</span>
+		<span class='caption_description'>[table]</span>
+	</caption>
+
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'><b><i>BOOKID</i></b></td>
+		<td class='minwidth'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'><b><i>CHAPTERNUMBER</i></b></td>
+		<td class='minwidth'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>TITLE</td>
+		<td class='minwidth'>VARCHAR(255)</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CITEDCHAPTERNUMBER</td>
+		<td class='minwidth'>INTEGER</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Primary Key</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_CHAPTERS</td>
+		<td class='description right'>[primary key]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Foreign Keys</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_BOOK</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID (1..many)→ <a href='#books_f4a675c8'>PUBLIC.BOOKS.BOOKS.ID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_CITED</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID ←(0..many) <a href='#chapters_75084904'>BOOKID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER ←(0..many) <a href='#chapters_75084904'>CITEDCHAPTERNUMBER</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Indexes</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_CHAPTERS</td>
+		<td class='description right'>[unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_BOOK</td>
+		<td class='description right'>[non-unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_CITED</td>
+		<td class='description right'>[non-unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CITEDCHAPTERNUMBER</td>
 		<td class='minwidth'>ascending</td>
 	</tr>
 </table>
@@ -1127,7 +1280,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_PK_10127</td>
+		<td colspan='2' class='name'>SYS_PK_10133</td>
 		<td class='description right'>[primary key]</td>
 	</tr>
 	<tr>
@@ -1163,7 +1316,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_PK_10127</td>
+		<td colspan='2' class='name'>SYS_PK_10133</td>
 		<td class='description right'>[unique index]</td>
 	</tr>
 	<tr>
@@ -1278,7 +1431,7 @@ td.section {
 
 <table>
 	<caption style='background-color: #F2F2F2;'>
-		<span id='getbookscount_10158_e0b12ab8' class='caption_name'>PUBLIC.BOOKS.GETBOOKSCOUNT</span>
+		<span id='getbookscount_10164_e0b12ad3' class='caption_name'>PUBLIC.BOOKS.GETBOOKSCOUNT</span>
 		<span class='caption_description'>[procedure, no result]</span>
 	</caption>
 
@@ -1294,7 +1447,7 @@ td.section {
 
 <table>
 	<caption style='background-color: #F2F2F2;'>
-		<span id='new_publisher_10154_43f13174' class='caption_name'>PUBLIC.BOOKS.NEW_PUBLISHER</span>
+		<span id='new_publisher_10160_43f1318f' class='caption_name'>PUBLIC.BOOKS.NEW_PUBLISHER</span>
 		<span class='caption_description'>[procedure, no result]</span>
 	</caption>
 
@@ -1331,7 +1484,7 @@ td.section {
 
 <table>
 	<caption style='background-color: #F2F2F2;'>
-		<span id='customadd_10155_a370a995' class='caption_name'>PUBLIC.BOOKS.CUSTOMADD</span>
+		<span id='customadd_10161_a370a9b0' class='caption_name'>PUBLIC.BOOKS.CUSTOMADD</span>
 		<span class='caption_description'>[function, does not return a table]</span>
 	</caption>
 
@@ -1352,7 +1505,7 @@ td.section {
 
 <table>
 	<caption style='background-color: #F2F2F2;'>
-		<span id='customadd_10156_a370a996' class='caption_name'>PUBLIC.BOOKS.CUSTOMADD</span>
+		<span id='customadd_10162_a370a9b1' class='caption_name'>PUBLIC.BOOKS.CUSTOMADD</span>
 		<span class='caption_description'>[function, does not return a table]</span>
 	</caption>
 

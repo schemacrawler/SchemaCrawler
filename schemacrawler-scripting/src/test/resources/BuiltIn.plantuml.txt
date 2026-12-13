@@ -161,6 +161,15 @@ $table("Celebrity Updates", "celebrityupdates_f5088e8b") {
 
 
 
+$table("CHAPTERS", "chapters_75084904") {
+  $pk("BOOKID"): INTEGER NOT NULL
+  $pk("CHAPTERNUMBER"): INTEGER NOT NULL
+  $column("TITLE"): VARCHAR 
+  $fk("CITEDCHAPTERNUMBER"): INTEGER 
+}
+
+
+
 $table("CUSTOMERDATA", "customerdata_b0af83c6") {
   $pk("CUSTOMERID"): INTEGER NOT NULL
   $pk("DATAID"): INTEGER NOT NULL
@@ -225,10 +234,13 @@ $table("SALES", "sales_751e68cc") {
 books_208b5502.bookauthors_ead84c5d::AUTHORID }|--|| books_208b5502.authors_f521e766::ID : Z_FK_AUTHOR
 books_208b5502.books_f4a675c8::PREVIOUSEDITIONID |o--|| books_208b5502.books_f4a675c8::ID : FK_PREVIOUSEDITION
 books_208b5502.bookauthors_ead84c5d::BOOKID }|--|| books_208b5502.books_f4a675c8::ID
+books_208b5502.chapters_75084904::BOOKID }|--|| books_208b5502.books_f4a675c8::ID : FK_CHAPTERS_BOOK
 publishersales_7f7f6c20.sales_751e68cc::BOOKID }o--|| books_208b5502.books_f4a675c8::ID : FK_SALES_BOOK
 books_208b5502.celebrityupdates_f5088e8b::Celebrity Id ||--|| books_208b5502.celebrities_db1258df::Id
 books_208b5502.customerdata_b0af83c6::CUSTOMERID }|--|| books_208b5502.customers_f705d773::ID : FK_CUSTOMER
 books_208b5502.βιβλία_3cecb755::ΕΚΔΌΤΗΣ }|--|| books_208b5502.publishers_8037d535::ID : FK_ΒΙΒΛΊΑ_PUBLISHERS
+books_208b5502.chapters_75084904::BOOKID }o--|| books_208b5502.chapters_75084904::BOOKID : FK_CHAPTERS_CITED
+books_208b5502.chapters_75084904::CITEDCHAPTERNUMBER }o--|| books_208b5502.chapters_75084904::CHAPTERNUMBER : FK_CHAPTERS_CITED
 publishersales_7f7f6c20.sales_751e68cc::POSTALCODE }|--|| publishersales_7f7f6c20.regions_dbf65bbf::POSTALCODE : FK_SALES_REGIONS
 publishersales_7f7f6c20.sales_751e68cc::COUNTRY }|--|| publishersales_7f7f6c20.regions_dbf65bbf::COUNTRY : FK_SALES_REGIONS
 publishersales_7f7f6c20.sales_751e68cc::SALESDATAID }o--|| publishersales_7f7f6c20.salesdata_1193fa76::SALESDATAID : FK_SALES_SALESDATA

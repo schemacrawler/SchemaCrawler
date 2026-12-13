@@ -205,6 +205,7 @@ digraph "SchemaCrawler_Diagram" {
 
   "books_3d6a6e9":"previouseditionid_aadfc859.start":w -> "books_3d6a6e9":"id_76fe3f72.end":e [label=<FK_PreviousEdition> style="solid" dir="both" arrowhead="teetee" arrowtail="teeodot"];
   "bookauthors_4048215e":"bookid_3fac2466.start":w -> "books_3d6a6e9":"id_76fe3f72.end":e [label=<SCHCRWLR_03D6328A_4047ACFF> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
+  "chapters_595de645":"bookid_494efc5f.start":w -> "books_3d6a6e9":"id_76fe3f72.end":e [label=<FK_Chapters_Book> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
 
 
   /* BookSearch_config -=-=-=-=-=-=-=-=-=-=-=-=-=- */
@@ -355,6 +356,42 @@ digraph "SchemaCrawler_Diagram" {
     >
   ];
 
+
+
+  /* Chapters -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "chapters_595de645" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='2' bgcolor='#F2E6C2' align='left'><b><i>Chapters</i></b></td>
+		<td bgcolor='#F2E6C2' align='right'>[table]</td>
+	</tr>
+	<tr>
+		<td port='bookid_494efc5f.start' align='left'><b><i>BookId</i></b></td>
+		<td align='left'> </td>
+		<td port='bookid_494efc5f.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='chapternumber_eebb2831.start' align='left'><b><i>ChapterNumber</i></b></td>
+		<td align='left'> </td>
+		<td port='chapternumber_eebb2831.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='title_d7301493.start' align='left'>Title</td>
+		<td align='left'> </td>
+		<td port='title_d7301493.end' align='left'>VARCHAR(255)</td>
+	</tr>
+	<tr>
+		<td port='citedchapternumber_5ae19b84.start' align='left'>CitedChapterNumber</td>
+		<td align='left'> </td>
+		<td port='citedchapternumber_5ae19b84.end' align='left'>INTEGER</td>
+	</tr>
+      </table>
+    >
+  ];
+
+  "chapters_595de645":"bookid_494efc5f.start":w -> "chapters_595de645":"bookid_494efc5f.end":e [label=<FK_Chapters_Cited> style="solid" dir="both" arrowhead="teetee" arrowtail="crowodot"];
+  "chapters_595de645":"citedchapternumber_5ae19b84.start":w -> "chapters_595de645":"chapternumber_eebb2831.end":e [label=<FK_Chapters_Cited> style="solid" dir="both" arrowhead="teetee" arrowtail="crowodot"];
 
 
   /* Coupons -=-=-=-=-=-=-=-=-=-=-=-=-=- */

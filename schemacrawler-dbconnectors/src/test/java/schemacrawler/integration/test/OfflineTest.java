@@ -15,6 +15,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static schemacrawler.test.ExecutableTestUtility.executableExecution;
+import static schemacrawler.test.utility.DatabaseTestUtility.ALL_TABLE_COUNT;
 import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
 import static us.fatehi.test.utility.extensions.FileHasContent.hasSameContentAs;
 import static us.fatehi.test.utility.extensions.FileHasContent.outputOf;
@@ -100,7 +101,7 @@ public class OfflineTest extends BaseAdditionalDatabaseTest {
 
     assertThat(output, containsString("PUBLIC.BOOKS.AUTHORS"));
     assertThat(output, not(containsString("PUBLIC.\"PUBLISHER SALES\"")));
-    assertThat(executable.getCatalog().getTables(), hasSize(20));
+    assertThat(executable.getCatalog().getTables(), hasSize(ALL_TABLE_COUNT));
   }
 
   private void createDatabase() throws Exception {

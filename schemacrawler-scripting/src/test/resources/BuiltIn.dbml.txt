@@ -86,7 +86,7 @@ along with the latest updated information'''
   "SOMEDATA" "VARCHAR" [null]
   indexes {
     ("BOOKID", "AUTHORID") [name: "UIDX_BOOKAUTHORS", unique]
-    ("BOOKID") [name: "SYS_FK_10121"]
+    ("BOOKID") [name: "SYS_FK_10127"]
     ("AUTHORID") [name: "Z_FK_AUTHOR"]
   }
 }
@@ -96,6 +96,18 @@ Table "PUBLIC.BOOKS.Celebrity Updates" {
   "UPDATE" "VARCHAR" [null]
   indexes {
     ("Celebrity Id") [pk]
+  }
+}
+
+Table "PUBLIC.BOOKS.CHAPTERS" {
+  "BOOKID" "INTEGER" [not null]
+  "CHAPTERNUMBER" "INTEGER" [not null]
+  "TITLE" "VARCHAR" [null]
+  "CITEDCHAPTERNUMBER" "INTEGER" [null]
+  indexes {
+    ("BOOKID", "CHAPTERNUMBER") [pk]
+    ("BOOKID") [name: "FK_CHAPTERS_BOOK"]
+    ("BOOKID", "CITEDCHAPTERNUMBER") [name: "FK_CHAPTERS_CITED"]
   }
 }
 
@@ -167,15 +179,19 @@ Ref "FK_PREVIOUSEDITION" {
   "PUBLIC.BOOKS.BOOKS".("ID") - "PUBLIC.BOOKS.BOOKS".("PREVIOUSEDITIONID") [update: no action, delete: no action]
 }
 
-Ref "SYS_FK_10121" {
+Ref "SYS_FK_10127" {
   "PUBLIC.BOOKS.BOOKS".("ID") < "PUBLIC.BOOKS.BOOKAUTHORS".("BOOKID") [update: no action, delete: no action]
+}
+
+Ref "FK_CHAPTERS_BOOK" {
+  "PUBLIC.BOOKS.BOOKS".("ID") < "PUBLIC.BOOKS.CHAPTERS".("BOOKID") [update: no action, delete: no action]
 }
 
 Ref "FK_SALES_BOOK" {
   "PUBLIC.BOOKS.BOOKS".("ID") < "PUBLIC.PUBLISHER SALES.SALES".("BOOKID") [update: no action, delete: no action]
 }
 
-Ref "SYS_FK_10131" {
+Ref "SYS_FK_10137" {
   "PUBLIC.BOOKS.Celebrities".("Id") - "PUBLIC.BOOKS.Celebrity Updates".("Celebrity Id") [update: no action, delete: no action]
 }
 
@@ -185,6 +201,10 @@ Ref "FK_CUSTOMER" {
 
 Ref "FK_ΒΙΒΛΊΑ_PUBLISHERS" {
   "PUBLIC.BOOKS.PUBLISHERS".("ID") < "PUBLIC.BOOKS.ΒΙΒΛΊΑ".("ΕΚΔΌΤΗΣ") [update: no action, delete: no action]
+}
+
+Ref "FK_CHAPTERS_CITED" {
+  "PUBLIC.BOOKS.CHAPTERS".("BOOKID", "CHAPTERNUMBER") < "PUBLIC.BOOKS.CHAPTERS".("BOOKID", "CITEDCHAPTERNUMBER") [update: no action, delete: no action]
 }
 
 Ref "FK_SALES_REGIONS" {
@@ -205,6 +225,7 @@ TableGroup "PUBLIC.BOOKS " {
   "PUBLIC.BOOKS.PUBLISHERS"
   "PUBLIC.BOOKS.BOOKAUTHORS"
   "PUBLIC.BOOKS.Celebrity Updates"
+  "PUBLIC.BOOKS.CHAPTERS"
   "PUBLIC.BOOKS.CUSTOMERDATA"
   "PUBLIC.BOOKS.ΒΙΒΛΊΑ"
   "PUBLIC.BOOKS.AUTHORSLIST"

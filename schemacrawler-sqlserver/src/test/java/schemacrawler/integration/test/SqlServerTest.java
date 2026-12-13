@@ -17,6 +17,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.junit.jupiter.api.Assertions.fail;
 import static schemacrawler.test.ExecutableTestUtility.executableExecution;
 import static schemacrawler.test.serialize.CatalogSerializationTestUtility.assertJavaSerializationRoundTrip;
+import static schemacrawler.test.utility.DatabaseTestUtility.BOOKS_SCHEMA_TABLE_COUNT;
 import static us.fatehi.test.integration.utility.SqlServerTestUtility.newSqlServerContainer;
 import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
 import static us.fatehi.test.utility.extensions.FileHasContent.hasSameContentAs;
@@ -119,12 +120,12 @@ public class SqlServerTest extends BaseAdditionalDatabaseTest {
     final Catalog catalog =
         SchemaCrawlerUtility.getCatalog(getConnectionSource(), schemaCrawlerOptions);
 
-    assertThat(catalog.getTables(), hasSize(11));
+    assertThat(catalog.getTables(), hasSize(BOOKS_SCHEMA_TABLE_COUNT));
     assertThat(catalog.getSynonyms(), hasSize(2));
 
     final Catalog clonedCatalog = SerializationUtils.clone(catalog);
 
-    assertThat(clonedCatalog.getTables(), hasSize(11));
+    assertThat(clonedCatalog.getTables(), hasSize(BOOKS_SCHEMA_TABLE_COUNT));
     assertThat(clonedCatalog.getSynonyms(), hasSize(2));
   }
 

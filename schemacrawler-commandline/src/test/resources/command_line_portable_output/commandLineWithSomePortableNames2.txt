@@ -72,6 +72,9 @@ Foreign Keys
   ID <--(1..many) PUBLIC.BOOKS.BOOKAUTHORS.BOOKID                              
 
                                            [foreign key, with no action]
+  ID <--(1..many) PUBLIC.BOOKS.CHAPTERS.BOOKID                              
+
+                                           [foreign key, with no action]
   ID <--(0..many) PUBLIC."PUBLISHER SALES".SALES.BOOKID                              
 
 
@@ -105,6 +108,29 @@ Foreign Keys
 
                                            [foreign key, with no action]
   "Celebrity Id" (1..1)--> PUBLIC.BOOKS."Celebrities"."Id"                              
+
+
+
+PUBLIC.BOOKS.CHAPTERS                                            [table]
+------------------------------------------------------------------------
+  BOOKID                            INTEGER NOT NULL            
+  CHAPTERNUMBER                     INTEGER NOT NULL            
+  CITEDCHAPTERNUMBER                INTEGER                     
+
+Primary Key
+
+PK_CHAPTERS                                                [primary key]
+  BOOKID                                                        
+  CHAPTERNUMBER                                                 
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
+
+                                           [foreign key, with no action]
+  BOOKID <--(0..many) BOOKID                                    
+  CHAPTERNUMBER <--(0..many) CITEDCHAPTERNUMBER                              
 
 
 
@@ -162,7 +188,7 @@ List of book publishers
 
 Primary Key
 
-SYS_PK_10127                                               [primary key]
+SYS_PK_10133                                               [primary key]
   ID                                                            
 
 Foreign Keys

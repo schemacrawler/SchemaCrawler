@@ -33,6 +33,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
+        dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
@@ -401,19 +402,19 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS>;
-        sc:name              "SYS_FK_10121";
-        sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.SYS_FK_10121";
-        sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10121>;
-        skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10121>;
+        sc:name              "SYS_FK_10127";
+        sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.SYS_FK_10127";
+        sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10127>;
+        skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10127>;
         sc:simpleTypeName    "table_reference";
-        sh:name              "SYS_FK_10121";
-        rdfs:label           "SYS_FK_10121";
+        sh:name              "SYS_FK_10127";
+        rdfs:label           "SYS_FK_10127";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10121/1> .
+        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10127/1> .
 
-<catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10121/1>
+<catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10127/1>
         sh:name        "BOOKID";
         rdfs:label     "BOOKID";
         sc:ordinal     1;
@@ -505,7 +506,8 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:sparql          <catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION>;
         sh:property        _:b1;
         sh:property        _:b2;
-        sh:property        _:b3 .
+        sh:property        _:b3;
+        sh:property        _:b4 .
 
 <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID>
         a                    sh:PropertyShape;
@@ -764,7 +766,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/Celebrities#NAME>;
         sh:sparql          <catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities>;
-        sh:property        _:b4 .
+        sh:property        _:b5 .
 
 <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id>
         a                    sh:PropertyShape;
@@ -909,19 +911,19 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates>;
-        sc:name              "SYS_FK_10131";
-        sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".SYS_FK_10131";
-        sc:identifier        <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10131>;
-        skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10131>;
+        sc:name              "SYS_FK_10137";
+        sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".SYS_FK_10137";
+        sc:identifier        <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10137>;
+        skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10137>;
         sc:simpleTypeName    "table_reference";
-        sh:name              "SYS_FK_10131";
-        rdfs:label           "SYS_FK_10131";
+        sh:name              "SYS_FK_10137";
+        rdfs:label           "SYS_FK_10137";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10131/1> .
+        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10137/1> .
 
-<catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10131/1>
+<catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10137/1>
         sh:name        "Celebrity Id";
         rdfs:label     "Celebrity Id";
         sc:ordinal     1;
@@ -948,6 +950,215 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         rdfs:label  "Celebrity Id";
         sc:ordinal  1;
         sc:column   <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id> .
+
+<https://example.org/db/PUBLIC/BOOKS/CHAPTERS>
+        a                  rdfs:Class;
+        a                  sh:NodeShape;
+        sh:name            "CHAPTERS";
+        sc:tableType       "table";
+        sc:schema          "PUBLIC.BOOKS";
+        sc:name            "CHAPTERS";
+        sc:fullName        "PUBLIC.BOOKS.CHAPTERS";
+        sc:identifier      <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
+        skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
+        sc:simpleTypeName  "table";
+        dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
+        sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER>;
+        sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#TITLE>;
+        sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CITEDCHAPTERNUMBER>;
+        sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID>;
+        sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID;CITEDCHAPTERNUMBER>;
+        sh:sparql          <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS>;
+        sh:property        _:b6 .
+
+<https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
+        sh:nodeKind          sh:Literal;
+        sh:name              "BOOKID";
+        sh:order             1;
+        sh:maxCount          1;
+        sh:minCount          1;
+        sh:message           "BOOKID is required (NOT NULL)";
+        sh:datatype          xsd:integer;
+        sc:schema            "PUBLIC.BOOKS";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
+        sc:name              "BOOKID";
+        sc:fullName          "PUBLIC.BOOKS.CHAPTERS.BOOKID";
+        sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/BOOKID>;
+        skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/BOOKID>;
+        sc:simpleTypeName    "column";
+        sc:dataType          "INTEGER";
+        sc:nullable          false;
+        sc:autoIncremented   false;
+        sc:isSignificant     true .
+
+<https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER>;
+        sh:nodeKind          sh:Literal;
+        sh:name              "CHAPTERNUMBER";
+        sh:order             2;
+        sh:maxCount          1;
+        sh:minCount          1;
+        sh:message           "CHAPTERNUMBER is required (NOT NULL)";
+        sh:datatype          xsd:integer;
+        sc:schema            "PUBLIC.BOOKS";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
+        sc:name              "CHAPTERNUMBER";
+        sc:fullName          "PUBLIC.BOOKS.CHAPTERS.CHAPTERNUMBER";
+        sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/CHAPTERNUMBER>;
+        skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/CHAPTERNUMBER>;
+        sc:simpleTypeName    "column";
+        sc:dataType          "INTEGER";
+        sc:nullable          false;
+        sc:autoIncremented   false;
+        sc:isSignificant     true .
+
+<https://example.org/db/PUBLIC/BOOKS/CHAPTERS#TITLE>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#TITLE>;
+        sh:nodeKind          sh:Literal;
+        sh:name              "TITLE";
+        sh:order             3;
+        sh:maxCount          1;
+        sh:datatype          xsd:string;
+        sh:maxLength         255;
+        sc:schema            "PUBLIC.BOOKS";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
+        sc:name              "TITLE";
+        sc:fullName          "PUBLIC.BOOKS.CHAPTERS.TITLE";
+        sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/TITLE>;
+        skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/TITLE>;
+        sc:simpleTypeName    "column";
+        sc:dataType          "VARCHAR";
+        sc:nullable          true;
+        sc:autoIncremented   false;
+        sc:isSignificant     false .
+
+<https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CITEDCHAPTERNUMBER>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CITEDCHAPTERNUMBER>;
+        sh:nodeKind          sh:Literal;
+        sh:name              "CITEDCHAPTERNUMBER";
+        sh:order             4;
+        sh:maxCount          1;
+        sh:datatype          xsd:integer;
+        sc:schema            "PUBLIC.BOOKS";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
+        sc:name              "CITEDCHAPTERNUMBER";
+        sc:fullName          "PUBLIC.BOOKS.CHAPTERS.CITEDCHAPTERNUMBER";
+        sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/CITEDCHAPTERNUMBER>;
+        skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/CITEDCHAPTERNUMBER>;
+        sc:simpleTypeName    "column";
+        sc:dataType          "INTEGER";
+        sc:nullable          true;
+        sc:autoIncremented   false;
+        sc:isSignificant     true .
+
+<https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID>;
+        sh:maxCount          1;
+        sh:nodeKind          sh:IRI;
+        sh:minCount          1;
+        sh:class             <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
+        sh:message           "The link (BOOKID) must refer to a row of PUBLIC.BOOKS.BOOKS";
+        sc:schema            "PUBLIC.BOOKS";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
+        sc:name              "FK_CHAPTERS_BOOK";
+        sc:fullName          "PUBLIC.BOOKS.CHAPTERS.FK_CHAPTERS_BOOK";
+        sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_BOOK>;
+        skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_BOOK>;
+        sc:simpleTypeName    "table_reference";
+        sh:name              "FK_CHAPTERS_BOOK";
+        rdfs:label           "FK_CHAPTERS_BOOK";
+        sc:updateRule        "no action";
+        sc:deleteRule        "no action";
+        sc:deferrability     "not deferrable";
+        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_BOOK/1> .
+
+<catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_BOOK/1>
+        sh:name        "BOOKID";
+        rdfs:label     "BOOKID";
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
+        sc:references  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
+
+<https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID;CITEDCHAPTERNUMBER>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID;CITEDCHAPTERNUMBER>;
+        sh:maxCount          1;
+        sh:nodeKind          sh:IRI;
+        sh:class             <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        sh:message           "The link (BOOKID, CITEDCHAPTERNUMBER) must refer to a row of PUBLIC.BOOKS.CHAPTERS";
+        sc:schema            "PUBLIC.BOOKS";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
+        sc:name              "FK_CHAPTERS_CITED";
+        sc:fullName          "PUBLIC.BOOKS.CHAPTERS.FK_CHAPTERS_CITED";
+        sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_CITED>;
+        skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_CITED>;
+        sc:simpleTypeName    "table_reference";
+        sh:name              "FK_CHAPTERS_CITED";
+        rdfs:label           "FK_CHAPTERS_CITED";
+        sc:updateRule        "no action";
+        sc:deleteRule        "no action";
+        sc:deferrability     "not deferrable";
+        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_CITED/1>;
+        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_CITED/2> .
+
+<catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_CITED/1>
+        sh:name        "BOOKID";
+        rdfs:label     "BOOKID";
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
+        sc:references  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> .
+
+<catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_CITED/2>
+        sh:name        "CITEDCHAPTERNUMBER";
+        rdfs:label     "CITEDCHAPTERNUMBER";
+        sc:ordinal     2;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CITEDCHAPTERNUMBER>;
+        sc:references  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> .
+
+<catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS>
+        sc:schema            "PUBLIC.BOOKS";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
+        sc:name              "PK_CHAPTERS";
+        sc:fullName          "PUBLIC.BOOKS.CHAPTERS.PK_CHAPTERS";
+        sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS>;
+        sc:simpleTypeName    "table_constraint";
+        sh:name              "PK_CHAPTERS";
+        rdfs:label           "PK_CHAPTERS";
+        a                    sh:SPARQLConstraint;
+        sh:message           "The primary key PK_CHAPTERS (BOOKID, CHAPTERNUMBER) must be unique";
+        sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> ?v1 .\n  $this <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/CHAPTERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> ?v1 .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> ?v2 .\n  FILTER ( ?other != $this )\n}";
+        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS/1>;
+        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS/2> .
+
+<catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS/1>
+        sh:name     "BOOKID";
+        rdfs:label  "BOOKID";
+        sc:ordinal  1;
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> .
+
+<catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS/2>
+        sh:name     "CHAPTERNUMBER";
+        rdfs:label  "CHAPTERNUMBER";
+        sc:ordinal  2;
+        sc:column   <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> .
 
 <https://example.org/db/PUBLIC/BOOKS/COUPONS>
         a                  rdfs:Class;
@@ -1243,7 +1454,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#LASTNAME>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#AGE>;
         sh:sparql          <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS>;
-        sh:property        _:b5 .
+        sh:property        _:b7 .
 
 <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID>
         a                    sh:PropertyShape;
@@ -1375,8 +1586,8 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#PUBLISHER>;
-        sh:sparql          <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10127>;
-        sh:property        _:b6 .
+        sh:sparql          <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133>;
+        sh:property        _:b8 .
 
 <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>
         a                    sh:PropertyShape;
@@ -1427,22 +1638,22 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10127>
+<catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.PUBLISHERS>;
-        sc:name              "SYS_PK_10127";
-        sc:fullName          "PUBLIC.BOOKS.PUBLISHERS.SYS_PK_10127";
-        sc:identifier        <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10127>;
+        sc:name              "SYS_PK_10133";
+        sc:fullName          "PUBLIC.BOOKS.PUBLISHERS.SYS_PK_10133";
+        sc:identifier        <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133>;
         sc:simpleTypeName    "table_constraint";
-        sh:name              "SYS_PK_10127";
-        rdfs:label           "SYS_PK_10127";
+        sh:name              "SYS_PK_10133";
+        rdfs:label           "SYS_PK_10133";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key SYS_PK_10127 (ID) must be unique";
+        sh:message           "The primary key SYS_PK_10133 (ID) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10127/1> .
+        sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133/1> .
 
-<catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10127/1>
+<catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133/1>
         sh:name     "ID";
         rdfs:label  "ID";
         sc:ordinal  1;
@@ -1943,9 +2154,9 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#PRESS_RELEASE>;
         sh:property        <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ref-WRITERID>;
         sh:sparql          <catalog://tables/PUBLIC.FOR_LINT.PUBLICATIONS/constraints/PK_PUBLICATIONS>;
-        sh:property        _:b7;
-        sh:property        _:b8;
-        sh:property        _:b9 .
+        sh:property        _:b9;
+        sh:property        _:b10;
+        sh:property        _:b11 .
 
 <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ID>
         a                    sh:PropertyShape;
@@ -2325,7 +2536,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#TITLE>;
         sh:property        <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ref-ID>;
         sh:sparql          <catalog://tables/PUBLIC.FOR_LINT.SELFREFERENCE/constraints/PK_SELFREFERENCE>;
-        sh:property        _:b10 .
+        sh:property        _:b12 .
 
 <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ID>
         a                    sh:PropertyShape;
@@ -2460,9 +2671,9 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ref-PUBLICATION_ID>;
         sh:sparql          <catalog://tables/PUBLIC.FOR_LINT.WRITERS/constraints/PK_WRITERS>;
         sh:sparql          <catalog://tables/PUBLIC.FOR_LINT.WRITERS/indexes/IDX_U_WRITERS>;
-        sh:property        _:b11;
-        sh:property        _:b12;
-        sh:property        _:b13 .
+        sh:property        _:b13;
+        sh:property        _:b14;
+        sh:property        _:b15 .
 
 <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ID>
         a                    sh:PropertyShape;
@@ -2995,7 +3206,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#POSTALCODE>;
         sh:property        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#COUNTRY>;
         sh:sparql          <catalog://tables/PUBLIC.PUBLISHER%20SALES.REGIONS/constraints/PK_CUSTOMERS>;
-        sh:property        _:b14 .
+        sh:property        _:b16 .
 
 <https://example.org/db/PUBLIC/PUBLISHER%20SALES/REGIONS#CITY>
         a                    sh:PropertyShape;
@@ -3420,7 +3631,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#SALESDATAID>;
         sh:property        <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#YEARLYAMOUNT>;
         sh:sparql          <catalog://tables/PUBLIC.PUBLISHER%20SALES.SALESDATA/indexes/UQ_CUSTOMERS>;
-        sh:property        _:b15 .
+        sh:property        _:b17 .
 
 <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#SALESDATAID>
         a                    sh:PropertyShape;
@@ -3491,116 +3702,130 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:column   <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALESDATA#SALESDATAID> .
 
 _:b1    a           sh:PropertyShape;
-        sh:path     _:b16;
+        sh:path     _:b18;
         sh:class    <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
         sh:message  "A node that refers to a row of PUBLIC.BOOKS.BOOKS by (BOOKID) must be a row of PUBLIC.BOOKS.BOOKAUTHORS" .
 
-_:b16   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-BOOKID> .
+_:b18   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-BOOKID> .
 
 _:b0    a           sh:PropertyShape;
-        sh:path     _:b17;
+        sh:path     _:b19;
         sh:class    <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
         sh:message  "A node that refers to a row of PUBLIC.BOOKS.AUTHORS by (AUTHORID) must be a row of PUBLIC.BOOKS.BOOKAUTHORS" .
 
-_:b17   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-AUTHORID> .
+_:b19   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-AUTHORID> .
 
 _:b2    a            sh:PropertyShape;
-        sh:path      _:b18;
+        sh:path      _:b20;
         sh:class     <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         sh:maxCount  1;
         sh:message   "A node that refers to a row of PUBLIC.BOOKS.BOOKS by (PREVIOUSEDITIONID) must be a row of PUBLIC.BOOKS.BOOKS, and no two rows may refer to the same row" .
 
-_:b18   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ref-PREVIOUSEDITIONID> .
+_:b20   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ref-PREVIOUSEDITIONID> .
 
-_:b4    a            sh:PropertyShape;
-        sh:path      _:b19;
+_:b5    a            sh:PropertyShape;
+        sh:path      _:b21;
         sh:class     <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
         sh:maxCount  1;
         sh:message   "A node that refers to a row of PUBLIC.BOOKS.\"Celebrities\" by (Celebrity Id) must be a row of PUBLIC.BOOKS.\"Celebrity Updates\", and no two rows may refer to the same row" .
 
-_:b19   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#ref-Celebrity%20Id> .
+_:b21   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#ref-Celebrity%20Id> .
 
-_:b5    a           sh:PropertyShape;
-        sh:path     _:b20;
+_:b3    a           sh:PropertyShape;
+        sh:path     _:b22;
+        sh:class    <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        sh:message  "A node that refers to a row of PUBLIC.BOOKS.BOOKS by (BOOKID) must be a row of PUBLIC.BOOKS.CHAPTERS" .
+
+_:b22   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID> .
+
+_:b6    a           sh:PropertyShape;
+        sh:path     _:b23;
+        sh:class    <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
+        sh:message  "A node that refers to a row of PUBLIC.BOOKS.CHAPTERS by (BOOKID, CITEDCHAPTERNUMBER) must be a row of PUBLIC.BOOKS.CHAPTERS" .
+
+_:b23   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID;CITEDCHAPTERNUMBER> .
+
+_:b7    a           sh:PropertyShape;
+        sh:path     _:b24;
         sh:class    <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
         sh:message  "A node that refers to a row of PUBLIC.BOOKS.CUSTOMERS by (CUSTOMERID) must be a row of PUBLIC.BOOKS.CUSTOMERDATA" .
 
-_:b20   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#ref-CUSTOMERID> .
-
-_:b6    a           sh:PropertyShape;
-        sh:path     _:b21;
-        sh:class    <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
-        sh:message  "A node that refers to a row of PUBLIC.BOOKS.PUBLISHERS by (ΕΚΔΌΤΗΣ) must be a row of PUBLIC.BOOKS.ΒΙΒΛΊΑ" .
-
-_:b21   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ref-ΕΚΔΌΤΗΣ> .
-
-_:b7    a           sh:PropertyShape;
-        sh:path     _:b22;
-        sh:class    <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK>;
-        sh:message  "A node that refers to a row of PUBLIC.FOR_LINT.PUBLICATIONS by (PUBLICATIONID) must be a row of PUBLIC.FOR_LINT.EXTRA_PK" .
-
-_:b22   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ref-PUBLICATIONID> .
-
-_:b11   a           sh:PropertyShape;
-        sh:path     _:b23;
-        sh:class    <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK>;
-        sh:message  "A node that refers to a row of PUBLIC.FOR_LINT.WRITERS by (WRITERID) must be a row of PUBLIC.FOR_LINT.EXTRA_PK" .
-
-_:b23   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ref-WRITERID> .
-
-_:b12   a           sh:PropertyShape;
-        sh:path     _:b24;
-        sh:class    <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS>;
-        sh:message  "A node that refers to a row of PUBLIC.FOR_LINT.WRITERS by (WRITERID) must be a row of PUBLIC.FOR_LINT.PUBLICATIONS" .
-
-_:b24   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ref-WRITERID> .
+_:b24   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#ref-CUSTOMERID> .
 
 _:b8    a           sh:PropertyShape;
         sh:path     _:b25;
+        sh:class    <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
+        sh:message  "A node that refers to a row of PUBLIC.BOOKS.PUBLISHERS by (ΕΚΔΌΤΗΣ) must be a row of PUBLIC.BOOKS.ΒΙΒΛΊΑ" .
+
+_:b25   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ref-ΕΚΔΌΤΗΣ> .
+
+_:b9    a           sh:PropertyShape;
+        sh:path     _:b26;
+        sh:class    <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK>;
+        sh:message  "A node that refers to a row of PUBLIC.FOR_LINT.PUBLICATIONS by (PUBLICATIONID) must be a row of PUBLIC.FOR_LINT.EXTRA_PK" .
+
+_:b26   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ref-PUBLICATIONID> .
+
+_:b13   a           sh:PropertyShape;
+        sh:path     _:b27;
+        sh:class    <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK>;
+        sh:message  "A node that refers to a row of PUBLIC.FOR_LINT.WRITERS by (WRITERID) must be a row of PUBLIC.FOR_LINT.EXTRA_PK" .
+
+_:b27   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/EXTRA_PK#ref-WRITERID> .
+
+_:b14   a           sh:PropertyShape;
+        sh:path     _:b28;
+        sh:class    <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS>;
+        sh:message  "A node that refers to a row of PUBLIC.FOR_LINT.WRITERS by (WRITERID) must be a row of PUBLIC.FOR_LINT.PUBLICATIONS" .
+
+_:b28   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONS#ref-WRITERID> .
+
+_:b10   a           sh:PropertyShape;
+        sh:path     _:b29;
         sh:class    <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS>;
         sh:message  "A node that refers to a row of PUBLIC.FOR_LINT.PUBLICATIONS by (PUBLICATIONID) must be a row of PUBLIC.FOR_LINT.PUBLICATIONWRITERS" .
 
-_:b25   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#ref-PUBLICATIONID> .
+_:b29   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#ref-PUBLICATIONID> .
 
-_:b13   a           sh:PropertyShape;
-        sh:path     _:b26;
+_:b15   a           sh:PropertyShape;
+        sh:path     _:b30;
         sh:class    <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS>;
         sh:message  "A node that refers to a row of PUBLIC.FOR_LINT.WRITERS by (WRITERID) must be a row of PUBLIC.FOR_LINT.PUBLICATIONWRITERS" .
 
-_:b26   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#ref-WRITERID> .
+_:b30   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/PUBLICATIONWRITERS#ref-WRITERID> .
 
-_:b10   a            sh:PropertyShape;
-        sh:path      _:b27;
+_:b12   a            sh:PropertyShape;
+        sh:path      _:b31;
         sh:class     <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE>;
         sh:maxCount  1;
         sh:message   "A node that refers to a row of PUBLIC.FOR_LINT.SELFREFERENCE by (ID) must be a row of PUBLIC.FOR_LINT.SELFREFERENCE, and no two rows may refer to the same row" .
 
-_:b27   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ref-ID> .
+_:b31   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/SELFREFERENCE#ref-ID> .
 
-_:b9    a           sh:PropertyShape;
-        sh:path     _:b28;
+_:b11   a           sh:PropertyShape;
+        sh:path     _:b32;
         sh:class    <https://example.org/db/PUBLIC/FOR_LINT/WRITERS>;
         sh:message  "A node that refers to a row of PUBLIC.FOR_LINT.PUBLICATIONS by (PUBLICATION_ID) must be a row of PUBLIC.FOR_LINT.WRITERS" .
 
-_:b28   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ref-PUBLICATION_ID> .
+_:b32   sh:inversePath  <https://example.org/db/PUBLIC/FOR_LINT/WRITERS#ref-PUBLICATION_ID> .
 
-_:b3    a           sh:PropertyShape;
-        sh:path     _:b29;
+_:b4    a           sh:PropertyShape;
+        sh:path     _:b33;
         sh:class    <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES>;
         sh:message  "A node that refers to a row of PUBLIC.BOOKS.BOOKS by (BOOKID) must be a row of PUBLIC.\"PUBLISHER SALES\".SALES" .
 
-_:b29   sh:inversePath  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-BOOKID> .
+_:b33   sh:inversePath  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-BOOKID> .
 
-_:b14   a           sh:PropertyShape;
-        sh:path     _:b30;
+_:b16   a           sh:PropertyShape;
+        sh:path     _:b34;
         sh:class    <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES>;
         sh:message  "A node that refers to a row of PUBLIC.\"PUBLISHER SALES\".REGIONS by (POSTALCODE, COUNTRY) must be a row of PUBLIC.\"PUBLISHER SALES\".SALES" .
 
-_:b30   sh:inversePath  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-POSTALCODE;COUNTRY> .
+_:b34   sh:inversePath  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-POSTALCODE;COUNTRY> .
 
-_:b15   a           sh:PropertyShape;
-        sh:path     _:b31;
+_:b17   a           sh:PropertyShape;
+        sh:path     _:b35;
         sh:class    <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES>;
         sh:message  "A node that refers to a row of PUBLIC.\"PUBLISHER SALES\".SALESDATA by (SALESDATAID) must be a row of PUBLIC.\"PUBLISHER SALES\".SALES" .
 
-_:b31   sh:inversePath  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-SALESDATAID> .
+_:b35   sh:inversePath  <https://example.org/db/PUBLIC/PUBLISHER%20SALES/SALES#ref-SALESDATAID> .

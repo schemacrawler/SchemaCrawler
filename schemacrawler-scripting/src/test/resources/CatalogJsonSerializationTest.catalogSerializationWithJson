@@ -44,6 +44,14 @@
   PUBLIC.BOOKS."Celebrity Updates"."Celebrity Id"
 - column @uuid: 924af3d0-8772-4fbe-b3e0-19ab2aa3193c
   PUBLIC.BOOKS."Celebrity Updates"."UPDATE"
+- column @uuid: a0ff14e2-3cb1-49b7-a6bb-582a036df764
+  PUBLIC.BOOKS.CHAPTERS.BOOKID
+- column @uuid: b0f8a155-ea3f-4c97-884a-cabf7cc589fc
+  PUBLIC.BOOKS.CHAPTERS.CHAPTERNUMBER
+- column @uuid: fe468a81-b6a5-4a65-8525-081a7d424e33
+  PUBLIC.BOOKS.CHAPTERS.TITLE
+- column @uuid: 0b00e062-ecf3-46b3-81af-01b47e63ee08
+  PUBLIC.BOOKS.CHAPTERS.CITEDCHAPTERNUMBER
 - column @uuid: da04dda8-8223-419d-89c2-3098c5e6e472
   PUBLIC.BOOKS.COUPONS.ID
 - column @uuid: a8571c5e-bf03-4f6c-8d36-9551b54ad57c

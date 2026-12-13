@@ -118,7 +118,7 @@ along with the latest updated information
 
 ### Indexes
 - UIDX_BOOKAUTHORS ("BOOKID", "AUTHORID") (unique index)
-- SYS_FK_10121 ("BOOKID")
+- SYS_FK_10127 ("BOOKID")
 - Z_FK_AUTHOR ("AUTHORID")
 
 ### Foreign Keys
@@ -138,6 +138,27 @@ along with the latest updated information
 
 ### Foreign Keys
 - (("Celebrity Id") (1..1)--> ("Id"))
+
+
+
+### CHAPTERS (table)
+
+### Columns
+- **BOOKID** (INTEGER)
+- **CHAPTERNUMBER** (INTEGER)
+- TITLE (VARCHAR)
+- *CITEDCHAPTERNUMBER* (INTEGER)
+
+### Primary Key
+- PK_CHAPTERS ("BOOKID", "CHAPTERNUMBER")
+
+### Indexes
+- FK_CHAPTERS_BOOK ("BOOKID")
+- FK_CHAPTERS_CITED ("BOOKID", "CITEDCHAPTERNUMBER")
+
+### Foreign Keys
+- FK_CHAPTERS_BOOK (("BOOKID") (1..many)--> ("ID"))
+- FK_CHAPTERS_CITED (("BOOKID", "CITEDCHAPTERNUMBER") (0..many)--> ("BOOKID", "CHAPTERNUMBER"))
 
 
 

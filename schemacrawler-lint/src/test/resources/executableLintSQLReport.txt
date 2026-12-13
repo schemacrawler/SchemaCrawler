@@ -75,6 +75,17 @@ PUBLIC.BOOKS."Celebrity Updates"                                 [table]
 
 
 
+PUBLIC.BOOKS.CHAPTERS                                            [table]
+------------------------------------------------------------------------
+
+                                                        [lint, critical]
+	foreign key self-references primary key	PUBLIC.BOOKS.CHAPTERS.FK_CHAPTERS_CITED
+                                                          [lint, medium]
+	message A 1	
+	message B 2	
+
+
+
 PUBLIC.BOOKS.COUPONS                                             [table]
 ------------------------------------------------------------------------
 
