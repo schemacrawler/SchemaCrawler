@@ -8,7 +8,6 @@
 
 package schemacrawler.tools.ai.model;
 
-import static java.util.Objects.requireNonNull;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.ATTRIBUTES;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.DEFINIITION;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.INDEXES;
@@ -17,6 +16,7 @@ import static schemacrawler.tools.ai.model.AdditionalTableDetails.TERMS;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.TRIGGERS;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.USED_BY_OBJECTS;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
+import static schemacrawler.utility.MetaDataUtility.getImportedForeignKeys;
 import static us.fatehi.utility.Utility.trimToEmpty;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -87,11 +87,9 @@ public final class TableDocument extends BaseObjectDocument {
     super(table);
     final Map<AdditionalTableDetails, Boolean> details = defaults(tableDetails);
 
-    final Map<String, Column> referencedColumns = mapReferencedColumns(table);
     columns = new ArrayList<>();
     for (final Column column : table.getColumns()) {
-      final ColumnDocument columnDocument =
-          new ColumnDocument(column, referencedColumns.get(column.getName()));
+      final ColumnDocument columnDocument = new ColumnDocument(column, referencedColumns(column));
       columns.add(columnDocument);
     }
 
@@ -265,15 +263,17 @@ public final class TableDocument extends BaseObjectDocument {
     return details;
   }
 
-  private Map<String, Column> mapReferencedColumns(final Table table) {
-    requireNonNull(table, "No table provided");
-
-    final Map<String, Column> referencedColumns = new HashMap<>();
-    for (final ForeignKey foreignKey : table.getImportedForeignKeys()) {
-      final List<ColumnReference> columnReferences = foreignKey.getColumnReferences();
-      for (final ColumnReference columnReference : columnReferences) {
-        referencedColumns.put(
-            columnReference.getForeignKeyColumn().getName(), columnReference.getPrimaryKeyColumn());
+  /**
+   * Gets the columns referenced by the foreign keys that a column is part of, in foreign key name
+   * order.
+   */
+  private List<Column> referencedColumns(final Column column) {
+    final List<Column> referencedColumns = new ArrayList<>();
+    for (final ForeignKey foreignKey : getImportedForeignKeys(column)) {
+      for (final ColumnReference columnReference : foreignKey) {
+        if (column.equals(columnReference.getForeignKeyColumn())) {
+          referencedColumns.add(columnReference.getPrimaryKeyColumn());
+        }
       }
     }
     return referencedColumns;

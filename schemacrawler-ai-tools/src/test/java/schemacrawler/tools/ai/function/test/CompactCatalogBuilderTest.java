@@ -9,6 +9,7 @@
 package schemacrawler.tools.ai.function.test;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
@@ -175,5 +176,36 @@ public class CompactCatalogBuilderTest extends AbstractFunctionTest {
     builder.withAdditionalTableDetails(List.of(AdditionalTableDetails.INDEXES));
     tableDocument = builder.buildTableDocument(table);
     assertThat(tableDocument.getIndexes(), hasSize(3));
+  }
+
+  @Test
+  public void columnInTwoForeignKeys() {
+    final CompactCatalogBuilder builder = CompactCatalogBuilder.builder(catalog, erModel);
+    final Table chapters =
+        catalog.getTables().stream()
+            .filter(table -> table.getFullName().equals("PUBLIC.BOOKS.CHAPTERS"))
+            .findFirst()
+            .orElseThrow();
+
+    final ColumnDocument bookId =
+        builder.buildTableDocument(chapters).getColumns().stream()
+            .filter(column -> column.getName().equals("BOOKID"))
+            .findFirst()
+            .orElseThrow();
+
+    assertThat(bookId.getReferencedColumn(), is("PUBLIC.BOOKS.BOOKS.ID"));
+    assertThat(
+        bookId.getReferencedColumns(),
+        contains("PUBLIC.BOOKS.BOOKS.ID", "PUBLIC.BOOKS.CHAPTERS.BOOKID"));
+    assertThat(bookId.toObjectNode().has("foreign_keys_to"), is(true));
+
+    final ColumnDocument citedChapterNumber =
+        builder.buildTableDocument(chapters).getColumns().stream()
+            .filter(column -> column.getName().equals("CITEDCHAPTERNUMBER"))
+            .findFirst()
+            .orElseThrow();
+    assertThat(citedChapterNumber.getReferencedColumn(), is("PUBLIC.BOOKS.CHAPTERS.CHAPTERNUMBER"));
+    assertThat(citedChapterNumber.getReferencedColumns(), is(empty()));
+    assertThat(citedChapterNumber.toObjectNode().has("foreign_keys_to"), is(false));
   }
 }

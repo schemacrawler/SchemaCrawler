@@ -71,7 +71,7 @@ public final class CompactCatalogBuilder implements Builder<CatalogDocument> {
 
   public ColumnDocument buildColumnDocument(final Column column) {
     requireNonNull(column, "No column provided");
-    final ColumnDocument columnDocument = new ColumnDocument(column, null);
+    final ColumnDocument columnDocument = new ColumnDocument(column, List.of());
     return columnDocument;
   }
 
