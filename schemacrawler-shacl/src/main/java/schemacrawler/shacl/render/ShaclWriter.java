@@ -46,7 +46,7 @@ public class ShaclWriter {
     requireNonNull(format, "No output format provided");
     final Model model = new ShaclGenerator(options.baseIri(), title).generate(catalog);
     final ByteArrayOutputStream out = new ByteArrayOutputStream();
-    new ShaclRenderer().render(model, format, out);
+    new ShaclRenderer().render(model, format, catalog.getCrawlInfo(), out);
     return out.toByteArray();
   }
 }

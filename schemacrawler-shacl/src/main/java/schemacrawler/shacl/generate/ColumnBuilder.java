@@ -51,6 +51,7 @@ class ColumnBuilder extends AbstractShapeBuilder {
       node.addProperty(SHACLM.path, node);
       node.addProperty(SHACLM.nodeKind, SHACLM.Literal);
       addString(node, SHACLM.name, column.getName());
+      addCodeIdentifier(node, column.getName());
       node.addLiteral(SHACLM.order, integer(column.getOrdinalPosition()));
       node.addLiteral(SHACLM.maxCount, integer(1));
       addRequired(node, column);

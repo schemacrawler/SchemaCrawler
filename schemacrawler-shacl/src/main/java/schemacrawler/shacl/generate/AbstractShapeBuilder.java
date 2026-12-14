@@ -12,6 +12,7 @@ import static java.util.Objects.requireNonNull;
 import static us.fatehi.utility.Utility.isBlank;
 
 import java.util.Collection;
+import java.util.regex.Pattern;
 import org.apache.jena.datatypes.xsd.XSDDatatype;
 import org.apache.jena.irix.IRIx;
 import org.apache.jena.rdf.model.Literal;
@@ -28,11 +29,14 @@ import schemacrawler.schema.DependantObject;
 import schemacrawler.schema.Index;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.Trigger;
+import schemacrawler.shacl.annotations.ConceptualObjectType;
 import schemacrawler.shacl.annotations.ObjectAnnotation;
 import schemacrawler.shacl.annotations.ShaclAnnotation;
 
 /** Shared helpers for the builders, which each add the triples for one kind of object. */
 abstract class AbstractShapeBuilder {
+
+  private static final Pattern CODE_IDENTIFIER = Pattern.compile("[a-zA-Z_][a-zA-Z0-9_]*");
 
   final Model model;
   final DirectMappingIris iris;
@@ -48,8 +52,8 @@ abstract class AbstractShapeBuilder {
   /**
    * Adds the annotations of a database object, in the order of the terms: the full name of its
    * schema, for a dependent object its parent table and the SchemaCrawler identifier of its parent,
-   * then the name, the full name, its SchemaCrawler identifier, and its simple type name. A value
-   * that is unknown or blank is left out.
+   * then the name, the full name, its SchemaCrawler identifier, and its object type. A value that
+   * is unknown or blank is left out.
    */
   void addAnnotations(final Resource node, final DatabaseObject object) {
     requireNonNull(node, "No node provided");
@@ -74,7 +78,18 @@ abstract class AbstractShapeBuilder {
     if (!isBlank(object.getName())) {
       identifiers.of(object).ifPresent(iri -> addIdentifier(node, iri));
     }
-    addExtracted(node, object, ObjectAnnotation.simpleTypeName);
+    ConceptualObjectType.of(object).ifPresent(type -> addObjectType(node, type));
+  }
+
+  /**
+   * Adds {@code sh:codeIdentifier} with the unchanged name, but only when the name matches the
+   * pattern of a code identifier. Otherwise nothing is added.
+   */
+  void addCodeIdentifier(final Resource node, final String name) {
+    requireNonNull(node, "No node provided");
+    if (name != null && CODE_IDENTIFIER.matcher(name).matches()) {
+      node.addProperty(model.createProperty(SHACLM.NS, "codeIdentifier"), name);
+    }
   }
 
   /**
@@ -113,6 +128,13 @@ abstract class AbstractShapeBuilder {
     requireNonNull(node, "No node provided");
     addString(node, SHACLM.name, name);
     addString(node, RDFS.label, name);
+  }
+
+  /** Adds the link from a node to the concept of its most specific object type. */
+  void addObjectType(final Resource node, final ConceptualObjectType type) {
+    requireNonNull(node, "No node provided");
+    requireNonNull(type, "No object type provided");
+    node.addProperty(sc(ObjectAnnotation.objectType), model.createResource(type.iri()));
   }
 
   /** Adds a plain string literal, unless the value is blank. */

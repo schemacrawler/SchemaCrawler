@@ -76,12 +76,12 @@ public class ShaclAnnotationTest {
   public void iriIsTheNamespaceAndLocalName() {
     assertThat(
         ColumnAnnotation.autoIncremented.iri(),
-        is("https://www.schemacrawler.com/ns/shacl#autoIncremented"));
+        is("https://www.schemacrawler.com/ns/model#autoIncremented"));
   }
 
   @Test
   public void namespace() {
-    assertThat(ShaclAnnotation.NAMESPACE, is("https://www.schemacrawler.com/ns/shacl#"));
+    assertThat(ShaclAnnotation.NAMESPACE, is("https://www.schemacrawler.com/ns/model#"));
     assertThat(ShaclAnnotation.PREFIX, is("sc"));
   }
 
@@ -89,7 +89,7 @@ public class ShaclAnnotationTest {
   public void onlyLiteralTermsHaveExtractors() {
     final long extractable = all().stream().filter(term -> term.extractor() != null).count();
     // The links between nodes need more than the object, so they have no extractor
-    assertThat(extractable, is(20L));
+    assertThat(extractable, is(19L));
   }
 
   @Test

@@ -38,6 +38,7 @@ import schemacrawler.schema.ForeignKeyDeferrability;
 import schemacrawler.schema.ForeignKeyUpdateRule;
 import schemacrawler.schema.Table;
 import schemacrawler.shacl.EnabledOnJava21;
+import schemacrawler.shacl.annotations.ConceptualObjectType;
 import schemacrawler.shacl.annotations.ForeignKeyAnnotation;
 import schemacrawler.shacl.annotations.KeyAnnotation;
 import schemacrawler.shacl.annotations.ObjectAnnotation;
@@ -183,6 +184,24 @@ public class ForeignKeyBuilderTest {
   }
 
   @Test
+  public void objectTypeAndSchemaEvenWithoutAName() {
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, null, authors, authorId, id);
+    builder.build(books, tableNode);
+
+    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    assertThat(
+        node.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
+        is(ConceptualObjectType.foreign_key.iri()));
+    assertThat(node.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
+    assertThat(node.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
+    // No name, so no name, full name or identifier
+    assertThat(node.hasProperty(sc(ObjectAnnotation.name)), is(false));
+    assertThat(node.hasProperty(sc(ObjectAnnotation.fullName)), is(false));
+  }
+
+  @Test
   public void partiallyNullableCompositeKeyHasNoMinCount() {
     final Table lines = table("PUBLIC", "ORDER_LINES");
     final Table orders = table("PUBLIC", "ORDERS");
@@ -265,23 +284,6 @@ public class ForeignKeyBuilderTest {
     books = table("PUBLIC", "BOOKS");
     authors = table("PUBLIC", "AUTHORS");
     tableNode = model.createResource(BOOKS);
-  }
-
-  @Test
-  public void simpleTypeNameAndSchemaEvenWithoutAName() {
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
-    foreignKey(books, null, authors, authorId, id);
-    builder.build(books, tableNode);
-
-    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
-    assertThat(
-        node.getProperty(sc(ObjectAnnotation.simpleTypeName)).getString(), is("table_reference"));
-    assertThat(node.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
-    assertThat(node.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
-    // No name, so no name, full name or identifier
-    assertThat(node.hasProperty(sc(ObjectAnnotation.name)), is(false));
-    assertThat(node.hasProperty(sc(ObjectAnnotation.fullName)), is(false));
   }
 
   @Test

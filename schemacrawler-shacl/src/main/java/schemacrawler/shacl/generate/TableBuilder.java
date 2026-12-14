@@ -57,6 +57,7 @@ class TableBuilder extends AbstractShapeBuilder {
     node.addProperty(RDF.type, RDFS.Class);
     node.addProperty(RDF.type, SHACLM.NodeShape);
     addString(node, SHACLM.name, table.getName());
+    addCodeIdentifier(node, table.getName());
     addString(node, SHACLM.description, table.getRemarks());
     addExtracted(node, table, TableAnnotation.tableType);
     addAnnotations(node, table);

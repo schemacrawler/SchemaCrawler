@@ -109,6 +109,7 @@ class ForeignKeyBuilder extends AbstractShapeBuilder {
       node.addProperty(SHACLM.class_, model.createResource(referencedTables.iterator().next()));
     }
     node.addProperty(SHACLM.message, message(first, referencedTables.size() == 1));
+    addCodeIdentifier(node, first.getName());
 
     for (final ForeignKey foreignKey : foreignKeys) {
       addForeignKey(table, node, foreignKey);

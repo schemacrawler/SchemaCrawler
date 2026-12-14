@@ -1,4 +1,5 @@
-PREFIX sc: <https://www.schemacrawler.com/ns/shacl#>
+PREFIX sc: <https://www.schemacrawler.com/ns/model#>
+PREFIX scc: <https://www.schemacrawler.com/ns/concept#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -14,6 +15,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         dcterms:title      "Test database";
         sc:productName     "HSQL Database Engine";
         sc:productVersion  "2.7.4";
+        sc:objectType      scc:catalog;
         dcat:dataset       <https://example.org/db/PUBLIC/BOOKS/>;
         dcterms:hasPart    <https://example.org/db/PUBLIC/BOOKS/> .
 
@@ -24,6 +26,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName      "PUBLIC.BOOKS";
         sc:identifier    <catalog://schemas/PUBLIC.BOOKS>;
         skos:exactMatch  <catalog://schemas/PUBLIC.BOOKS>;
+        sc:objectType    scc:schema;
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
@@ -41,6 +44,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         a                  rdfs:Class;
         a                  sh:NodeShape;
         sh:name            "AUTHORS";
+        sh:codeIdentifier  "AUTHORS";
         sh:description     "Contact details for book authors";
         sc:tableType       "table";
         sc:schema          "PUBLIC.BOOKS";
@@ -48,7 +52,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName        "PUBLIC.BOOKS.AUTHORS";
         sc:identifier      <catalog://tables/PUBLIC.BOOKS.AUTHORS>;
         skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.AUTHORS>;
-        sc:simpleTypeName  "table";
+        sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#FIRSTNAME>;
@@ -67,6 +71,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID>;
         sh:nodeKind          sh:Literal;
         sh:name              "ID";
+        sh:codeIdentifier    "ID";
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
@@ -80,7 +85,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.ID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/ID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/ID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -91,6 +96,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#FIRSTNAME>;
         sh:nodeKind          sh:Literal;
         sh:name              "FIRSTNAME";
+        sh:codeIdentifier    "FIRSTNAME";
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
@@ -105,7 +111,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.FIRSTNAME";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/FIRSTNAME>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/FIRSTNAME>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -116,6 +122,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#LASTNAME>;
         sh:nodeKind          sh:Literal;
         sh:name              "LASTNAME";
+        sh:codeIdentifier    "LASTNAME";
         sh:order             3;
         sh:maxCount          1;
         sh:minCount          1;
@@ -130,7 +137,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.LASTNAME";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/LASTNAME>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/LASTNAME>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -141,6 +148,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ADDRESS1>;
         sh:nodeKind          sh:Literal;
         sh:name              "ADDRESS1";
+        sh:codeIdentifier    "ADDRESS1";
         sh:order             4;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -153,7 +161,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.ADDRESS1";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/ADDRESS1>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/ADDRESS1>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -164,6 +172,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ADDRESS2>;
         sh:nodeKind          sh:Literal;
         sh:name              "ADDRESS2";
+        sh:codeIdentifier    "ADDRESS2";
         sh:order             5;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -176,7 +185,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.ADDRESS2";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/ADDRESS2>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/ADDRESS2>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -187,6 +196,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#CITY>;
         sh:nodeKind          sh:Literal;
         sh:name              "CITY";
+        sh:codeIdentifier    "CITY";
         sh:order             6;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -199,7 +209,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.CITY";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/CITY>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/CITY>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -210,6 +220,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#STATE>;
         sh:nodeKind          sh:Literal;
         sh:name              "STATE";
+        sh:codeIdentifier    "STATE";
         sh:order             7;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -222,7 +233,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.STATE";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/STATE>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/STATE>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "CHARACTER";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -233,6 +244,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#POSTALCODE>;
         sh:nodeKind          sh:Literal;
         sh:name              "POSTALCODE";
+        sh:codeIdentifier    "POSTALCODE";
         sh:order             8;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -245,7 +257,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.POSTALCODE";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/POSTALCODE>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/POSTALCODE>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -256,6 +268,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#COUNTRY>;
         sh:nodeKind          sh:Literal;
         sh:name              "COUNTRY";
+        sh:codeIdentifier    "COUNTRY";
         sh:order             9;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -269,7 +282,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.COUNTRY";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/COUNTRY>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORS/columns/COUNTRY>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -282,7 +295,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "PK_AUTHORS";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.PK_AUTHORS";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS>;
-        sc:simpleTypeName    "table_constraint";
+        sc:objectType        scc:primary_key;
         sh:name              "PK_AUTHORS";
         rdfs:label           "PK_AUTHORS";
         a                    sh:SPARQLConstraint;
@@ -291,15 +304,17 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS/1> .
 
 <catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS/1>
-        sh:name     "ID";
-        rdfs:label  "ID";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> .
+        sh:name        "ID";
+        rdfs:label     "ID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> .
 
 <https://example.org/db/PUBLIC/BOOKS/BOOKS>
         a                  rdfs:Class;
         a                  sh:NodeShape;
         sh:name            "BOOKS";
+        sh:codeIdentifier  "BOOKS";
         sh:description     "Details for published books";
         sc:tableType       "table";
         sc:schema          "PUBLIC.BOOKS";
@@ -307,7 +322,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName        "PUBLIC.BOOKS.BOOKS";
         sc:identifier      <catalog://tables/PUBLIC.BOOKS.BOOKS>;
         skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.BOOKS>;
-        sc:simpleTypeName  "table";
+        sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/BOOKS#TITLE>;
@@ -328,6 +343,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID>;
         sh:nodeKind          sh:Literal;
         sh:name              "ID";
+        sh:codeIdentifier    "ID";
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
@@ -342,7 +358,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKS.ID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/ID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/ID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -353,6 +369,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#TITLE>;
         sh:nodeKind          sh:Literal;
         sh:name              "TITLE";
+        sh:codeIdentifier    "TITLE";
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
@@ -368,7 +385,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKS.TITLE";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/TITLE>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/TITLE>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -379,6 +396,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#DESCRIPTION>;
         sh:nodeKind          sh:Literal;
         sh:name              "DESCRIPTION";
+        sh:codeIdentifier    "DESCRIPTION";
         sh:order             3;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -392,7 +410,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKS.DESCRIPTION";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/DESCRIPTION>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/DESCRIPTION>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -403,6 +421,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#PUBLISHERID>;
         sh:nodeKind          sh:Literal;
         sh:name              "PUBLISHERID";
+        sh:codeIdentifier    "PUBLISHERID";
         sh:order             4;
         sh:maxCount          1;
         sh:minCount          1;
@@ -417,7 +436,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKS.PUBLISHERID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PUBLISHERID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PUBLISHERID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -428,6 +447,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#PUBLICATIONDATE>;
         sh:nodeKind          sh:Literal;
         sh:name              "PUBLICATIONDATE";
+        sh:codeIdentifier    "PUBLICATIONDATE";
         sh:order             5;
         sh:maxCount          1;
         sh:datatype          xsd:date;
@@ -440,7 +460,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKS.PUBLICATIONDATE";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PUBLICATIONDATE>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PUBLICATIONDATE>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "DATE";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -451,6 +471,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#PRICE>;
         sh:nodeKind          sh:Literal;
         sh:name              "PRICE";
+        sh:codeIdentifier    "PRICE";
         sh:order             6;
         sh:maxCount          1;
         sh:datatype          xsd:double;
@@ -463,7 +484,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKS.PRICE";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PRICE>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PRICE>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "DOUBLE";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -475,6 +496,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID>;
         sh:nodeKind          sh:Literal;
         sh:name              "PREVIOUSEDITIONID";
+        sh:codeIdentifier    "PREVIOUSEDITIONID";
         sh:order             7;
         sh:maxCount          1;
         sh:datatype          xsd:integer;
@@ -486,7 +508,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKS.PREVIOUSEDITIONID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PREVIOUSEDITIONID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKS/columns/PREVIOUSEDITIONID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -499,6 +521,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:nodeKind          sh:IRI;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         sh:message           "The link (PREVIOUSEDITIONID) must refer to a row of PUBLIC.BOOKS.BOOKS";
+        sh:codeIdentifier    "FK_PREVIOUSEDITION";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.BOOKS>;
@@ -506,7 +529,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKS.FK_PREVIOUSEDITION";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/FK_PREVIOUSEDITION>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/FK_PREVIOUSEDITION>;
-        sc:simpleTypeName    "table_reference";
+        sc:objectType        scc:foreign_key;
         sh:name              "FK_PREVIOUSEDITION";
         rdfs:label           "FK_PREVIOUSEDITION";
         sc:updateRule        "no action";
@@ -517,6 +540,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
 <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/FK_PREVIOUSEDITION/1>
         sh:name        "PREVIOUSEDITIONID";
         rdfs:label     "PREVIOUSEDITIONID";
+        sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
@@ -528,7 +552,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "PK_BOOKS";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.PK_BOOKS";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/PK_BOOKS>;
-        sc:simpleTypeName    "table_constraint";
+        sc:objectType        scc:primary_key;
         sh:name              "PK_BOOKS";
         rdfs:label           "PK_BOOKS";
         a                    sh:SPARQLConstraint;
@@ -537,10 +561,11 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/PK_BOOKS/1> .
 
 <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/PK_BOOKS/1>
-        sh:name     "ID";
-        rdfs:label  "ID";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
+        sh:name        "ID";
+        rdfs:label     "ID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
 
 <catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION>
         sc:schema            "PUBLIC.BOOKS";
@@ -550,7 +575,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "U_PREVIOUSEDITION";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.U_PREVIOUSEDITION";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION>;
-        sc:simpleTypeName    "index";
+        sc:objectType        scc:index;
         sh:name              "U_PREVIOUSEDITION";
         rdfs:label           "U_PREVIOUSEDITION";
         sc:indexType         "other";
@@ -560,22 +585,24 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION/1> .
 
 <catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION/1>
-        sh:name     "PREVIOUSEDITIONID";
-        rdfs:label  "PREVIOUSEDITIONID";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID> .
+        sh:name        "PREVIOUSEDITIONID";
+        rdfs:label     "PREVIOUSEDITIONID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID> .
 
 <https://example.org/db/PUBLIC/BOOKS/Celebrities>
         a                  rdfs:Class;
         a                  sh:NodeShape;
         sh:name            "Celebrities";
+        sh:codeIdentifier  "Celebrities";
         sc:tableType       "table";
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "Celebrities";
         sc:fullName        "PUBLIC.BOOKS.\"Celebrities\"";
         sc:identifier      <catalog://tables/PUBLIC.BOOKS.Celebrities>;
         skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.Celebrities>;
-        sc:simpleTypeName  "table";
+        sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/Celebrities#NAME>;
@@ -587,6 +614,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id>;
         sh:nodeKind          sh:Literal;
         sh:name              "Id";
+        sh:codeIdentifier    "Id";
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
@@ -600,7 +628,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.\"Celebrities\".\"Id\"";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.Celebrities/columns/Id>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.Celebrities/columns/Id>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -611,6 +639,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/Celebrities#NAME>;
         sh:nodeKind          sh:Literal;
         sh:name              "NAME";
+        sh:codeIdentifier    "NAME";
         sh:order             2;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -623,7 +652,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.\"Celebrities\".NAME";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.Celebrities/columns/NAME>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.Celebrities/columns/NAME>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -636,7 +665,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "PK_Celebrities";
         sc:fullName          "PUBLIC.BOOKS.\"Celebrities\".\"PK_Celebrities\"";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities>;
-        sc:simpleTypeName    "table_constraint";
+        sc:objectType        scc:primary_key;
         sh:name              "PK_Celebrities";
         rdfs:label           "PK_Celebrities";
         a                    sh:SPARQLConstraint;
@@ -645,22 +674,24 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities/1> .
 
 <catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities/1>
-        sh:name     "Id";
-        rdfs:label  "Id";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> .
+        sh:name        "Id";
+        rdfs:label     "Id";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> .
 
 <https://example.org/db/PUBLIC/BOOKS/COUPONS>
         a                  rdfs:Class;
         a                  sh:NodeShape;
         sh:name            "COUPONS";
+        sh:codeIdentifier  "COUPONS";
         sc:tableType       "table";
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "COUPONS";
         sc:fullName        "PUBLIC.BOOKS.COUPONS";
         sc:identifier      <catalog://tables/PUBLIC.BOOKS.COUPONS>;
         skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.COUPONS>;
-        sc:simpleTypeName  "table";
+        sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/COUPONS#DATA>;
@@ -673,6 +704,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID>;
         sh:nodeKind          sh:Literal;
         sh:name              "ID";
+        sh:codeIdentifier    "ID";
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
@@ -686,7 +718,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.COUPONS.ID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/ID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/ID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -697,6 +729,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/COUPONS#DATA>;
         sh:nodeKind          sh:Literal;
         sh:name              "DATA";
+        sh:codeIdentifier    "DATA";
         sh:order             2;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -708,7 +741,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.COUPONS.DATA";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/DATA>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/DATA>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "CLOB";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -719,6 +752,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/COUPONS#COUPONS>;
         sh:nodeKind          sh:Literal;
         sh:name              "COUPONS";
+        sh:codeIdentifier    "COUPONS";
         sh:order             3;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -731,7 +765,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.COUPONS.COUPONS";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/COUPONS>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/COUPONS>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER ARRAY";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -742,6 +776,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/COUPONS#BOOKS>;
         sh:nodeKind          sh:Literal;
         sh:name              "BOOKS";
+        sh:codeIdentifier    "BOOKS";
         sh:order             4;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -753,7 +788,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.COUPONS.BOOKS";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/BOOKS>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.COUPONS/columns/BOOKS>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR(20) ARRAY[10]";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -766,7 +801,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "PK_COUPONS";
         sc:fullName          "PUBLIC.BOOKS.COUPONS.PK_COUPONS";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.COUPONS/constraints/PK_COUPONS>;
-        sc:simpleTypeName    "table_constraint";
+        sc:objectType        scc:primary_key;
         sh:name              "PK_COUPONS";
         rdfs:label           "PK_COUPONS";
         a                    sh:SPARQLConstraint;
@@ -775,22 +810,24 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.COUPONS/constraints/PK_COUPONS/1> .
 
 <catalog://tables/PUBLIC.BOOKS.COUPONS/constraints/PK_COUPONS/1>
-        sh:name     "ID";
-        rdfs:label  "ID";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID> .
+        sh:name        "ID";
+        rdfs:label     "ID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID> .
 
 <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>
         a                  rdfs:Class;
         a                  sh:NodeShape;
         sh:name            "CUSTOMERS";
+        sh:codeIdentifier  "CUSTOMERS";
         sc:tableType       "table";
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "CUSTOMERS";
         sc:fullName        "PUBLIC.BOOKS.CUSTOMERS";
         sc:identifier      <catalog://tables/PUBLIC.BOOKS.CUSTOMERS>;
         skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.CUSTOMERS>;
-        sc:simpleTypeName  "table";
+        sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#FIRSTNAME>;
@@ -804,6 +841,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID>;
         sh:nodeKind          sh:Literal;
         sh:name              "ID";
+        sh:codeIdentifier    "ID";
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
@@ -817,7 +855,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERS.ID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/ID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/ID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -828,6 +866,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#FIRSTNAME>;
         sh:nodeKind          sh:Literal;
         sh:name              "FIRSTNAME";
+        sh:codeIdentifier    "FIRSTNAME";
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
@@ -841,7 +880,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERS.FIRSTNAME";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/FIRSTNAME>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/FIRSTNAME>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "NAME_TYPE";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -852,6 +891,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#LASTNAME>;
         sh:nodeKind          sh:Literal;
         sh:name              "LASTNAME";
+        sh:codeIdentifier    "LASTNAME";
         sh:order             3;
         sh:maxCount          1;
         sh:minCount          1;
@@ -865,7 +905,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERS.LASTNAME";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/LASTNAME>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/LASTNAME>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "NAME_TYPE";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -876,6 +916,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#AGE>;
         sh:nodeKind          sh:Literal;
         sh:name              "AGE";
+        sh:codeIdentifier    "AGE";
         sh:order             4;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -887,7 +928,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERS.AGE";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/AGE>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/columns/AGE>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "AGE_TYPE";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -900,7 +941,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "PK_CUSTOMERS";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERS.PK_CUSTOMERS";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS>;
-        sc:simpleTypeName    "table_constraint";
+        sc:objectType        scc:primary_key;
         sh:name              "PK_CUSTOMERS";
         rdfs:label           "PK_CUSTOMERS";
         a                    sh:SPARQLConstraint;
@@ -909,15 +950,17 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS/1> .
 
 <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS/1>
-        sh:name     "ID";
-        rdfs:label  "ID";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> .
+        sh:name        "ID";
+        rdfs:label     "ID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> .
 
 <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>
         a                  rdfs:Class;
         a                  sh:NodeShape;
         sh:name            "PUBLISHERS";
+        sh:codeIdentifier  "PUBLISHERS";
         sh:description     "List of book publishers";
         sc:tableType       "table";
         sc:schema          "PUBLIC.BOOKS";
@@ -925,7 +968,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName        "PUBLIC.BOOKS.PUBLISHERS";
         sc:identifier      <catalog://tables/PUBLIC.BOOKS.PUBLISHERS>;
         skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.PUBLISHERS>;
-        sc:simpleTypeName  "table";
+        sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#PUBLISHER>;
@@ -937,6 +980,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>;
         sh:nodeKind          sh:Literal;
         sh:name              "ID";
+        sh:codeIdentifier    "ID";
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
@@ -951,7 +995,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.PUBLISHERS.ID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/columns/ID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/columns/ID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   true;
@@ -962,6 +1006,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#PUBLISHER>;
         sh:nodeKind          sh:Literal;
         sh:name              "PUBLISHER";
+        sh:codeIdentifier    "PUBLISHER";
         sh:order             2;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -975,7 +1020,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.PUBLISHERS.PUBLISHER";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/columns/PUBLISHER>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/columns/PUBLISHER>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -988,7 +1033,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "SYS_PK_10133";
         sc:fullName          "PUBLIC.BOOKS.PUBLISHERS.SYS_PK_10133";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133>;
-        sc:simpleTypeName    "table_constraint";
+        sc:objectType        scc:primary_key;
         sh:name              "SYS_PK_10133";
         rdfs:label           "SYS_PK_10133";
         a                    sh:SPARQLConstraint;
@@ -997,15 +1042,17 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133/1> .
 
 <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133/1>
-        sh:name     "ID";
-        rdfs:label  "ID";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> .
+        sh:name        "ID";
+        rdfs:label     "ID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> .
 
 <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>
         a                  rdfs:Class;
         a                  sh:NodeShape;
         sh:name            "BOOKAUTHORS";
+        sh:codeIdentifier  "BOOKAUTHORS";
         sh:description     "Relationship between books and their authors, \nalong with the latest updated information";
         sc:tableType       "table";
         sc:schema          "PUBLIC.BOOKS";
@@ -1013,7 +1060,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName        "PUBLIC.BOOKS.BOOKAUTHORS";
         sc:identifier      <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS>;
         skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS>;
-        sc:simpleTypeName  "table";
+        sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID>;
@@ -1027,6 +1074,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID>;
         sh:nodeKind          sh:Literal;
         sh:name              "BOOKID";
+        sh:codeIdentifier    "BOOKID";
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
@@ -1040,7 +1088,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.BOOKID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/columns/BOOKID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/columns/BOOKID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -1051,6 +1099,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID>;
         sh:nodeKind          sh:Literal;
         sh:name              "AUTHORID";
+        sh:codeIdentifier    "AUTHORID";
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
@@ -1064,7 +1113,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.AUTHORID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/columns/AUTHORID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/columns/AUTHORID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -1075,6 +1124,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#SOMEDATA>;
         sh:nodeKind          sh:Literal;
         sh:name              "SOMEDATA";
+        sh:codeIdentifier    "SOMEDATA";
         sh:order             3;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -1087,7 +1137,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.SOMEDATA";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/columns/SOMEDATA>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/columns/SOMEDATA>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -1101,6 +1151,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         sh:message           "The link (BOOKID) must refer to a row of PUBLIC.BOOKS.BOOKS";
+        sh:codeIdentifier    "SYS_FK_10127";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS>;
@@ -1108,7 +1159,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.SYS_FK_10127";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10127>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10127>;
-        sc:simpleTypeName    "table_reference";
+        sc:objectType        scc:foreign_key;
         sh:name              "SYS_FK_10127";
         rdfs:label           "SYS_FK_10127";
         sc:updateRule        "no action";
@@ -1119,6 +1170,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
 <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/SYS_FK_10127/1>
         sh:name        "BOOKID";
         rdfs:label     "BOOKID";
+        sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
@@ -1131,6 +1183,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         sh:message           "The link (AUTHORID) must refer to a row of PUBLIC.BOOKS.AUTHORS";
+        sh:codeIdentifier    "Z_FK_AUTHOR";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS>;
@@ -1138,7 +1191,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.Z_FK_AUTHOR";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/Z_FK_AUTHOR>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/Z_FK_AUTHOR>;
-        sc:simpleTypeName    "table_reference";
+        sc:objectType        scc:foreign_key;
         sh:name              "Z_FK_AUTHOR";
         rdfs:label           "Z_FK_AUTHOR";
         sc:updateRule        "no action";
@@ -1149,6 +1202,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
 <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/constraints/Z_FK_AUTHOR/1>
         sh:name        "AUTHORID";
         rdfs:label     "AUTHORID";
+        sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> .
@@ -1161,7 +1215,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "UIDX_BOOKAUTHORS";
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.UIDX_BOOKAUTHORS";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS>;
-        sc:simpleTypeName    "index";
+        sc:objectType        scc:index;
         sh:name              "UIDX_BOOKAUTHORS";
         rdfs:label           "UIDX_BOOKAUTHORS";
         sc:indexType         "other";
@@ -1172,33 +1226,35 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS/2> .
 
 <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS/1>
-        sh:name     "BOOKID";
-        rdfs:label  "BOOKID";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID> .
+        sh:name        "BOOKID";
+        rdfs:label     "BOOKID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID> .
 
 <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS/2>
-        sh:name     "AUTHORID";
-        rdfs:label  "AUTHORID";
-        sc:ordinal  2;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID> .
+        sh:name        "AUTHORID";
+        rdfs:label     "AUTHORID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     2;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID> .
 
 <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>
-        a                  rdfs:Class;
-        a                  sh:NodeShape;
-        sh:name            "Celebrity Updates";
-        sc:tableType       "table";
-        sc:schema          "PUBLIC.BOOKS";
-        sc:name            "Celebrity Updates";
-        sc:fullName        "PUBLIC.BOOKS.\"Celebrity Updates\"";
-        sc:identifier      <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates>;
-        skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates>;
-        sc:simpleTypeName  "table";
-        dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id>;
-        sh:property        <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#UPDATE>;
-        sh:property        <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#ref-Celebrity%20Id>;
-        sh:sparql          <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/PK%20Celebrity%20Updates> .
+        a                 rdfs:Class;
+        a                 sh:NodeShape;
+        sh:name           "Celebrity Updates";
+        sc:tableType      "table";
+        sc:schema         "PUBLIC.BOOKS";
+        sc:name           "Celebrity Updates";
+        sc:fullName       "PUBLIC.BOOKS.\"Celebrity Updates\"";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates>;
+        skos:exactMatch   <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates>;
+        sc:objectType     scc:table;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id>;
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#UPDATE>;
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#ref-Celebrity%20Id>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/PK%20Celebrity%20Updates> .
 
 <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id>
         a                    sh:PropertyShape;
@@ -1218,7 +1274,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".\"Celebrity Id\"";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/columns/Celebrity%20Id>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/columns/Celebrity%20Id>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -1229,6 +1285,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#UPDATE>;
         sh:nodeKind          sh:Literal;
         sh:name              "UPDATE";
+        sh:codeIdentifier    "UPDATE";
         sh:order             2;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -1241,7 +1298,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".\"UPDATE\"";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/columns/UPDATE>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/columns/UPDATE>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -1255,6 +1312,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
         sh:message           "The link (Celebrity Id) must refer to a row of PUBLIC.BOOKS.\"Celebrities\"";
+        sh:codeIdentifier    "SYS_FK_10137";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates>;
@@ -1262,7 +1320,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".SYS_FK_10137";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10137>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10137>;
-        sc:simpleTypeName    "table_reference";
+        sc:objectType        scc:foreign_key;
         sh:name              "SYS_FK_10137";
         rdfs:label           "SYS_FK_10137";
         sc:updateRule        "no action";
@@ -1273,6 +1331,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
 <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/SYS_FK_10137/1>
         sh:name        "Celebrity Id";
         rdfs:label     "Celebrity Id";
+        sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> .
@@ -1284,7 +1343,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "PK Celebrity Updates";
         sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".\"PK Celebrity Updates\"";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/PK%20Celebrity%20Updates>;
-        sc:simpleTypeName    "table_constraint";
+        sc:objectType        scc:primary_key;
         sh:name              "PK Celebrity Updates";
         rdfs:label           "PK Celebrity Updates";
         a                    sh:SPARQLConstraint;
@@ -1293,22 +1352,24 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/PK%20Celebrity%20Updates/1> .
 
 <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/PK%20Celebrity%20Updates/1>
-        sh:name     "Celebrity Id";
-        rdfs:label  "Celebrity Id";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id> .
+        sh:name        "Celebrity Id";
+        rdfs:label     "Celebrity Id";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id> .
 
 <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>
         a                  rdfs:Class;
         a                  sh:NodeShape;
         sh:name            "CHAPTERS";
+        sh:codeIdentifier  "CHAPTERS";
         sc:tableType       "table";
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "CHAPTERS";
         sc:fullName        "PUBLIC.BOOKS.CHAPTERS";
         sc:identifier      <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
         skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
-        sc:simpleTypeName  "table";
+        sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER>;
@@ -1324,6 +1385,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
         sh:nodeKind          sh:Literal;
         sh:name              "BOOKID";
+        sh:codeIdentifier    "BOOKID";
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
@@ -1337,7 +1399,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.BOOKID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/BOOKID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/BOOKID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -1348,6 +1410,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER>;
         sh:nodeKind          sh:Literal;
         sh:name              "CHAPTERNUMBER";
+        sh:codeIdentifier    "CHAPTERNUMBER";
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
@@ -1361,7 +1424,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.CHAPTERNUMBER";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/CHAPTERNUMBER>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/CHAPTERNUMBER>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -1372,6 +1435,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#TITLE>;
         sh:nodeKind          sh:Literal;
         sh:name              "TITLE";
+        sh:codeIdentifier    "TITLE";
         sh:order             3;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -1384,7 +1448,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.TITLE";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/TITLE>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/TITLE>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -1395,6 +1459,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CITEDCHAPTERNUMBER>;
         sh:nodeKind          sh:Literal;
         sh:name              "CITEDCHAPTERNUMBER";
+        sh:codeIdentifier    "CITEDCHAPTERNUMBER";
         sh:order             4;
         sh:maxCount          1;
         sh:datatype          xsd:integer;
@@ -1406,7 +1471,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.CITEDCHAPTERNUMBER";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/CITEDCHAPTERNUMBER>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/columns/CITEDCHAPTERNUMBER>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -1420,6 +1485,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         sh:message           "The link (BOOKID) must refer to a row of PUBLIC.BOOKS.BOOKS";
+        sh:codeIdentifier    "FK_CHAPTERS_BOOK";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
@@ -1427,7 +1493,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.FK_CHAPTERS_BOOK";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_BOOK>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_BOOK>;
-        sc:simpleTypeName    "table_reference";
+        sc:objectType        scc:foreign_key;
         sh:name              "FK_CHAPTERS_BOOK";
         rdfs:label           "FK_CHAPTERS_BOOK";
         sc:updateRule        "no action";
@@ -1438,6 +1504,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
 <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_BOOK/1>
         sh:name        "BOOKID";
         rdfs:label     "BOOKID";
+        sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
@@ -1449,6 +1516,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:nodeKind          sh:IRI;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
         sh:message           "The link (BOOKID, CITEDCHAPTERNUMBER) must refer to a row of PUBLIC.BOOKS.CHAPTERS";
+        sh:codeIdentifier    "FK_CHAPTERS_CITED";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.CHAPTERS>;
@@ -1456,7 +1524,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.FK_CHAPTERS_CITED";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_CITED>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_CITED>;
-        sc:simpleTypeName    "table_reference";
+        sc:objectType        scc:foreign_key;
         sh:name              "FK_CHAPTERS_CITED";
         rdfs:label           "FK_CHAPTERS_CITED";
         sc:updateRule        "no action";
@@ -1468,6 +1536,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
 <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_CITED/1>
         sh:name        "BOOKID";
         rdfs:label     "BOOKID";
+        sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> .
@@ -1475,6 +1544,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
 <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/FK_CHAPTERS_CITED/2>
         sh:name        "CITEDCHAPTERNUMBER";
         rdfs:label     "CITEDCHAPTERNUMBER";
+        sc:objectType  scc:key_column;
         sc:ordinal     2;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CITEDCHAPTERNUMBER>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> .
@@ -1486,7 +1556,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "PK_CHAPTERS";
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.PK_CHAPTERS";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS>;
-        sc:simpleTypeName    "table_constraint";
+        sc:objectType        scc:primary_key;
         sh:name              "PK_CHAPTERS";
         rdfs:label           "PK_CHAPTERS";
         a                    sh:SPARQLConstraint;
@@ -1496,28 +1566,31 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS/2> .
 
 <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS/1>
-        sh:name     "BOOKID";
-        rdfs:label  "BOOKID";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> .
+        sh:name        "BOOKID";
+        rdfs:label     "BOOKID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> .
 
 <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS/2>
-        sh:name     "CHAPTERNUMBER";
-        rdfs:label  "CHAPTERNUMBER";
-        sc:ordinal  2;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> .
+        sh:name        "CHAPTERNUMBER";
+        rdfs:label     "CHAPTERNUMBER";
+        sc:objectType  scc:key_column;
+        sc:ordinal     2;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> .
 
 <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>
         a                  rdfs:Class;
         a                  sh:NodeShape;
         sh:name            "CUSTOMERDATA";
+        sh:codeIdentifier  "CUSTOMERDATA";
         sc:tableType       "table";
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "CUSTOMERDATA";
         sc:fullName        "PUBLIC.BOOKS.CUSTOMERDATA";
         sc:identifier      <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA>;
         skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA>;
-        sc:simpleTypeName  "table";
+        sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID>;
@@ -1530,6 +1603,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID>;
         sh:nodeKind          sh:Literal;
         sh:name              "CUSTOMERID";
+        sh:codeIdentifier    "CUSTOMERID";
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
@@ -1543,7 +1617,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERDATA.CUSTOMERID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/columns/CUSTOMERID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/columns/CUSTOMERID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -1554,6 +1628,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID>;
         sh:nodeKind          sh:Literal;
         sh:name              "DATAID";
+        sh:codeIdentifier    "DATAID";
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
@@ -1567,7 +1642,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERDATA.DATAID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/columns/DATAID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/columns/DATAID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -1578,6 +1653,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATA>;
         sh:nodeKind          sh:Literal;
         sh:name              "DATA";
+        sh:codeIdentifier    "DATA";
         sh:order             3;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -1590,7 +1666,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERDATA.DATA";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/columns/DATA>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/columns/DATA>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VALID_STRING";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -1604,6 +1680,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
         sh:message           "The link (CUSTOMERID) must refer to a row of PUBLIC.BOOKS.CUSTOMERS";
+        sh:codeIdentifier    "FK_CUSTOMER";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA>;
@@ -1611,7 +1688,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERDATA.FK_CUSTOMER";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/FK_CUSTOMER>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/FK_CUSTOMER>;
-        sc:simpleTypeName    "table_reference";
+        sc:objectType        scc:foreign_key;
         sh:name              "FK_CUSTOMER";
         rdfs:label           "FK_CUSTOMER";
         sc:updateRule        "no action";
@@ -1622,6 +1699,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
 <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/FK_CUSTOMER/1>
         sh:name        "CUSTOMERID";
         rdfs:label     "CUSTOMERID";
+        sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> .
@@ -1633,7 +1711,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "PK_CUSTOMERDATA";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERDATA.PK_CUSTOMERDATA";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA>;
-        sc:simpleTypeName    "table_constraint";
+        sc:objectType        scc:primary_key;
         sh:name              "PK_CUSTOMERDATA";
         rdfs:label           "PK_CUSTOMERDATA";
         a                    sh:SPARQLConstraint;
@@ -1643,35 +1721,37 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA/2> .
 
 <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA/1>
-        sh:name     "CUSTOMERID";
-        rdfs:label  "CUSTOMERID";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID> .
+        sh:name        "CUSTOMERID";
+        rdfs:label     "CUSTOMERID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID> .
 
 <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA/2>
-        sh:name     "DATAID";
-        rdfs:label  "DATAID";
-        sc:ordinal  2;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID> .
+        sh:name        "DATAID";
+        rdfs:label     "DATAID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     2;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID> .
 
 <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>
-        a                  rdfs:Class;
-        a                  sh:NodeShape;
-        sh:name            "ΒΙΒΛΊΑ";
-        sc:tableType       "table";
-        sc:schema          "PUBLIC.BOOKS";
-        sc:name            "ΒΙΒΛΊΑ";
-        sc:fullName        "PUBLIC.BOOKS.ΒΙΒΛΊΑ";
-        sc:identifier      <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ>;
-        skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ>;
-        sc:simpleTypeName  "table";
-        dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ>;
-        sh:property        <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΤΊΤΛΟΣ>;
-        sh:property        <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΠΕΡΙΓΡΑΦΉ>;
-        sh:property        <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΕΚΔΌΤΗΣ>;
-        sh:property        <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ref-ΕΚΔΌΤΗΣ>;
-        sh:sparql          <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/PK_ΒΙΒΛΊΑ> .
+        a                 rdfs:Class;
+        a                 sh:NodeShape;
+        sh:name           "ΒΙΒΛΊΑ";
+        sc:tableType      "table";
+        sc:schema         "PUBLIC.BOOKS";
+        sc:name           "ΒΙΒΛΊΑ";
+        sc:fullName       "PUBLIC.BOOKS.ΒΙΒΛΊΑ";
+        sc:identifier     <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ>;
+        skos:exactMatch   <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ>;
+        sc:objectType     scc:table;
+        dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ>;
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΤΊΤΛΟΣ>;
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΠΕΡΙΓΡΑΦΉ>;
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΕΚΔΌΤΗΣ>;
+        sh:property       <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ref-ΕΚΔΌΤΗΣ>;
+        sh:sparql         <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/PK_ΒΙΒΛΊΑ> .
 
 <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ>
         a                    sh:PropertyShape;
@@ -1691,7 +1771,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΜΟΝΑΔΙΚΌΣ";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΜΟΝΑΔΙΚΌΣ>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΜΟΝΑΔΙΚΌΣ>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "SMALLINT";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -1716,7 +1796,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΤΊΤΛΟΣ";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΤΊΤΛΟΣ>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΤΊΤΛΟΣ>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -1739,7 +1819,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΠΕΡΙΓΡΑΦΉ";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΠΕΡΙΓΡΑΦΉ>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΠΕΡΙΓΡΑΦΉ>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -1763,7 +1843,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΕΚΔΌΤΗΣ";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΕΚΔΌΤΗΣ>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/columns/ΕΚΔΌΤΗΣ>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "SMALLINT";
         sc:nullable          false;
         sc:autoIncremented   false;
@@ -1784,7 +1864,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.FK_ΒΙΒΛΊΑ_PUBLISHERS";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/FK_ΒΙΒΛΊΑ_PUBLISHERS>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/FK_ΒΙΒΛΊΑ_PUBLISHERS>;
-        sc:simpleTypeName    "table_reference";
+        sc:objectType        scc:foreign_key;
         sh:name              "FK_ΒΙΒΛΊΑ_PUBLISHERS";
         rdfs:label           "FK_ΒΙΒΛΊΑ_PUBLISHERS";
         sc:updateRule        "no action";
@@ -1795,6 +1875,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
 <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/FK_ΒΙΒΛΊΑ_PUBLISHERS/1>
         sh:name        "ΕΚΔΌΤΗΣ";
         rdfs:label     "ΕΚΔΌΤΗΣ";
+        sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΕΚΔΌΤΗΣ>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> .
@@ -1806,7 +1887,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:name              "PK_ΒΙΒΛΊΑ";
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.PK_ΒΙΒΛΊΑ";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/PK_ΒΙΒΛΊΑ>;
-        sc:simpleTypeName    "table_constraint";
+        sc:objectType        scc:primary_key;
         sh:name              "PK_ΒΙΒΛΊΑ";
         rdfs:label           "PK_ΒΙΒΛΊΑ";
         a                    sh:SPARQLConstraint;
@@ -1815,22 +1896,24 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/PK_ΒΙΒΛΊΑ/1> .
 
 <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/PK_ΒΙΒΛΊΑ/1>
-        sh:name     "ΜΟΝΑΔΙΚΌΣ";
-        rdfs:label  "ΜΟΝΑΔΙΚΌΣ";
-        sc:ordinal  1;
-        sc:column   <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ> .
+        sh:name        "ΜΟΝΑΔΙΚΌΣ";
+        rdfs:label     "ΜΟΝΑΔΙΚΌΣ";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ> .
 
 <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST>
         a                  rdfs:Class;
         a                  sh:NodeShape;
         sh:name            "AUTHORSLIST";
+        sh:codeIdentifier  "AUTHORSLIST";
         sc:tableType       "view";
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "AUTHORSLIST";
         sc:fullName        "PUBLIC.BOOKS.AUTHORSLIST";
         sc:identifier      <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST>;
         skos:exactMatch    <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST>;
-        sc:simpleTypeName  "view";
+        sc:objectType      scc:view;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#ID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#FIRSTNAME>;
@@ -1841,6 +1924,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#ID>;
         sh:nodeKind          sh:Literal;
         sh:name              "ID";
+        sh:codeIdentifier    "ID";
         sh:order             1;
         sh:maxCount          1;
         sh:datatype          xsd:integer;
@@ -1852,7 +1936,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORSLIST.ID";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST/columns/ID>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST/columns/ID>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -1863,6 +1947,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#FIRSTNAME>;
         sh:nodeKind          sh:Literal;
         sh:name              "FIRSTNAME";
+        sh:codeIdentifier    "FIRSTNAME";
         sh:order             2;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -1875,7 +1960,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORSLIST.FIRSTNAME";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST/columns/FIRSTNAME>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST/columns/FIRSTNAME>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -1886,6 +1971,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#LASTNAME>;
         sh:nodeKind          sh:Literal;
         sh:name              "LASTNAME";
+        sh:codeIdentifier    "LASTNAME";
         sh:order             3;
         sh:maxCount          1;
         sh:datatype          xsd:string;
@@ -1898,7 +1984,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:fullName          "PUBLIC.BOOKS.AUTHORSLIST.LASTNAME";
         sc:identifier        <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST/columns/LASTNAME>;
         skos:exactMatch      <catalog://tables/PUBLIC.BOOKS.AUTHORSLIST/columns/LASTNAME>;
-        sc:simpleTypeName    "column";
+        sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
@@ -1961,3 +2047,105 @@ _:b6    a           sh:PropertyShape;
         sh:message  "A node that refers to a row of PUBLIC.BOOKS.PUBLISHERS by (ΕΚΔΌΤΗΣ) must be a row of PUBLIC.BOOKS.ΒΙΒΛΊΑ" .
 
 _:b15   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ref-ΕΚΔΌΤΗΣ> .
+
+scc:    a                   skos:ConceptScheme;
+        skos:hasTopConcept  scc:catalog;
+        skos:hasTopConcept  scc:schema;
+        skos:hasTopConcept  scc:table;
+        skos:hasTopConcept  scc:column;
+        skos:hasTopConcept  scc:index;
+        skos:hasTopConcept  scc:table_constraint;
+        skos:hasTopConcept  scc:table_reference;
+        skos:hasTopConcept  scc:trigger .
+
+scc:catalog  a             skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "catalog"@en;
+        skos:definition    "The top-level namespace of a relational database, grouping its schemas."@en;
+        skos:topConceptOf  scc:;
+        skos:related       scc:schema .
+
+scc:schema  a              skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "schema"@en;
+        skos:definition    "A named namespace within a catalog that groups tables, views and other database objects."@en;
+        skos:topConceptOf  scc:;
+        skos:related       scc:table .
+
+scc:table  a               skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "table"@en;
+        skos:definition    "A named, persistent set of rows with a fixed set of typed columns in a schema of a relational database."@en;
+        skos:topConceptOf  scc:;
+        skos:related       scc:column;
+        skos:related       scc:index;
+        skos:related       scc:trigger .
+
+scc:view  a              skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "view"@en;
+        skos:definition  "A named, stored query in a relational database that presents its result as a virtual table."@en;
+        skos:broader     scc:table .
+
+scc:column  a              skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "column"@en;
+        skos:definition    "A named, typed attribute of a table or view, holding one value for each row."@en;
+        skos:topConceptOf  scc: .
+
+scc:key_column  a        skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "key_column"@en;
+        skos:definition  "A column that takes part in a key, at a given position within that key."@en;
+        skos:broader     scc:column;
+        skos:related     scc:primary_key;
+        skos:related     scc:unique_key;
+        skos:related     scc:foreign_key .
+
+scc:index  a               skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "index"@en;
+        skos:definition    "A database structure over one or more columns of a table that speeds up lookup and may enforce uniqueness."@en;
+        skos:topConceptOf  scc: .
+
+scc:table_constraint  a    skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "table_constraint"@en;
+        skos:definition    "A rule declared on a table that the rows must satisfy."@en;
+        skos:topConceptOf  scc: .
+
+scc:primary_key  a       skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "primary_key"@en;
+        skos:definition  "A table constraint that names the column or columns whose values uniquely identify each row of a table and are never null."@en;
+        skos:broader     scc:table_constraint .
+
+scc:unique_key  a        skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "unique_key"@en;
+        skos:definition  "A table constraint that requires the values of one or more columns to be distinct across the rows of a table."@en;
+        skos:broader     scc:table_constraint .
+
+scc:check_constraint  a  skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "check_constraint"@en;
+        skos:definition  "A table constraint that requires every row of a table to satisfy a stated condition."@en;
+        skos:broader     scc:table_constraint .
+
+scc:table_reference  a     skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "table_reference"@en;
+        skos:definition    "A rule that ties the values of one or more columns in a table to the key columns of a referenced table, whether declared in the relational database or inferred."@en;
+        skos:topConceptOf  scc: .
+
+scc:foreign_key  a       skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "foreign_key"@en;
+        skos:definition  "A table reference, declared in the relational database, that requires the values of one or more columns to match the primary or unique key of a referenced table."@en;
+        skos:broader     scc:table_reference .
+
+scc:trigger  a             skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "trigger"@en;
+        skos:definition    "A named procedure that a relational database runs automatically when rows of a table are inserted, updated or deleted."@en;
+        skos:topConceptOf  scc: .
