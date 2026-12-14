@@ -95,7 +95,7 @@ along with the latest updated information
 
 Foreign Keys
 
-SYS_FK_10121                               [foreign key, with no action]
+SYS_FK_10127                               [foreign key, with no action]
   BOOKID (1..many)--> BOOKS.ID                                  
 
 Z_FK_AUTHOR                                [foreign key, with no action]
@@ -107,7 +107,7 @@ UIDX_BOOKAUTHORS                                          [unique index]
   BOOKID                            ascending                   
   AUTHORID                          ascending                   
 
-SYS_FK_10121                                          [non-unique index]
+SYS_FK_10127                                          [non-unique index]
   BOOKID                            ascending                   
 
 Z_FK_AUTHOR                                           [non-unique index]
@@ -115,10 +115,10 @@ Z_FK_AUTHOR                                           [non-unique index]
 
 Table Constraints
 
-SYS_CT_10119                                          [check constraint]
+SYS_CT_10125                                          [check constraint]
   BOOKID                                                        
 
-SYS_CT_10120                                          [check constraint]
+SYS_CT_10126                                          [check constraint]
   AUTHORID                                                      
 
 
@@ -151,8 +151,11 @@ Foreign Keys
 FK_PREVIOUSEDITION                         [foreign key, with no action]
   ID <--(0..1) PREVIOUSEDITIONID                                
 
-SYS_FK_10121                               [foreign key, with no action]
+SYS_FK_10127                               [foreign key, with no action]
   ID <--(1..many) BOOKAUTHORS.BOOKID                              
+
+FK_CHAPTERS_BOOK                           [foreign key, with no action]
+  ID <--(1..many) CHAPTERS.BOOKID                               
 
 FK_SALES_BOOK                              [foreign key, with no action]
   ID <--(0..many) SALES.BOOKID                                  
@@ -196,7 +199,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_FK_10131                               [foreign key, with no action]
+SYS_FK_10137                               [foreign key, with no action]
   "Id" <--(1..1) "Celebrity Updates"."Celebrity Id"                              
 
 Indexes
@@ -206,7 +209,7 @@ Indexes
 
 Table Constraints
 
-SYS_CT_10128                                          [check constraint]
+SYS_CT_10134                                          [check constraint]
   "Id"                                                          
 
 
@@ -223,7 +226,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_FK_10131                               [foreign key, with no action]
+SYS_FK_10137                               [foreign key, with no action]
   "Celebrity Id" (1..1)--> "Celebrities"."Id"                              
 
 Indexes
@@ -231,13 +234,58 @@ Indexes
 "PK Celebrity Updates"                                    [unique index]
   "Celebrity Id"                    ascending                   
 
-SYS_FK_10131                                          [non-unique index]
+SYS_FK_10137                                          [non-unique index]
   "Celebrity Id"                    ascending                   
 
 Table Constraints
 
-SYS_CT_10130                                          [check constraint]
+SYS_CT_10136                                          [check constraint]
   "Celebrity Id"                                                
+
+
+
+CHAPTERS                                                         [table]
+------------------------------------------------------------------------
+  BOOKID                            INTEGER NOT NULL            
+  CHAPTERNUMBER                     INTEGER NOT NULL            
+  TITLE                             VARCHAR(255)                
+  CITEDCHAPTERNUMBER                INTEGER                     
+
+Primary Key
+
+PK_CHAPTERS                                                [primary key]
+  BOOKID                                                        
+  CHAPTERNUMBER                                                 
+
+Foreign Keys
+
+FK_CHAPTERS_BOOK                           [foreign key, with no action]
+  BOOKID (1..many)--> BOOKS.ID                                  
+
+FK_CHAPTERS_CITED                          [foreign key, with no action]
+  BOOKID <--(0..many) BOOKID                                    
+  CHAPTERNUMBER <--(0..many) CITEDCHAPTERNUMBER                              
+
+Indexes
+
+PK_CHAPTERS                                               [unique index]
+  BOOKID                            ascending                   
+  CHAPTERNUMBER                     ascending                   
+
+FK_CHAPTERS_BOOK                                      [non-unique index]
+  BOOKID                            ascending                   
+
+FK_CHAPTERS_CITED                                     [non-unique index]
+  BOOKID                            ascending                   
+  CITEDCHAPTERNUMBER                ascending                   
+
+Table Constraints
+
+SYS_CT_10119                                          [check constraint]
+  BOOKID                                                        
+
+SYS_CT_10120                                          [check constraint]
+  CHAPTERNUMBER                                                 
 
 
 
@@ -348,7 +396,7 @@ List of book publishers
 
 Primary Key
 
-SYS_PK_10127                                               [primary key]
+SYS_PK_10133                                               [primary key]
   ID                                                            
 
 Foreign Keys
@@ -358,7 +406,7 @@ FK_ΒΙΒΛΊΑ_PUBLISHERS                       [foreign key, with no action]
 
 Indexes
 
-SYS_PK_10127                                              [unique index]
+SYS_PK_10133                                              [unique index]
   ID                                ascending                   
 
 
@@ -390,13 +438,13 @@ FK_ΒΙΒΛΊΑ_PUBLISHERS                                  [non-unique index]
 
 Table Constraints
 
-SYS_CT_10134                                          [check constraint]
+SYS_CT_10140                                          [check constraint]
   ΜΟΝΑΔΙΚΌΣ                                                     
 
-SYS_CT_10135                                          [check constraint]
+SYS_CT_10141                                          [check constraint]
   ΤΊΤΛΟΣ                                                        
 
-SYS_CT_10136                                          [check constraint]
+SYS_CT_10142                                          [check constraint]
   ΕΚΔΌΤΗΣ                                                       
 
 
@@ -428,16 +476,16 @@ PK_CUSTOMERS                                              [unique index]
 
 Table Constraints
 
-SYS_CT_10207                                          [check constraint]
+SYS_CT_10213                                          [check constraint]
   CITY                                                          
 
-SYS_CT_10208                                          [check constraint]
+SYS_CT_10214                                          [check constraint]
   STATE                                                         
 
-SYS_CT_10209                                          [check constraint]
+SYS_CT_10215                                          [check constraint]
   POSTALCODE                                                    
 
-SYS_CT_10210                                          [check constraint]
+SYS_CT_10216                                          [check constraint]
   COUNTRY                                                       
 
 
@@ -478,10 +526,10 @@ FK_SALES_SALESDATA                                    [non-unique index]
 
 Table Constraints
 
-SYS_CT_10216                                          [check constraint]
+SYS_CT_10222                                          [check constraint]
   POSTALCODE                                                    
 
-SYS_CT_10217                                          [check constraint]
+SYS_CT_10223                                          [check constraint]
   COUNTRY                                                       
 
 

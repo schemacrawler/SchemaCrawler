@@ -17,6 +17,7 @@ import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
+import static schemacrawler.test.utility.DatabaseTestUtility.BOOKS_SCHEMA_TABLE_COUNT;
 import static schemacrawler.tools.utility.SchemaCrawlerUtility.getCatalog;
 import static us.fatehi.test.utility.TestUtility.failTestSetup;
 import static us.fatehi.utility.IOUtility.isFileReadable;
@@ -82,6 +83,9 @@ public class TestSerializeCatalogUtility {
 
     final Schema schema = catalog.lookupSchema("PUBLIC.BOOKS").orElse(null);
     assertThat("Could not obtain schema", schema, notNullValue());
-    assertThat("Unexpected number of tables in the schema", catalog.getTables(schema), hasSize(11));
+    assertThat(
+        "Unexpected number of tables in the schema",
+        catalog.getTables(schema),
+        hasSize(BOOKS_SCHEMA_TABLE_COUNT));
   }
 }

@@ -11,11 +11,13 @@ package schemacrawler.shacl.generate;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
+import static org.junit.jupiter.api.Assertions.fail;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
+import static us.fatehi.test.utility.TestUtility.deleteIfPossible;
+import static us.fatehi.test.utility.TestUtility.moveTestOutputToExpected;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
 import java.nio.file.Files;
@@ -45,16 +47,17 @@ import schemacrawler.schemacrawler.LimitOptionsBuilder;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.shacl.EnabledOnJava21;
 import schemacrawler.test.utility.WithTestDatabase;
+import us.fatehi.test.utility.TestOutputStream;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
+import us.fatehi.utility.ioresource.ClasspathInputResource;
 
 @EnabledOnJava21
 @WithTestDatabase
 public class ShaclGeneratorTest {
 
   private static final String BASE = "https://example.org/db/";
-  private static final String EXPECTED = "/expected/test-database.ttl";
 
   private static Catalog crawl(
       final DatabaseConnectionSource connectionSource, final SchemaCrawlerOptions options) {
@@ -151,20 +154,51 @@ public class ShaclGeneratorTest {
   @Test
   @CaptureLogs
   public void testDatabaseMatchesTheReviewedShapes(
-      final DatabaseConnectionSource connectionSource, final CapturedLogs logs) throws IOException {
-    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model actual = new ShaclGenerator(BASE, "Test database").generate(catalog);
+      final DatabaseConnectionSource connectionSource, final CapturedLogs logs) throws Exception {
 
-    final Path actualFile = Path.of("target", "unit_tests_results_output", "test-database.ttl");
-    Files.createDirectories(actualFile.getParent());
-    RDFDataMgr.write(Files.newOutputStream(actualFile), actual, RDFFormat.TURTLE_BLOCKS);
+    final SchemaCrawlerOptions options =
+        schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withLimitOptions(
+            LimitOptionsBuilder.builder()
+                .includeSchemas(new RegularExpressionInclusionRule(".*\\.BOOKS"))
+                .toOptions());
+    final Catalog catalog = crawl(connectionSource, options);
+    final Model generatedModel = new ShaclGenerator(BASE, "Test database").generate(catalog);
 
-    try (InputStream in = ShaclGeneratorTest.class.getResourceAsStream(EXPECTED)) {
-      assertThat(
-          "Expected file is missing: " + EXPECTED + "; see " + actualFile, in != null, is(true));
-      final Model expected = ModelFactory.createDefaultModel();
-      RDFDataMgr.read(expected, in, Lang.TURTLE);
-      assertThat("See " + actualFile, actual.isIsomorphicWith(expected), is(true));
+    // Test 1: Read back the generated Turtle and verify that the model is
+    // unchanged.
+    final TestOutputStream out = new TestOutputStream();
+    try (out) {
+      RDFDataMgr.write(out, generatedModel, RDFFormat.TURTLE_BLOCKS);
+    }
+
+    try {
+      try (final InputStream in = Files.newInputStream(out.getFilePath())) {
+        final Model actualModel = ModelFactory.createDefaultModel();
+        RDFDataMgr.read(actualModel, in, Lang.TURTLE);
+        assertThat(
+            "Generated Turtle round-trip", generatedModel.isIsomorphicWith(actualModel), is(true));
+      }
+
+      // Test 2: Compare the reviewed model and regenerate output under target on
+      // mismatch.
+      final String expectedResultsResource = "expected/books-database.ttl";
+      final Model expectedModel = ModelFactory.createDefaultModel();
+      boolean matches = false;
+      try (final InputStream in =
+          new ClasspathInputResource(expectedResultsResource).openNewInputStream()) {
+        RDFDataMgr.read(expectedModel, in, Lang.TURTLE);
+        matches = generatedModel.isIsomorphicWith(expectedModel);
+      } catch (final Exception e) {
+        // Ignore
+      } finally {
+        if (!matches) {
+          final Path testOutputTargetFilePath =
+              moveTestOutputToExpected(out.getFilePath(), expectedResultsResource);
+          fail("Expected results in " + testOutputTargetFilePath);
+        }
+      }
+    } finally {
+      deleteIfPossible(out.getFilePath());
     }
   }
 }

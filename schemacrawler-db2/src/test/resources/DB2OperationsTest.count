@@ -11,6 +11,7 @@ BOOKS.BOOKAUTHORS                                                20 rows
 BOOKS.BOOKS                                                      20 rows
 BOOKS."Celebrities"                                               5 rows
 BOOKS."Celebrity Updates"                                         5 rows
+BOOKS.CHAPTERS                                                    9 rows
 BOOKS.COUPONS                                                    10 rows
 BOOKS.CUSTOMERS                                                    empty
 BOOKS.PUBLISHERS                                                 20 rows

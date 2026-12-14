@@ -68,7 +68,7 @@ along with the latest updated information
 
 Foreign Keys
 
-SYS_FK_10121                               [foreign key, with no action]
+SYS_FK_10127                               [foreign key, with no action]
   BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
 
 Z_FK_AUTHOR                                [foreign key, with no action]
@@ -80,7 +80,7 @@ UIDX_BOOKAUTHORS                                          [unique index]
   BOOKID                            ascending                   
   AUTHORID                          ascending                   
 
-SYS_FK_10121                                          [non-unique index]
+SYS_FK_10127                                          [non-unique index]
   BOOKID                            ascending                   
 
 Z_FK_AUTHOR                                           [non-unique index]
@@ -116,8 +116,11 @@ Foreign Keys
 FK_PREVIOUSEDITION                         [foreign key, with no action]
   ID <--(0..1) PREVIOUSEDITIONID                                
 
-SYS_FK_10121                               [foreign key, with no action]
+SYS_FK_10127                               [foreign key, with no action]
   ID <--(1..many) PUBLIC.BOOKS.BOOKAUTHORS.BOOKID                              
+
+FK_CHAPTERS_BOOK                           [foreign key, with no action]
+  ID <--(1..many) PUBLIC.BOOKS.CHAPTERS.BOOKID                              
 
 FK_SALES_BOOK                              [foreign key, with no action]
   ID <--(0..many) PUBLIC."PUBLISHER SALES".SALES.BOOKID                              
@@ -137,6 +140,7 @@ Used By Objects
 
 PUBLIC.BOOKS.BOOKS                                               [table]
 PUBLIC.BOOKS.BOOKAUTHORS                                         [table]
+PUBLIC.BOOKS.CHAPTERS                                            [table]
 PUBLIC."PUBLISHER SALES".SALES                                   [table]
 
 
@@ -153,7 +157,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_FK_10131                               [foreign key, with no action]
+SYS_FK_10137                               [foreign key, with no action]
   "Id" <--(1..1) PUBLIC.BOOKS."Celebrity Updates"."Celebrity Id"                              
 
 Indexes
@@ -179,7 +183,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_FK_10131                               [foreign key, with no action]
+SYS_FK_10137                               [foreign key, with no action]
   "Celebrity Id" (1..1)--> PUBLIC.BOOKS."Celebrities"."Id"                              
 
 Indexes
@@ -187,8 +191,49 @@ Indexes
 "PK Celebrity Updates"                                    [unique index]
   "Celebrity Id"                    ascending                   
 
-SYS_FK_10131                                          [non-unique index]
+SYS_FK_10137                                          [non-unique index]
   "Celebrity Id"                    ascending                   
+
+
+
+PUBLIC.BOOKS.CHAPTERS                                            [table]
+------------------------------------------------------------------------
+  BOOKID                            INTEGER NOT NULL            
+  CHAPTERNUMBER                     INTEGER NOT NULL            
+  TITLE                             VARCHAR(255)                
+  CITEDCHAPTERNUMBER                INTEGER                     
+
+Primary Key
+
+PK_CHAPTERS                                                [primary key]
+  BOOKID                                                        
+  CHAPTERNUMBER                                                 
+
+Foreign Keys
+
+FK_CHAPTERS_BOOK                           [foreign key, with no action]
+  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
+
+FK_CHAPTERS_CITED                          [foreign key, with no action]
+  BOOKID <--(0..many) BOOKID                                    
+  CHAPTERNUMBER <--(0..many) CITEDCHAPTERNUMBER                              
+
+Indexes
+
+PK_CHAPTERS                                               [unique index]
+  BOOKID                            ascending                   
+  CHAPTERNUMBER                     ascending                   
+
+FK_CHAPTERS_BOOK                                      [non-unique index]
+  BOOKID                            ascending                   
+
+FK_CHAPTERS_CITED                                     [non-unique index]
+  BOOKID                            ascending                   
+  CITEDCHAPTERNUMBER                ascending                   
+
+Used By Objects
+
+PUBLIC.BOOKS.CHAPTERS                                            [table]
 
 
 
@@ -279,7 +324,7 @@ List of book publishers
 
 Primary Key
 
-SYS_PK_10127                                               [primary key]
+SYS_PK_10133                                               [primary key]
   ID                                                            
 
 Foreign Keys
@@ -289,7 +334,7 @@ FK_ΒΙΒΛΊΑ_PUBLISHERS                       [foreign key, with no action]
 
 Indexes
 
-SYS_PK_10127                                              [unique index]
+SYS_PK_10133                                              [unique index]
   ID                                ascending                   
 
 Used By Objects
@@ -423,7 +468,7 @@ PUBLIC.BOOKS.GETBOOKSCOUNT                        [procedure, no result]
   BOOKSCOUNT                        INTEGER, out                
 
                                                          [specific name]
-GETBOOKSCOUNT_10158
+GETBOOKSCOUNT_10164
 
 
 
@@ -433,7 +478,7 @@ PUBLIC.BOOKS.NEW_PUBLISHER                        [procedure, no result]
   PUBLISHER                         CHARACTER VARYING, out      
 
                                                          [specific name]
-NEW_PUBLISHER_10154
+NEW_PUBLISHER_10160
 
 
 
@@ -452,7 +497,7 @@ PUBLIC.BOOKS.CUSTOMADD               [function, does not return a table]
   TWO                               INTEGER, in                 
 
                                                          [specific name]
-CUSTOMADD_10155
+CUSTOMADD_10161
 
 
 
@@ -461,7 +506,7 @@ PUBLIC.BOOKS.CUSTOMADD               [function, does not return a table]
   ONE                               INTEGER, in                 
 
                                                          [specific name]
-CUSTOMADD_10156
+CUSTOMADD_10162
 
 
 

@@ -22,8 +22,11 @@ Foreign Keys
 FK_PREVIOUSEDITION                         [foreign key, with no action]
   ID <--(0..1) PREVIOUSEDITIONID                                
 
-SYS_FK_10121                               [foreign key, with no action]
+SYS_FK_10127                               [foreign key, with no action]
   ID <-- BOOKAUTHORS.BOOKID                                     
+
+FK_CHAPTERS_BOOK                           [foreign key, with no action]
+  ID <-- CHAPTERS.BOOKID                                        
 
 FK_SALES_BOOK                              [foreign key, with no action]
   ID <-- SALES.BOOKID                                           
@@ -41,7 +44,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_FK_10131                               [foreign key, with no action]
+SYS_FK_10137                               [foreign key, with no action]
   "Id" <--(1..1) "Celebrity Updates"."Celebrity Id"                              
 
 
@@ -57,7 +60,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_FK_10131                               [foreign key, with no action]
+SYS_FK_10137                               [foreign key, with no action]
   "Celebrity Id" (1..1)--> "Celebrities"."Id"                              
 
 
@@ -98,7 +101,7 @@ List of book publishers
 
 Primary Key
 
-SYS_PK_10127                                               [primary key]
+SYS_PK_10133                                               [primary key]
   ID                                                            
 
 Foreign Keys

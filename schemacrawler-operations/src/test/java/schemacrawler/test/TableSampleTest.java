@@ -13,6 +13,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.lessThanOrEqualTo;
 import static org.junit.jupiter.api.Assertions.fail;
 import static schemacrawler.test.ExecutableTestUtility.executableExecution;
+import static schemacrawler.test.utility.DatabaseTestUtility.TABLE_COUNT_WITHOUT_LINT_SCHEMA;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -75,7 +76,7 @@ public class TableSampleTest {
 
     final Catalog catalog = executable.getCatalog();
     final int numTables = catalog.getTables().size();
-    assertThat(numTables, is(14));
+    assertThat(numTables, is(TABLE_COUNT_WITHOUT_LINT_SCHEMA));
 
     // Validate JSON file
     final ObjectMapper mapper = new ObjectMapper();

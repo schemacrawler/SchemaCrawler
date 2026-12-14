@@ -1,12 +1,4 @@
 clusters:
-  - id: 922a04f8-d6c0-306d-b534-e059ddd68910
-    anchor_table_full_name: PUBLIC.BOOKS.BOOKS
-    total_cluster_size: 4
-    member_table_full_names:
-      - PUBLIC.BOOKS.BOOKS
-      - PUBLIC."PUBLISHER SALES".SALES
-      - PUBLIC."PUBLISHER SALES".REGIONS
-      - PUBLIC."PUBLISHER SALES".SALESDATA
   - id: 6befb0bf-08a8-3739-b5a5-e6a295eed685
     anchor_table_full_name: PUBLIC.FOR_LINT.WRITERS
     total_cluster_size: 4
@@ -15,16 +7,23 @@ clusters:
       - PUBLIC.FOR_LINT.PUBLICATIONS
       - PUBLIC.FOR_LINT.EXTRA_PK
       - PUBLIC.FOR_LINT.PUBLICATIONWRITERS
+  - id: a29153be-f707-3552-8f0d-e62bb1db4c12
+    anchor_table_full_name: PUBLIC."PUBLISHER SALES".SALES
+    total_cluster_size: 3
+    member_table_full_names:
+      - PUBLIC."PUBLISHER SALES".SALES
+      - PUBLIC."PUBLISHER SALES".REGIONS
+      - PUBLIC."PUBLISHER SALES".SALESDATA
 tables:
   - table_full_name: PUBLIC.BOOKS.BOOKS
     table_importance:
-      importance_score: 75
+      importance_score: 78
       importance_metrics:
-        in_degree: 3
+        in_degree: 4
         out_degree: 1
-        betweenness_centrality: 2
+        betweenness_centrality: 3
         dependency_reachability_count: 0
-        impact_reachability_count: 2
+        impact_reachability_count: 3
       table_traits:
         self_referencing: true
         entity_model_type: strong_entity
@@ -36,7 +35,7 @@ tables:
         trigger_count: 0
   - table_full_name: PUBLIC.FOR_LINT.WRITERS
     table_importance:
-      importance_score: 51
+      importance_score: 50
       importance_metrics:
         in_degree: 3
         out_degree: 1
@@ -53,7 +52,7 @@ tables:
         trigger_count: 0
   - table_full_name: PUBLIC.FOR_LINT.PUBLICATIONS
     table_importance:
-      importance_score: 47
+      importance_score: 46
       importance_metrics:
         in_degree: 3
         out_degree: 1
@@ -70,7 +69,7 @@ tables:
         trigger_count: 0
   - table_full_name: PUBLIC."PUBLISHER SALES".SALES
     table_importance:
-      importance_score: 43
+      importance_score: 35
       importance_metrics:
         in_degree: 0
         out_degree: 3
@@ -122,7 +121,7 @@ tables:
         trigger_count: 0
   - table_full_name: PUBLIC."PUBLISHER SALES".REGIONS
     table_importance:
-      importance_score: 30
+      importance_score: 29
       importance_metrics:
         in_degree: 1
         out_degree: 0
@@ -136,24 +135,6 @@ tables:
         column_count: 4
         foreign_key_count: 0
         index_count: 1
-        trigger_count: 0
-  - table_full_name: PUBLIC.BOOKS.BOOKAUTHORS
-    table_importance:
-      importance_score: 29
-      importance_metrics:
-        in_degree: 0
-        out_degree: 2
-        betweenness_centrality: 1
-        dependency_reachability_count: 2
-        impact_reachability_count: 0
-      table_traits:
-        no_primary_key: true
-        entity_model_type: bridge_table
-      table_counts:
-        attribute_column_count: 1
-        column_count: 3
-        foreign_key_count: 2
-        index_count: 3
         trigger_count: 0
   - table_full_name: PUBLIC.BOOKS."Celebrities"
     table_importance:
@@ -188,6 +169,42 @@ tables:
         column_count: 2
         foreign_key_count: 0
         index_count: 1
+        trigger_count: 0
+  - table_full_name: PUBLIC.BOOKS.CHAPTERS
+    table_importance:
+      importance_score: 27
+      importance_metrics:
+        in_degree: 1
+        out_degree: 2
+        betweenness_centrality: 0
+        dependency_reachability_count: 1
+        impact_reachability_count: 0
+      table_traits:
+        self_referencing: true
+        entity_model_type: weak_entity
+      table_counts:
+        attribute_column_count: 1
+        column_count: 4
+        foreign_key_count: 2
+        index_count: 3
+        trigger_count: 0
+  - table_full_name: PUBLIC.BOOKS.BOOKAUTHORS
+    table_importance:
+      importance_score: 25
+      importance_metrics:
+        in_degree: 0
+        out_degree: 2
+        betweenness_centrality: 1
+        dependency_reachability_count: 2
+        impact_reachability_count: 0
+      table_traits:
+        no_primary_key: true
+        entity_model_type: bridge_table
+      table_counts:
+        attribute_column_count: 1
+        column_count: 3
+        foreign_key_count: 2
+        index_count: 3
         trigger_count: 0
   - table_full_name: PUBLIC.BOOKS.ΒΙΒΛΊΑ
     table_importance:
@@ -260,7 +277,7 @@ tables:
         trigger_count: 0
   - table_full_name: PUBLIC.FOR_LINT.SELFREFERENCE
     table_importance:
-      importance_score: 18
+      importance_score: 17
       importance_metrics:
         in_degree: 1
         out_degree: 1
@@ -311,7 +328,7 @@ tables:
         trigger_count: 0
   - table_full_name: PUBLIC.FOR_LINT.PUBLICATIONWRITERS
     table_importance:
-      importance_score: 11
+      importance_score: 10
       importance_metrics:
         in_degree: 0
         out_degree: 2

@@ -145,7 +145,8 @@ along with the latest updated information</td>
   ];
 
   "books_f4a675c8":"previouseditionid_6cf3995a.start":w -> "books_f4a675c8":"id_a0284c53.end":e [label=<FK_PREVIOUSEDITION> style="solid" dir="both" arrowhead="none" arrowtail="none"];
-  "bookauthors_ead84c5d":"bookid_e54f6507.start":w -> "books_f4a675c8":"id_a0284c53.end":e [label=<SYS_FK_10121> style="solid" dir="both" arrowhead="none" arrowtail="none"];
+  "bookauthors_ead84c5d":"bookid_e54f6507.start":w -> "books_f4a675c8":"id_a0284c53.end":e [label=<SYS_FK_10127> style="solid" dir="both" arrowhead="none" arrowtail="none"];
+  "chapters_75084904":"bookid_a11efd40.start":w -> "books_f4a675c8":"id_a0284c53.end":e [label=<FK_CHAPTERS_BOOK> style="solid" dir="both" arrowhead="none" arrowtail="none"];
   "sales_751e68cc":"bookid_a3ccd678.start":w -> "books_f4a675c8":"id_a0284c53.end":e [label=<FK_SALES_BOOK> style="solid" dir="both" arrowhead="none" arrowtail="none"];
 
 
@@ -166,7 +167,7 @@ along with the latest updated information</td>
     >
   ];
 
-  "celebrityupdates_f5088e8b":"celebrityid_83e278d.start":w -> "celebrities_db1258df":"id_8738cc3c.end":e [label=<SYS_FK_10131> style="solid" dir="both" arrowhead="none" arrowtail="none"];
+  "celebrityupdates_f5088e8b":"celebrityid_83e278d.start":w -> "celebrities_db1258df":"id_8738cc3c.end":e [label=<SYS_FK_10137> style="solid" dir="both" arrowhead="none" arrowtail="none"];
 
 
   /* PUBLIC.BOOKS."Celebrity Updates" -=-=-=-=-=-=-=-=-=-=-=-=-=- */
@@ -186,6 +187,37 @@ along with the latest updated information</td>
     >
   ];
 
+
+
+  /* PUBLIC.BOOKS.CHAPTERS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "chapters_75084904" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='2' bgcolor='#C2DCF2' align='left'><b><i>PUBLIC.BOOKS.CHAPTERS</i></b></td>
+		<td bgcolor='#C2DCF2' align='right'>[table]</td>
+	</tr>
+	<tr>
+		<td port='bookid_a11efd40.start' align='left'><b><i>BOOKID</i></b></td>
+		<td align='left'> </td>
+		<td port='bookid_a11efd40.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='chapternumber_9171932.start' align='left'><b><i>CHAPTERNUMBER</i></b></td>
+		<td align='left'> </td>
+		<td port='chapternumber_9171932.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='citedchapternumber_b69f9485.start' align='left'>CITEDCHAPTERNUMBER</td>
+		<td align='left'> </td>
+		<td port='citedchapternumber_b69f9485.end' align='left'>INTEGER</td>
+	</tr>
+      </table>
+    >
+  ];
+
+  "chapters_75084904":"bookid_a11efd40.start":w -> "chapters_75084904":"bookid_a11efd40.end":e [label=<FK_CHAPTERS_CITED> style="solid" dir="both" arrowhead="none" arrowtail="none"];
+  "chapters_75084904":"citedchapternumber_b69f9485.start":w -> "chapters_75084904":"chapternumber_9171932.end":e [label=<FK_CHAPTERS_CITED> style="solid" dir="both" arrowhead="none" arrowtail="none"];
 
 
   /* PUBLIC.BOOKS.COUPONS -=-=-=-=-=-=-=-=-=-=-=-=-=- */

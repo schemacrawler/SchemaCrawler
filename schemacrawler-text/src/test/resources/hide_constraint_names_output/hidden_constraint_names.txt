@@ -155,6 +155,9 @@ Foreign Keys
   ID <--(1..many) PUBLIC.BOOKS.BOOKAUTHORS.BOOKID                              
 
                                            [foreign key, with no action]
+  ID <--(1..many) PUBLIC.BOOKS.CHAPTERS.BOOKID                              
+
+                                           [foreign key, with no action]
   ID <--(0..many) PUBLIC."PUBLISHER SALES".SALES.BOOKID                              
 
 Indexes
@@ -238,6 +241,51 @@ Table Constraints
 
                                                       [check constraint]
   "Celebrity Id"                                                
+
+
+
+PUBLIC.BOOKS.CHAPTERS                                            [table]
+------------------------------------------------------------------------
+  BOOKID                            INTEGER NOT NULL            
+  CHAPTERNUMBER                     INTEGER NOT NULL            
+  TITLE                             VARCHAR(255)                
+  CITEDCHAPTERNUMBER                INTEGER                     
+
+Primary Key
+
+                                                           [primary key]
+  BOOKID                                                        
+  CHAPTERNUMBER                                                 
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
+
+                                           [foreign key, with no action]
+  BOOKID <--(0..many) BOOKID                                    
+  CHAPTERNUMBER <--(0..many) CITEDCHAPTERNUMBER                              
+
+Indexes
+
+                                                          [unique index]
+  BOOKID                            ascending                   
+  CHAPTERNUMBER                     ascending                   
+
+                                                      [non-unique index]
+  BOOKID                            ascending                   
+
+                                                      [non-unique index]
+  BOOKID                            ascending                   
+  CITEDCHAPTERNUMBER                ascending                   
+
+Table Constraints
+
+                                                      [check constraint]
+  BOOKID                                                        
+
+                                                      [check constraint]
+  CHAPTERNUMBER                                                 
 
 
 

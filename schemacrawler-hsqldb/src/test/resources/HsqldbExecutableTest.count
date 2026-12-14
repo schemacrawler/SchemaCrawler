@@ -11,6 +11,7 @@ PUBLIC.BOOKS.BOOKAUTHORS                                         20 rows
 PUBLIC.BOOKS.BOOKS                                               20 rows
 PUBLIC.BOOKS."Celebrities"                                        5 rows
 PUBLIC.BOOKS."Celebrity Updates"                                  5 rows
+PUBLIC.BOOKS.CHAPTERS                                             9 rows
 PUBLIC.BOOKS.COUPONS                                             10 rows
 PUBLIC.BOOKS.CUSTOMERDATA                                          empty
 PUBLIC.BOOKS.CUSTOMERS                                             empty

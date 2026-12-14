@@ -184,6 +184,21 @@ Id	Name
 
 
 
+Chapters                                                                
+------------------------------------------------------------------------
+BookId	ChapterNumber	Title	CitedChapterNumber
+1	1	Introduction	NULL
+1	2	Background	1
+1	3	Method	2
+2	1	Overview	NULL
+2	2	Details	1
+3	1	Preface	NULL
+3	2	Part One	NULL
+3	3	Part Two	2
+4	1	Prologue	NULL
+
+
+
 Coupons                                                                 
 ------------------------------------------------------------------------
 Id	Data	Coupons	Books

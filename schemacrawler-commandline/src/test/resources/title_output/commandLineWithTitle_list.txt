@@ -26,6 +26,7 @@ PUBLIC.BOOKS.BOOKS                                               [table]
   Details for published books
 PUBLIC.BOOKS."Celebrities"                                       [table]
 PUBLIC.BOOKS."Celebrity Updates"                                 [table]
+PUBLIC.BOOKS.CHAPTERS                                            [table]
 PUBLIC.BOOKS.COUPONS                                             [table]
 PUBLIC.BOOKS.CUSTOMERDATA                                        [table]
 PUBLIC.BOOKS.CUSTOMERS                                           [table]

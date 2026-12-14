@@ -38,6 +38,10 @@ erDiagram
     string UPDATE
   }
 
+  "PUBLIC.BOOKS.CHAPTERS":::weak_entity {
+    string TITLE
+  }
+
   "PUBLIC.BOOKS.COUPONS":::strong_entity {
     string DATA
     other COUPONS
@@ -82,6 +86,8 @@ erDiagram
   "PUBLIC.BOOKS.BOOKS" }o--o{ "PUBLIC.BOOKS.AUTHORS" : "via bridge table BOOKAUTHORS"
   "PUBLIC.BOOKS.BOOKS" |o--|| "PUBLIC.BOOKS.BOOKS" : "self-reference"
   "PUBLIC.BOOKS.Celebrity Updates" ||--|| "PUBLIC.BOOKS.Celebrities" : "foreign key"
+  "PUBLIC.BOOKS.CHAPTERS" }|--|| "PUBLIC.BOOKS.BOOKS" : "foreign key"
+  "PUBLIC.BOOKS.CHAPTERS" }o--|| "PUBLIC.BOOKS.CHAPTERS" : "self-reference"
   "PUBLIC.BOOKS.CUSTOMERDATA" }|--|| "PUBLIC.BOOKS.CUSTOMERS" : "foreign key"
   "PUBLIC.BOOKS.ΒΙΒΛΊΑ" }|--|| "PUBLIC.BOOKS.PUBLISHERS" : "foreign key"
   "PUBLIC.PUBLISHER SALES.SALES" }o--|| "PUBLIC.BOOKS.BOOKS" : "foreign key"

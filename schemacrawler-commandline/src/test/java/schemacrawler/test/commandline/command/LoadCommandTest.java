@@ -14,6 +14,7 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static schemacrawler.test.utility.DatabaseTestUtility.ALL_TABLE_COUNT;
 import static schemacrawler.tools.commandline.utility.CommandLineUtility.newCommandLine;
 import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
 import static us.fatehi.test.utility.extensions.FileHasContent.hasSameContentAs;
@@ -61,7 +62,7 @@ public class LoadCommandTest {
 
     assertThat(schemaInfoLevel, is(InfoLevel.detailed));
     assertThat(state.getCatalog(), is(not(nullValue())));
-    assertThat(state.getCatalog().getTables(), hasSize(20));
+    assertThat(state.getCatalog().getTables(), hasSize(ALL_TABLE_COUNT));
     assertThat(state.isLoaded(), is(true));
     assertThat(state.isCatalogStale(), is(false));
     assertThat(logs.contains(Level.INFO, "Loaded catalog"), is(true));

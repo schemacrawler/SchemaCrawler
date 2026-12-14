@@ -582,6 +582,56 @@
     } ]
   },
   "6" : {
+    "table" : "CHAPTERS",
+    "schema" : "PUBLIC.BOOKS",
+    "data" : [ {
+      "BOOKID" : "1",
+      "CHAPTERNUMBER" : "1",
+      "TITLE" : "Introduction",
+      "CITEDCHAPTERNUMBER" : null
+    }, {
+      "BOOKID" : "1",
+      "CHAPTERNUMBER" : "2",
+      "TITLE" : "Background",
+      "CITEDCHAPTERNUMBER" : "1"
+    }, {
+      "BOOKID" : "1",
+      "CHAPTERNUMBER" : "3",
+      "TITLE" : "Method",
+      "CITEDCHAPTERNUMBER" : "2"
+    }, {
+      "BOOKID" : "2",
+      "CHAPTERNUMBER" : "1",
+      "TITLE" : "Overview",
+      "CITEDCHAPTERNUMBER" : null
+    }, {
+      "BOOKID" : "2",
+      "CHAPTERNUMBER" : "2",
+      "TITLE" : "Details",
+      "CITEDCHAPTERNUMBER" : "1"
+    }, {
+      "BOOKID" : "3",
+      "CHAPTERNUMBER" : "1",
+      "TITLE" : "Preface",
+      "CITEDCHAPTERNUMBER" : null
+    }, {
+      "BOOKID" : "3",
+      "CHAPTERNUMBER" : "2",
+      "TITLE" : "Part One",
+      "CITEDCHAPTERNUMBER" : null
+    }, {
+      "BOOKID" : "3",
+      "CHAPTERNUMBER" : "3",
+      "TITLE" : "Part Two",
+      "CITEDCHAPTERNUMBER" : "2"
+    }, {
+      "BOOKID" : "4",
+      "CHAPTERNUMBER" : "1",
+      "TITLE" : "Prologue",
+      "CITEDCHAPTERNUMBER" : null
+    } ]
+  },
+  "7" : {
     "table" : "COUPONS",
     "schema" : "PUBLIC.BOOKS",
     "data" : [ {
@@ -636,17 +686,17 @@
       "BOOKS" : null
     } ]
   },
-  "7" : {
+  "8" : {
     "table" : "CUSTOMERDATA",
     "schema" : "PUBLIC.BOOKS",
     "data" : [ ]
   },
-  "8" : {
+  "9" : {
     "table" : "CUSTOMERS",
     "schema" : "PUBLIC.BOOKS",
     "data" : [ ]
   },
-  "9" : {
+  "10" : {
     "table" : "PUBLISHERS",
     "schema" : "PUBLIC.BOOKS",
     "data" : [ {
@@ -711,42 +761,42 @@
       "PUBLISHER" : "Cooper Chapman"
     } ]
   },
-  "10" : {
+  "11" : {
     "table" : "ΒΙΒΛΊΑ",
     "schema" : "PUBLIC.BOOKS",
     "data" : [ ]
   },
-  "11" : {
+  "12" : {
     "table" : "EXTRA_PK",
     "schema" : "PUBLIC.FOR_LINT",
     "data" : [ ]
   },
-  "12" : {
+  "13" : {
     "table" : "Global Counts",
     "schema" : "PUBLIC.FOR_LINT",
     "data" : [ ]
   },
-  "13" : {
+  "14" : {
     "table" : "PUBLICATIONS",
     "schema" : "PUBLIC.FOR_LINT",
     "data" : [ ]
   },
-  "14" : {
+  "15" : {
     "table" : "PUBLICATIONWRITERS",
     "schema" : "PUBLIC.FOR_LINT",
     "data" : [ ]
   },
-  "15" : {
+  "16" : {
     "table" : "SELFREFERENCE",
     "schema" : "PUBLIC.FOR_LINT",
     "data" : [ ]
   },
-  "16" : {
+  "17" : {
     "table" : "WRITERS",
     "schema" : "PUBLIC.FOR_LINT",
     "data" : [ ]
   },
-  "17" : {
+  "18" : {
     "table" : "REGIONS",
     "schema" : "PUBLIC.\"PUBLISHER SALES\"",
     "data" : [ {
@@ -851,7 +901,7 @@
       "COUNTRY" : "USA"
     } ]
   },
-  "18" : {
+  "19" : {
     "table" : "SALES",
     "schema" : "PUBLIC.\"PUBLISHER SALES\"",
     "data" : [ {
@@ -1016,7 +1066,7 @@
       "SALESDATAID" : null
     } ]
   },
-  "19" : {
+  "20" : {
     "table" : "SALESDATA",
     "schema" : "PUBLIC.\"PUBLISHER SALES\"",
     "data" : [ ]

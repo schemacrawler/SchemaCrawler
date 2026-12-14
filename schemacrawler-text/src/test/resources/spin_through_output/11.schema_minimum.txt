@@ -49,6 +49,11 @@ PUBLIC.BOOKS."Celebrity Updates"                                 [table]
 
 
 
+PUBLIC.BOOKS.CHAPTERS                                            [table]
+------------------------------------------------------------------------
+
+
+
 PUBLIC.BOOKS.COUPONS                                             [table]
 ------------------------------------------------------------------------
 

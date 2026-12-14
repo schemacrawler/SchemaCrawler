@@ -21,7 +21,6 @@ graphify-out/
 **/hsqldb.schemacrawler.log
 **/hsqldb.schemacrawler.properties
 **/hsqldb.schemacrawler.script
-**/derby.log
 
 /schemacrawler-scripting/serialize.*
 /schemacrawler-docker-compose/*.pdf

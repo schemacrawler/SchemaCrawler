@@ -117,6 +117,9 @@ Foreign Keys
                                        [foreign key, on delete restrict]
   ID <--(1..many) BOOKAUTHORS.BOOKID                              
 
+                                       [foreign key, on delete restrict]
+  ID <--(1..many) CHAPTERS.BOOKID                               
+
 Indexes
 
                                                 [unique clustered index]
@@ -166,6 +169,36 @@ Foreign Keys
 
 
 
+CHAPTERS                                                         [table]
+------------------------------------------------------------------------
+  BOOKID                            BIT NOT NULL                
+  CHAPTERNUMBER                     BIT NOT NULL                
+  TITLE                             VARCHAR(255)                
+  CITEDCHAPTERNUMBER                BIT                         
+
+Primary Key
+
+                                                           [primary key]
+  BOOKID                                                        
+  CHAPTERNUMBER                                                 
+
+Foreign Keys
+
+                                       [foreign key, on delete restrict]
+  BOOKID (1..many)--> BOOKS.ID                                  
+
+                                       [foreign key, on delete restrict]
+  BOOKID <--(0..many) BOOKID                                    
+  CHAPTERNUMBER <--(0..many) CITEDCHAPTERNUMBER                              
+
+Indexes
+
+                                                [unique clustered index]
+  BOOKID                            unknown                     
+  CHAPTERNUMBER                     unknown                     
+
+
+
 COUPONS                                                          [table]
 ------------------------------------------------------------------------
   ID                                BIT NOT NULL                
@@ -194,7 +227,7 @@ JSON_BOOKS                                                        [view]
 PUBLISHERS                                                       [table]
 ------------------------------------------------------------------------
   ID                                BIT NOT NULL                
-                                    default "BOOKS"."ISEQ$$_72426".nextval
+                                    default "BOOKS"."ISEQ$$_72428".nextval
   PUBLISHER                         VARCHAR(255)                
 
 Primary Key

@@ -44,8 +44,6 @@ enum DatabaseType {
   SQLITE("sqlite", "sqlite"),
   SQLITE_XERIAL("sqlite-xerial", "sqlite"),
   HSQLDB("hsqldb"),
-  DERBY("derby"),
-  DERBYNET("derbynet"),
   H2("h2"),
   H2_2("h2-2"),
   FIREBIRD("firebird"),

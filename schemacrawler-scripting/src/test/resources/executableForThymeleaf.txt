@@ -135,6 +135,20 @@
           <li>UPDATE</li>
         </ol>
       </span><span>
+        <h2>PUBLIC.BOOKS.CHAPTERS</h2>
+        <ol>
+          <li>BOOKID</li>
+        </ol>
+        <ol>
+          <li>CHAPTERNUMBER</li>
+        </ol>
+        <ol>
+          <li>TITLE</li>
+        </ol>
+        <ol>
+          <li>CITEDCHAPTERNUMBER</li>
+        </ol>
+      </span><span>
         <h2>PUBLIC.BOOKS.CUSTOMERDATA</h2>
         <ol>
           <li>CUSTOMERID</li>

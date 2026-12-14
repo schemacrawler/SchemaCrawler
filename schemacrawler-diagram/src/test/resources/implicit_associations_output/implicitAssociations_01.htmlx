@@ -357,15 +357,15 @@ td.section {
 <!-- bookauthors_ead84c5d&#45;&gt;books_f4a675c8 -->
 <g id="edge6" class="edge">
 <title>bookauthors_ead84c5d:w&#45;&gt;books_f4a675c8:e</title>
-<path fill="none" stroke="black" d="M1412.88,-728.45C1368.18,-690 1270.69,-509.06 1229.85,-481.03"/>
-<polygon fill="black" stroke="black" points="1417.36,-730.81 1424.11,-739.45 1422.08,-733.29 1425.91,-735.31 1425.91,-735.31 1425.91,-735.31 1422.08,-733.29 1428.3,-731.49 1417.36,-730.81"/>
-<polygon fill="black" stroke="black" points="1417.72,-725.35 1413.06,-734.2 1411.29,-733.27 1415.96,-724.42 1417.72,-725.35"/>
-<polyline fill="none" stroke="black" points="1416.28,-730.24 1411.86,-727.91"/>
-<polygon fill="black" stroke="black" points="1219.81,-482.39 1223.54,-473.11 1225.4,-473.85 1221.67,-483.13 1219.81,-482.39"/>
-<polyline fill="none" stroke="black" points="1220.75,-477.38 1225.39,-479.24"/>
-<polygon fill="black" stroke="black" points="1224.45,-484.25 1228.18,-474.97 1230.04,-475.72 1226.31,-485 1224.45,-484.25"/>
-<polyline fill="none" stroke="black" points="1225.39,-479.24 1230.03,-481.1"/>
-<text xml:space="preserve" text-anchor="start" x="1275.25" y="-716.54" font-family="Helvetica,sans-Serif" font-size="14.00">SYS_FK_10121</text>
+<path fill="none" stroke="black" d="M1411.3,-735.04C1306.2,-726.56 1310.51,-627.97 1246.75,-531.62 1234.3,-512.81 1243.38,-487.12 1230.47,-479.56"/>
+<polygon fill="black" stroke="black" points="1416.17,-735.22 1425.99,-740.11 1421.5,-735.43 1425.83,-735.6 1425.83,-735.6 1425.83,-735.6 1421.5,-735.43 1426.34,-731.12 1416.17,-735.22"/>
+<polygon fill="black" stroke="black" points="1414.15,-730.14 1413.76,-740.14 1411.76,-740.06 1412.15,-730.07 1414.15,-730.14"/>
+<polyline fill="none" stroke="black" points="1414.96,-735.18 1409.96,-734.98"/>
+<polygon fill="black" stroke="black" points="1220.63,-482.47 1222.82,-472.72 1224.77,-473.15 1222.58,-482.91 1220.63,-482.47"/>
+<polyline fill="none" stroke="black" points="1220.75,-477.38 1225.63,-478.47"/>
+<polygon fill="black" stroke="black" points="1225.51,-483.57 1227.7,-473.81 1229.65,-474.25 1227.46,-484.01 1225.51,-483.57"/>
+<polyline fill="none" stroke="black" points="1225.63,-478.47 1230.51,-479.57"/>
+<text xml:space="preserve" text-anchor="start" x="1275.25" y="-736.7" font-family="Helvetica,sans-Serif" font-size="14.00">SYS_FK_10127</text>
 </g>
 <!-- authorid_4ce6c7c0 -->
 <g id="node3" class="node">
@@ -430,12 +430,12 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="817.88" y="-552.75" font-family="Helvetica,sans-Serif" font-size="14.00">FK_PREVIOUSEDITION</text>
 </g>
 <!-- id_f8ccecea -->
-<g id="node8" class="node">
+<g id="node9" class="node">
 <title>id_f8ccecea</title>
 <text xml:space="preserve" text-anchor="start" x="88" y="-441.75" font-family="Helvetica,sans-Serif" font-size="14.00">PRIVATE.LIBRARY.BOOKS.ID</text>
 </g>
 <!-- books_f4a675c8&#45;&gt;id_f8ccecea -->
-<g id="edge8" class="edge">
+<g id="edge9" class="edge">
 <title>books_f4a675c8:w&#45;&gt;id_f8ccecea:e</title>
 <path fill="none" stroke="black" stroke-dasharray="5,2" d="M555.97,-477.31C441.22,-475.82 408.24,-448.2 293.53,-446.69"/>
 <polygon fill="black" stroke="black" points="564.78,-472.37 564.72,-482.37 562.72,-482.36 562.78,-472.36 564.78,-472.37"/>
@@ -466,8 +466,66 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="2353.88" y="-452.12" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
 <text xml:space="preserve" text-anchor="start" x="2421.12" y="-452.12" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
 </g>
-<!-- sales_751e68cc -->
+<!-- chapters_75084904 -->
 <g id="node7" class="node">
+<title>chapters_75084904</title>
+<polygon fill="none" stroke="#888888" points="1529.12,-466.25 1529.12,-567 1854.12,-567 1854.12,-466.25 1529.12,-466.25"/>
+<polygon fill="#c2dcf2" stroke="none" points="1530.12,-546.25 1530.12,-566 1717.12,-566 1717.12,-546.25 1530.12,-546.25"/>
+<text xml:space="preserve" text-anchor="start" x="1532.12" y="-551.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">PUBLIC.BOOKS.CHAPTERS</text>
+<polygon fill="#c2dcf2" stroke="none" points="1717.12,-546.25 1717.12,-566 1853.12,-566 1853.12,-546.25 1717.12,-546.25"/>
+<text xml:space="preserve" text-anchor="start" x="1814.38" y="-551.25" font-family="Helvetica,sans-Serif" font-size="14.00">[table]</text>
+<text xml:space="preserve" text-anchor="start" x="1532.12" y="-531.95" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">BOOKID</text>
+<text xml:space="preserve" text-anchor="start" x="1705.88" y="-531.5" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1719.12" y="-531.5" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1532.12" y="-512.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="14.00">CHAPTERNUMBER</text>
+<text xml:space="preserve" text-anchor="start" x="1705.88" y="-511.75" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1719.12" y="-511.75" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER NOT NULL</text>
+<text xml:space="preserve" text-anchor="start" x="1532.12" y="-492" font-family="Helvetica,sans-Serif" font-size="14.00">TITLE</text>
+<text xml:space="preserve" text-anchor="start" x="1705.88" y="-492" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1719.12" y="-492" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(255)</text>
+<text xml:space="preserve" text-anchor="start" x="1532.12" y="-472.25" font-family="Helvetica,sans-Serif" font-size="14.00">CITEDCHAPTERNUMBER</text>
+<text xml:space="preserve" text-anchor="start" x="1705.88" y="-472.25" font-family="Helvetica,sans-Serif" font-size="14.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="1719.12" y="-472.25" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
+</g>
+<!-- chapters_75084904&#45;&gt;books_f4a675c8 -->
+<g id="edge7" class="edge">
+<title>chapters_75084904:w&#45;&gt;books_f4a675c8:e</title>
+<path fill="none" stroke="black" d="M1513.97,-535.63C1440.96,-529.12 1299.92,-482.1 1230.46,-477.7"/>
+<polygon fill="black" stroke="black" points="1518.8,-535.87 1528.57,-540.85 1524.13,-536.13 1528.46,-536.34 1528.46,-536.34 1528.46,-536.34 1524.13,-536.13 1529.01,-531.86 1518.8,-535.87"/>
+<polygon fill="black" stroke="black" points="1516.83,-530.76 1516.34,-540.75 1514.34,-540.65 1514.84,-530.67 1516.83,-530.76"/>
+<polyline fill="none" stroke="black" points="1517.59,-535.81 1512.59,-535.56"/>
+<polygon fill="black" stroke="black" points="1221.58,-482.41 1221.92,-472.41 1223.92,-472.48 1223.58,-482.47 1221.58,-482.41"/>
+<polyline fill="none" stroke="black" points="1220.75,-477.38 1225.75,-477.54"/>
+<polygon fill="black" stroke="black" points="1226.58,-482.58 1226.92,-472.58 1228.91,-472.65 1228.58,-482.64 1226.58,-482.58"/>
+<polyline fill="none" stroke="black" points="1225.75,-477.54 1230.74,-477.71"/>
+<text xml:space="preserve" text-anchor="start" x="1250.5" y="-515.16" font-family="Helvetica,sans-Serif" font-size="14.00">FK_CHAPTERS_BOOK</text>
+</g>
+<!-- chapters_75084904&#45;&gt;chapters_75084904 -->
+<g id="edge12" class="edge">
+<title>chapters_75084904:w&#45;&gt;chapters_75084904:e</title>
+<path fill="none" stroke="black" d="M1511.68,-541.66C1439.45,-564.47 1456.44,-589 1691.62,-589 1936.21,-589 1944.81,-562.47 1862.48,-538.93"/>
+<polygon fill="black" stroke="black" points="1520.19,-539.22 1531.04,-540.79 1525.32,-537.75 1529.48,-536.56 1529.48,-536.56 1529.48,-536.56 1525.32,-537.75 1528.56,-532.14 1520.19,-539.22"/>
+<ellipse fill="none" stroke="black" cx="1514.69" cy="-540.8" rx="4" ry="4"/>
+<polygon fill="black" stroke="black" points="1852.77,-541.46 1855.41,-531.82 1857.34,-532.34 1854.7,-541.99 1852.77,-541.46"/>
+<polyline fill="none" stroke="black" points="1853.12,-536.38 1857.95,-537.69"/>
+<polygon fill="black" stroke="black" points="1857.59,-542.78 1860.23,-533.14 1862.16,-533.66 1859.52,-543.31 1857.59,-542.78"/>
+<polyline fill="none" stroke="black" points="1857.95,-537.69 1862.77,-539.01"/>
+<text xml:space="preserve" text-anchor="start" x="1618.5" y="-592" font-family="Helvetica,sans-Serif" font-size="14.00">FK_CHAPTERS_CITED</text>
+</g>
+<!-- chapters_75084904&#45;&gt;chapters_75084904 -->
+<g id="edge13" class="edge">
+<title>chapters_75084904:w&#45;&gt;chapters_75084904:e</title>
+<path fill="none" stroke="black" d="M1512.14,-483.1C1439.38,-513.16 1455.95,-589 1691.62,-589 1936.21,-589 1944.81,-544.08 1862.48,-519.26"/>
+<polygon fill="black" stroke="black" points="1520.32,-480.39 1531.23,-481.5 1525.38,-478.7 1529.49,-477.34 1529.49,-477.34 1529.49,-477.34 1525.38,-478.7 1528.39,-472.96 1520.32,-480.39"/>
+<ellipse fill="none" stroke="black" cx="1514.89" cy="-482.19" rx="4" ry="4"/>
+<polygon fill="black" stroke="black" points="1852.73,-521.71 1855.44,-512.08 1857.37,-512.62 1854.66,-522.25 1852.73,-521.71"/>
+<polyline fill="none" stroke="black" points="1853.12,-516.62 1857.94,-517.98"/>
+<polygon fill="black" stroke="black" points="1857.55,-523.06 1860.25,-513.44 1862.18,-513.98 1859.47,-523.6 1857.55,-523.06"/>
+<polyline fill="none" stroke="black" points="1857.94,-517.98 1862.75,-519.33"/>
+<text xml:space="preserve" text-anchor="start" x="1618.5" y="-592" font-family="Helvetica,sans-Serif" font-size="14.00">FK_CHAPTERS_CITED</text>
+</g>
+<!-- sales_751e68cc -->
+<g id="node8" class="node">
 <title>sales_751e68cc</title>
 <polygon fill="none" stroke="#888888" points="1484.88,-23.62 1484.88,-183.62 1898.38,-183.62 1898.38,-23.62 1484.88,-23.62"/>
 <polygon fill="#f2d6c2" stroke="none" points="1485.88,-162.88 1485.88,-182.62 1732.88,-182.62 1732.88,-162.88 1485.88,-162.88"/>
@@ -497,19 +555,19 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="1734.88" y="-29.62" font-family="Helvetica,sans-Serif" font-size="14.00">INTEGER</text>
 </g>
 <!-- sales_751e68cc&#45;&gt;books_f4a675c8 -->
-<g id="edge7" class="edge">
+<g id="edge8" class="edge">
 <title>sales_751e68cc:w&#45;&gt;books_f4a675c8:e</title>
-<path fill="none" stroke="black" d="M1470.02,-126.03C1419.1,-184.76 1270.32,-431.73 1229.08,-471.86"/>
-<polygon fill="black" stroke="black" points="1476.97,-120.16 1487.52,-117.16 1481.05,-116.72 1484.36,-113.93 1484.36,-113.93 1484.36,-113.93 1481.05,-116.72 1481.72,-110.28 1476.97,-120.16"/>
-<ellipse fill="none" stroke="black" cx="1472.6" cy="-123.85" rx="4" ry="4"/>
-<polygon fill="black" stroke="black" points="1224.34,-480.99 1218.82,-472.65 1220.49,-471.55 1226.01,-479.89 1224.34,-480.99"/>
-<polyline fill="none" stroke="black" points="1220.75,-477.38 1224.92,-474.61"/>
-<polygon fill="black" stroke="black" points="1228.51,-478.23 1222.99,-469.89 1224.66,-468.79 1230.18,-477.13 1228.51,-478.23"/>
-<polyline fill="none" stroke="black" points="1224.92,-474.61 1229.09,-471.85"/>
-<text xml:space="preserve" text-anchor="start" x="1265.5" y="-449.25" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_BOOK</text>
+<path fill="none" stroke="black" d="M1467.44,-121.57C1407.52,-165.62 1265.51,-376.16 1246.75,-408.88 1232.58,-433.59 1248.23,-467.5 1230.55,-475.59"/>
+<polygon fill="black" stroke="black" points="1475.5,-117.84 1486.46,-117.72 1480.34,-115.6 1484.27,-113.78 1484.27,-113.78 1484.27,-113.78 1480.34,-115.6 1482.68,-109.56 1475.5,-117.84"/>
+<ellipse fill="none" stroke="black" cx="1470.31" cy="-120.24" rx="4" ry="4"/>
+<polygon fill="black" stroke="black" points="1222.63,-482.11 1220.84,-472.28 1222.81,-471.92 1224.6,-481.76 1222.63,-482.11"/>
+<polyline fill="none" stroke="black" points="1220.75,-477.38 1225.67,-476.48"/>
+<polygon fill="black" stroke="black" points="1227.55,-481.22 1225.76,-471.38 1227.72,-471.02 1229.52,-480.86 1227.55,-481.22"/>
+<polyline fill="none" stroke="black" points="1225.67,-476.48 1230.59,-475.58"/>
+<text xml:space="preserve" text-anchor="start" x="1265.5" y="-411.88" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_BOOK</text>
 </g>
 <!-- regions_dbf65bbf -->
-<g id="node17" class="node">
+<g id="node18" class="node">
 <title>regions_dbf65bbf</title>
 <polygon fill="none" stroke="#888888" points="677.12,-102.25 677.12,-203 1109.38,-203 1109.38,-102.25 677.12,-102.25"/>
 <polygon fill="#f2d6c2" stroke="none" points="678.12,-182.25 678.12,-202 943.88,-202 943.88,-182.25 678.12,-182.25"/>
@@ -530,7 +588,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="945.88" y="-108.25" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(50) NOT NULL</text>
 </g>
 <!-- sales_751e68cc&#45;&gt;regions_dbf65bbf -->
-<g id="edge13" class="edge">
+<g id="edge16" class="edge">
 <title>sales_751e68cc:w&#45;&gt;regions_dbf65bbf:e</title>
 <path fill="none" stroke="black" d="M1469.57,-152.94C1318.21,-151.79 1273.12,-133.64 1119.19,-132.9"/>
 <polygon fill="black" stroke="black" points="1474.54,-152.96 1484.52,-157.5 1479.88,-152.98 1484.21,-153 1484.21,-153 1484.21,-153 1479.88,-152.98 1484.56,-148.5 1474.54,-152.96"/>
@@ -543,7 +601,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="1253.88" y="-153.91" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_REGIONS</text>
 </g>
 <!-- sales_751e68cc&#45;&gt;regions_dbf65bbf -->
-<g id="edge14" class="edge">
+<g id="edge17" class="edge">
 <title>sales_751e68cc:w&#45;&gt;regions_dbf65bbf:e</title>
 <path fill="none" stroke="black" d="M1469.7,-132.6C1443.67,-130.2 1432.75,-121.92 1400.5,-118.88 1274.93,-107.01 1240.52,-112.81 1119.05,-113.11"/>
 <polygon fill="black" stroke="black" points="1474.55,-132.8 1484.35,-137.73 1479.88,-133.03 1484.21,-133.22 1484.21,-133.22 1484.21,-133.22 1479.88,-133.03 1484.73,-128.74 1474.55,-132.8"/>
@@ -556,7 +614,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="1253.88" y="-121.88" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_REGIONS</text>
 </g>
 <!-- salesdata_1193fa76 -->
-<g id="node20" class="node">
+<g id="node21" class="node">
 <title>salesdata_1193fa76</title>
 <polygon fill="none" stroke="#888888" points="701.12,-4 701.12,-65.25 1085.38,-65.25 1085.38,-4 701.12,-4"/>
 <polygon fill="#f2d6c2" stroke="none" points="702.12,-44.5 702.12,-64.25 985.12,-64.25 985.12,-44.5 702.12,-44.5"/>
@@ -571,7 +629,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="987.12" y="-10" font-family="Helvetica,sans-Serif" font-size="14.00">DOUBLE(64, 0)</text>
 </g>
 <!-- sales_751e68cc&#45;&gt;salesdata_1193fa76 -->
-<g id="edge17" class="edge">
+<g id="edge20" class="edge">
 <title>sales_751e68cc:w&#45;&gt;salesdata_1193fa76:e</title>
 <path fill="none" stroke="black" d="M1465.64,-34.5C1307,-34.51 1258.24,-34.62 1095.25,-34.62"/>
 <polygon fill="black" stroke="black" points="1474.54,-34.5 1484.54,-39 1479.88,-34.5 1484.21,-34.5 1484.21,-34.5 1484.21,-34.5 1479.88,-34.5 1484.54,-30 1474.54,-34.5"/>
@@ -583,24 +641,24 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="1246.75" y="-37.58" font-family="Helvetica,sans-Serif" font-size="14.00">FK_SALES_SALESDATA</text>
 </g>
 <!-- othereditionid_59222581 -->
-<g id="node9" class="node">
+<g id="node10" class="node">
 <title>othereditionid_59222581</title>
-<text xml:space="preserve" text-anchor="start" x="1553.62" y="-471.75" font-family="Helvetica,sans-Serif" font-size="14.00">PUBLIC.BOOKS.BOOKS.OTHEREDITIONID</text>
+<text xml:space="preserve" text-anchor="start" x="1553.62" y="-421.75" font-family="Helvetica,sans-Serif" font-size="14.00">PUBLIC.BOOKS.BOOKS.OTHEREDITIONID</text>
 </g>
 <!-- othereditionid_59222581&#45;&gt;books_f4a675c8 -->
-<g id="edge9" class="edge">
+<g id="edge10" class="edge">
 <title>othereditionid_59222581:w&#45;&gt;books_f4a675c8:e</title>
-<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1534.41,-476.63C1402.11,-476.66 1363.06,-477.34 1230.46,-477.37"/>
-<polygon fill="black" stroke="black" points="1544.26,-472.63 1544.26,-480.63 1536.26,-480.63 1536.26,-472.63 1544.26,-472.63"/>
-<polyline fill="none" stroke="black" points="1536.26,-476.63 1534.26,-476.63"/>
-<polygon fill="black" stroke="black" points="1221.75,-482.37 1221.75,-472.37 1223.75,-472.37 1223.75,-482.37 1221.75,-482.37"/>
-<polyline fill="none" stroke="black" points="1220.75,-477.38 1225.75,-477.37"/>
-<polygon fill="black" stroke="black" points="1226.75,-482.37 1226.75,-472.37 1228.75,-472.37 1228.75,-482.37 1226.75,-482.37"/>
-<polyline fill="none" stroke="black" points="1225.75,-477.37 1230.75,-477.37"/>
-<text xml:space="preserve" text-anchor="start" x="1253.88" y="-480.36" font-family="Helvetica,sans-Serif" font-size="14.00">9_weak_self_reference</text>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1534.41,-426.62C1409.29,-426.39 1370.27,-422.64 1246.75,-462.88 1238.1,-465.69 1235.31,-471.49 1230.11,-474.84"/>
+<polygon fill="black" stroke="black" points="1544.27,-422.62 1544.26,-430.62 1536.26,-430.62 1536.27,-422.62 1544.27,-422.62"/>
+<polyline fill="none" stroke="black" points="1536.26,-426.62 1534.26,-426.62"/>
+<polygon fill="black" stroke="black" points="1223.02,-481.94 1220.41,-472.29 1222.34,-471.76 1224.95,-481.42 1223.02,-481.94"/>
+<polyline fill="none" stroke="black" points="1220.75,-477.38 1225.58,-476.07"/>
+<polygon fill="black" stroke="black" points="1227.85,-480.63 1225.23,-470.98 1227.16,-470.46 1229.78,-480.11 1227.85,-480.63"/>
+<polyline fill="none" stroke="black" points="1225.58,-476.07 1230.4,-474.76"/>
+<text xml:space="preserve" text-anchor="start" x="1253.88" y="-465.88" font-family="Helvetica,sans-Serif" font-size="14.00">9_weak_self_reference</text>
 </g>
 <!-- celebrities_db1258df -->
-<g id="node10" class="node">
+<g id="node11" class="node">
 <title>celebrities_db1258df</title>
 <polygon fill="none" stroke="#888888" points="1525,-812 1525,-873.25 1858.25,-873.25 1858.25,-812 1525,-812"/>
 <polygon fill="#c2dcf2" stroke="none" points="1526,-852.5 1526,-872.25 1721.25,-872.25 1721.25,-852.5 1526,-852.5"/>
@@ -615,7 +673,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="1723.25" y="-818" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
 </g>
 <!-- celebrityupdates_f5088e8b -->
-<g id="node11" class="node">
+<g id="node12" class="node">
 <title>celebrityupdates_f5088e8b</title>
 <polygon fill="none" stroke="#888888" points="2171.5,-812 2171.5,-873.25 2550.5,-873.25 2550.5,-812 2171.5,-812"/>
 <polygon fill="#c2dcf2" stroke="none" points="2172.5,-852.5 2172.5,-872.25 2413.5,-872.25 2413.5,-852.5 2172.5,-852.5"/>
@@ -630,7 +688,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="2415.5" y="-818" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20)</text>
 </g>
 <!-- celebrityupdates_f5088e8b&#45;&gt;celebrities_db1258df -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>celebrityupdates_f5088e8b:w&#45;&gt;celebrities_db1258df:e</title>
 <path fill="none" stroke="black" d="M2161.88,-842.62C2033.79,-842.62 1996.04,-842.62 1868.03,-842.62"/>
 <polygon fill="black" stroke="black" points="2170.5,-837.63 2170.5,-847.63 2168.5,-847.63 2168.5,-837.63 2170.5,-837.63"/>
@@ -641,10 +699,10 @@ td.section {
 <polyline fill="none" stroke="black" points="1858.25,-842.62 1863.25,-842.63"/>
 <polygon fill="black" stroke="black" points="1864.25,-847.63 1864.25,-837.63 1866.25,-837.63 1866.25,-847.63 1864.25,-847.63"/>
 <polyline fill="none" stroke="black" points="1863.25,-842.63 1868.25,-842.63"/>
-<text xml:space="preserve" text-anchor="start" x="2015.75" y="-845.62" font-family="Helvetica,sans-Serif" font-size="14.00">SYS_FK_10131</text>
+<text xml:space="preserve" text-anchor="start" x="2015.75" y="-845.62" font-family="Helvetica,sans-Serif" font-size="14.00">SYS_FK_10137</text>
 </g>
 <!-- coupons_54c3042b -->
-<g id="node12" class="node">
+<g id="node13" class="node">
 <title>coupons_54c3042b</title>
 <polygon fill="none" stroke="#888888" points="2186.5,-899.25 2186.5,-1000 2535.5,-1000 2535.5,-899.25 2186.5,-899.25"/>
 <polygon fill="#c2dcf2" stroke="none" points="2187.5,-979.25 2187.5,-999 2370,-999 2370,-979.25 2187.5,-979.25"/>
@@ -665,7 +723,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="2372" y="-905.25" font-family="Helvetica,sans-Serif" font-size="14.00">VARCHAR(20) ARRAY[10]</text>
 </g>
 <!-- customerdata_b0af83c6 -->
-<g id="node13" class="node">
+<g id="node14" class="node">
 <title>customerdata_b0af83c6</title>
 <polygon fill="none" stroke="#888888" points="2178.25,-1026.12 2178.25,-1107.12 2543.75,-1107.12 2543.75,-1026.12 2178.25,-1026.12"/>
 <polygon fill="#c2dcf2" stroke="none" points="2179.25,-1086.38 2179.25,-1106.12 2406.75,-1106.12 2406.75,-1086.38 2179.25,-1086.38"/>
@@ -683,7 +741,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="2408.75" y="-1032.12" font-family="Helvetica,sans-Serif" font-size="14.00">VALID_STRING(20)</text>
 </g>
 <!-- customers_f705d773 -->
-<g id="node14" class="node">
+<g id="node15" class="node">
 <title>customers_f705d773</title>
 <polygon fill="none" stroke="#888888" points="1511.5,-1006.25 1511.5,-1107 1871.75,-1107 1871.75,-1006.25 1511.5,-1006.25"/>
 <polygon fill="#c2dcf2" stroke="none" points="1512.5,-1086.25 1512.5,-1106 1713,-1106 1713,-1086.25 1512.5,-1086.25"/>
@@ -704,7 +762,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="1715" y="-1012.25" font-family="Helvetica,sans-Serif" font-size="14.00">AGE_TYPE</text>
 </g>
 <!-- customerdata_b0af83c6&#45;&gt;customers_f705d773 -->
-<g id="edge11" class="edge">
+<g id="edge14" class="edge">
 <title>customerdata_b0af83c6:w&#45;&gt;customers_f705d773:e</title>
 <path fill="none" stroke="black" d="M2163.12,-1076.5C2042.43,-1076.49 2004.69,-1076.38 1881.55,-1076.38"/>
 <polygon fill="black" stroke="black" points="2167.92,-1076.5 2177.92,-1081 2173.25,-1076.5 2177.58,-1076.5 2177.58,-1076.5 2177.58,-1076.5 2173.25,-1076.5 2177.92,-1072 2167.92,-1076.5"/>
@@ -717,7 +775,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="2012.38" y="-1079.5" font-family="Helvetica,sans-Serif" font-size="14.00">FK_CUSTOMER</text>
 </g>
 <!-- publishers_8037d535 -->
-<g id="node15" class="node">
+<g id="node16" class="node">
 <title>publishers_8037d535</title>
 <polygon fill="none" stroke="#888888" points="1476.25,-1133.5 1476.25,-1273.75 1907,-1273.75 1907,-1133.5 1476.25,-1133.5"/>
 <polygon fill="#c2dcf2" stroke="none" points="1477.25,-1253 1477.25,-1272.75 1677,-1272.75 1677,-1253 1477.25,-1253"/>
@@ -739,7 +797,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="1679" y="-1139.5" font-family="Helvetica,sans-Serif" font-size="14.00">Name of book publisher</text>
 </g>
 <!-- βιβλία_3cecb755 -->
-<g id="node16" class="node">
+<g id="node17" class="node">
 <title>βιβλία_3cecb755</title>
 <polygon fill="none" stroke="#888888" points="2193.25,-1211.25 2193.25,-1312 2528.75,-1312 2528.75,-1211.25 2193.25,-1211.25"/>
 <polygon fill="#c2dcf2" stroke="none" points="2194.25,-1291.25 2194.25,-1311 2355.75,-1311 2355.75,-1291.25 2194.25,-1291.25"/>
@@ -760,7 +818,7 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="2357.75" y="-1217.25" font-family="Helvetica,sans-Serif" font-size="14.00">SMALLINT NOT NULL</text>
 </g>
 <!-- βιβλία_3cecb755&#45;&gt;publishers_8037d535 -->
-<g id="edge12" class="edge">
+<g id="edge15" class="edge">
 <title>βιβλία_3cecb755:w&#45;&gt;publishers_8037d535:e</title>
 <path fill="none" stroke="black" d="M2178.06,-1222.13C2066.4,-1222.22 2030.94,-1223.31 1916.81,-1223.37"/>
 <polygon fill="black" stroke="black" points="2182.92,-1222.13 2192.92,-1226.63 2188.25,-1222.13 2192.58,-1222.13 2192.58,-1222.13 2192.58,-1222.13 2188.25,-1222.13 2192.91,-1217.63 2182.92,-1222.13"/>
@@ -773,12 +831,12 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="1982.75" y="-1226.19" font-family="Helvetica,sans-Serif" font-size="14.00">FK_ΒΙΒΛΊΑ_PUBLISHERS</text>
 </g>
 <!-- postalcode_c32cfdc2 -->
-<g id="node18" class="node">
+<g id="node19" class="node">
 <title>postalcode_c32cfdc2</title>
 <text xml:space="preserve" text-anchor="start" x="2215.12" y="-164.75" font-family="Helvetica,sans-Serif" font-size="14.00">PRIVATE.ALLSALES.REGIONS.POSTALCODE</text>
 </g>
 <!-- postalcode_c32cfdc2&#45;&gt;sales_751e68cc -->
-<g id="edge15" class="edge">
+<g id="edge18" class="edge">
 <title>postalcode_c32cfdc2:w&#45;&gt;sales_751e68cc:e</title>
 <path fill="none" stroke="black" stroke-dasharray="5,2" d="M2196.03,-169.59C2070.71,-168.81 2033.8,-153.79 1908.36,-153.03"/>
 <polygon fill="black" stroke="black" points="2205.78,-165.62 2205.76,-173.62 2197.76,-173.6 2197.78,-165.6 2205.78,-165.62"/>
@@ -790,12 +848,12 @@ td.section {
 <text xml:space="preserve" text-anchor="start" x="1991" y="-171.2" font-family="Helvetica,sans-Serif" font-size="14.00">8_weak_two_references</text>
 </g>
 <!-- country_9237a800 -->
-<g id="node19" class="node">
+<g id="node20" class="node">
 <title>country_9237a800</title>
 <text xml:space="preserve" text-anchor="start" x="2227.88" y="-110.75" font-family="Helvetica,sans-Serif" font-size="14.00">PRIVATE.ALLSALES.REGIONS.COUNTRY</text>
 </g>
 <!-- country_9237a800&#45;&gt;sales_751e68cc -->
-<g id="edge16" class="edge">
+<g id="edge19" class="edge">
 <title>country_9237a800:w&#45;&gt;sales_751e68cc:e</title>
 <path fill="none" stroke="black" stroke-dasharray="5,2" d="M2208.75,-115.66C2077.65,-116.46 2039.39,-132.47 1908,-133.22"/>
 <polygon fill="black" stroke="black" points="2218.5,-111.63 2218.52,-119.63 2210.52,-119.65 2210.5,-111.65 2218.5,-111.63"/>
@@ -1084,7 +1142,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10121</td>
+		<td colspan='2' class='name'>SYS_FK_10127</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -1134,7 +1192,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10121</td>
+		<td colspan='2' class='name'>SYS_FK_10127</td>
 		<td class='description right'>[non-unique index]</td>
 	</tr>
 	<tr>
@@ -1274,12 +1332,24 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10121</td>
+		<td colspan='2' class='name'>SYS_FK_10127</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
 		<td class='spacer'></td>
 		<td class='minwidth'>ID ←(1..many) <a href='#bookauthors_ead84c5d'>PUBLIC.BOOKS.BOOKAUTHORS.BOOKID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_BOOK</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ID ←(1..many) <a href='#chapters_75084904'>PUBLIC.BOOKS.CHAPTERS.BOOKID</a></td>
 		<td class='minwidth'></td>
 	</tr>
 	<tr>
@@ -1430,7 +1500,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10131</td>
+		<td colspan='2' class='name'>SYS_FK_10137</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -1505,7 +1575,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10131</td>
+		<td colspan='2' class='name'>SYS_FK_10137</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -1535,12 +1605,153 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10131</td>
+		<td colspan='2' class='name'>SYS_FK_10137</td>
 		<td class='description right'>[non-unique index]</td>
 	</tr>
 	<tr>
 		<td class='spacer'></td>
 		<td class='minwidth'>"Celebrity Id"</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+</table>
+<p>&#160;</p>
+
+
+
+<table>
+	<caption style='background-color: #C2DCF2;'>
+		<span id='chapters_75084904' class='caption_name'>PUBLIC.BOOKS.CHAPTERS</span>
+		<span class='caption_description'>[table]</span>
+	</caption>
+
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'><b><i>BOOKID</i></b></td>
+		<td class='minwidth'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'><b><i>CHAPTERNUMBER</i></b></td>
+		<td class='minwidth'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>TITLE</td>
+		<td class='minwidth'>VARCHAR(255)</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CITEDCHAPTERNUMBER</td>
+		<td class='minwidth'>INTEGER</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Primary Key</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_CHAPTERS</td>
+		<td class='description right'>[primary key]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Foreign Keys</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_BOOK</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID (1..many)→ <a href='#books_f4a675c8'>PUBLIC.BOOKS.BOOKS.ID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_CITED</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID ←(0..many) <a href='#chapters_75084904'>BOOKID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER ←(0..many) <a href='#chapters_75084904'>CITEDCHAPTERNUMBER</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Indexes</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_CHAPTERS</td>
+		<td class='description right'>[unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_BOOK</td>
+		<td class='description right'>[non-unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_CHAPTERS_CITED</td>
+		<td class='description right'>[non-unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CITEDCHAPTERNUMBER</td>
 		<td class='minwidth'>ascending</td>
 	</tr>
 </table>
@@ -1851,7 +2062,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_PK_10127</td>
+		<td colspan='2' class='name'>SYS_PK_10133</td>
 		<td class='description right'>[primary key]</td>
 	</tr>
 	<tr>
@@ -1887,7 +2098,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_PK_10127</td>
+		<td colspan='2' class='name'>SYS_PK_10133</td>
 		<td class='description right'>[unique index]</td>
 	</tr>
 	<tr>

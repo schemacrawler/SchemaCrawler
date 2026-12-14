@@ -102,6 +102,19 @@ Table Constraints
 
 
 
+PUBLIC.BOOKS.CHAPTERS                                            [table]
+------------------------------------------------------------------------
+
+Table Constraints
+
+                                                      [check constraint]
+  BOOKID                                                        
+
+                                                      [check constraint]
+  CHAPTERNUMBER                                                 
+
+
+
 PUBLIC.BOOKS.COUPONS                                             [table]
 ------------------------------------------------------------------------
 

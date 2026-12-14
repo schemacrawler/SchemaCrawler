@@ -14,6 +14,7 @@ books.books                                                      [table]
   Details for published books
 books.celebrities                                                [table]
 books.`celebrity updates`                                        [table]
+books.chapters                                                   [table]
 books.coupons                                                    [table]
 books.person                                                     [table]
 books.publishers                                                 [table]

@@ -155,6 +155,9 @@ FK_PREVIOUSEDITION                         [foreign key, with no action]
 CONSTRAINT_F9                              [foreign key, with no action]
   ID <--(1..many) SCHEMACRAWLER.BOOKS.BOOKAUTHORS.BOOKID                              
 
+FK_CHAPTERS_BOOK                           [foreign key, with no action]
+  ID <--(1..many) SCHEMACRAWLER.BOOKS.CHAPTERS.BOOKID                              
+
 Indexes
 
                                                           [unique index]
@@ -176,6 +179,7 @@ Used By Objects
 
 SCHEMACRAWLER.BOOKS.BOOKS                                   [base table]
 SCHEMACRAWLER.BOOKS.BOOKAUTHORS                             [base table]
+SCHEMACRAWLER.BOOKS.CHAPTERS                                [base table]
 
 
 
@@ -224,6 +228,47 @@ Indexes
 
                                                           [unique index]
   "Celebrity Id"                    ascending                   
+
+
+
+SCHEMACRAWLER.BOOKS.CHAPTERS                                [base table]
+------------------------------------------------------------------------
+  BOOKID                            INTEGER NOT NULL            
+  CHAPTERNUMBER                     INTEGER NOT NULL            
+  TITLE                             CHARACTER VARYING(255)      
+  CITEDCHAPTERNUMBER                INTEGER                     
+
+Primary Key
+
+PK_CHAPTERS                                                [primary key]
+  BOOKID                                                        
+  CHAPTERNUMBER                                                 
+
+Foreign Keys
+
+FK_CHAPTERS_BOOK                           [foreign key, with no action]
+  BOOKID (1..many)--> SCHEMACRAWLER.BOOKS.BOOKS.ID                              
+
+FK_CHAPTERS_CITED                          [foreign key, with no action]
+  BOOKID <--(0..many) BOOKID                                    
+  CHAPTERNUMBER <--(0..many) CITEDCHAPTERNUMBER                              
+
+Indexes
+
+                                                          [unique index]
+  BOOKID                            ascending                   
+  CHAPTERNUMBER                     ascending                   
+
+                                                      [non-unique index]
+  BOOKID                            ascending                   
+
+                                                      [non-unique index]
+  BOOKID                            ascending                   
+  CITEDCHAPTERNUMBER                ascending                   
+
+Used By Objects
+
+SCHEMACRAWLER.BOOKS.CHAPTERS                                [base table]
 
 
 
