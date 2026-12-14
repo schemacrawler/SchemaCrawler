@@ -12,10 +12,12 @@ import static java.util.Objects.requireNonNull;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.riot.RDFDataMgr;
 import org.apache.jena.riot.RDFFormat;
 import org.apache.jena.shacl.Shapes;
+import schemacrawler.schema.CrawlInfo;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import schemacrawler.shacl.command.ShaclOutputFormat;
 
@@ -43,13 +45,19 @@ class ShaclRenderer {
   }
 
   /**
-   * Parses the graph as SHACL, and then writes it as UTF-8.
+   * Parses the graph as SHACL, and then writes it as UTF-8, with the SchemaCrawler header as a
+   * block of comment lines before it, for a format that has line comments.
    *
    * @param model Generated graph
    * @param format Output format
+   * @param crawlInfo Crawl information for the header, which may be null for no header
    * @param out Stream to write to, which this method does not close
    */
-  void render(final Model model, final ShaclOutputFormat format, final OutputStream out) {
+  void render(
+      final Model model,
+      final ShaclOutputFormat format,
+      final CrawlInfo crawlInfo,
+      final OutputStream out) {
     requireNonNull(model, "No model provided");
     requireNonNull(format, "No output format provided");
     requireNonNull(out, "No output stream provided");
@@ -61,11 +69,33 @@ class ShaclRenderer {
       throw new ExecutionRuntimeException(
           "The generated graph is not valid SHACL: %s".formatted(e.getMessage()), e);
     }
-    RDFDataMgr.write(out, model, jenaFormat);
     try {
+      final String header = header(format, crawlInfo);
+      if (!header.isEmpty()) {
+        out.write(header.getBytes(StandardCharsets.UTF_8));
+      }
+      RDFDataMgr.write(out, model, jenaFormat);
       out.flush();
     } catch (final IOException e) {
       throw new ExecutionRuntimeException("Could not write the SHACL shapes", e);
     }
+  }
+
+  /**
+   * Parses the graph as SHACL, and then writes it as UTF-8.
+   *
+   * @param model Generated graph
+   * @param format Output format
+   * @param out Stream to write to, which this method does not close
+   */
+  void render(final Model model, final ShaclOutputFormat format, final OutputStream out) {
+    render(model, format, null, out);
+  }
+
+  private String header(final ShaclOutputFormat format, final CrawlInfo crawlInfo) {
+    if (crawlInfo == null) {
+      return "";
+    }
+    return format.commentMarker().map(crawlInfo::toHeader).orElse("");
   }
 }

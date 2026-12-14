@@ -34,6 +34,7 @@ import schemacrawler.schema.TableConstraintType;
 import schemacrawler.schema.Trigger;
 import schemacrawler.shacl.EnabledOnJava21;
 import schemacrawler.shacl.annotations.CheckConstraintAnnotation;
+import schemacrawler.shacl.annotations.ConceptualObjectType;
 import schemacrawler.shacl.annotations.ObjectAnnotation;
 import schemacrawler.shacl.annotations.ShaclAnnotation;
 import schemacrawler.shacl.annotations.TableAnnotation;
@@ -93,6 +94,29 @@ public class ConstraintBuilderTest {
   }
 
   @Test
+  public void objectTypeAndSchema() {
+    tableConstraint(table, "CK_X", TableConstraintType.check, "PRICE > 0");
+    trigger(table, "TRG_X");
+    builder.build(table, tableNode);
+
+    final Resource check = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
+    final Resource trigger = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_X");
+    assertThat(
+        check.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
+        is(ConceptualObjectType.check_constraint.iri()));
+    assertThat(
+        trigger.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
+        is(ConceptualObjectType.trigger.iri()));
+    assertThat(check.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
+    assertThat(check.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
+    assertThat(trigger.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
+    assertThat(trigger.getProperty(DCTerms.isPartOf).getResource().getURI(), is(BOOKS));
+    // A CHECK constraint is not listed for isPartOf
+    assertThat(check.hasProperty(DCTerms.isPartOf), is(false));
+    assertThat(trigger.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
+  }
+
+  @Test
   public void otherConstraintsAreIgnored() {
     tableConstraint(table, "UQ_X", TableConstraintType.unique, null);
     builder.build(table, tableNode);
@@ -105,26 +129,6 @@ public class ConstraintBuilderTest {
     builder = new ConstraintBuilder(model, new DirectMappingIris(BASE), new IdentifierAdapter());
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
-  }
-
-  @Test
-  public void simpleTypeNameAndSchema() {
-    tableConstraint(table, "CK_X", TableConstraintType.check, "PRICE > 0");
-    trigger(table, "TRG_X");
-    builder.build(table, tableNode);
-
-    final Resource check = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
-    final Resource trigger = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_X");
-    assertThat(
-        check.getProperty(sc(ObjectAnnotation.simpleTypeName)).getString(), is("table_constraint"));
-    assertThat(trigger.getProperty(sc(ObjectAnnotation.simpleTypeName)).getString(), is("trigger"));
-    assertThat(check.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
-    assertThat(check.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
-    assertThat(trigger.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
-    assertThat(trigger.getProperty(DCTerms.isPartOf).getResource().getURI(), is(BOOKS));
-    // A CHECK constraint is not listed for isPartOf
-    assertThat(check.hasProperty(DCTerms.isPartOf), is(false));
-    assertThat(trigger.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
   }
 
   @Test

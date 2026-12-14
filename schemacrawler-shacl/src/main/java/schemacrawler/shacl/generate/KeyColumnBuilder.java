@@ -18,6 +18,7 @@ import schemacrawler.schema.Column;
 import schemacrawler.schema.ColumnReference;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.ForeignKey;
+import schemacrawler.shacl.annotations.ConceptualObjectType;
 import schemacrawler.shacl.annotations.ForeignKeyAnnotation;
 import schemacrawler.shacl.annotations.KeyAnnotation;
 
@@ -76,6 +77,7 @@ class KeyColumnBuilder extends AbstractShapeBuilder {
   private void describe(final Resource node, final Column column, final int position) {
     final IRIx columnIri = iris.column(column);
     addNameAndLabel(node, column.getName());
+    addObjectType(node, ConceptualObjectType.key_column);
     node.addLiteral(sc(KeyAnnotation.ordinal), integer(position));
     node.addProperty(sc(KeyAnnotation.column), resource(columnIri));
   }

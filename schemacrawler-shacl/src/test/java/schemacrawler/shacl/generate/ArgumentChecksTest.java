@@ -69,6 +69,14 @@ public class ArgumentChecksTest {
   }
 
   @Test
+  public void columnTypesAndWriterRejectMissingArguments() {
+    assertThrows(NullPointerException.class, () -> ColumnTypes.javaSqlType(null));
+    assertThrows(NullPointerException.class, () -> ColumnTypes.vendorTypeName(null));
+    final ShaclWriter writer = new ShaclWriter(ShaclOptionsBuilder.builder().toOptions(), null);
+    assertThrows(NullPointerException.class, () -> writer.write(null, ShaclOutputFormat.turtle));
+  }
+
+  @Test
   public void constructorsRejectMissingCollaborators() {
     final KeyColumnBuilder keyColumns = new KeyColumnBuilder(model, iris, identifiers);
     assertThrows(
@@ -106,14 +114,6 @@ public class ArgumentChecksTest {
     assertThrows(NullPointerException.class, () -> iris.table((Table) null));
     assertThrows(NullPointerException.class, () -> iris.column((Column) null));
     assertThrows(NullPointerException.class, () -> iris.foreignKey((ForeignKey) null));
-  }
-
-  @Test
-  public void columnTypesAndWriterRejectMissingArguments() {
-    assertThrows(NullPointerException.class, () -> ColumnTypes.javaSqlType(null));
-    assertThrows(NullPointerException.class, () -> ColumnTypes.vendorTypeName(null));
-    final ShaclWriter writer = new ShaclWriter(ShaclOptionsBuilder.builder().toOptions(), null);
-    assertThrows(NullPointerException.class, () -> writer.write(null, ShaclOutputFormat.turtle));
   }
 
   @BeforeEach

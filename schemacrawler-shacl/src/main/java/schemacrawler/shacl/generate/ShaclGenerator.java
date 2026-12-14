@@ -28,6 +28,7 @@ import org.apache.jena.vocabulary.XSD;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
+import schemacrawler.shacl.annotations.ConceptualObjectType;
 import schemacrawler.shacl.annotations.ShaclAnnotation;
 
 /**
@@ -91,6 +92,9 @@ public class ShaclGenerator {
     final SchemaBuilder schemaBuilder = new SchemaBuilder(model, iris, identifiers);
 
     new HeaderBuilder(model, iris, identifiers).build(catalog, schemas, title);
+    // The concept scheme is the same for every catalog, and comes right after the
+    // header, so that the definitions come before the nodes that point to them
+    new ConceptSchemeBuilder().build(model);
     for (final Map.Entry<Schema, Collection<Table>> entry : tablesBySchema.entrySet()) {
       schemaBuilder.build(entry.getKey(), entry.getValue());
       for (final Table table : entry.getValue()) {
@@ -114,5 +118,6 @@ public class ShaclGenerator {
     model.setNsPrefix("owl", OWL2.NS);
     model.setNsPrefix("skos", SKOS.getURI());
     model.setNsPrefix(ShaclAnnotation.PREFIX, ShaclAnnotation.NAMESPACE);
+    model.setNsPrefix(ConceptualObjectType.PREFIX, ConceptualObjectType.NAMESPACE);
   }
 }

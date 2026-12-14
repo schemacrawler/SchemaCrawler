@@ -12,6 +12,7 @@ import static us.fatehi.utility.Utility.isBlank;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import schemacrawler.tools.options.OutputFormat;
 import schemacrawler.tools.options.OutputFormatState;
 
@@ -21,13 +22,13 @@ import schemacrawler.tools.options.OutputFormatState;
  * the name of the Jena format as a string and no Jena type, so that it loads on a Java 17 runtime.
  */
 public enum ShaclOutputFormat implements OutputFormat {
-  turtle("Turtle (default)", "TURTLE_BLOCKS", "ttl"),
-  ntriples("N-Triples", "NTRIPLES_UTF8", "nt"),
-  rdfxml("RDF/XML", "RDFXML_PRETTY", "rdf", "xml"),
-  jsonld("JSON-LD", "JSONLD_PRETTY"),
-  rdfjson("RDF/JSON", "RDFJSON", "rj"),
-  trig("TriG, with the shapes in the default graph", "TRIG_BLOCKS"),
-  nquads("N-Quads, with the shapes in the default graph", "NQUADS_UTF8", "nq");
+  turtle("Turtle (default)", "TURTLE_BLOCKS", "#", "ttl"),
+  ntriples("N-Triples", "NTRIPLES_UTF8", "#", "nt"),
+  rdfxml("RDF/XML", "RDFXML_PRETTY", null, "rdf", "xml"),
+  jsonld("JSON-LD", "JSONLD_PRETTY", null),
+  rdfjson("RDF/JSON", "RDFJSON", null, "rj"),
+  trig("TriG, with the shapes in the default graph", "TRIG_BLOCKS", "#"),
+  nquads("N-Quads, with the shapes in the default graph", "NQUADS_UTF8", "#", "nq");
 
   /**
    * Lists the aliases of all formats, as {@code alias=format}.
@@ -70,11 +71,26 @@ public enum ShaclOutputFormat implements OutputFormat {
 
   private final OutputFormatState outputFormatState;
   private final String jenaFormatName;
+  private final String commentMarker;
 
   ShaclOutputFormat(
-      final String description, final String jenaFormatName, final String... aliases) {
+      final String description,
+      final String jenaFormatName,
+      final String commentMarker,
+      final String... aliases) {
     outputFormatState = new OutputFormatState(name(), description, aliases);
     this.jenaFormatName = jenaFormatName;
+    this.commentMarker = commentMarker;
+  }
+
+  /**
+   * Gets the marker that starts a comment line in this format, so that a header can be written
+   * before the output.
+   *
+   * @return Comment marker, or empty for a format that has no line comments
+   */
+  public Optional<String> commentMarker() {
+    return Optional.ofNullable(commentMarker);
   }
 
   @Override

@@ -55,6 +55,25 @@ public class ShaclOutputFormatTest {
   }
 
   @Test
+  public void commentMarkers() {
+    for (final ShaclOutputFormat format :
+        new ShaclOutputFormat[] {
+          ShaclOutputFormat.turtle,
+          ShaclOutputFormat.ntriples,
+          ShaclOutputFormat.nquads,
+          ShaclOutputFormat.trig
+        }) {
+      assertThat(format.name(), format.commentMarker().orElse(null), is("#"));
+    }
+    for (final ShaclOutputFormat format :
+        new ShaclOutputFormat[] {
+          ShaclOutputFormat.rdfxml, ShaclOutputFormat.jsonld, ShaclOutputFormat.rdfjson
+        }) {
+      assertThat(format.name(), format.commentMarker().isPresent(), is(false));
+    }
+  }
+
+  @Test
   public void matchingIgnoresCase() {
     assertThat(ShaclOutputFormat.fromFormatOrNull("JsonLd"), is(ShaclOutputFormat.jsonld));
     assertThat(ShaclOutputFormat.fromFormatOrNull("NQUADS"), is(ShaclOutputFormat.nquads));

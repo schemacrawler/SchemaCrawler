@@ -39,6 +39,7 @@ import schemacrawler.schema.Column;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.TableConstraintType;
 import schemacrawler.shacl.EnabledOnJava21;
+import schemacrawler.shacl.annotations.ConceptualObjectType;
 import schemacrawler.shacl.annotations.IndexAnnotation;
 import schemacrawler.shacl.annotations.KeyAnnotation;
 import schemacrawler.shacl.annotations.ObjectAnnotation;
@@ -128,6 +129,27 @@ public class UniquenessBuilderTest {
   }
 
   @Test
+  public void objectTypeAndSchema() {
+    final Column id = column(table, "ID", JDBCType.INTEGER, false);
+    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    primaryKey(table, "PK_BOOKS", id);
+    index(table, "UQ_ISBN_IDX", true, isbn);
+    builder.build(table, tableNode);
+
+    final Property typeName = model.createProperty(ObjectAnnotation.objectType.iri());
+    final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
+    final Resource pk = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
+    final Resource idx = model.getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_ISBN_IDX");
+    assertThat(
+        pk.getProperty(typeName).getResource().getURI(),
+        is(ConceptualObjectType.primary_key.iri()));
+    assertThat(
+        idx.getProperty(typeName).getResource().getURI(), is(ConceptualObjectType.index.iri()));
+    assertThat(pk.getProperty(schema).getString(), is("PUBLIC"));
+    assertThat(idx.getProperty(schema).getString(), is("PUBLIC"));
+  }
+
+  @Test
   public void primaryKeyWinsOverDuplicateDefinitions() {
     final Column id = column(table, "ID", JDBCType.INTEGER, false);
     primaryKey(table, "PK_BOOKS", id);
@@ -151,24 +173,6 @@ public class UniquenessBuilderTest {
             model, iris, identifiers, new KeyColumnBuilder(model, iris, identifiers));
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
-  }
-
-  @Test
-  public void simpleTypeNameAndSchema() {
-    final Column id = column(table, "ID", JDBCType.INTEGER, false);
-    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
-    primaryKey(table, "PK_BOOKS", id);
-    index(table, "UQ_ISBN_IDX", true, isbn);
-    builder.build(table, tableNode);
-
-    final Property typeName = model.createProperty(ObjectAnnotation.simpleTypeName.iri());
-    final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
-    final Resource pk = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
-    final Resource idx = model.getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_ISBN_IDX");
-    assertThat(pk.getProperty(typeName).getString(), is("table_constraint"));
-    assertThat(idx.getProperty(typeName).getString(), is("index"));
-    assertThat(pk.getProperty(schema).getString(), is("PUBLIC"));
-    assertThat(idx.getProperty(schema).getString(), is("PUBLIC"));
   }
 
   @Test

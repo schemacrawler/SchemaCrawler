@@ -34,6 +34,7 @@ import schemacrawler.schema.Column;
 import schemacrawler.schema.Table;
 import schemacrawler.shacl.EnabledOnJava21;
 import schemacrawler.shacl.annotations.ColumnAnnotation;
+import schemacrawler.shacl.annotations.ConceptualObjectType;
 import schemacrawler.shacl.annotations.ObjectAnnotation;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
@@ -202,6 +203,22 @@ public class ColumnBuilderTest {
   }
 
   @Test
+  public void objectTypeAndSchema() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    builder.build(table, tableNode);
+
+    final Resource node = node("ID");
+    assertThat(
+        node.getProperty(model.createProperty(ObjectAnnotation.objectType.iri()))
+            .getResource()
+            .getURI(),
+        is(ConceptualObjectType.column.iri()));
+    assertThat(
+        node.getProperty(model.createProperty(ObjectAnnotation.schema.iri())).getString(),
+        is("PUBLIC"));
+  }
+
+  @Test
   public void parentAndNameAnnotations() {
     column(table, "ID", JDBCType.INTEGER, false);
     builder.build(table, tableNode);
@@ -255,20 +272,6 @@ public class ColumnBuilderTest {
     builder = new ColumnBuilder(model, iris, new IdentifierAdapter());
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
-  }
-
-  @Test
-  public void simpleTypeNameAndSchema() {
-    column(table, "ID", JDBCType.INTEGER, false);
-    builder.build(table, tableNode);
-
-    final Resource node = node("ID");
-    assertThat(
-        node.getProperty(model.createProperty(ObjectAnnotation.simpleTypeName.iri())).getString(),
-        is("column"));
-    assertThat(
-        node.getProperty(model.createProperty(ObjectAnnotation.schema.iri())).getString(),
-        is("PUBLIC"));
   }
 
   @Test

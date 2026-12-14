@@ -8,41 +8,22 @@
 
 package schemacrawler.shacl.annotations;
 
-import static us.fatehi.utility.Utility.isBlank;
-
 import java.util.function.Function;
 import schemacrawler.schema.DatabaseObject;
-import schemacrawler.schema.DependantObject;
-import schemacrawler.schema.Schema;
-import schemacrawler.utility.MetaDataUtility;
 
 /**
- * Annotations of every database object. The links (the parent and the identifiers) have no
- * extractor, since they need the Direct Mapping IRIs or the identifier adapter.
+ * Annotations of every database object. The links (the parent, the identifiers and the object type)
+ * have no extractor, since they need the Direct Mapping IRIs, the identifier adapter or the concept
+ * scheme.
  */
 public enum ObjectAnnotation implements ShaclAnnotation<DatabaseObject> {
-  schema(ObjectAnnotation::schemaName),
+  schema(object -> object.getSchema().getFullName()),
   parent(),
   parentIdentifier(),
   name(DatabaseObject::getName),
-  fullName(object -> isBlank(object.getName()) ? null : object.getFullName()),
+  fullName(DatabaseObject::getFullName),
   identifier(),
-  simpleTypeName(ObjectAnnotation::simpleTypeName);
-
-  private static Object schemaName(final DatabaseObject object) {
-    final Schema schema = object.getSchema();
-    return schema == null ? null : schema.getFullName();
-  }
-
-  private static Object simpleTypeName(final DatabaseObject object) {
-    final String typeName;
-    if (object instanceof final DependantObject<?> dependantObject) {
-      typeName = MetaDataUtility.getSimpleDependantObjectType(dependantObject).name();
-    } else {
-      typeName = MetaDataUtility.getSimpleTypeName(object).name();
-    }
-    return "unknown".equals(typeName) ? null : typeName;
-  }
+  objectType();
 
   private final Function<DatabaseObject, Object> extractor;
 

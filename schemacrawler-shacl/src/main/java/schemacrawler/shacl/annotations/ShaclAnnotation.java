@@ -25,7 +25,7 @@ import java.util.function.Function;
 public interface ShaclAnnotation<T> {
 
   /** Namespace of the SchemaCrawler SHACL vocabulary, with the prefix {@code sc}. */
-  String NAMESPACE = "https://www.schemacrawler.com/ns/shacl#";
+  String NAMESPACE = "https://www.schemacrawler.com/ns/model#";
 
   /** Preferred prefix of the namespace. */
   String PREFIX = "sc";

@@ -21,6 +21,7 @@ import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
+import schemacrawler.shacl.annotations.ConceptualObjectType;
 import schemacrawler.shacl.annotations.HeaderAnnotation;
 
 /**
@@ -51,6 +52,7 @@ class HeaderBuilder extends AbstractShapeBuilder {
     addString(node, RDFS.label, headerTitle);
     addString(node, DCTerms.title, headerTitle);
     addExtracted(node, catalog, HeaderAnnotation.values());
+    addObjectType(node, ConceptualObjectType.catalog);
     for (final Schema schema : schemas) {
       final Resource schemaNode = resource(iris.schema(schema));
       node.addProperty(DCAT.dataset, schemaNode);

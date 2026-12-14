@@ -30,6 +30,7 @@ import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.TableType;
 import schemacrawler.shacl.EnabledOnJava21;
+import schemacrawler.shacl.annotations.ConceptualObjectType;
 import schemacrawler.shacl.annotations.ObjectAnnotation;
 import schemacrawler.shacl.annotations.TableAnnotation;
 
@@ -48,6 +49,32 @@ public class TableBuilderTest {
     assertThat(model.listStatements(null, SHACLM.targetClass, (RDFNode) null).hasNext(), is(false));
   }
 
+  @Test
+  public void objectTypeAndSchema() {
+    final Table view = table("PUBLIC", "BOOK_TITLES");
+    when(view.getTableType()).thenReturn(new TableType("view"));
+    builder.build(table("PUBLIC", "BOOKS"));
+    builder.build(view);
+
+    final Property typeName = model.createProperty(ObjectAnnotation.objectType.iri());
+    final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
+    final Resource books = model.getResource(BASE + "PUBLIC/BOOKS");
+    assertThat(
+        books.getProperty(typeName).getResource().getURI(), is(ConceptualObjectType.table.iri()));
+    assertThat(books.getProperty(schema).getString(), is("PUBLIC"));
+    // A table is not a dependent object
+    assertThat(books.hasProperty(model.createProperty(ObjectAnnotation.parent.iri())), is(false));
+    assertThat(
+        books.hasProperty(model.createProperty(ObjectAnnotation.parentIdentifier.iri())),
+        is(false));
+    assertThat(
+        books.getProperty(model.createProperty(ObjectAnnotation.name.iri())).getString(),
+        is("BOOKS"));
+    assertThat(
+        model.getResource(BASE + "PUBLIC/BOOK_TITLES").getProperty(typeName).getResource().getURI(),
+        is(ConceptualObjectType.view.iri()));
+  }
+
   @BeforeEach
   public void setUp() {
     model = model();
@@ -63,31 +90,6 @@ public class TableBuilderTest {
             new ForeignKeyBuilder(model, iris, identifiers, keyColumns),
             new UniquenessBuilder(model, iris, identifiers, keyColumns),
             new ConstraintBuilder(model, iris, identifiers));
-  }
-
-  @Test
-  public void simpleTypeNameAndSchema() {
-    final Table view = table("PUBLIC", "BOOK_TITLES");
-    when(view.getTableType()).thenReturn(new TableType("view"));
-    builder.build(table("PUBLIC", "BOOKS"));
-    builder.build(view);
-
-    final Property typeName = model.createProperty(ObjectAnnotation.simpleTypeName.iri());
-    final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
-    final Resource books = model.getResource(BASE + "PUBLIC/BOOKS");
-    assertThat(books.getProperty(typeName).getString(), is("table"));
-    assertThat(books.getProperty(schema).getString(), is("PUBLIC"));
-    // A table is not a dependent object
-    assertThat(books.hasProperty(model.createProperty(ObjectAnnotation.parent.iri())), is(false));
-    assertThat(
-        books.hasProperty(model.createProperty(ObjectAnnotation.parentIdentifier.iri())),
-        is(false));
-    assertThat(
-        books.getProperty(model.createProperty(ObjectAnnotation.name.iri())).getString(),
-        is("BOOKS"));
-    assertThat(
-        model.getResource(BASE + "PUBLIC/BOOK_TITLES").getProperty(typeName).getString(),
-        is("view"));
   }
 
   @Test
