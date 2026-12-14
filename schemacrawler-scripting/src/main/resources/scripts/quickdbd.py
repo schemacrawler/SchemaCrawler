@@ -52,13 +52,15 @@ for schema in catalog.getSchemas():
 				modifiers.append('NULLABLE')
 			if column.isAutoIncremented():
 				modifiers.append('AUTOINCREMENT')
-			if column.isPartOfForeignKey():
-				ref_table_slug = column.getReferencedColumn().getParent().key().slug()
-				ref_col_name = column.getReferencedColumn().getName()
-				fk = support.tableReference(column)
+			for fk in support.tableReferences(column):
 				cardinality = support.cardinality(fk)
 				cardinality_symbol = symbol_for(cardinality)
-				modifiers.append(f'FK {cardinality_symbol} {ref_table_slug}."{ref_col_name}"')
+				for column_reference in fk:
+					if column_reference.getForeignKeyColumn().equals(column):
+						ref_column = column_reference.getPrimaryKeyColumn()
+						ref_table_slug = ref_column.getParent().key().slug()
+						ref_col_name = ref_column.getName()
+						modifiers.append(f'FK {cardinality_symbol} {ref_table_slug}."{ref_col_name}"')
 			if column.hasRemarks():
 				modifiers.append(f'  # {support.singleLineRemarks(column)}')
 			col_mods = ' '.join(modifiers)

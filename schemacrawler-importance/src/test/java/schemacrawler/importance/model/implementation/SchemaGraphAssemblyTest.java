@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
 import schemacrawler.importance.model.EdgeType;
 import schemacrawler.importance.model.SchemaEdge;
+import schemacrawler.schema.NamedObjectKey;
 import schemacrawler.schema.Procedure;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.SchemaReference;
@@ -48,5 +49,26 @@ class SchemaGraphAssemblyTest {
 
     assertThat(tableSubgraph.vertexSet(), hasSize(2));
     assertThat(tableSubgraph.edgeSet(), containsInAnyOrder(foreignKey, impliedAssociation));
+  }
+
+  @Test
+  void tableSubgraphRetainsParallelForeignKeyEdgesBetweenTheSameTables() {
+    final Table orders = new LightTable("ORDERS");
+    final Table customers = new LightTable("CUSTOMERS");
+
+    final SchemaGraphAssembly assembly = new SchemaGraphAssembly();
+    assembly.addNode(orders);
+    assembly.addNode(customers);
+
+    final SchemaEdge billingForeignKey =
+        new SchemaEdge(EdgeType.FOREIGN_KEY, new NamedObjectKey("FK_BILLING"));
+    final SchemaEdge shippingForeignKey =
+        new SchemaEdge(EdgeType.FOREIGN_KEY, new NamedObjectKey("FK_SHIPPING"));
+    assembly.addEdge(orders, customers, billingForeignKey);
+    assembly.addEdge(orders, customers, shippingForeignKey);
+
+    assertThat(
+        assembly.tableSubgraph().edgeSet(),
+        containsInAnyOrder(billingForeignKey, shippingForeignKey));
   }
 }
