@@ -56,7 +56,7 @@
       </dependency>
       <dependency>
         <groupId>us.fatehi</groupId>
-        <artifactId>schemacrawler-shacl</artifactId>
+        <artifactId>schemacrawler-semantic</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
