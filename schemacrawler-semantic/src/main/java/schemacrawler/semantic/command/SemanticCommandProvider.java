@@ -58,7 +58,7 @@ public final class SemanticCommandProvider extends AbstractSchemaCrawlerCommandP
         "facets",
         SemanticFacet[].class,
         "Comma-separated facets to write; the default is all of them, and they are always "
-            + "written in the order of this list");
+            + "written in the same order: header, object-types, shapes");
     return pluginCommand;
   }
 

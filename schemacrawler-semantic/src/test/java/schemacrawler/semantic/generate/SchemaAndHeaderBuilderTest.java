@@ -70,7 +70,7 @@ public class SchemaAndHeaderBuilderTest {
     final Schema schema = schema(null, "PUBLIC");
     final Schema emptySchema = schema(null, "EMPTY");
     when(catalog.getSchemas()).thenReturn(List.of(schema, emptySchema));
-    when(catalog.getTables(schema)).thenReturn(List.of(table("PUBLIC", "BOOKS")));
+    when(catalog.hasTables(schema)).thenReturn(true);
     new HeaderBuilder(context, catalog, "Shop database").build();
 
     final Resource node = model.getResource(BASE);

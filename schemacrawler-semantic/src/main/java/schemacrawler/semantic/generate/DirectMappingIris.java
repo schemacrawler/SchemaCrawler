@@ -22,7 +22,6 @@ import schemacrawler.schema.ForeignKey;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
 import schemacrawler.utility.identity.ColumnId;
-import schemacrawler.utility.identity.ForeignKeyId;
 import schemacrawler.utility.identity.IriSafeEncoder;
 import schemacrawler.utility.identity.NameEncoder;
 import schemacrawler.utility.identity.ObjectId;
@@ -144,17 +143,6 @@ class DirectMappingIris {
   private IRIx column(final ColumnId column) {
     requireNonNull(column, "No column identifier provided");
     return iri(tableText(column.table()) + "#" + encoder.apply(column.name()));
-  }
-
-  /**
-   * Gets the IRI of a foreign key, the Direct Mapping reference property.
-   *
-   * @param foreignKey Foreign key identifier, never null
-   * @return IRI
-   */
-  private IRIx foreignKey(final ForeignKeyId foreignKey) {
-    requireNonNull(foreignKey, "No foreign key identifier provided");
-    return link(foreignKey.table(), foreignKey.columns());
   }
 
   private <T extends ObjectId> T identifier(final DatabaseObject object, final Class<T> type) {
