@@ -193,10 +193,10 @@ public class CompactCatalogBuilderTest extends AbstractFunctionTest {
             .findFirst()
             .orElseThrow();
 
-    assertThat(bookId.getReferencedColumn(), is("PUBLIC.BOOKS.BOOKS.ID"));
     assertThat(
         bookId.getReferencedColumns(),
         contains("PUBLIC.BOOKS.BOOKS.ID", "PUBLIC.BOOKS.CHAPTERS.BOOKID"));
+    assertThat(bookId.toObjectNode().has("foreign_key_to"), is(false));
     assertThat(bookId.toObjectNode().has("foreign_keys_to"), is(true));
 
     final ColumnDocument citedChapterNumber =
@@ -204,8 +204,22 @@ public class CompactCatalogBuilderTest extends AbstractFunctionTest {
             .filter(column -> column.getName().equals("CITEDCHAPTERNUMBER"))
             .findFirst()
             .orElseThrow();
-    assertThat(citedChapterNumber.getReferencedColumn(), is("PUBLIC.BOOKS.CHAPTERS.CHAPTERNUMBER"));
-    assertThat(citedChapterNumber.getReferencedColumns(), is(empty()));
-    assertThat(citedChapterNumber.toObjectNode().has("foreign_keys_to"), is(false));
+    assertThat(
+        citedChapterNumber.getReferencedColumns(), contains("PUBLIC.BOOKS.CHAPTERS.CHAPTERNUMBER"));
+    assertThat(citedChapterNumber.toObjectNode().has("foreign_key_to"), is(false));
+    assertThat(citedChapterNumber.toObjectNode().has("foreign_keys_to"), is(true));
+
+    final Table authors =
+        catalog.getTables().stream()
+            .filter(table -> table.getFullName().equals("PUBLIC.BOOKS.AUTHORS"))
+            .findFirst()
+            .orElseThrow();
+    final ColumnDocument authorLastName =
+        builder.buildTableDocument(authors).getColumns().stream()
+            .filter(column -> column.getName().equals("LASTNAME"))
+            .findFirst()
+            .orElseThrow();
+    assertThat(authorLastName.getReferencedColumns(), is(empty()));
+    assertThat(authorLastName.toObjectNode().has("foreign_keys_to"), is(false));
   }
 }
