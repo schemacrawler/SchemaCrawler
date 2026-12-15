@@ -27,7 +27,7 @@ SchemaCrawler is a free database schema discovery and comprehension tool. Schema
 SchemaCrawler can also generate structured database documentation in [Google OKF  format](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md)
 using [SchemaCrawler Scribe](https://www.schemacrawler.com/scribe.html).
 
-SchemaCrawler can also describe your database as [SHACL](https://www.schemacrawler.com/shacl.html) shapes, using the IRIs of the [W3C Direct Mapping](https://www.w3.org/TR/rdb-direct-mapping/), with the `shacl` command, so that RDF extracted from the database can be validated with standard tools.
+SchemaCrawler can also describe your database as [RDF](https://www.schemacrawler.com/rdf.html), with SKOS concepts and SHACL shapes that use the IRIs of the [W3C Direct Mapping](https://www.w3.org/TR/rdb-direct-mapping/), with the `rdf` command, so that RDF extracted from the database can be validated with standard tools.
 
 SchemaCrawler supports almost any database that has a JDBC driver, but for convenience is [bundled with drivers](https://www.schemacrawler.com/database-support.html) for some commonly used RDBMS systems. SchemaCrawler works with any operating system that supports Java SE 17 or better.
 

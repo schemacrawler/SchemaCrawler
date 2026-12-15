@@ -1,0 +1,100 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix scc: <https://www.schemacrawler.com/ns/concept#> .
+
+# The SchemaCrawler concept scheme of metadata object types. Every output of the rdf command
+# carries these concepts, so that sc:objectType has a definition to point to.
+
+<https://www.schemacrawler.com/ns/concept#> a skos:ConceptScheme ;
+    skos:hasTopConcept scc:catalog, scc:schema, scc:table, scc:column, scc:index, scc:table_constraint, scc:table_reference, scc:trigger .
+
+scc:catalog a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "catalog"@en ;
+    skos:definition "The top-level namespace of a relational database, grouping its schemas."@en ;
+    skos:topConceptOf <https://www.schemacrawler.com/ns/concept#> ;
+    skos:related scc:schema .
+
+scc:schema a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "schema"@en ;
+    skos:definition "A named namespace within a catalog that groups tables, views and other database objects."@en ;
+    skos:topConceptOf <https://www.schemacrawler.com/ns/concept#> ;
+    skos:related scc:table .
+
+scc:table a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "table"@en ;
+    skos:definition "A named, persistent set of rows with a fixed set of typed columns in a schema of a relational database."@en ;
+    skos:topConceptOf <https://www.schemacrawler.com/ns/concept#> ;
+    skos:related scc:column ;
+    skos:related scc:index ;
+    skos:related scc:trigger .
+
+scc:view a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "view"@en ;
+    skos:definition "A named, stored query in a relational database that presents its result as a virtual table."@en ;
+    skos:broader scc:table .
+
+scc:column a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "column"@en ;
+    skos:definition "A named, typed attribute of a table or view, holding one value for each row."@en ;
+    skos:topConceptOf <https://www.schemacrawler.com/ns/concept#> .
+
+scc:key_column a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "key_column"@en ;
+    skos:definition "A column that takes part in a key, at a given position within that key."@en ;
+    skos:broader scc:column ;
+    skos:related scc:primary_key ;
+    skos:related scc:unique_key ;
+    skos:related scc:foreign_key .
+
+scc:index a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "index"@en ;
+    skos:definition "A database structure over one or more columns of a table that speeds up lookup and may enforce uniqueness."@en ;
+    skos:topConceptOf <https://www.schemacrawler.com/ns/concept#> .
+
+scc:table_constraint a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "table_constraint"@en ;
+    skos:definition "A rule declared on a table that the rows must satisfy."@en ;
+    skos:topConceptOf <https://www.schemacrawler.com/ns/concept#> .
+
+scc:primary_key a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "primary_key"@en ;
+    skos:definition "A table constraint that names the column or columns whose values uniquely identify each row of a table and are never null."@en ;
+    skos:broader scc:table_constraint .
+
+scc:unique_key a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "unique_key"@en ;
+    skos:definition "A table constraint that requires the values of one or more columns to be distinct across the rows of a table."@en ;
+    skos:broader scc:table_constraint .
+
+scc:check_constraint a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "check_constraint"@en ;
+    skos:definition "A table constraint that requires every row of a table to satisfy a stated condition."@en ;
+    skos:broader scc:table_constraint .
+
+scc:table_reference a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "table_reference"@en ;
+    skos:definition "A rule that ties the values of one or more columns in a table to the key columns of a referenced table, whether declared in the relational database or inferred."@en ;
+    skos:topConceptOf <https://www.schemacrawler.com/ns/concept#> .
+
+scc:foreign_key a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "foreign_key"@en ;
+    skos:definition "A table reference, declared in the relational database, that requires the values of one or more columns to match the primary or unique key of a referenced table."@en ;
+    skos:broader scc:table_reference .
+
+scc:trigger a skos:Concept ;
+    skos:inScheme <https://www.schemacrawler.com/ns/concept#> ;
+    skos:prefLabel "trigger"@en ;
+    skos:definition "A named procedure that a relational database runs automatically when rows of a table are inserted, updated or deleted."@en ;
+    skos:topConceptOf <https://www.schemacrawler.com/ns/concept#> .

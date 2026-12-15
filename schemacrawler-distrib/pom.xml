@@ -18,7 +18,7 @@
 
   <dependencyManagement>
     <dependencies>
-      <!-- The dependency management of schemacrawler-shacl is not inherited through the
+      <!-- The dependency management of schemacrawler-semantic is not inherited through the
         dependency, so the Jena transitive versions are pinned here too, at the highest version
         that any dependency requests, so that dependencyConvergence passes for the distribution. -->
       <dependency>
@@ -98,7 +98,7 @@
     </dependency>
     <dependency>
       <groupId>us.fatehi</groupId>
-      <artifactId>schemacrawler-shacl</artifactId>
+      <artifactId>schemacrawler-semantic</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>

@@ -528,7 +528,7 @@ public class LintersTest {
     linter.configure(linterConfig);
 
     final LightTable table = new LightTable(new SchemaReference(), "TEST_TABLE");
-    final LightPrimaryKey pk = new LightPrimaryKey(null, null, table.addColumn("COL3"));
+    final LightPrimaryKey pk = new LightPrimaryKey(table.addColumn("COL3"));
     table.setPrimaryKey(pk);
 
     ((BaseLinter) linter).lint(table, connection);
