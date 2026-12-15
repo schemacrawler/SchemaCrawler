@@ -73,6 +73,7 @@ class RdfRenderer {
       final String header = header(format, crawlInfo);
       if (!header.isEmpty()) {
         out.write(header.getBytes(StandardCharsets.UTF_8));
+        out.write("\n".getBytes(StandardCharsets.UTF_8));
       }
       RDFDataMgr.write(out, model, jenaFormat);
       out.flush();

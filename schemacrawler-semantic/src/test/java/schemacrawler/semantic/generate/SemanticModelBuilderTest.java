@@ -50,6 +50,9 @@ import schemacrawler.schema.Catalog;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.semantic.EnabledOnJava21;
+import schemacrawler.semantic.command.RdfOutputFormat;
+import schemacrawler.semantic.command.options.SemanticOptions;
+import schemacrawler.semantic.render.RdfWriter;
 import schemacrawler.test.utility.WithTestDatabase;
 import us.fatehi.test.utility.TestOutputStream;
 import us.fatehi.test.utility.extensions.CaptureLogs;
@@ -269,6 +272,11 @@ public class SemanticModelBuilderTest {
         // Ignore
       } finally {
         if (!matches) {
+          // Regenerate the file as the rdf command writes it, with the SchemaCrawler header
+          final byte[] regenerated =
+              new RdfWriter(new SemanticOptions(BASE, null), "Test database")
+                  .write(catalog, RdfOutputFormat.turtle);
+          Files.write(out.getFilePath(), regenerated);
           final Path testOutputTargetFilePath =
               moveTestOutputToExpected(out.getFilePath(), expectedResultsResource);
           fail("Expected results in " + testOutputTargetFilePath);
