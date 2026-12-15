@@ -42,7 +42,7 @@ import schemacrawler.semantic.annotations.IndexAnnotation;
 class UniquenessBuilder extends AbstractShapeBuilder {
 
   /** A key that implies uniqueness. */
-  private record Key(DatabaseObject object, String kind, List<? extends Column> columns) {}
+  private record Key(DatabaseObject object, List<? extends Column> columns) {}
 
   private static final Logger LOGGER = Logger.getLogger(UniquenessBuilder.class.getName());
 
@@ -75,22 +75,6 @@ class UniquenessBuilder extends AbstractShapeBuilder {
     }
   }
 
-  /**
-   * Checks whether the primary key, a unique constraint or a unique index of a table consists of
-   * exactly the given columns, in any order.
-   *
-   * @param table Table
-   * @param columns Columns of the table
-   * @return True if the columns are a key
-   */
-  boolean isKey(final Table table, final Collection<? extends Column> columns) {
-    requireNonNull(table, "No table provided");
-    requireNonNull(columns, "No columns provided");
-    final Set<String> columnSet = columnIris(columns);
-    return keysOf(table).stream()
-        .anyMatch(key -> !key.columns().isEmpty() && columnSet.equals(columnIris(key.columns())));
-  }
-
   private void addConstraint(final Table table, final Resource tableNode, final Key key) {
     final Resource node = identifiedOrAnonymous(key.object());
     addAnnotations(node, key.object());
@@ -106,7 +90,6 @@ class UniquenessBuilder extends AbstractShapeBuilder {
       addExtracted(node, index, IndexAnnotation.values());
     }
     node.addProperty(RDF.type, SHACLM.SPARQLConstraint);
-    node.addProperty(SHACLM.message, message(key));
     node.addProperty(SHACLM.select, query(table, key));
     tableNode.addProperty(SHACLM.sparql, node);
     keyColumns.keyColumns(node, key.object(), key.columns());
@@ -127,11 +110,11 @@ class UniquenessBuilder extends AbstractShapeBuilder {
   private List<Key> keysOf(final Table table) {
     final List<Key> keys = new ArrayList<>();
     if (table.getPrimaryKey() != null) {
-      keys.add(new Key(table.getPrimaryKey(), "primary key", constrained(table.getPrimaryKey())));
+      keys.add(new Key(table.getPrimaryKey(), constrained(table.getPrimaryKey())));
     }
     for (final TableConstraint constraint : table.getTableConstraints()) {
       if (constraint.getType() == TableConstraintType.unique) {
-        keys.add(new Key(constraint, "unique constraint", constrained(constraint)));
+        keys.add(new Key(constraint, constrained(constraint)));
       }
     }
     for (final Index index : table.getIndexes()) {
@@ -140,18 +123,10 @@ class UniquenessBuilder extends AbstractShapeBuilder {
             index.getColumns().stream()
                 .sorted(Comparator.comparingInt(IndexColumn::getIndexOrdinalPosition))
                 .toList();
-        keys.add(new Key(index, "unique index", columns));
+        keys.add(new Key(index, columns));
       }
     }
     return keys;
-  }
-
-  private String message(final Key key) {
-    final String columns =
-        key.columns().stream().map(Column::getName).collect(Collectors.joining(", "));
-    final String name = key.object().getName();
-    final String named = name == null || name.isBlank() ? "" : " " + name;
-    return "The %s%s (%s) must be unique".formatted(key.kind(), named, columns);
   }
 
   /**

@@ -33,14 +33,17 @@ import org.apache.jena.graph.NodeFactory;
 import org.apache.jena.graph.Triple;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
 import org.apache.jena.riot.RDFFormat;
+import org.apache.jena.shacl.Shapes;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.DCAT;
 import org.apache.jena.vocabulary.RDF;
 import org.junit.jupiter.api.Test;
+import schemacrawler.filter.CatalogProjectionBuilder;
 import schemacrawler.inclusionrule.RegularExpressionInclusionRule;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
@@ -63,6 +66,40 @@ public class ShaclGeneratorTest {
       final DatabaseConnectionSource connectionSource, final SchemaCrawlerOptions options) {
     final Connection connection = connectionSource.get();
     return getCatalog(connection, options);
+  }
+
+  private static void assertHiddenReferencedTables(final Model model, final Resource nodeKind) {
+    // The command refuses to write a graph that is not valid SHACL
+    assertThat(Shapes.parse(model).numShapes() > 0, is(true));
+    final String bookAuthors = BASE + "PUBLIC/BOOKS/BOOKAUTHORS";
+    final Resource bookAuthorsShape = model.getResource(bookAuthors);
+    assertThat(bookAuthorsShape.hasProperty(RDF.type, SHACLM.NodeShape), is(true));
+    for (final String column : new String[] {"BOOKID", "AUTHORID"}) {
+      final Resource link = model.getResource(bookAuthors + "#ref-" + column);
+      assertThat(bookAuthorsShape.hasProperty(SHACLM.property, link), is(true));
+      assertThat(link.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
+      assertThat(link.hasProperty(SHACLM.nodeKind, nodeKind), is(true));
+    }
+    for (final String hidden : new String[] {"BOOKS", "AUTHORS"}) {
+      final Resource hiddenTable = model.getResource(BASE + "PUBLIC/BOOKS/" + hidden);
+      assertThat(hiddenTable.hasProperty(SHACLM.name), is(false));
+      assertThat(model.contains(hiddenTable, null, (RDFNode) null), is(false));
+    }
+    final Resource bookLink = model.getResource(bookAuthors + "#ref-BOOKID");
+    assertThat(
+        bookLink.getProperty(SHACLM.class_).getResource().getURI(),
+        is(BASE + "PUBLIC/BOOKS/BOOKS"));
+    final Resource authorLink = model.getResource(bookAuthors + "#ref-AUTHORID");
+    assertThat(
+        authorLink.getProperty(SHACLM.class_).getResource().getURI(),
+        is(BASE + "PUBLIC/BOOKS/AUTHORS"));
+  }
+
+  private static SchemaCrawlerOptions onlyBookAuthors() {
+    return schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withLimitOptions(
+        LimitOptionsBuilder.builder()
+            .includeTables(new RegularExpressionInclusionRule(".*\\.BOOKAUTHORS"))
+            .toOptions());
   }
 
   private static String ntriples(final Model model) {
@@ -104,6 +141,44 @@ public class ShaclGeneratorTest {
     assertThat(first.isIsomorphicWith(second), is(true));
     assertThat(ntriples(first), not(""));
     assertThat(logs.contains(Level.SEVERE, ""), is(false));
+  }
+
+  @Test
+  public void linkToATableHiddenByAProjectionIsKept(
+      final DatabaseConnectionSource connectionSource) {
+    final Catalog baseline =
+        crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+    final Catalog projection =
+        CatalogProjectionBuilder.builder(baseline).withOptions(onlyBookAuthors()).build();
+    final Model model = new ShaclGenerator(BASE, "").generate(projection);
+
+    // The referenced tables are fully loaded, and so their primary keys are known
+    assertHiddenReferencedTables(model, SHACLM.IRI);
+  }
+
+  @Test
+  public void linkToATableExcludedByALimitRuleIsKept(
+      final DatabaseConnectionSource connectionSource) {
+    final Catalog catalog = crawl(connectionSource, onlyBookAuthors());
+    final Model model = new ShaclGenerator(BASE, "").generate(catalog);
+
+    // The referenced tables are only partly loaded, and so their primary keys are unknown
+    assertHiddenReferencedTables(model, SHACLM.BlankNodeOrIRI);
+  }
+
+  @Test
+  public void shapesHaveNoMessagesAndNoInversePaths(
+      final DatabaseConnectionSource connectionSource) {
+    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+    final Model model = new ShaclGenerator(BASE, "").generate(catalog);
+
+    // The catalog has NOT NULL columns, foreign keys and keys, which used to carry
+    // messages and inverse path shapes
+    assertThat(model.contains(null, SHACLM.minCount), is(true));
+    assertThat(model.contains(null, SHACLM.sparql), is(true));
+    assertThat(model.contains(null, SHACLM.class_), is(true));
+    assertThat(model.contains(null, SHACLM.message), is(false));
+    assertThat(model.contains(null, SHACLM.inversePath), is(false));
   }
 
   @Test

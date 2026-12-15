@@ -101,11 +101,6 @@ public class ShaclGenerator {
         tableBuilder.build(table);
       }
     }
-    // The inverse shapes go on the shapes of the referenced tables, so they come
-    // after all tables
-    final List<Table> allTables =
-        tablesBySchema.values().stream().flatMap(Collection::stream).toList();
-    new InverseLinkBuilder(model, iris, identifiers, uniquenessBuilder).build(allTables);
     return model;
   }
 

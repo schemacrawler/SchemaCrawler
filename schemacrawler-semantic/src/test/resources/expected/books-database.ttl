@@ -19,6 +19,108 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         dcat:dataset       <https://example.org/db/PUBLIC/BOOKS/>;
         dcterms:hasPart    <https://example.org/db/PUBLIC/BOOKS/> .
 
+scc:    a                   skos:ConceptScheme;
+        skos:hasTopConcept  scc:catalog;
+        skos:hasTopConcept  scc:schema;
+        skos:hasTopConcept  scc:table;
+        skos:hasTopConcept  scc:column;
+        skos:hasTopConcept  scc:index;
+        skos:hasTopConcept  scc:table_constraint;
+        skos:hasTopConcept  scc:table_reference;
+        skos:hasTopConcept  scc:trigger .
+
+scc:catalog  a             skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "catalog"@en;
+        skos:definition    "The top-level namespace of a relational database, grouping its schemas."@en;
+        skos:topConceptOf  scc:;
+        skos:related       scc:schema .
+
+scc:schema  a              skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "schema"@en;
+        skos:definition    "A named namespace within a catalog that groups tables, views and other database objects."@en;
+        skos:topConceptOf  scc:;
+        skos:related       scc:table .
+
+scc:table  a               skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "table"@en;
+        skos:definition    "A named, persistent set of rows with a fixed set of typed columns in a schema of a relational database."@en;
+        skos:topConceptOf  scc:;
+        skos:related       scc:column;
+        skos:related       scc:index;
+        skos:related       scc:trigger .
+
+scc:view  a              skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "view"@en;
+        skos:definition  "A named, stored query in a relational database that presents its result as a virtual table."@en;
+        skos:broader     scc:table .
+
+scc:column  a              skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "column"@en;
+        skos:definition    "A named, typed attribute of a table or view, holding one value for each row."@en;
+        skos:topConceptOf  scc: .
+
+scc:key_column  a        skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "key_column"@en;
+        skos:definition  "A column that takes part in a key, at a given position within that key."@en;
+        skos:broader     scc:column;
+        skos:related     scc:primary_key;
+        skos:related     scc:unique_key;
+        skos:related     scc:foreign_key .
+
+scc:index  a               skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "index"@en;
+        skos:definition    "A database structure over one or more columns of a table that speeds up lookup and may enforce uniqueness."@en;
+        skos:topConceptOf  scc: .
+
+scc:table_constraint  a    skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "table_constraint"@en;
+        skos:definition    "A rule declared on a table that the rows must satisfy."@en;
+        skos:topConceptOf  scc: .
+
+scc:primary_key  a       skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "primary_key"@en;
+        skos:definition  "A table constraint that names the column or columns whose values uniquely identify each row of a table and are never null."@en;
+        skos:broader     scc:table_constraint .
+
+scc:unique_key  a        skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "unique_key"@en;
+        skos:definition  "A table constraint that requires the values of one or more columns to be distinct across the rows of a table."@en;
+        skos:broader     scc:table_constraint .
+
+scc:check_constraint  a  skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "check_constraint"@en;
+        skos:definition  "A table constraint that requires every row of a table to satisfy a stated condition."@en;
+        skos:broader     scc:table_constraint .
+
+scc:table_reference  a     skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "table_reference"@en;
+        skos:definition    "A rule that ties the values of one or more columns in a table to the key columns of a referenced table, whether declared in the relational database or inferred."@en;
+        skos:topConceptOf  scc: .
+
+scc:foreign_key  a       skos:Concept;
+        skos:inScheme    scc:;
+        skos:prefLabel   "foreign_key"@en;
+        skos:definition  "A table reference, declared in the relational database, that requires the values of one or more columns to match the primary or unique key of a referenced table."@en;
+        skos:broader     scc:table_reference .
+
+scc:trigger  a             skos:Concept;
+        skos:inScheme      scc:;
+        skos:prefLabel     "trigger"@en;
+        skos:definition    "A named procedure that a relational database runs automatically when rows of a table are inserted, updated or deleted."@en;
+        skos:topConceptOf  scc: .
+
 <https://example.org/db/PUBLIC/BOOKS/>
         a                dcat:Dataset;
         rdfs:label       "PUBLIC.BOOKS";
@@ -63,8 +165,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#STATE>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#POSTALCODE>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/AUTHORS#COUNTRY>;
-        sh:sparql          <catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS>;
-        sh:property        _:b0 .
+        sh:sparql          <catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS> .
 
 <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID>
         a                    sh:PropertyShape;
@@ -75,7 +176,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "ID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
@@ -100,7 +200,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "FIRSTNAME is required (NOT NULL)";
         sh:datatype          xsd:string;
         sh:maxLength         20;
         sc:schema            "PUBLIC.BOOKS";
@@ -126,7 +225,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             3;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "LASTNAME is required (NOT NULL)";
         sh:datatype          xsd:string;
         sh:maxLength         20;
         sc:schema            "PUBLIC.BOOKS";
@@ -299,7 +397,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:name              "PK_AUTHORS";
         rdfs:label           "PK_AUTHORS";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key PK_AUTHORS (ID) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/AUTHORS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS/1> .
 
@@ -333,10 +430,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/BOOKS#ref-PREVIOUSEDITIONID>;
         sh:sparql          <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/PK_BOOKS>;
-        sh:sparql          <catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION>;
-        sh:property        _:b1;
-        sh:property        _:b2;
-        sh:property        _:b3 .
+        sh:sparql          <catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION> .
 
 <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID>
         a                    sh:PropertyShape;
@@ -347,7 +441,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "ID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sh:description       "Unique (internal) id for book";
         sc:schema            "PUBLIC.BOOKS";
@@ -373,7 +466,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "TITLE is required (NOT NULL)";
         sh:datatype          xsd:string;
         sh:maxLength         255;
         sh:description       "Book title";
@@ -425,7 +517,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             4;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "PUBLISHERID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sh:description       "Foreign key to the book publisher";
         sc:schema            "PUBLIC.BOOKS";
@@ -520,7 +611,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:maxCount          1;
         sh:nodeKind          sh:IRI;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sh:message           "The link (PREVIOUSEDITIONID) must refer to a row of PUBLIC.BOOKS.BOOKS";
         sh:codeIdentifier    "FK_PREVIOUSEDITION";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
@@ -556,7 +646,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:name              "PK_BOOKS";
         rdfs:label           "PK_BOOKS";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key PK_BOOKS (ID) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/BOOKS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.BOOKS/constraints/PK_BOOKS/1> .
 
@@ -580,7 +669,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         rdfs:label           "U_PREVIOUSEDITION";
         sc:indexType         "other";
         a                    sh:SPARQLConstraint;
-        sh:message           "The unique index U_PREVIOUSEDITION (PREVIOUSEDITIONID) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/BOOKS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID> ?v1 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.BOOKS/indexes/U_PREVIOUSEDITION/1> .
 
@@ -606,8 +694,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/Celebrities#NAME>;
-        sh:sparql          <catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities>;
-        sh:property        _:b4 .
+        sh:sparql          <catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities> .
 
 <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id>
         a                    sh:PropertyShape;
@@ -618,7 +705,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "Id is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
@@ -669,7 +755,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:name              "PK_Celebrities";
         rdfs:label           "PK_Celebrities";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key PK_Celebrities (Id) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/Celebrities> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> ?v1 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.Celebrities/constraints/PK_Celebrities/1> .
 
@@ -708,7 +793,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "ID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
@@ -805,7 +889,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:name              "PK_COUPONS";
         rdfs:label           "PK_COUPONS";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key PK_COUPONS (ID) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/COUPONS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.COUPONS/constraints/PK_COUPONS/1> .
 
@@ -833,8 +916,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#FIRSTNAME>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#LASTNAME>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#AGE>;
-        sh:sparql          <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS>;
-        sh:property        _:b5 .
+        sh:sparql          <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS> .
 
 <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID>
         a                    sh:PropertyShape;
@@ -845,7 +927,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "ID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
@@ -870,7 +951,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "FIRSTNAME is required (NOT NULL)";
         sh:datatype          xsd:string;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
@@ -895,7 +975,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             3;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "LASTNAME is required (NOT NULL)";
         sh:datatype          xsd:string;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
@@ -945,7 +1024,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:name              "PK_CUSTOMERS";
         rdfs:label           "PK_CUSTOMERS";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key PK_CUSTOMERS (ID) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CUSTOMERS/constraints/PK_CUSTOMERS/1> .
 
@@ -972,8 +1050,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#PUBLISHER>;
-        sh:sparql          <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133>;
-        sh:property        _:b6 .
+        sh:sparql          <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133> .
 
 <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>
         a                    sh:PropertyShape;
@@ -984,7 +1061,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "ID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sh:description       "Unique (internal) id for book publisher";
         sc:schema            "PUBLIC.BOOKS";
@@ -1037,7 +1113,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:name              "SYS_PK_10133";
         rdfs:label           "SYS_PK_10133";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key SYS_PK_10133 (ID) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.PUBLISHERS/constraints/SYS_PK_10133/1> .
 
@@ -1078,7 +1153,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "BOOKID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
@@ -1103,7 +1177,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "AUTHORID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
@@ -1150,7 +1223,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:nodeKind          sh:IRI;
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sh:message           "The link (BOOKID) must refer to a row of PUBLIC.BOOKS.BOOKS";
         sh:codeIdentifier    "SYS_FK_10127";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
@@ -1182,7 +1254,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:nodeKind          sh:IRI;
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sh:message           "The link (AUTHORID) must refer to a row of PUBLIC.BOOKS.AUTHORS";
         sh:codeIdentifier    "Z_FK_AUTHOR";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
@@ -1220,7 +1291,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         rdfs:label           "UIDX_BOOKAUTHORS";
         sc:indexType         "other";
         a                    sh:SPARQLConstraint;
-        sh:message           "The unique index UIDX_BOOKAUTHORS (BOOKID, AUTHORID) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID> ?v1 .\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID> ?v1 .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID> ?v2 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS/1>;
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.BOOKAUTHORS/indexes/UIDX_BOOKAUTHORS/2> .
@@ -1264,7 +1334,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "Celebrity Id is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
@@ -1311,7 +1380,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:nodeKind          sh:IRI;
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
-        sh:message           "The link (Celebrity Id) must refer to a row of PUBLIC.BOOKS.\"Celebrities\"";
         sh:codeIdentifier    "SYS_FK_10137";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
@@ -1347,7 +1415,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:name              "PK Celebrity Updates";
         rdfs:label           "PK Celebrity Updates";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key PK Celebrity Updates (Celebrity Id) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id> ?v1 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.Celebrity%20Updates/constraints/PK%20Celebrity%20Updates/1> .
 
@@ -1377,8 +1444,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CITEDCHAPTERNUMBER>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID>;
         sh:property        <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID;CITEDCHAPTERNUMBER>;
-        sh:sparql          <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS>;
-        sh:property        _:b7 .
+        sh:sparql          <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS> .
 
 <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>
         a                    sh:PropertyShape;
@@ -1389,7 +1455,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "BOOKID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
@@ -1414,7 +1479,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "CHAPTERNUMBER is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
@@ -1484,7 +1548,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:nodeKind          sh:IRI;
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sh:message           "The link (BOOKID) must refer to a row of PUBLIC.BOOKS.BOOKS";
         sh:codeIdentifier    "FK_CHAPTERS_BOOK";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
@@ -1515,7 +1578,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:maxCount          1;
         sh:nodeKind          sh:IRI;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
-        sh:message           "The link (BOOKID, CITEDCHAPTERNUMBER) must refer to a row of PUBLIC.BOOKS.CHAPTERS";
         sh:codeIdentifier    "FK_CHAPTERS_CITED";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
@@ -1560,7 +1622,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:name              "PK_CHAPTERS";
         rdfs:label           "PK_CHAPTERS";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key PK_CHAPTERS (BOOKID, CHAPTERNUMBER) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> ?v1 .\n  $this <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/CHAPTERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> ?v1 .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> ?v2 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS/1>;
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CHAPTERS/constraints/PK_CHAPTERS/2> .
@@ -1607,7 +1668,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "CUSTOMERID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
@@ -1632,7 +1692,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "DATAID is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
@@ -1679,7 +1738,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:nodeKind          sh:IRI;
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
-        sh:message           "The link (CUSTOMERID) must refer to a row of PUBLIC.BOOKS.CUSTOMERS";
         sh:codeIdentifier    "FK_CUSTOMER";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
@@ -1715,7 +1773,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:name              "PK_CUSTOMERDATA";
         rdfs:label           "PK_CUSTOMERDATA";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key PK_CUSTOMERDATA (CUSTOMERID, DATAID) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID> ?v1 .\n  $this <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID> ?v1 .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID> ?v2 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA/1>;
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.CUSTOMERDATA/constraints/PK_CUSTOMERDATA/2> .
@@ -1761,7 +1818,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             1;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "ΜΟΝΑΔΙΚΌΣ is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
@@ -1785,7 +1841,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             2;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "ΤΊΤΛΟΣ is required (NOT NULL)";
         sh:datatype          xsd:string;
         sh:maxLength         255;
         sc:schema            "PUBLIC.BOOKS";
@@ -1833,7 +1888,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:order             4;
         sh:maxCount          1;
         sh:minCount          1;
-        sh:message           "ΕΚΔΌΤΗΣ is required (NOT NULL)";
         sh:datatype          xsd:integer;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
@@ -1856,7 +1910,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:nodeKind          sh:IRI;
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>;
-        sh:message           "The link (ΕΚΔΌΤΗΣ) must refer to a row of PUBLIC.BOOKS.PUBLISHERS";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
         sc:parentIdentifier  <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ>;
@@ -1891,7 +1944,6 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sh:name              "PK_ΒΙΒΛΊΑ";
         rdfs:label           "PK_ΒΙΒΛΊΑ";
         a                    sh:SPARQLConstraint;
-        sh:message           "The primary key PK_ΒΙΒΛΊΑ (ΜΟΝΑΔΙΚΌΣ) must be unique";
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ> ?v1 .\n  FILTER ( ?other != $this )\n}";
         sc:keyColumn         <catalog://tables/PUBLIC.BOOKS.ΒΙΒΛΊΑ/constraints/PK_ΒΙΒΛΊΑ/1> .
 
@@ -1989,163 +2041,3 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
-
-_:b1    a            sh:PropertyShape;
-        sh:path      _:b8;
-        sh:class     <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sh:maxCount  1;
-        sh:message   "A node that refers to a row of PUBLIC.BOOKS.BOOKS by (PREVIOUSEDITIONID) must be a row of PUBLIC.BOOKS.BOOKS, and no two rows may refer to the same row" .
-
-_:b8    sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ref-PREVIOUSEDITIONID> .
-
-_:b2    a           sh:PropertyShape;
-        sh:path     _:b9;
-        sh:class    <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
-        sh:message  "A node that refers to a row of PUBLIC.BOOKS.BOOKS by (BOOKID) must be a row of PUBLIC.BOOKS.BOOKAUTHORS" .
-
-_:b9    sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-BOOKID> .
-
-_:b0    a           sh:PropertyShape;
-        sh:path     _:b10;
-        sh:class    <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
-        sh:message  "A node that refers to a row of PUBLIC.BOOKS.AUTHORS by (AUTHORID) must be a row of PUBLIC.BOOKS.BOOKAUTHORS" .
-
-_:b10   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-AUTHORID> .
-
-_:b4    a            sh:PropertyShape;
-        sh:path      _:b11;
-        sh:class     <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
-        sh:maxCount  1;
-        sh:message   "A node that refers to a row of PUBLIC.BOOKS.\"Celebrities\" by (Celebrity Id) must be a row of PUBLIC.BOOKS.\"Celebrity Updates\", and no two rows may refer to the same row" .
-
-_:b11   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#ref-Celebrity%20Id> .
-
-_:b3    a           sh:PropertyShape;
-        sh:path     _:b12;
-        sh:class    <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
-        sh:message  "A node that refers to a row of PUBLIC.BOOKS.BOOKS by (BOOKID) must be a row of PUBLIC.BOOKS.CHAPTERS" .
-
-_:b12   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID> .
-
-_:b7    a           sh:PropertyShape;
-        sh:path     _:b13;
-        sh:class    <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
-        sh:message  "A node that refers to a row of PUBLIC.BOOKS.CHAPTERS by (BOOKID, CITEDCHAPTERNUMBER) must be a row of PUBLIC.BOOKS.CHAPTERS" .
-
-_:b13   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID;CITEDCHAPTERNUMBER> .
-
-_:b5    a           sh:PropertyShape;
-        sh:path     _:b14;
-        sh:class    <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
-        sh:message  "A node that refers to a row of PUBLIC.BOOKS.CUSTOMERS by (CUSTOMERID) must be a row of PUBLIC.BOOKS.CUSTOMERDATA" .
-
-_:b14   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#ref-CUSTOMERID> .
-
-_:b6    a           sh:PropertyShape;
-        sh:path     _:b15;
-        sh:class    <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
-        sh:message  "A node that refers to a row of PUBLIC.BOOKS.PUBLISHERS by (ΕΚΔΌΤΗΣ) must be a row of PUBLIC.BOOKS.ΒΙΒΛΊΑ" .
-
-_:b15   sh:inversePath  <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ref-ΕΚΔΌΤΗΣ> .
-
-scc:    a                   skos:ConceptScheme;
-        skos:hasTopConcept  scc:catalog;
-        skos:hasTopConcept  scc:schema;
-        skos:hasTopConcept  scc:table;
-        skos:hasTopConcept  scc:column;
-        skos:hasTopConcept  scc:index;
-        skos:hasTopConcept  scc:table_constraint;
-        skos:hasTopConcept  scc:table_reference;
-        skos:hasTopConcept  scc:trigger .
-
-scc:catalog  a             skos:Concept;
-        skos:inScheme      scc:;
-        skos:prefLabel     "catalog"@en;
-        skos:definition    "The top-level namespace of a relational database, grouping its schemas."@en;
-        skos:topConceptOf  scc:;
-        skos:related       scc:schema .
-
-scc:schema  a              skos:Concept;
-        skos:inScheme      scc:;
-        skos:prefLabel     "schema"@en;
-        skos:definition    "A named namespace within a catalog that groups tables, views and other database objects."@en;
-        skos:topConceptOf  scc:;
-        skos:related       scc:table .
-
-scc:table  a               skos:Concept;
-        skos:inScheme      scc:;
-        skos:prefLabel     "table"@en;
-        skos:definition    "A named, persistent set of rows with a fixed set of typed columns in a schema of a relational database."@en;
-        skos:topConceptOf  scc:;
-        skos:related       scc:column;
-        skos:related       scc:index;
-        skos:related       scc:trigger .
-
-scc:view  a              skos:Concept;
-        skos:inScheme    scc:;
-        skos:prefLabel   "view"@en;
-        skos:definition  "A named, stored query in a relational database that presents its result as a virtual table."@en;
-        skos:broader     scc:table .
-
-scc:column  a              skos:Concept;
-        skos:inScheme      scc:;
-        skos:prefLabel     "column"@en;
-        skos:definition    "A named, typed attribute of a table or view, holding one value for each row."@en;
-        skos:topConceptOf  scc: .
-
-scc:key_column  a        skos:Concept;
-        skos:inScheme    scc:;
-        skos:prefLabel   "key_column"@en;
-        skos:definition  "A column that takes part in a key, at a given position within that key."@en;
-        skos:broader     scc:column;
-        skos:related     scc:primary_key;
-        skos:related     scc:unique_key;
-        skos:related     scc:foreign_key .
-
-scc:index  a               skos:Concept;
-        skos:inScheme      scc:;
-        skos:prefLabel     "index"@en;
-        skos:definition    "A database structure over one or more columns of a table that speeds up lookup and may enforce uniqueness."@en;
-        skos:topConceptOf  scc: .
-
-scc:table_constraint  a    skos:Concept;
-        skos:inScheme      scc:;
-        skos:prefLabel     "table_constraint"@en;
-        skos:definition    "A rule declared on a table that the rows must satisfy."@en;
-        skos:topConceptOf  scc: .
-
-scc:primary_key  a       skos:Concept;
-        skos:inScheme    scc:;
-        skos:prefLabel   "primary_key"@en;
-        skos:definition  "A table constraint that names the column or columns whose values uniquely identify each row of a table and are never null."@en;
-        skos:broader     scc:table_constraint .
-
-scc:unique_key  a        skos:Concept;
-        skos:inScheme    scc:;
-        skos:prefLabel   "unique_key"@en;
-        skos:definition  "A table constraint that requires the values of one or more columns to be distinct across the rows of a table."@en;
-        skos:broader     scc:table_constraint .
-
-scc:check_constraint  a  skos:Concept;
-        skos:inScheme    scc:;
-        skos:prefLabel   "check_constraint"@en;
-        skos:definition  "A table constraint that requires every row of a table to satisfy a stated condition."@en;
-        skos:broader     scc:table_constraint .
-
-scc:table_reference  a     skos:Concept;
-        skos:inScheme      scc:;
-        skos:prefLabel     "table_reference"@en;
-        skos:definition    "A rule that ties the values of one or more columns in a table to the key columns of a referenced table, whether declared in the relational database or inferred."@en;
-        skos:topConceptOf  scc: .
-
-scc:foreign_key  a       skos:Concept;
-        skos:inScheme    scc:;
-        skos:prefLabel   "foreign_key"@en;
-        skos:definition  "A table reference, declared in the relational database, that requires the values of one or more columns to match the primary or unique key of a referenced table."@en;
-        skos:broader     scc:table_reference .
-
-scc:trigger  a             skos:Concept;
-        skos:inScheme      scc:;
-        skos:prefLabel     "trigger"@en;
-        skos:definition    "A named procedure that a relational database runs automatically when rows of a table are inserted, updated or deleted."@en;
-        skos:topConceptOf  scc: .

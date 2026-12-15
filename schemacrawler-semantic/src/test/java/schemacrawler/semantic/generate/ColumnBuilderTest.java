@@ -158,7 +158,7 @@ public class ColumnBuilderTest {
 
     final Resource node = node("TITLE");
     assertThat(node.getProperty(SHACLM.minCount).getInt(), is(1));
-    assertThat(node.getProperty(SHACLM.message).getString(), is("TITLE is required (NOT NULL)"));
+    assertThat(node.hasProperty(SHACLM.message), is(false));
   }
 
   @Test

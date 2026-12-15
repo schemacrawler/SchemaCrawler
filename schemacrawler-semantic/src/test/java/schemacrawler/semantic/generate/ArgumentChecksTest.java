@@ -54,12 +54,8 @@ public class ArgumentChecksTest {
     assertThrows(NullPointerException.class, () -> constraints.build(table, null));
     assertThrows(NullPointerException.class, () -> foreignKeys.build(null, tableNode));
     assertThrows(NullPointerException.class, () -> uniqueness.build(table, null));
-    assertThrows(NullPointerException.class, () -> uniqueness.isKey(table, null));
     assertThrows(NullPointerException.class, () -> keyColumns.keyColumns(null, null, null));
     assertThrows(NullPointerException.class, () -> keyColumns.foreignKeyColumns(tableNode, null));
-    assertThrows(
-        NullPointerException.class,
-        () -> new InverseLinkBuilder(model, iris, identifiers, uniqueness).build(null));
     assertThrows(
         NullPointerException.class,
         () -> new HeaderBuilder(model, iris, identifiers).build(null, List.of(), ""));
@@ -83,8 +79,6 @@ public class ArgumentChecksTest {
         NullPointerException.class, () -> new ForeignKeyBuilder(model, iris, identifiers, null));
     assertThrows(
         NullPointerException.class, () -> new UniquenessBuilder(model, iris, identifiers, null));
-    assertThrows(
-        NullPointerException.class, () -> new InverseLinkBuilder(model, iris, identifiers, null));
     assertThrows(
         NullPointerException.class,
         () ->

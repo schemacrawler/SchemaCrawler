@@ -9,13 +9,13 @@
 package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.Mockito.when;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.column;
 import static schemacrawler.semantic.generate.MockMetadata.foreignKey;
 import static schemacrawler.semantic.generate.MockMetadata.model;
+import static schemacrawler.semantic.generate.MockMetadata.partialTable;
 import static schemacrawler.semantic.generate.MockMetadata.primaryKey;
 import static schemacrawler.semantic.generate.MockMetadata.table;
 
@@ -238,6 +238,55 @@ public class ForeignKeyBuilderTest {
   }
 
   @Test
+  public void linkToATableThatIsNotFullyLoadedAllowsBothNodeKinds() {
+    final Table excluded = partialTable("PUBLIC", "EXCLUDED");
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(excluded, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, id);
+    builder.build(books, tableNode);
+
+    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    assertThat(node.hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI), is(true));
+    assertThat(
+        node.getProperty(SHACLM.class_).getResource().getURI(), is(BASE + "PUBLIC/EXCLUDED"));
+  }
+
+  @Test
+  public void linkToTablesThatAreNotFullyLoadedAndHaveNoKeyAllowsBothNodeKinds() {
+    final Table excluded = partialTable("PUBLIC", "EXCLUDED");
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final Column excludedId = column(excluded, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, excludedId);
+    builder.build(books, tableNode);
+
+    assertThat(
+        model
+            .getResource(BOOKS + "#ref-AUTHOR_ID")
+            .hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI),
+        is(true));
+  }
+
+  @Test
+  public void linkToATableWithAKeyAndOneThatIsNotFullyLoadedAllowsBothNodeKinds() {
+    final Table excluded = partialTable("PUBLIC", "EXCLUDED");
+    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final Column excludedId = column(excluded, "ID", JDBCType.INTEGER, false);
+    primaryKey(authors, "PK_AUTHORS", id);
+    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, excludedId);
+    builder.build(books, tableNode);
+
+    assertThat(
+        model
+            .getResource(BOOKS + "#ref-AUTHOR_ID")
+            .hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI),
+        is(true));
+  }
+
+  @Test
   @CaptureLogs
   public void sameColumnsToDifferentTablesShareOneLinkWithoutAClass(final CapturedLogs logs) {
     final Table editors = table("PUBLIC", "EDITORS");
@@ -305,8 +354,7 @@ public class ForeignKeyBuilderTest {
     assertThat(node.getProperty(SHACLM.class_).getResource().getURI(), is(AUTHORS));
     assertThat(node.getProperty(SHACLM.maxCount).getInt(), is(1));
     assertThat(node.getProperty(SHACLM.minCount).getInt(), is(1));
-    assertThat(node.getProperty(SHACLM.message).getString(), containsString("AUTHOR_ID"));
-    assertThat(node.getProperty(SHACLM.message).getString(), containsString("PUBLIC.AUTHORS"));
+    assertThat(node.hasProperty(SHACLM.message), is(false));
     assertThat(
         node.getProperty(sc(ObjectAnnotation.identifier)).getResource().getURI(),
         is("catalog://tables/PUBLIC.BOOKS/constraints/FK_BOOKS_AUTHORS"));

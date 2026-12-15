@@ -186,8 +186,7 @@ public class UniquenessBuilderTest {
     assertThat(node.hasProperty(RDF.type, SHACLM.SPARQLConstraint), is(true));
     assertThat(node.getProperty(SHACLM.name).getString(), is("PK_BOOKS"));
     assertThat(node.getProperty(RDFS.label).getString(), is("PK_BOOKS"));
-    assertThat(node.getProperty(SHACLM.message).getString(), containsString("primary key"));
-    assertThat(node.getProperty(SHACLM.message).getString(), containsString("(ID)"));
+    assertThat(node.hasProperty(SHACLM.message), is(false));
     final String query = node.getProperty(SHACLM.select).getString();
     assertThat(query, containsString("$this <" + BOOKS + "#ID> ?v1"));
     assertThat(query, containsString("?other a <" + BOOKS + ">"));

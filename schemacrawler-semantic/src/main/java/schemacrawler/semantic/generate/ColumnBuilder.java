@@ -81,10 +81,8 @@ class ColumnBuilder extends AbstractShapeBuilder {
   private void addRequired(final Resource node, final Column column) {
     if (!column.isNullable()) {
       node.addLiteral(SHACLM.minCount, integer(1));
-      node.addProperty(SHACLM.message, "%s is required (NOT NULL)".formatted(column.getName()));
     } else if (column.isPartOfPrimaryKey()) {
       node.addLiteral(SHACLM.minCount, integer(1));
-      node.addProperty(SHACLM.message, "%s is required (primary key)".formatted(column.getName()));
     }
   }
 }

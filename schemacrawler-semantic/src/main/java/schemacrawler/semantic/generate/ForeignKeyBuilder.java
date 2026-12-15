@@ -9,9 +9,9 @@
 package schemacrawler.semantic.generate;
 
 import static java.util.Objects.requireNonNull;
+import static schemacrawler.utility.MetaDataUtility.isPartial;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,7 +23,6 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.RDF;
-import schemacrawler.schema.ColumnReference;
 import schemacrawler.schema.ForeignKey;
 import schemacrawler.schema.Table;
 import schemacrawler.semantic.annotations.ForeignKeyAnnotation;
@@ -108,7 +107,6 @@ class ForeignKeyBuilder extends AbstractShapeBuilder {
     if (referencedTables.size() == 1) {
       node.addProperty(SHACLM.class_, model.createResource(referencedTables.iterator().next()));
     }
-    node.addProperty(SHACLM.message, message(first, referencedTables.size() == 1));
     addCodeIdentifier(node, first.getName());
 
     for (final ForeignKey foreignKey : foreignKeys) {
@@ -122,24 +120,18 @@ class ForeignKeyBuilder extends AbstractShapeBuilder {
         .noneMatch(reference -> reference.getForeignKeyColumn().isNullable());
   }
 
-  private String message(final ForeignKey foreignKey, final boolean singleTarget) {
-    final String columns =
-        foreignKey.getColumnReferences().stream()
-            .sorted(Comparator.comparingInt(ColumnReference::getKeySequence))
-            .map(reference -> reference.getForeignKeyColumn().getName())
-            .collect(Collectors.joining(", "));
-    if (singleTarget) {
-      return "The link (%s) must refer to a row of %s"
-          .formatted(columns, foreignKey.getPrimaryKeyTable().getFullName());
-    }
-    return "The link (%s) must refer to a row of a referenced table".formatted(columns);
-  }
-
   /**
    * The value of a link is the row of a referenced table, which the Direct Mapping identifies by an
-   * IRI when the table has a primary key, and by a blank node when it has none.
+   * IRI when the table has a primary key, and by a blank node when it has none. The primary key of
+   * a referenced table that is not fully loaded, such as one that a limit rule excluded, is
+   * unknown, so any kind of node is allowed.
    */
   private Resource nodeKind(final List<ForeignKey> foreignKeys) {
+    final boolean unknownPrimaryKey =
+        foreignKeys.stream().anyMatch(foreignKey -> isPartial(foreignKey.getPrimaryKeyTable()));
+    if (unknownPrimaryKey) {
+      return SHACLM.BlankNodeOrIRI;
+    }
     final Set<Boolean> hasPrimaryKey =
         foreignKeys.stream()
             .map(foreignKey -> foreignKey.getPrimaryKeyTable().getPrimaryKey() != null)

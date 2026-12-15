@@ -10,6 +10,7 @@ package schemacrawler.semantic.generate;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
 import java.sql.JDBCType;
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ import schemacrawler.schema.IndexColumn;
 import schemacrawler.schema.IndexType;
 import schemacrawler.schema.JavaSqlType;
 import schemacrawler.schema.JavaSqlTypeGroup;
+import schemacrawler.schema.PartialDatabaseObject;
 import schemacrawler.schema.PrimaryKey;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
@@ -34,6 +36,7 @@ import schemacrawler.schema.TableConstraintType;
 import schemacrawler.schema.TableType;
 import schemacrawler.schema.Trigger;
 import schemacrawler.schemacrawler.SchemaReference;
+import schemacrawler.schemacrawler.exceptions.NotLoadedException;
 
 /** Builds small metadata objects for the builder tests. */
 final class MockMetadata {
@@ -156,9 +159,26 @@ final class MockMetadata {
     return new SchemaReference(catalog, name);
   }
 
+  /**
+   * Creates a table that is not fully loaded, as for a table that a limit rule excluded but that a
+   * foreign key references. Asking it for its primary key fails, as it does for a real one.
+   */
+  static Table partialTable(final String schemaName, final String name) {
+    final Table table =
+        mock(Table.class, withSettings().extraInterfaces(PartialDatabaseObject.class));
+    stub(table, schemaName, name);
+    // The exception reads the name of the table, so it is created after the table is stubbed
+    final NotLoadedException notLoaded = new NotLoadedException((PartialDatabaseObject) table);
+    when(table.getPrimaryKey()).thenThrow(notLoaded);
+    return table;
+  }
+
   static Table table(final String schemaName, final String name) {
+    return stub(mock(Table.class), schemaName, name);
+  }
+
+  private static Table stub(final Table table, final String schemaName, final String name) {
     final Schema schema = schema(null, schemaName);
-    final Table table = mock(Table.class);
     when(table.getName()).thenReturn(name);
     when(table.getFullName()).thenReturn(schemaName + "." + name);
     when(table.getSchema()).thenReturn(schema);
