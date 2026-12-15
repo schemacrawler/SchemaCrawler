@@ -32,10 +32,10 @@ import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.DatabaseInfo;
 import schemacrawler.schema.Schema;
-import schemacrawler.schema.Table;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.HeaderAnnotation;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
+import schemacrawler.test.utility.crawl.LightTable;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
@@ -102,8 +102,8 @@ public class SchemaAndHeaderBuilderTest {
   @Test
   public void namedSchemaIsADatasetWithItsTablesAsParts() {
     final Schema schema = schema(null, "PUBLIC");
-    final Table books = table("PUBLIC", "BOOKS");
-    final Table authors = table("PUBLIC", "AUTHORS");
+    final LightTable books = table("PUBLIC", "BOOKS");
+    final LightTable authors = table("PUBLIC", "AUTHORS");
     schemaBuilder.build(schema, List.of(books, authors));
 
     final Resource node = model.getResource(BASE + "PUBLIC/");

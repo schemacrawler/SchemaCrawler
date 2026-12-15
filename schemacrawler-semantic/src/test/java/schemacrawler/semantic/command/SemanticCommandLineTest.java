@@ -125,6 +125,25 @@ public class SemanticCommandLineTest {
   }
 
   @Test
+  public void facetsSelectWhatIsWritten(final DatabaseConnectionInfo connectionInfo)
+      throws Exception {
+    final Path shapes =
+        commandlineExecution(connectionInfo, "rdf", args("--facets", "shapes"), "turtle");
+    final String shapesText = Files.readString(shapes, StandardCharsets.UTF_8);
+    assertThat(shapesText, containsString("sh:NodeShape"));
+    assertThat(shapesText, not(containsString("skos:ConceptScheme")));
+    assertThat(shapesText, not(containsString("owl:Ontology")));
+
+    final Path headerAndTypes =
+        commandlineExecution(
+            connectionInfo, "rdf", args("--facets", "Header,Object-Types"), "turtle");
+    final String text = Files.readString(headerAndTypes, StandardCharsets.UTF_8);
+    assertThat(text, containsString("owl:Ontology"));
+    assertThat(text, containsString("skos:ConceptScheme"));
+    assertThat(text, not(containsString("sh:NodeShape")));
+  }
+
+  @Test
   public void headerIsNotPartOfTheGraph(final DatabaseConnectionInfo connectionInfo)
       throws Exception {
     final Path output = commandlineExecution(connectionInfo, "rdf", args(), "turtle");

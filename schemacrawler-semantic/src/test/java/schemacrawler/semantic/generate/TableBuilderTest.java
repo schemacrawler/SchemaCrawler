@@ -10,7 +10,6 @@ package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.mockito.Mockito.when;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.column;
 import static schemacrawler.semantic.generate.MockMetadata.model;
@@ -27,12 +26,12 @@ import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import schemacrawler.schema.Table;
 import schemacrawler.schema.TableType;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.TableAnnotation;
+import schemacrawler.test.utility.crawl.LightTable;
 
 @EnabledOnJava21
 public class TableBuilderTest {
@@ -42,7 +41,7 @@ public class TableBuilderTest {
 
   @Test
   public void noTargetClassIsWritten() {
-    final Table table = table("PUBLIC", "BOOKS");
+    final LightTable table = table("PUBLIC", "BOOKS");
     column(table, "ID", JDBCType.INTEGER, false);
     builder.build(table);
 
@@ -51,8 +50,8 @@ public class TableBuilderTest {
 
   @Test
   public void objectTypeAndSchema() {
-    final Table view = table("PUBLIC", "BOOK_TITLES");
-    when(view.getTableType()).thenReturn(new TableType("view"));
+    final LightTable view = table("PUBLIC", "BOOK_TITLES");
+    view.setTableType(new TableType("view"));
     builder.build(table("PUBLIC", "BOOKS"));
     builder.build(view);
 
@@ -94,10 +93,10 @@ public class TableBuilderTest {
 
   @Test
   public void tableWithoutRemarksAndAView() {
-    final Table remarkless = table("PUBLIC", "AUTHORS");
-    when(remarkless.getRemarks()).thenReturn("  ");
-    final Table view = table("PUBLIC", "BOOK_TITLES");
-    when(view.getTableType()).thenReturn(new TableType("view"));
+    final LightTable remarkless = table("PUBLIC", "AUTHORS");
+    remarkless.setRemarks("  ");
+    final LightTable view = table("PUBLIC", "BOOK_TITLES");
+    view.setTableType(new TableType("view"));
     builder.build(remarkless);
     builder.build(view);
 
@@ -119,8 +118,8 @@ public class TableBuilderTest {
 
   @Test
   public void tableWithRemarks() {
-    final Table table = table("PUBLIC", "BOOKS");
-    when(table.getRemarks()).thenReturn("Books in the catalog");
+    final LightTable table = table("PUBLIC", "BOOKS");
+    table.setRemarks("Books in the catalog");
     column(table, "ID", JDBCType.INTEGER, false);
     builder.build(table);
 

@@ -10,7 +10,6 @@ package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.mockito.Mockito.when;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.model;
 import static schemacrawler.semantic.generate.MockMetadata.table;
@@ -29,9 +28,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.ConditionTimingType;
 import schemacrawler.schema.EventManipulationType;
-import schemacrawler.schema.Table;
 import schemacrawler.schema.TableConstraintType;
-import schemacrawler.schema.Trigger;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.CheckConstraintAnnotation;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
@@ -39,6 +36,8 @@ import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
 import schemacrawler.semantic.annotations.TableAnnotation;
 import schemacrawler.semantic.annotations.TriggerAnnotation;
+import schemacrawler.test.utility.crawl.LightTable;
+import schemacrawler.test.utility.crawl.LightTrigger;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
@@ -50,7 +49,7 @@ public class ConstraintBuilderTest {
   private Model model;
   private ConstraintBuilder builder;
   private Resource tableNode;
-  private Table table;
+  private LightTable table;
 
   @Test
   public void checkConstraint() {
@@ -133,9 +132,9 @@ public class ConstraintBuilderTest {
 
   @Test
   public void triggerNode() {
-    final Trigger trigger = trigger(table, "TRG_AUDIT");
-    when(trigger.getEventManipulationTypes()).thenReturn(Set.of(EventManipulationType.insert));
-    when(trigger.getConditionTiming()).thenReturn(ConditionTimingType.before);
+    final LightTrigger trigger = trigger(table, "TRG_AUDIT");
+    trigger.setEventManipulationTypes(Set.of(EventManipulationType.insert));
+    trigger.setConditionTiming(ConditionTimingType.before);
     builder.build(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_AUDIT");

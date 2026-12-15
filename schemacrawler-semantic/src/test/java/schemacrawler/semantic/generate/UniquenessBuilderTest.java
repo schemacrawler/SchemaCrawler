@@ -35,14 +35,14 @@ import org.apache.jena.vocabulary.RDFS;
 import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import schemacrawler.schema.Column;
-import schemacrawler.schema.Table;
 import schemacrawler.schema.TableConstraintType;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.IndexAnnotation;
 import schemacrawler.semantic.annotations.KeyAnnotation;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
+import schemacrawler.test.utility.crawl.LightColumn;
+import schemacrawler.test.utility.crawl.LightTable;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
@@ -59,12 +59,12 @@ public class UniquenessBuilderTest {
   private UniquenessBuilder builder;
   private Resource tableNode;
 
-  private Table table;
+  private LightTable table;
 
   @Test
   public void compositeUniqueConstraint() {
-    final Column orderId = column(table, "ORDER_ID", JDBCType.INTEGER, false);
-    final Column lineNo = column(table, "LINE_NO", JDBCType.INTEGER, false);
+    final LightColumn orderId = column(table, "ORDER_ID", JDBCType.INTEGER, false);
+    final LightColumn lineNo = column(table, "LINE_NO", JDBCType.INTEGER, false);
     tableConstraint(table, "UQ_LINES", TableConstraintType.unique, null, orderId, lineNo);
     builder.build(table, tableNode);
 
@@ -84,7 +84,7 @@ public class UniquenessBuilderTest {
 
   @Test
   public void hostileColumnNameCannotBreakOutOfTheIriBrackets() {
-    final Column hostile = column(table, "a> . } # \"x\" \\ b", JDBCType.VARCHAR, false);
+    final LightColumn hostile = column(table, "a> . } # \"x\" \\ b", JDBCType.VARCHAR, false);
     primaryKey(table, "PK_BOOKS", hostile);
     builder.build(table, tableNode);
 
@@ -97,7 +97,7 @@ public class UniquenessBuilderTest {
 
   @Test
   public void keyNodeNamesItselfAndHasNoExactMatch() {
-    final Column id = column(table, "ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(table, "ID", JDBCType.INTEGER, false);
     primaryKey(table, "PK_BOOKS", id);
     builder.build(table, tableNode);
 
@@ -110,7 +110,7 @@ public class UniquenessBuilderTest {
   @Test
   @CaptureLogs
   public void namelessWinningKeyIsAnonymousAndALaterKeyDoesNotReplaceIt(final CapturedLogs logs) {
-    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     index(table, null, true, isbn);
     index(table, "UQ_LATER", true, isbn);
     builder.build(table, tableNode);
@@ -122,7 +122,7 @@ public class UniquenessBuilderTest {
 
   @Test
   public void nonUniqueIndexTableWithoutKeysAndNullableColumn() {
-    final Column title = column(table, "TITLE", JDBCType.VARCHAR, true);
+    final LightColumn title = column(table, "TITLE", JDBCType.VARCHAR, true);
     index(table, "IDX_TITLE", false, title);
     builder.build(table, tableNode);
     assertThat(constraints().isEmpty(), is(true));
@@ -130,8 +130,8 @@ public class UniquenessBuilderTest {
 
   @Test
   public void objectTypeAndSchema() {
-    final Column id = column(table, "ID", JDBCType.INTEGER, false);
-    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    final LightColumn id = column(table, "ID", JDBCType.INTEGER, false);
+    final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     primaryKey(table, "PK_BOOKS", id);
     index(table, "UQ_ISBN_IDX", true, isbn);
     builder.build(table, tableNode);
@@ -151,7 +151,7 @@ public class UniquenessBuilderTest {
 
   @Test
   public void primaryKeyWinsOverDuplicateDefinitions() {
-    final Column id = column(table, "ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(table, "ID", JDBCType.INTEGER, false);
     primaryKey(table, "PK_BOOKS", id);
     tableConstraint(table, "UQ_ID", TableConstraintType.unique, null, id);
     index(table, "IDX_ID", true, id);
@@ -177,7 +177,7 @@ public class UniquenessBuilderTest {
 
   @Test
   public void singleColumnPrimaryKey() {
-    final Column id = column(table, "ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(table, "ID", JDBCType.INTEGER, false);
     primaryKey(table, "PK_BOOKS", id);
     builder.build(table, tableNode);
 
@@ -197,7 +197,7 @@ public class UniquenessBuilderTest {
 
   @Test
   public void uniqueConstraintHasNoIndexType() {
-    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     tableConstraint(table, "UQ_BOOKS_ISBN", TableConstraintType.unique, null, isbn);
     builder.build(table, tableNode);
 
@@ -210,7 +210,7 @@ public class UniquenessBuilderTest {
 
   @Test
   public void uniqueConstraintIsVisitedBeforeAUniqueIndex() {
-    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     index(table, null, true, isbn);
     tableConstraint(table, "UQ_ISBN", TableConstraintType.unique, null, isbn);
     builder.build(table, tableNode);
@@ -223,7 +223,7 @@ public class UniquenessBuilderTest {
 
   @Test
   public void uniqueConstraintWinsOverBackingIndexOfTheSameName() {
-    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     tableConstraint(table, "UQ_BOOKS_ISBN", TableConstraintType.unique, null, isbn);
     index(table, "UQ_BOOKS_ISBN", true, isbn);
     builder.build(table, tableNode);
@@ -236,7 +236,7 @@ public class UniquenessBuilderTest {
 
   @Test
   public void uniqueIndex() {
-    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     index(table, "UQ_BOOKS_ISBN_IDX", true, isbn);
     builder.build(table, tableNode);
 

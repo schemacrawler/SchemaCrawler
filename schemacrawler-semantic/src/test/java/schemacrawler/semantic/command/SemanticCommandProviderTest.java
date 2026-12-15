@@ -77,6 +77,17 @@ public class SemanticCommandProviderTest {
   }
 
   @Test
+  public void facetsOptionAppearsInTheCommandAndHelpAndNamesTheFacets() {
+    assertThat(optionNames(provider.getCommandLineCommand()), hasItem("facets"));
+    assertThat(optionNames(provider.getHelpCommand()), hasItem("facets"));
+    final Config config = ConfigUtility.newConfig();
+    config.put("facets", "shapes,vocabulary");
+    final ConfigurationException e =
+        assertThrows(ConfigurationException.class, () -> provider.newCommand("rdf", config));
+    assertThat(e.getMessage(), containsString("header, object-types, shapes"));
+  }
+
+  @Test
   public void helpListsTheFormatsAndTheDefault() {
     final String help = String.join("\n", provider.getCommandLineCommand().getHelpFooter().get());
     for (final String format : RdfOutputFormat.supportedFormats()) {

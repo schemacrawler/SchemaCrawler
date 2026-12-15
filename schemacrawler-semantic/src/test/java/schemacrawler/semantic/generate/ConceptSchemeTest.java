@@ -12,6 +12,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.startsWith;
+import static schemacrawler.semantic.SemanticTestUtility.graph;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
@@ -52,7 +53,7 @@ public class ConceptSchemeTest {
   }
 
   private static Model generate(final Catalog catalog) {
-    return new ShaclGenerator(BASE, "T").generate(catalog);
+    return graph(BASE, "T", catalog);
   }
 
   private static Resource scheme(final Model model) {

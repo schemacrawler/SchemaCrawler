@@ -13,11 +13,15 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.EnumSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import schemacrawler.schemacrawler.exceptions.ConfigurationException;
+import schemacrawler.semantic.model.SemanticFacet;
 import schemacrawler.tools.options.Config;
 import schemacrawler.tools.options.ConfigUtility;
 
@@ -76,6 +80,52 @@ public class SemanticOptionsBuilderTest {
         is("https://example.org/db/"));
   }
 
+  @Test
+  public void facetsAreReadFromTheCommandLineKeyInTheOrderListed() {
+    final Config config = ConfigUtility.fromMap(Map.of("facets", "shapes,Object-Types"));
+    assertThat(
+        List.copyOf(SemanticOptionsBuilder.builder().fromConfig(config).toOptions().facets()),
+        is(List.of(SemanticFacet.shapes, SemanticFacet.object_types)));
+  }
+
+  @Test
+  public void facetsAreReadFromThePrefixedKeyAndTheCommandLineKeyWins() {
+    final Config prefixed = ConfigUtility.fromMap(Map.of("schemacrawler.rdf.facets", "header"));
+    assertThat(
+        SemanticOptionsBuilder.builder().fromConfig(prefixed).toOptions().facets(),
+        is(Set.of(SemanticFacet.header)));
+    final Config both =
+        ConfigUtility.fromMap(Map.of("facets", "shapes", "schemacrawler.rdf.facets", "header"));
+    assertThat(
+        SemanticOptionsBuilder.builder().fromConfig(both).toOptions().facets(),
+        is(Set.of(SemanticFacet.shapes)));
+  }
+
+  @Test
+  public void facetsDefaultToAll() {
+    assertThat(
+        SemanticOptionsBuilder.builder().toOptions().facets(),
+        is(EnumSet.allOf(SemanticFacet.class)));
+    assertThat(
+        SemanticOptionsBuilder.builder().fromConfig(ConfigUtility.newConfig()).toOptions().facets(),
+        is(EnumSet.allOf(SemanticFacet.class)));
+  }
+
+  @Test
+  public void facetsSurviveACopyAndAConfigRoundTrip() {
+    final SemanticOptions options =
+        SemanticOptionsBuilder.builder().withFacets(Set.of(SemanticFacet.shapes)).toOptions();
+
+    assertThat(
+        SemanticOptionsBuilder.builder().fromOptions(options).toOptions().facets(),
+        is(Set.of(SemanticFacet.shapes)));
+    final Config config = SemanticOptionsBuilder.builder().fromOptions(options).toConfig();
+    assertThat(config.getStringValue("schemacrawler.rdf.facets", ""), is("shapes"));
+    assertThat(
+        SemanticOptionsBuilder.builder().fromConfig(config).toOptions().facets(),
+        is(Set.of(SemanticFacet.shapes)));
+  }
+
   @ParameterizedTest
   @ValueSource(
       strings = {
@@ -102,6 +152,25 @@ public class SemanticOptionsBuilderTest {
     assertThrows(
         ConfigurationException.class,
         () -> SemanticOptionsBuilder.builder().withBaseIri("not an iri"));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"", "  ", "shapes,vocabulary", "shapes,"})
+  public void invalidFacetsAreRejectedAndTheMessageListsTheValidOnes(final String value) {
+    final Config config = ConfigUtility.fromMap(Map.of("facets", value));
+    final ConfigurationException e =
+        assertThrows(
+            ConfigurationException.class,
+            () -> SemanticOptionsBuilder.builder().fromConfig(config));
+    assertThat(e.getMessage(), containsString("header, object-types, shapes"));
+  }
+
+  @Test
+  public void noFacetsAreRejected() {
+    assertThrows(
+        ConfigurationException.class, () -> SemanticOptionsBuilder.builder().withFacets(Set.of()));
+    assertThrows(
+        IllegalArgumentException.class, () -> new SemanticOptions("https://a.org/", Set.of()));
   }
 
   @Test

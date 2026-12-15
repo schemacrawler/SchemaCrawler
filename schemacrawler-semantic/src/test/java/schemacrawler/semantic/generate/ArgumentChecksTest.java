@@ -29,6 +29,7 @@ import schemacrawler.semantic.command.RdfOutputFormat;
 import schemacrawler.semantic.command.options.SemanticOptionsBuilder;
 import schemacrawler.semantic.datatype.ColumnTypes;
 import schemacrawler.semantic.render.RdfWriter;
+import schemacrawler.test.utility.crawl.LightTable;
 
 @EnabledOnJava21
 public class ArgumentChecksTest {
@@ -36,7 +37,7 @@ public class ArgumentChecksTest {
   private Model model;
   private DirectMappingIris iris;
   private IdentifierAdapter identifiers;
-  private Table table;
+  private LightTable table;
   private Resource tableNode;
 
   @Test

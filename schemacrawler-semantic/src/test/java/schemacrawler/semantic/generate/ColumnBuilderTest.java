@@ -11,7 +11,6 @@ package schemacrawler.semantic.generate;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.nullValue;
-import static org.mockito.Mockito.when;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.column;
 import static schemacrawler.semantic.generate.MockMetadata.model;
@@ -30,12 +29,12 @@ import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import schemacrawler.schema.Column;
-import schemacrawler.schema.Table;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.ColumnAnnotation;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
+import schemacrawler.test.utility.crawl.LightColumn;
+import schemacrawler.test.utility.crawl.LightTable;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
@@ -48,13 +47,13 @@ public class ColumnBuilderTest {
   private Model model;
   private ColumnBuilder builder;
   private Resource tableNode;
-  private Table table;
+  private LightTable table;
 
   @Test
   public void booleanAnnotations() {
-    final Column id = column(table, "ID", JDBCType.INTEGER, false);
-    when(id.isAutoIncremented()).thenReturn(true);
-    when(id.isSignificant()).thenReturn(true);
+    final LightColumn id = column(table, "ID", JDBCType.INTEGER, false);
+    id.setAutoIncremented(true);
+    id.setPartOfForeignKey(true);
     column(table, "NOTE", JDBCType.VARCHAR, true);
     builder.build(table, tableNode);
 
@@ -68,14 +67,14 @@ public class ColumnBuilderTest {
 
   @Test
   public void characterColumn() {
-    final Column title = column(table, "TITLE", JDBCType.VARCHAR, false);
-    when(title.getSize()).thenReturn(100);
-    final Column unbounded = column(table, "NOTES", JDBCType.VARCHAR, true);
-    when(unbounded.getSize()).thenReturn(Integer.MAX_VALUE);
-    final Column zero = column(table, "CODE", JDBCType.CHAR, true);
-    when(zero.getSize()).thenReturn(0);
-    final Column number = column(table, "PRICE", JDBCType.INTEGER, true);
-    when(number.getSize()).thenReturn(10);
+    final LightColumn title = column(table, "TITLE", JDBCType.VARCHAR, false);
+    title.setSize(100);
+    final LightColumn unbounded = column(table, "NOTES", JDBCType.VARCHAR, true);
+    unbounded.setSize(Integer.MAX_VALUE);
+    final LightColumn zero = column(table, "CODE", JDBCType.CHAR, true);
+    zero.setSize(0);
+    final LightColumn number = column(table, "PRICE", JDBCType.INTEGER, true);
+    number.setSize(10);
     builder.build(table, tableNode);
 
     assertThat(node("TITLE").getProperty(SHACLM.maxLength).getInt(), is(100));
@@ -129,8 +128,8 @@ public class ColumnBuilderTest {
 
   @Test
   public void defaultValueIsAPlainString() {
-    final Column created = column(table, "CREATED", JDBCType.TIMESTAMP, true);
-    when(created.getDefaultValue()).thenReturn("now()");
+    final LightColumn created = column(table, "CREATED", JDBCType.TIMESTAMP, true);
+    created.setDefaultValue("now()");
     column(table, "NO_DEFAULT", JDBCType.TIMESTAMP, true);
     builder.build(table, tableNode);
 
@@ -180,11 +179,11 @@ public class ColumnBuilderTest {
 
   @Test
   public void numericColumn() {
-    final Column price = column(table, "PRICE", JDBCType.DECIMAL, true);
-    when(price.getSize()).thenReturn(10);
-    when(price.getDecimalDigits()).thenReturn(2);
-    final Column ratio = column(table, "RATIO", JDBCType.DOUBLE, true);
-    when(ratio.getSize()).thenReturn(53);
+    final LightColumn price = column(table, "PRICE", JDBCType.DECIMAL, true);
+    price.setSize(10);
+    price.setDecimalDigits(2);
+    final LightColumn ratio = column(table, "RATIO", JDBCType.DOUBLE, true);
+    ratio.setSize(53);
     builder.build(table, tableNode);
 
     final Resource node = node("PRICE");
@@ -240,7 +239,7 @@ public class ColumnBuilderTest {
 
   @Test
   public void primaryKeyColumnRequiresAValue() {
-    final Column id = column(table, "ID", JDBCType.INTEGER, true);
+    final LightColumn id = column(table, "ID", JDBCType.INTEGER, true);
     primaryKey(table, "PK_BOOKS", id);
     builder.build(table, tableNode);
 
@@ -249,8 +248,8 @@ public class ColumnBuilderTest {
 
   @Test
   public void remarksIdentifierAndFullName() {
-    final Column title = column(table, "TITLE", JDBCType.VARCHAR, false);
-    when(title.getRemarks()).thenReturn("The title");
+    final LightColumn title = column(table, "TITLE", JDBCType.VARCHAR, false);
+    title.setRemarks("The title");
     builder.build(table, tableNode);
 
     final Resource node = node("TITLE");

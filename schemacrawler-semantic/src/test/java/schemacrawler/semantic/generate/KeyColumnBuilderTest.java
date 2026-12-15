@@ -27,26 +27,26 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import schemacrawler.schema.Column;
 import schemacrawler.schema.Index;
 import schemacrawler.schema.PrimaryKey;
-import schemacrawler.schema.Table;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.ForeignKeyAnnotation;
 import schemacrawler.semantic.annotations.KeyAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
+import schemacrawler.test.utility.crawl.LightColumn;
+import schemacrawler.test.utility.crawl.LightTable;
 
 @EnabledOnJava21
 public class KeyColumnBuilderTest {
 
   private Model model;
   private KeyColumnBuilder builder;
-  private Table table;
+  private LightTable table;
 
   @Test
   public void compositePrimaryKey() {
-    final Column orderId = column(table, "ORDER_ID", JDBCType.INTEGER, false);
-    final Column lineNo = column(table, "LINE_NO", JDBCType.INTEGER, false);
+    final LightColumn orderId = column(table, "ORDER_ID", JDBCType.INTEGER, false);
+    final LightColumn lineNo = column(table, "LINE_NO", JDBCType.INTEGER, false);
     final PrimaryKey key = primaryKey(table, "PK_LINES", orderId, lineNo);
     final Resource keyNode =
         model.createResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/PK_LINES");
@@ -75,7 +75,7 @@ public class KeyColumnBuilderTest {
 
   @Test
   public void keyWithoutANameGivesAnonymousNodes() {
-    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     final Index index = index(table, null, true, isbn);
     final Resource keyNode = model.createResource();
     builder.keyColumns(keyNode, index, List.of(isbn));
@@ -95,7 +95,7 @@ public class KeyColumnBuilderTest {
 
   @Test
   public void singleColumnUniqueIndex() {
-    final Column isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
+    final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     final Index index = index(table, "UQ_IDX", true, isbn);
     final Resource keyNode =
         model.createResource("catalog://tables/PUBLIC.ORDER_LINES/indexes/UQ_IDX");

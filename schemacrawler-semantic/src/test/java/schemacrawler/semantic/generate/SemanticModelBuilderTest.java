@@ -12,6 +12,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.fail;
+import static schemacrawler.semantic.SemanticTestUtility.graph;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
@@ -58,15 +59,9 @@ import us.fatehi.utility.ioresource.ClasspathInputResource;
 
 @EnabledOnJava21
 @WithTestDatabase
-public class ShaclGeneratorTest {
+public class SemanticModelBuilderTest {
 
   private static final String BASE = "https://example.org/db/";
-
-  private static Catalog crawl(
-      final DatabaseConnectionSource connectionSource, final SchemaCrawlerOptions options) {
-    final Connection connection = connectionSource.get();
-    return getCatalog(connection, options);
-  }
 
   private static void assertHiddenReferencedTables(final Model model, final Resource nodeKind) {
     // The command refuses to write a graph that is not valid SHACL
@@ -95,11 +90,10 @@ public class ShaclGeneratorTest {
         is(BASE + "PUBLIC/BOOKS/AUTHORS"));
   }
 
-  private static SchemaCrawlerOptions onlyBookAuthors() {
-    return schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withLimitOptions(
-        LimitOptionsBuilder.builder()
-            .includeTables(new RegularExpressionInclusionRule(".*\\.BOOKAUTHORS"))
-            .toOptions());
+  private static Catalog crawl(
+      final DatabaseConnectionSource connectionSource, final SchemaCrawlerOptions options) {
+    final Connection connection = connectionSource.get();
+    return getCatalog(connection, options);
   }
 
   private static String ntriples(final Model model) {
@@ -110,9 +104,16 @@ public class ShaclGeneratorTest {
     return String.join("\n", lines);
   }
 
+  private static SchemaCrawlerOptions onlyBookAuthors() {
+    return schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withLimitOptions(
+        LimitOptionsBuilder.builder()
+            .includeTables(new RegularExpressionInclusionRule(".*\\.BOOKAUTHORS"))
+            .toOptions());
+  }
+
   @Test
   public void emptyCatalogGivesOnlyAHeader() {
-    final Model model = new ShaclGenerator(BASE, "Empty").generate(lightCatalog());
+    final Model model = graph(BASE, "Empty", lightCatalog());
 
     assertThat(model.contains(model.getResource(BASE), RDF.type, DCAT.Catalog), is(true));
     assertThat(model.listSubjectsWithProperty(RDF.type, DCAT.Dataset).hasNext(), is(false));
@@ -123,7 +124,7 @@ public class ShaclGeneratorTest {
   public void everyTableIsAClassAndAShapeAndHasNoTarget(
       final DatabaseConnectionSource connectionSource) {
     final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model model = new ShaclGenerator(BASE, "").generate(catalog);
+    final Model model = graph(BASE, "", catalog);
 
     assertThat(model.contains(null, RDF.type, SHACLM.NodeShape), is(true));
     assertThat(model.contains(null, SHACLM.targetClass), is(false));
@@ -135,12 +136,23 @@ public class ShaclGeneratorTest {
   public void generatingTwiceGivesTheSameGraph(
       final DatabaseConnectionSource connectionSource, final CapturedLogs logs) {
     final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model first = new ShaclGenerator(BASE, "T").generate(catalog);
-    final Model second = new ShaclGenerator(BASE, "T").generate(catalog);
+    final Model first = graph(BASE, "T", catalog);
+    final Model second = graph(BASE, "T", catalog);
 
     assertThat(first.isIsomorphicWith(second), is(true));
     assertThat(ntriples(first), not(""));
     assertThat(logs.contains(Level.SEVERE, ""), is(false));
+  }
+
+  @Test
+  public void linkToATableExcludedByALimitRuleIsKept(
+      final DatabaseConnectionSource connectionSource) {
+    final Catalog catalog = crawl(connectionSource, onlyBookAuthors());
+    final Model model = graph(BASE, "", catalog);
+
+    // The referenced tables are only partly loaded, and so their primary keys are
+    // unknown
+    assertHiddenReferencedTables(model, SHACLM.BlankNodeOrIRI);
   }
 
   @Test
@@ -150,42 +162,17 @@ public class ShaclGeneratorTest {
         crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
     final Catalog projection =
         CatalogProjectionBuilder.builder(baseline).withOptions(onlyBookAuthors()).build();
-    final Model model = new ShaclGenerator(BASE, "").generate(projection);
+    final Model model = graph(BASE, "", projection);
 
     // The referenced tables are fully loaded, and so their primary keys are known
     assertHiddenReferencedTables(model, SHACLM.IRI);
   }
 
   @Test
-  public void linkToATableExcludedByALimitRuleIsKept(
-      final DatabaseConnectionSource connectionSource) {
-    final Catalog catalog = crawl(connectionSource, onlyBookAuthors());
-    final Model model = new ShaclGenerator(BASE, "").generate(catalog);
-
-    // The referenced tables are only partly loaded, and so their primary keys are unknown
-    assertHiddenReferencedTables(model, SHACLM.BlankNodeOrIRI);
-  }
-
-  @Test
-  public void shapesHaveNoMessagesAndNoInversePaths(
-      final DatabaseConnectionSource connectionSource) {
-    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model model = new ShaclGenerator(BASE, "").generate(catalog);
-
-    // The catalog has NOT NULL columns, foreign keys and keys, which used to carry
-    // messages and inverse path shapes
-    assertThat(model.contains(null, SHACLM.minCount), is(true));
-    assertThat(model.contains(null, SHACLM.sparql), is(true));
-    assertThat(model.contains(null, SHACLM.class_), is(true));
-    assertThat(model.contains(null, SHACLM.message), is(false));
-    assertThat(model.contains(null, SHACLM.inversePath), is(false));
-  }
-
-  @Test
   public void nodesAreWrittenInTheOrderTheyWereCreated(
       final DatabaseConnectionSource connectionSource) {
     final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model model = new ShaclGenerator(BASE, "T").generate(catalog);
+    final Model model = graph(BASE, "T", catalog);
 
     final List<Node> subjects = new ArrayList<>();
     final Iterator<Triple> triples = model.getGraph().find();
@@ -214,7 +201,7 @@ public class ShaclGeneratorTest {
                 .includeTables(new RegularExpressionInclusionRule(".*\\.AUTHORS"))
                 .toOptions());
     final Catalog catalog = crawl(connectionSource, options);
-    final Model model = new ShaclGenerator(BASE, "").generate(catalog);
+    final Model model = graph(BASE, "", catalog);
 
     final long shapes = model.listSubjectsWithProperty(RDF.type, SHACLM.NodeShape).toList().size();
     assertThat(shapes, is(1L));
@@ -224,6 +211,21 @@ public class ShaclGeneratorTest {
     assertThat(
         model.contains(model.getResource(BASE + "PUBLIC/BOOKS/"), RDF.type, DCAT.Dataset),
         is(true));
+  }
+
+  @Test
+  public void shapesHaveNoMessagesAndNoInversePaths(
+      final DatabaseConnectionSource connectionSource) {
+    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+    final Model model = graph(BASE, "", catalog);
+
+    // The catalog has NOT NULL columns, foreign keys and keys, which used to carry
+    // messages and inverse path shapes
+    assertThat(model.contains(null, SHACLM.minCount), is(true));
+    assertThat(model.contains(null, SHACLM.sparql), is(true));
+    assertThat(model.contains(null, SHACLM.class_), is(true));
+    assertThat(model.contains(null, SHACLM.message), is(false));
+    assertThat(model.contains(null, SHACLM.inversePath), is(false));
   }
 
   @Test
@@ -237,7 +239,7 @@ public class ShaclGeneratorTest {
                 .includeSchemas(new RegularExpressionInclusionRule(".*\\.BOOKS"))
                 .toOptions());
     final Catalog catalog = crawl(connectionSource, options);
-    final Model generatedModel = new ShaclGenerator(BASE, "Test database").generate(catalog);
+    final Model generatedModel = graph(BASE, "Test database", catalog);
 
     // Test 1: Read back the generated Turtle and verify that the model is
     // unchanged.

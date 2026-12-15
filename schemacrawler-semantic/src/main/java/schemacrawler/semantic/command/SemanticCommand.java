@@ -85,7 +85,7 @@ public final class SemanticCommand extends AbstractSchemaCrawlerCommand<Semantic
       out.write(new String(shapes, UTF_8));
     }
 
-    LOGGER.log(Level.INFO, new StringFormat("Generated SHACL shapes in <%s> format", format));
+    LOGGER.log(Level.INFO, new StringFormat("Generated RDF in <%s> format", format));
   }
 
   /** {@inheritDoc} */

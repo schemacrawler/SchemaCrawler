@@ -16,12 +16,13 @@ import org.apache.jena.rdf.model.Model;
 import schemacrawler.schema.Catalog;
 import schemacrawler.semantic.command.RdfOutputFormat;
 import schemacrawler.semantic.command.options.SemanticOptions;
-import schemacrawler.semantic.generate.ShaclGenerator;
+import schemacrawler.semantic.model.SemanticModel;
+import schemacrawler.semantic.model.implementation.SemanticModelBuilder;
 
 /**
- * Generates the shapes graph of a catalog and renders it. This is the only entry point from the
- * command into the classes that load Jena, so the command loads Jena only after its Java version
- * check.
+ * Builds the semantic model of a catalog, and renders the union of its facets. This is the only
+ * entry point from the command into the classes that load Jena, so the command loads Jena only
+ * after its Java version check.
  */
 public class RdfWriter {
 
@@ -34,17 +35,23 @@ public class RdfWriter {
   }
 
   /**
-   * Generates and renders the shapes graph. Nothing is returned for an invalid graph, since an
-   * exception is thrown.
+   * Builds the semantic model with the facets of the options and renders their union. Nothing is
+   * returned for an invalid graph, since an exception is thrown.
    *
    * @param catalog Catalog
    * @param format Output format
-   * @return UTF-8 bytes of the shapes graph
+   * @return UTF-8 bytes of the graph
    */
   public byte[] write(final Catalog catalog, final RdfOutputFormat format) {
     requireNonNull(catalog, "No catalog provided");
     requireNonNull(format, "No output format provided");
-    final Model model = new ShaclGenerator(options.baseIri(), title).generate(catalog);
+    final SemanticModel semanticModel =
+        SemanticModelBuilder.builder(catalog)
+            .withBaseIri(options.baseIri())
+            .withTitle(title)
+            .withFacets(options.facets())
+            .build();
+    final Model model = semanticModel.getGraph();
     final ByteArrayOutputStream out = new ByteArrayOutputStream();
     new RdfRenderer().render(model, format, catalog.getCrawlInfo(), out);
     return out.toByteArray();

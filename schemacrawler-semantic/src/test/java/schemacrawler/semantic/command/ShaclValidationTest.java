@@ -10,6 +10,7 @@ package schemacrawler.semantic.command;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
+import static schemacrawler.semantic.SemanticTestUtility.graph;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 
@@ -28,7 +29,6 @@ import org.apache.jena.shacl.validation.ReportEntry;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.semantic.generate.ShaclGenerator;
 import schemacrawler.test.utility.WithTestDatabase;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 
@@ -79,9 +79,10 @@ public class ShaclValidationTest {
   @BeforeAll
   public static void generateShapes(final DatabaseConnectionSource connectionSource) {
     final Model model =
-        new ShaclGenerator(BASE, "")
-            .generate(
-                getCatalog(connectionSource.get(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel));
+        graph(
+            BASE,
+            "",
+            getCatalog(connectionSource.get(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel));
     shapes = Shapes.parse(model);
   }
 

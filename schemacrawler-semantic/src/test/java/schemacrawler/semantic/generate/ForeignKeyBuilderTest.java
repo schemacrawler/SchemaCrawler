@@ -10,7 +10,6 @@ package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.mockito.Mockito.when;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.column;
 import static schemacrawler.semantic.generate.MockMetadata.foreignKey;
@@ -33,16 +32,17 @@ import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Column;
-import schemacrawler.schema.ForeignKey;
 import schemacrawler.schema.ForeignKeyDeferrability;
 import schemacrawler.schema.ForeignKeyUpdateRule;
-import schemacrawler.schema.Table;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ForeignKeyAnnotation;
 import schemacrawler.semantic.annotations.KeyAnnotation;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
+import schemacrawler.test.utility.crawl.LightColumn;
+import schemacrawler.test.utility.crawl.LightForeignKey;
+import schemacrawler.test.utility.crawl.LightTable;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
@@ -55,17 +55,17 @@ public class ForeignKeyBuilderTest {
   private Model model;
   private ForeignKeyBuilder builder;
   private Resource tableNode;
-  private Table books;
-  private Table authors;
+  private LightTable books;
+  private LightTable authors;
 
   @Test
   public void compositeKeyIsOneLinkWithOrderedPairs() {
-    final Table lines = table("PUBLIC", "ORDER_LINES");
-    final Table orders = table("PUBLIC", "ORDERS");
-    final Column orderId = column(lines, "ORDER_ID", JDBCType.INTEGER, false);
-    final Column lineNo = column(lines, "LINE_NO", JDBCType.INTEGER, false);
-    final Column id = column(orders, "ID", JDBCType.INTEGER, false);
-    final Column line = column(orders, "LINE", JDBCType.INTEGER, false);
+    final LightTable lines = table("PUBLIC", "ORDER_LINES");
+    final LightTable orders = table("PUBLIC", "ORDERS");
+    final LightColumn orderId = column(lines, "ORDER_ID", JDBCType.INTEGER, false);
+    final LightColumn lineNo = column(lines, "LINE_NO", JDBCType.INTEGER, false);
+    final LightColumn id = column(orders, "ID", JDBCType.INTEGER, false);
+    final LightColumn line = column(orders, "LINE", JDBCType.INTEGER, false);
     foreignKey(lines, "FK_LINES_ORDERS", orders, new Column[][] {{orderId, id}, {lineNo, line}});
     final Resource linesNode = model.createResource(BASE + "PUBLIC/ORDER_LINES");
     builder.build(lines, linesNode);
@@ -101,8 +101,8 @@ public class ForeignKeyBuilderTest {
 
   @Test
   public void linkIsMatchedToItsIdentifierByExactMatch() {
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     builder.build(books, tableNode);
 
@@ -115,10 +115,10 @@ public class ForeignKeyBuilderTest {
 
   @Test
   public void linkShapedByKeysToTablesWithAndWithoutAPrimaryKeyAllowsBothNodeKinds() {
-    final Table editors = table("PUBLIC", "EDITORS");
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
-    final Column editorsId = column(editors, "ID", JDBCType.INTEGER, false);
+    final LightTable editors = table("PUBLIC", "EDITORS");
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn editorsId = column(editors, "ID", JDBCType.INTEGER, false);
     primaryKey(authors, "PK_AUTHORS", id);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     foreignKey(books, "FK_BOOKS_EDITORS", editors, authorId, editorsId);
@@ -132,9 +132,41 @@ public class ForeignKeyBuilderTest {
   }
 
   @Test
+  public void linkToATableThatIsNotFullyLoadedAllowsBothNodeKinds() {
+    final LightTable excluded = partialTable("PUBLIC", "EXCLUDED");
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(excluded, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, id);
+    builder.build(books, tableNode);
+
+    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    assertThat(node.hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI), is(true));
+    assertThat(
+        node.getProperty(SHACLM.class_).getResource().getURI(), is(BASE + "PUBLIC/EXCLUDED"));
+  }
+
+  @Test
+  public void linkToATableWithAKeyAndOneThatIsNotFullyLoadedAllowsBothNodeKinds() {
+    final LightTable excluded = partialTable("PUBLIC", "EXCLUDED");
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn excludedId = column(excluded, "ID", JDBCType.INTEGER, false);
+    primaryKey(authors, "PK_AUTHORS", id);
+    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, excludedId);
+    builder.build(books, tableNode);
+
+    assertThat(
+        model
+            .getResource(BOOKS + "#ref-AUTHOR_ID")
+            .hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI),
+        is(true));
+  }
+
+  @Test
   public void linkToATableWithAPrimaryKeyHasIriValues() {
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     primaryKey(authors, "PK_AUTHORS", id);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     builder.build(books, tableNode);
@@ -146,8 +178,8 @@ public class ForeignKeyBuilderTest {
 
   @Test
   public void linkToATableWithoutAPrimaryKeyHasBlankNodeValues() {
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     builder.build(books, tableNode);
 
@@ -157,10 +189,27 @@ public class ForeignKeyBuilderTest {
   }
 
   @Test
+  public void linkToTablesThatAreNotFullyLoadedAndHaveNoKeyAllowsBothNodeKinds() {
+    final LightTable excluded = partialTable("PUBLIC", "EXCLUDED");
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn excludedId = column(excluded, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, excludedId);
+    builder.build(books, tableNode);
+
+    assertThat(
+        model
+            .getResource(BOOKS + "#ref-AUTHOR_ID")
+            .hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI),
+        is(true));
+  }
+
+  @Test
   @CaptureLogs
   public void namelessForeignKeyKeepsItsIriWithAnonymousPairs(final CapturedLogs logs) {
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, null, authors, authorId, id);
     builder.build(books, tableNode);
 
@@ -175,8 +224,8 @@ public class ForeignKeyBuilderTest {
 
   @Test
   public void nullableColumnGivesNoMinCount() {
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, true);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, true);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     builder.build(books, tableNode);
 
@@ -185,8 +234,8 @@ public class ForeignKeyBuilderTest {
 
   @Test
   public void objectTypeAndSchemaEvenWithoutAName() {
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, null, authors, authorId, id);
     builder.build(books, tableNode);
 
@@ -203,12 +252,12 @@ public class ForeignKeyBuilderTest {
 
   @Test
   public void partiallyNullableCompositeKeyHasNoMinCount() {
-    final Table lines = table("PUBLIC", "ORDER_LINES");
-    final Table orders = table("PUBLIC", "ORDERS");
-    final Column orderId = column(lines, "ORDER_ID", JDBCType.INTEGER, false);
-    final Column lineNo = column(lines, "LINE_NO", JDBCType.INTEGER, true);
-    final Column id = column(orders, "ID", JDBCType.INTEGER, false);
-    final Column line = column(orders, "LINE", JDBCType.INTEGER, false);
+    final LightTable lines = table("PUBLIC", "ORDER_LINES");
+    final LightTable orders = table("PUBLIC", "ORDERS");
+    final LightColumn orderId = column(lines, "ORDER_ID", JDBCType.INTEGER, false);
+    final LightColumn lineNo = column(lines, "LINE_NO", JDBCType.INTEGER, true);
+    final LightColumn id = column(orders, "ID", JDBCType.INTEGER, false);
+    final LightColumn line = column(orders, "LINE", JDBCType.INTEGER, false);
     foreignKey(lines, "FK", orders, new Column[][] {{orderId, id}, {lineNo, line}});
     builder.build(lines, model.createResource(BASE + "PUBLIC/ORDER_LINES"));
 
@@ -222,9 +271,9 @@ public class ForeignKeyBuilderTest {
   @Test
   public void referencedTableOutsideTheProjectionKeepsItsClass() {
     // The referenced table is not part of any catalog here, only of the foreign key
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Table elsewhere = table("OTHER", "PEOPLE");
-    final Column id = column(elsewhere, "ID", JDBCType.INTEGER, false);
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightTable elsewhere = table("OTHER", "PEOPLE");
+    final LightColumn id = column(elsewhere, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_PEOPLE", elsewhere, authorId, id);
     builder.build(books, tableNode);
 
@@ -238,61 +287,12 @@ public class ForeignKeyBuilderTest {
   }
 
   @Test
-  public void linkToATableThatIsNotFullyLoadedAllowsBothNodeKinds() {
-    final Table excluded = partialTable("PUBLIC", "EXCLUDED");
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(excluded, "ID", JDBCType.INTEGER, false);
-    foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, id);
-    builder.build(books, tableNode);
-
-    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
-    assertThat(node.hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI), is(true));
-    assertThat(
-        node.getProperty(SHACLM.class_).getResource().getURI(), is(BASE + "PUBLIC/EXCLUDED"));
-  }
-
-  @Test
-  public void linkToTablesThatAreNotFullyLoadedAndHaveNoKeyAllowsBothNodeKinds() {
-    final Table excluded = partialTable("PUBLIC", "EXCLUDED");
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
-    final Column excludedId = column(excluded, "ID", JDBCType.INTEGER, false);
-    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
-    foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, excludedId);
-    builder.build(books, tableNode);
-
-    assertThat(
-        model
-            .getResource(BOOKS + "#ref-AUTHOR_ID")
-            .hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI),
-        is(true));
-  }
-
-  @Test
-  public void linkToATableWithAKeyAndOneThatIsNotFullyLoadedAllowsBothNodeKinds() {
-    final Table excluded = partialTable("PUBLIC", "EXCLUDED");
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
-    final Column excludedId = column(excluded, "ID", JDBCType.INTEGER, false);
-    primaryKey(authors, "PK_AUTHORS", id);
-    foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
-    foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, excludedId);
-    builder.build(books, tableNode);
-
-    assertThat(
-        model
-            .getResource(BOOKS + "#ref-AUTHOR_ID")
-            .hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI),
-        is(true));
-  }
-
-  @Test
   @CaptureLogs
   public void sameColumnsToDifferentTablesShareOneLinkWithoutAClass(final CapturedLogs logs) {
-    final Table editors = table("PUBLIC", "EDITORS");
-    final Column personId = column(books, "PERSON_ID", JDBCType.INTEGER, false);
-    final Column authorKey = column(authors, "ID", JDBCType.INTEGER, false);
-    final Column editorKey = column(editors, "ID", JDBCType.INTEGER, false);
+    final LightTable editors = table("PUBLIC", "EDITORS");
+    final LightColumn personId = column(books, "PERSON_ID", JDBCType.INTEGER, false);
+    final LightColumn authorKey = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn editorKey = column(editors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_A", authors, personId, authorKey);
     foreignKey(books, "FK_B", editors, personId, editorKey);
     builder.build(books, tableNode);
@@ -307,8 +307,8 @@ public class ForeignKeyBuilderTest {
 
   @Test
   public void sameColumnsToTheSameTableKeepTheClass() {
-    final Column personId = column(books, "PERSON_ID", JDBCType.INTEGER, false);
-    final Column authorKey = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn personId = column(books, "PERSON_ID", JDBCType.INTEGER, false);
+    final LightColumn authorKey = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_A", authors, personId, authorKey);
     foreignKey(books, "FK_B", authors, personId, authorKey);
     builder.build(books, tableNode);
@@ -337,12 +337,12 @@ public class ForeignKeyBuilderTest {
 
   @Test
   public void singleColumnForeignKey() {
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
-    final ForeignKey fk = foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
-    when(fk.getDeleteRule()).thenReturn(ForeignKeyUpdateRule.cascade);
-    when(fk.getUpdateRule()).thenReturn(ForeignKeyUpdateRule.unknown);
-    when(fk.getDeferrability()).thenReturn(ForeignKeyDeferrability.keyNotDeferrable);
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightForeignKey fk = foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
+    fk.setDeleteRule(ForeignKeyUpdateRule.cascade);
+    fk.setUpdateRule(ForeignKeyUpdateRule.unknown);
+    fk.setDeferrability(ForeignKeyDeferrability.keyNotDeferrable);
     builder.build(books, tableNode);
 
     final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
@@ -366,8 +366,8 @@ public class ForeignKeyBuilderTest {
 
   @Test
   public void slashInTheForeignKeyNameIsEncodedInPairIdentifiers() {
-    final Column authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final Column id = column(authors, "ID", JDBCType.INTEGER, false);
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "A/1", authors, authorId, id);
     builder.build(books, tableNode);
 

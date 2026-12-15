@@ -12,14 +12,21 @@ import static us.fatehi.utility.Utility.isBlank;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.EnumSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import org.jspecify.annotations.Nullable;
 import schemacrawler.schemacrawler.exceptions.ConfigurationException;
+import schemacrawler.semantic.model.SemanticFacet;
 import schemacrawler.tools.options.Config;
 import schemacrawler.tools.options.ConfigOptionsBuilder;
 import schemacrawler.tools.options.ConfigUtility;
 import us.fatehi.utility.OptionsBuilder;
 
-/** Builds {@link SemanticOptions}, and validates the base IRI before any generation starts. */
+/**
+ * Builds {@link SemanticOptions}, and validates the base IRI and the facets before any generation
+ * starts.
+ */
 public final class SemanticOptionsBuilder
     implements OptionsBuilder<SemanticOptionsBuilder, SemanticOptions>,
         ConfigOptionsBuilder<SemanticOptionsBuilder, SemanticOptions> {
@@ -28,6 +35,8 @@ public final class SemanticOptionsBuilder
 
   private static final String CLI_BASE_IRI = "base-iri";
   private static final String BASE_IRI = "schemacrawler.rdf." + CLI_BASE_IRI;
+  private static final String CLI_FACETS = "facets";
+  private static final String FACETS = "schemacrawler.rdf." + CLI_FACETS;
 
   /**
    * Creates a new builder, with the default option values.
@@ -70,10 +79,28 @@ public final class SemanticOptionsBuilder
     return baseIri.endsWith("/") ? baseIri : baseIri + "/";
   }
 
+  /**
+   * Parses a comma-separated list of facets.
+   *
+   * @param value List such as {@code header,object-types}
+   * @return Facets, in the order listed
+   * @throws ConfigurationException If the list is empty or has an unknown facet; the message lists
+   *     the valid facets
+   */
+  static Set<SemanticFacet> validateFacets(final String value) {
+    try {
+      return SemanticFacet.parseList(value);
+    } catch (final IllegalArgumentException e) {
+      throw new ConfigurationException("Invalid facets: " + e.getMessage(), e);
+    }
+  }
+
   private String baseIri;
+  private Set<SemanticFacet> facets;
 
   private SemanticOptionsBuilder() {
     baseIri = DEFAULT_BASE_IRI;
+    facets = EnumSet.allOf(SemanticFacet.class);
   }
 
   /** {@inheritDoc} */
@@ -85,6 +112,12 @@ public final class SemanticOptionsBuilder
     // The command-line option wins over its prefixed configuration-file equivalent
     final String key = config.containsKey(CLI_BASE_IRI) ? CLI_BASE_IRI : BASE_IRI;
     baseIri = validateBaseIri(config.getStringValue(key, ""));
+    final String facetsKey = config.containsKey(CLI_FACETS) ? CLI_FACETS : FACETS;
+    // A missing option keeps all facets, but an option that is present must name
+    // some
+    if (config.containsKey(facetsKey)) {
+      facets = validateFacets(config.getStringValue(facetsKey, ""));
+    }
     return this;
   }
 
@@ -95,6 +128,7 @@ public final class SemanticOptionsBuilder
       return this;
     }
     baseIri = options.baseIri();
+    facets = new LinkedHashSet<>(options.facets());
     return this;
   }
 
@@ -103,13 +137,14 @@ public final class SemanticOptionsBuilder
   public Config toConfig() {
     final Config config = ConfigUtility.newConfig();
     config.put(BASE_IRI, baseIri);
+    config.put(FACETS, String.join(",", facets.stream().map(SemanticFacet::cliName).toList()));
     return config;
   }
 
   /** {@inheritDoc} */
   @Override
   public SemanticOptions toOptions() {
-    return new SemanticOptions(baseIri);
+    return new SemanticOptions(baseIri, facets);
   }
 
   /**
@@ -121,6 +156,23 @@ public final class SemanticOptionsBuilder
    */
   public SemanticOptionsBuilder withBaseIri(final String value) {
     baseIri = validateBaseIri(value);
+    return this;
+  }
+
+  /**
+   * Sets the facets to write.
+   *
+   * @param value Facets, at least one
+   * @return Builder
+   * @throws ConfigurationException If there are no facets
+   */
+  public SemanticOptionsBuilder withFacets(final Set<SemanticFacet> value) {
+    if (value == null || value.isEmpty()) {
+      throw new ConfigurationException(
+          "Invalid facets: no facets provided; valid facets are "
+              + String.join(", ", SemanticFacet.names()));
+    }
+    facets = new LinkedHashSet<>(value);
     return this;
   }
 }
