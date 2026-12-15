@@ -22,7 +22,7 @@ import schemacrawler.tools.options.Config;
 import schemacrawler.tools.options.ConfigUtility;
 
 /** Written without Jena types and not tied to Java 21, so that it runs on every matrix leg. */
-public class ShaclOptionsBuilderTest {
+public class SemanticOptionsBuilderTest {
 
   private static final String PREFIXED = "schemacrawler.rdf.base-iri";
 
@@ -31,7 +31,7 @@ public class ShaclOptionsBuilderTest {
     final Config config =
         ConfigUtility.fromMap(Map.of("base-iri", "https://data.example.com/shop"));
     assertThat(
-        ShaclOptionsBuilder.builder().fromConfig(config).toOptions().baseIri(),
+        SemanticOptionsBuilder.builder().fromConfig(config).toOptions().baseIri(),
         is("https://data.example.com/shop/"));
   }
 
@@ -45,7 +45,7 @@ public class ShaclOptionsBuilderTest {
                 PREFIXED,
                 "https://prefixed.example.com/"));
     assertThat(
-        ShaclOptionsBuilder.builder().fromConfig(config).toOptions().baseIri(),
+        SemanticOptionsBuilder.builder().fromConfig(config).toOptions().baseIri(),
         is("https://bare.example.com/"));
   }
 
@@ -53,23 +53,26 @@ public class ShaclOptionsBuilderTest {
   public void blankValueGivesTheDefault() {
     final Config config = ConfigUtility.fromMap(Map.of("base-iri", "   "));
     assertThat(
-        ShaclOptionsBuilder.builder().fromConfig(config).toOptions().baseIri(),
+        SemanticOptionsBuilder.builder().fromConfig(config).toOptions().baseIri(),
         is("https://example.org/db/"));
   }
 
   @Test
   public void defaults() {
-    final ShaclOptions options = ShaclOptionsBuilder.builder().toOptions();
+    final SemanticOptions options = SemanticOptionsBuilder.builder().toOptions();
     assertThat(options.baseIri(), is("https://example.org/db/"));
   }
 
   @Test
   public void emptyAndNullConfigKeepTheDefault() {
     assertThat(
-        ShaclOptionsBuilder.builder().fromConfig(ConfigUtility.newConfig()).toOptions().baseIri(),
+        SemanticOptionsBuilder.builder()
+            .fromConfig(ConfigUtility.newConfig())
+            .toOptions()
+            .baseIri(),
         is("https://example.org/db/"));
     assertThat(
-        ShaclOptionsBuilder.builder().fromConfig(null).toOptions().baseIri(),
+        SemanticOptionsBuilder.builder().fromConfig(null).toOptions().baseIri(),
         is("https://example.org/db/"));
   }
 
@@ -89,7 +92,7 @@ public class ShaclOptionsBuilderTest {
         assertThrows(
             ConfigurationException.class,
             () ->
-                ShaclOptionsBuilder.builder()
+                SemanticOptionsBuilder.builder()
                     .fromConfig(ConfigUtility.fromMap(Map.of("base-iri", value))));
     assertThat(e.getMessage(), containsString("<" + value + ">"));
   }
@@ -98,42 +101,42 @@ public class ShaclOptionsBuilderTest {
   public void invalidBaseIriFromTheBuilderMethod() {
     assertThrows(
         ConfigurationException.class,
-        () -> ShaclOptionsBuilder.builder().withBaseIri("not an iri"));
+        () -> SemanticOptionsBuilder.builder().withBaseIri("not an iri"));
   }
 
   @Test
   public void prefixedKey() {
     final Config config = ConfigUtility.fromMap(Map.of(PREFIXED, "https://data.example.com/shop/"));
     assertThat(
-        ShaclOptionsBuilder.builder().fromConfig(config).toOptions().baseIri(),
+        SemanticOptionsBuilder.builder().fromConfig(config).toOptions().baseIri(),
         is("https://data.example.com/shop/"));
   }
 
   @Test
   public void roundTrip() {
-    final ShaclOptions options =
-        ShaclOptionsBuilder.builder().withBaseIri("https://a.org/x").toOptions();
+    final SemanticOptions options =
+        SemanticOptionsBuilder.builder().withBaseIri("https://a.org/x").toOptions();
 
-    final ShaclOptions copy = ShaclOptionsBuilder.builder().fromOptions(options).toOptions();
+    final SemanticOptions copy = SemanticOptionsBuilder.builder().fromOptions(options).toOptions();
     assertThat(copy, is(options));
     assertThat(
-        ShaclOptionsBuilder.builder().fromOptions(null).toOptions().baseIri(),
+        SemanticOptionsBuilder.builder().fromOptions(null).toOptions().baseIri(),
         is("https://example.org/db/"));
 
-    final Config config = ShaclOptionsBuilder.builder().fromOptions(options).toConfig();
+    final Config config = SemanticOptionsBuilder.builder().fromOptions(options).toConfig();
     assertThat(config.getStringValue(PREFIXED, ""), is("https://a.org/x/"));
   }
 
   @Test
   public void trailingSlashIsAddedOnlyWhenMissing() {
     assertThat(
-        ShaclOptionsBuilder.builder().withBaseIri("http://a.org/b").toOptions().baseIri(),
+        SemanticOptionsBuilder.builder().withBaseIri("http://a.org/b").toOptions().baseIri(),
         is("http://a.org/b/"));
     assertThat(
-        ShaclOptionsBuilder.builder().withBaseIri("http://a.org/b/").toOptions().baseIri(),
+        SemanticOptionsBuilder.builder().withBaseIri("http://a.org/b/").toOptions().baseIri(),
         is("http://a.org/b/"));
     assertThat(
-        ShaclOptionsBuilder.builder().withBaseIri(" http://a.org ").toOptions().baseIri(),
+        SemanticOptionsBuilder.builder().withBaseIri(" http://a.org ").toOptions().baseIri(),
         is("http://a.org/"));
   }
 }

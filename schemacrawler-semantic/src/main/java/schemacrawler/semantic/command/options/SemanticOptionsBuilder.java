@@ -19,10 +19,10 @@ import schemacrawler.tools.options.ConfigOptionsBuilder;
 import schemacrawler.tools.options.ConfigUtility;
 import us.fatehi.utility.OptionsBuilder;
 
-/** Builds {@link ShaclOptions}, and validates the base IRI before any generation starts. */
-public final class ShaclOptionsBuilder
-    implements OptionsBuilder<ShaclOptionsBuilder, ShaclOptions>,
-        ConfigOptionsBuilder<ShaclOptionsBuilder, ShaclOptions> {
+/** Builds {@link SemanticOptions}, and validates the base IRI before any generation starts. */
+public final class SemanticOptionsBuilder
+    implements OptionsBuilder<SemanticOptionsBuilder, SemanticOptions>,
+        ConfigOptionsBuilder<SemanticOptionsBuilder, SemanticOptions> {
 
   public static final String DEFAULT_BASE_IRI = "https://example.org/db/";
 
@@ -34,8 +34,8 @@ public final class ShaclOptionsBuilder
    *
    * @return New builder
    */
-  public static ShaclOptionsBuilder builder() {
-    return new ShaclOptionsBuilder();
+  public static SemanticOptionsBuilder builder() {
+    return new SemanticOptionsBuilder();
   }
 
   /**
@@ -72,13 +72,13 @@ public final class ShaclOptionsBuilder
 
   private String baseIri;
 
-  private ShaclOptionsBuilder() {
+  private SemanticOptionsBuilder() {
     baseIri = DEFAULT_BASE_IRI;
   }
 
   /** {@inheritDoc} */
   @Override
-  public ShaclOptionsBuilder fromConfig(final @Nullable Config config) {
+  public SemanticOptionsBuilder fromConfig(final @Nullable Config config) {
     if (config == null) {
       return this;
     }
@@ -90,7 +90,7 @@ public final class ShaclOptionsBuilder
 
   /** {@inheritDoc} */
   @Override
-  public ShaclOptionsBuilder fromOptions(final @Nullable ShaclOptions options) {
+  public SemanticOptionsBuilder fromOptions(final @Nullable SemanticOptions options) {
     if (options == null) {
       return this;
     }
@@ -108,8 +108,8 @@ public final class ShaclOptionsBuilder
 
   /** {@inheritDoc} */
   @Override
-  public ShaclOptions toOptions() {
-    return new ShaclOptions(baseIri);
+  public SemanticOptions toOptions() {
+    return new SemanticOptions(baseIri);
   }
 
   /**
@@ -119,7 +119,7 @@ public final class ShaclOptionsBuilder
    * @return Builder
    * @throws ConfigurationException If the base IRI is not valid
    */
-  public ShaclOptionsBuilder withBaseIri(final String value) {
+  public SemanticOptionsBuilder withBaseIri(final String value) {
     baseIri = validateBaseIri(value);
     return this;
   }

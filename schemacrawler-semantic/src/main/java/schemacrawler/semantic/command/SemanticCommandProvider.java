@@ -8,14 +8,14 @@
 
 package schemacrawler.semantic.command;
 
-import static schemacrawler.semantic.command.RdfCommand.COMMAND;
+import static schemacrawler.semantic.command.SemanticCommand.COMMAND;
 import static schemacrawler.tools.executable.commandline.PluginCommand.newPluginCommand;
 import static us.fatehi.utility.Utility.isBlank;
 
 import org.jspecify.annotations.Nullable;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
-import schemacrawler.semantic.command.options.ShaclOptions;
-import schemacrawler.semantic.command.options.ShaclOptionsBuilder;
+import schemacrawler.semantic.command.options.SemanticOptions;
+import schemacrawler.semantic.command.options.SemanticOptionsBuilder;
 import schemacrawler.tools.command.AbstractSchemaCrawlerCommandProvider;
 import schemacrawler.tools.executable.commandline.PluginCommand;
 import schemacrawler.tools.options.Config;
@@ -25,10 +25,10 @@ import schemacrawler.tools.options.OutputOptions;
  * Registers the {@code rdf} command. It holds no Jena type, so the command is discovered, listed
  * and described on a Java 17 runtime.
  */
-public final class RdfCommandProvider extends AbstractSchemaCrawlerCommandProvider {
+public final class SemanticCommandProvider extends AbstractSchemaCrawlerCommandProvider {
 
   /** Creates the provider, supporting only the {@code rdf} command. */
-  public RdfCommandProvider() {
+  public SemanticCommandProvider() {
     super(COMMAND);
   }
 
@@ -51,7 +51,7 @@ public final class RdfCommandProvider extends AbstractSchemaCrawlerCommandProvid
         String.class,
         "Base IRI of the table, column and reference IRIs, which must match the IRIs of the "
             + "data; the default is "
-            + ShaclOptionsBuilder.DEFAULT_BASE_IRI);
+            + SemanticOptionsBuilder.DEFAULT_BASE_IRI);
     return pluginCommand;
   }
 
@@ -70,12 +70,12 @@ public final class RdfCommandProvider extends AbstractSchemaCrawlerCommandProvid
 
   /** {@inheritDoc} */
   @Override
-  public RdfCommand newCommand(final String command, final @Nullable Config config) {
+  public SemanticCommand newCommand(final String command, final @Nullable Config config) {
     if (!supportsCommand(command)) {
       throw new ExecutionRuntimeException("Unsupported command <%s>".formatted(command));
     }
-    final ShaclOptions options = ShaclOptionsBuilder.builder().fromConfig(config).toOptions();
-    final RdfCommand rdfCommand = new RdfCommand();
+    final SemanticOptions options = SemanticOptionsBuilder.builder().fromConfig(config).toOptions();
+    final SemanticCommand rdfCommand = new SemanticCommand();
     rdfCommand.configure(options);
     return rdfCommand;
   }

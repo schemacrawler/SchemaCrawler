@@ -30,7 +30,7 @@ import org.junit.jupiter.api.io.TempDir;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.semantic.command.options.ShaclOptionsBuilder;
+import schemacrawler.semantic.command.options.SemanticOptionsBuilder;
 import schemacrawler.test.utility.WithTestDatabase;
 import schemacrawler.tools.executable.SchemaCrawlerExecutable;
 import schemacrawler.tools.options.OutputOptionsBuilder;
@@ -38,7 +38,7 @@ import us.fatehi.utility.datasource.DatabaseConnectionSource;
 
 @EnabledOnJava21
 @WithTestDatabase
-public class RdfCommandTest {
+public class SemanticCommandTest {
 
   private static Catalog crawl(final DatabaseConnectionSource connectionSource) {
     return getCatalog(connectionSource.get(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
@@ -66,12 +66,12 @@ public class RdfCommandTest {
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
       throws Exception {
     final Path output = tempDir.resolve("shapes.nt");
-    final RdfCommand command = new RdfCommand();
+    final SemanticCommand command = new SemanticCommand();
     command.setCatalog(crawl(connectionSource));
     // No output format value, so it is derived from the file extension, which is an
     // alias
     command.setOutputOptions(OutputOptionsBuilder.builder().withOutputFile(output).toOptions());
-    command.configure(ShaclOptionsBuilder.builder().toOptions());
+    command.configure(SemanticOptionsBuilder.builder().toOptions());
     command.execute();
 
     final Model model = ModelFactory.createDefaultModel();
@@ -83,7 +83,7 @@ public class RdfCommandTest {
   public void outputEncodingOtherThanUtf8IsRejectedAndWritesNothing(
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir) {
     final Path output = tempDir.resolve("shapes.ttl");
-    final RdfCommand command = new RdfCommand();
+    final SemanticCommand command = new SemanticCommand();
     command.setCatalog(crawl(connectionSource));
     command.setOutputOptions(
         OutputOptionsBuilder.builder()
@@ -92,7 +92,7 @@ public class RdfCommandTest {
             .withInputEncoding(StandardCharsets.ISO_8859_1)
             .withOutputEncoding(StandardCharsets.ISO_8859_1)
             .toOptions());
-    command.configure(ShaclOptionsBuilder.builder().toOptions());
+    command.configure(SemanticOptionsBuilder.builder().toOptions());
 
     final ExecutionRuntimeException e =
         assertThrows(ExecutionRuntimeException.class, command::execute);
@@ -105,7 +105,7 @@ public class RdfCommandTest {
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
       throws Exception {
     final Path output = tempDir.resolve("shapes.ttl");
-    final RdfCommand command = new RdfCommand();
+    final SemanticCommand command = new SemanticCommand();
     command.setCatalog(crawl(connectionSource));
     command.setSchemaCrawlerOptions(
         schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withTitle("Shop database"));
@@ -114,7 +114,7 @@ public class RdfCommandTest {
             .withOutputFile(output)
             .withOutputFormatValue("turtle")
             .toOptions());
-    command.configure(ShaclOptionsBuilder.builder().toOptions());
+    command.configure(SemanticOptionsBuilder.builder().toOptions());
     command.execute();
 
     assertThat(Files.readString(output, StandardCharsets.UTF_8), containsString("Shop database"));
@@ -124,14 +124,14 @@ public class RdfCommandTest {
   public void unsupportedFormatWritesNothing(
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir) {
     final Path output = tempDir.resolve("shapes.out");
-    final RdfCommand command = new RdfCommand();
+    final SemanticCommand command = new SemanticCommand();
     command.setCatalog(crawl(connectionSource));
     command.setOutputOptions(
         OutputOptionsBuilder.builder()
             .withOutputFile(output)
             .withOutputFormatValue("rdfthrift")
             .toOptions());
-    command.configure(ShaclOptionsBuilder.builder().toOptions());
+    command.configure(SemanticOptionsBuilder.builder().toOptions());
 
     final ExecutionRuntimeException e =
         assertThrows(ExecutionRuntimeException.class, command::execute);
@@ -144,7 +144,7 @@ public class RdfCommandTest {
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
       throws Exception {
     final Path output = tempDir.resolve("shapes.ttl");
-    final RdfCommand command = new RdfCommand();
+    final SemanticCommand command = new SemanticCommand();
     command.setCatalog(crawl(connectionSource));
     command.setOutputOptions(
         OutputOptionsBuilder.builder()
@@ -152,7 +152,7 @@ public class RdfCommandTest {
             .withOutputFormatValue("turtle")
             .toOptions());
     command.configure(
-        ShaclOptionsBuilder.builder().withBaseIri("https://data.example.com/shop").toOptions());
+        SemanticOptionsBuilder.builder().withBaseIri("https://data.example.com/shop").toOptions());
     command.execute();
 
     final Model model = ModelFactory.createDefaultModel();

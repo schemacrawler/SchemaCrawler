@@ -26,7 +26,7 @@ import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.command.RdfOutputFormat;
-import schemacrawler.semantic.command.options.ShaclOptionsBuilder;
+import schemacrawler.semantic.command.options.SemanticOptionsBuilder;
 import schemacrawler.semantic.datatype.ColumnTypes;
 import schemacrawler.semantic.render.RdfWriter;
 
@@ -72,7 +72,7 @@ public class ArgumentChecksTest {
   public void columnTypesAndWriterRejectMissingArguments() {
     assertThrows(NullPointerException.class, () -> ColumnTypes.javaSqlType(null));
     assertThrows(NullPointerException.class, () -> ColumnTypes.vendorTypeName(null));
-    final RdfWriter writer = new RdfWriter(ShaclOptionsBuilder.builder().toOptions(), null);
+    final RdfWriter writer = new RdfWriter(SemanticOptionsBuilder.builder().toOptions(), null);
     assertThrows(NullPointerException.class, () -> writer.write(null, RdfOutputFormat.turtle));
   }
 

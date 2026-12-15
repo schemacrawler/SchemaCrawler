@@ -15,7 +15,7 @@ import java.io.ByteArrayOutputStream;
 import org.apache.jena.rdf.model.Model;
 import schemacrawler.schema.Catalog;
 import schemacrawler.semantic.command.RdfOutputFormat;
-import schemacrawler.semantic.command.options.ShaclOptions;
+import schemacrawler.semantic.command.options.SemanticOptions;
 import schemacrawler.semantic.generate.ShaclGenerator;
 
 /**
@@ -25,10 +25,10 @@ import schemacrawler.semantic.generate.ShaclGenerator;
  */
 public class RdfWriter {
 
-  private final ShaclOptions options;
+  private final SemanticOptions options;
   private final String title;
 
-  public RdfWriter(final ShaclOptions options, final String title) {
+  public RdfWriter(final SemanticOptions options, final String title) {
     this.options = requireNonNull(options, "No options provided");
     this.title = trimToEmpty(title);
   }

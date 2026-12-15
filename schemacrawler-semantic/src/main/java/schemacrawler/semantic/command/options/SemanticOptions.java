@@ -19,9 +19,9 @@ import schemacrawler.tools.command.CommandOptions;
  * @param baseIri Base IRI of the Direct Mapping IRIs, absolute, without a fragment, and ending with
  *     a slash
  */
-public record ShaclOptions(String baseIri) implements CommandOptions {
+public record SemanticOptions(String baseIri) implements CommandOptions {
 
-  public ShaclOptions {
+  public SemanticOptions {
     requireNonNull(baseIri, "No base IRI provided");
   }
 }

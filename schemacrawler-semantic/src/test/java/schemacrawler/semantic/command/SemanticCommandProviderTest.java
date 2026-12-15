@@ -23,7 +23,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import schemacrawler.schemacrawler.exceptions.ConfigurationException;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
-import schemacrawler.semantic.command.options.ShaclOptionsBuilder;
+import schemacrawler.semantic.command.options.SemanticOptionsBuilder;
 import schemacrawler.tools.command.CommandRegistry;
 import schemacrawler.tools.command.SchemaCrawlerCommandProvider;
 import schemacrawler.tools.executable.commandline.PluginCommand;
@@ -37,7 +37,7 @@ import us.fatehi.utility.property.PropertyName;
  * Written without Jena types and not tied to Java 21, so that it runs on every matrix leg. It shows
  * that discovery, the option, the output formats and the command list all work without Jena.
  */
-public class RdfCommandProviderTest {
+public class SemanticCommandProviderTest {
 
   private static OutputOptions format(final String value) {
     return OutputOptionsBuilder.builder().withOutputFormatValue(value).toOptions();
@@ -55,7 +55,7 @@ public class RdfCommandProviderTest {
     return names;
   }
 
-  private final RdfCommandProvider provider = new RdfCommandProvider();
+  private final SemanticCommandProvider provider = new SemanticCommandProvider();
 
   @Test
   public void baseIriOptionAppearsInTheCommandAndHelp() {
@@ -71,7 +71,7 @@ public class RdfCommandProviderTest {
     boolean found = false;
     for (final SchemaCrawlerCommandProvider found1 :
         ServiceLoader.load(SchemaCrawlerCommandProvider.class)) {
-      found = found || found1 instanceof RdfCommandProvider;
+      found = found || found1 instanceof SemanticCommandProvider;
     }
     assertThat(found, is(true));
   }
@@ -100,12 +100,13 @@ public class RdfCommandProviderTest {
     final Config config = ConfigUtility.newConfig();
     config.put("base-iri", "not an iri");
     assertThrows(ConfigurationException.class, () -> provider.newCommand("rdf", config));
-    assertThat(ShaclOptionsBuilder.DEFAULT_BASE_IRI, containsString("example.org"));
+    assertThat(SemanticOptionsBuilder.DEFAULT_BASE_IRI, containsString("example.org"));
   }
 
   @Test
   public void newCommandUsesTheConfig() {
-    assertThat(provider.newCommand("rdf", ConfigUtility.newConfig()), instanceOf(RdfCommand.class));
+    assertThat(
+        provider.newCommand("rdf", ConfigUtility.newConfig()), instanceOf(SemanticCommand.class));
     assertThrows(
         ExecutionRuntimeException.class,
         () -> provider.newCommand("scribe", ConfigUtility.newConfig()));
@@ -123,7 +124,7 @@ public class RdfCommandProviderTest {
   }
 
   @Test
-  public void supportsOnlyTheRdfCommand() {
+  public void supportsOnlyTheSemanticCommand() {
     assertThat(provider.supportsSchemaCrawlerCommand("rdf", null, null, null), is(true));
     assertThat(provider.supportsSchemaCrawlerCommand("RDF", null, null, null), is(true));
     assertThat(provider.supportsSchemaCrawlerCommand("scribe", null, null, null), is(false));

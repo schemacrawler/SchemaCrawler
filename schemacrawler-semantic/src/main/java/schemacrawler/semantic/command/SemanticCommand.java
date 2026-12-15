@@ -16,7 +16,7 @@ import java.util.function.IntSupplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
-import schemacrawler.semantic.command.options.ShaclOptions;
+import schemacrawler.semantic.command.options.SemanticOptions;
 import schemacrawler.semantic.render.RdfWriter;
 import schemacrawler.tools.command.AbstractSchemaCrawlerCommand;
 import us.fatehi.utility.property.PropertyName;
@@ -26,9 +26,9 @@ import us.fatehi.utility.string.StringFormat;
  * The {@code rdf} command. It needs Java 21 or later because Jena does, and it checks that before
  * any class that uses Jena loads, so that the module does no harm on a Java 17 runtime.
  */
-public final class RdfCommand extends AbstractSchemaCrawlerCommand<ShaclOptions> {
+public final class SemanticCommand extends AbstractSchemaCrawlerCommand<SemanticOptions> {
 
-  private static final Logger LOGGER = Logger.getLogger(RdfCommand.class.getName());
+  private static final Logger LOGGER = Logger.getLogger(SemanticCommand.class.getName());
 
   static final int MINIMUM_JAVA_VERSION = 21;
 
@@ -41,7 +41,7 @@ public final class RdfCommand extends AbstractSchemaCrawlerCommand<ShaclOptions>
   private final IntSupplier javaVersion;
 
   /** Creates the command, which checks the version of the running Java. */
-  RdfCommand() {
+  SemanticCommand() {
     this(() -> Runtime.version().feature());
   }
 
@@ -50,7 +50,7 @@ public final class RdfCommand extends AbstractSchemaCrawlerCommand<ShaclOptions>
    *
    * @param javaVersion Supplies the feature number of the Java version, such as 17 or 21
    */
-  RdfCommand(final IntSupplier javaVersion) {
+  SemanticCommand(final IntSupplier javaVersion) {
     super(COMMAND);
     this.javaVersion = javaVersion;
   }
@@ -75,7 +75,7 @@ public final class RdfCommand extends AbstractSchemaCrawlerCommand<ShaclOptions>
               .formatted(COMMAND.getName(), outputCharset));
     }
 
-    final ShaclOptions options = getCommandOptions();
+    final SemanticOptions options = getCommandOptions();
     final String title = getSchemaCrawlerOptions().title();
 
     // Everything is rendered before the output is opened, so a failure writes

@@ -18,23 +18,23 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
-import schemacrawler.semantic.command.options.ShaclOptionsBuilder;
+import schemacrawler.semantic.command.options.SemanticOptionsBuilder;
 import schemacrawler.tools.options.OutputOptionsBuilder;
 
 /**
  * Written without Jena types and not tied to Java 21, so that it runs on every matrix leg. The
  * command fails on a simulated Java 17 before it needs a catalog, a generator or a renderer.
  */
-public class RdfCommandJavaVersionTest {
+public class SemanticCommandJavaVersionTest {
 
-  private static RdfCommand command(final int javaVersion, final Path outputFile) {
-    final RdfCommand command = new RdfCommand(() -> javaVersion);
+  private static SemanticCommand command(final int javaVersion, final Path outputFile) {
+    final SemanticCommand command = new SemanticCommand(() -> javaVersion);
     command.setOutputOptions(
         OutputOptionsBuilder.builder()
             .withOutputFile(outputFile)
             .withOutputFormatValue("turtle")
             .toOptions());
-    command.configure(ShaclOptionsBuilder.builder().toOptions());
+    command.configure(SemanticOptionsBuilder.builder().toOptions());
     return command;
   }
 
