@@ -11,7 +11,6 @@ package schemacrawler.semantic.generate;
 import static java.util.Objects.requireNonNull;
 
 import java.util.Collection;
-import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.vocabulary.DCAT;
 import org.apache.jena.vocabulary.DCTerms;
@@ -21,25 +20,34 @@ import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
+import us.fatehi.utility.Builder;
 
 /** Writes each schema as a {@code dcat:Dataset} that has its tables as parts. */
-class SchemaBuilder extends AbstractShapeBuilder {
+class SchemaBuilder extends AbstractShapeBuilder implements Builder<Resource> {
 
-  SchemaBuilder(
-      final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
-    super(model, iris, identifiers);
+  private final Schema schema;
+  private final Collection<Table> tables;
+
+  /**
+   * Creates a builder.
+   *
+   * @param context Shared model, IRIs and identifiers
+   * @param schema Schema
+   * @param tables Tables of the schema that are in the catalog
+   */
+  SchemaBuilder(final ShapeContext context, final Schema schema, final Collection<Table> tables) {
+    super(context);
+    this.schema = requireNonNull(schema, "No schema provided");
+    this.tables = requireNonNull(tables, "No tables provided");
   }
 
   /**
    * Adds the node of a schema.
    *
-   * @param schema Schema
-   * @param tables Tables of the schema that are in the catalog
    * @return Node of the schema
    */
-  Resource build(final Schema schema, final Collection<Table> tables) {
-    requireNonNull(schema, "No schema provided");
-    requireNonNull(tables, "No tables provided");
+  @Override
+  public Resource build() {
     final Resource node = resource(iris.schema(schema));
     node.addProperty(RDF.type, DCAT.Dataset);
     addString(node, RDFS.label, schema.getFullName());

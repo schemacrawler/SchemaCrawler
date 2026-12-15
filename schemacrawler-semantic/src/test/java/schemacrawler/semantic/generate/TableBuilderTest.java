@@ -37,13 +37,13 @@ import schemacrawler.test.utility.crawl.LightTable;
 public class TableBuilderTest {
 
   private Model model;
-  private TableBuilder builder;
+  private ShapeContext context;
 
   @Test
   public void noTargetClassIsWritten() {
     final LightTable table = table("PUBLIC", "BOOKS");
     column(table, "ID", JDBCType.INTEGER, false);
-    builder.build(table);
+    new TableBuilder(context, table).build();
 
     assertThat(model.listStatements(null, SHACLM.targetClass, (RDFNode) null).hasNext(), is(false));
   }
@@ -52,8 +52,8 @@ public class TableBuilderTest {
   public void objectTypeAndSchema() {
     final LightTable view = table("PUBLIC", "BOOK_TITLES");
     view.setTableType(new TableType("view"));
-    builder.build(table("PUBLIC", "BOOKS"));
-    builder.build(view);
+    new TableBuilder(context, table("PUBLIC", "BOOKS")).build();
+    new TableBuilder(context, view).build();
 
     final Property typeName = model.createProperty(ObjectAnnotation.objectType.iri());
     final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
@@ -77,18 +77,7 @@ public class TableBuilderTest {
   @BeforeEach
   public void setUp() {
     model = model();
-    final DirectMappingIris iris = new DirectMappingIris(BASE);
-    final IdentifierAdapter identifiers = new IdentifierAdapter();
-    final KeyColumnBuilder keyColumns = new KeyColumnBuilder(model, iris, identifiers);
-    builder =
-        new TableBuilder(
-            model,
-            iris,
-            identifiers,
-            new ColumnBuilder(model, iris, identifiers),
-            new ForeignKeyBuilder(model, iris, identifiers, keyColumns),
-            new UniquenessBuilder(model, iris, identifiers, keyColumns),
-            new ConstraintBuilder(model, iris, identifiers));
+    context = new ShapeContext(model, new DirectMappingIris(BASE), new IdentifierAdapter());
   }
 
   @Test
@@ -97,8 +86,8 @@ public class TableBuilderTest {
     remarkless.setRemarks("  ");
     final LightTable view = table("PUBLIC", "BOOK_TITLES");
     view.setTableType(new TableType("view"));
-    builder.build(remarkless);
-    builder.build(view);
+    new TableBuilder(context, remarkless).build();
+    new TableBuilder(context, view).build();
 
     assertThat(
         model.getResource(BASE + "PUBLIC/AUTHORS").hasProperty(SHACLM.description), is(false));
@@ -121,7 +110,7 @@ public class TableBuilderTest {
     final LightTable table = table("PUBLIC", "BOOKS");
     table.setRemarks("Books in the catalog");
     column(table, "ID", JDBCType.INTEGER, false);
-    builder.build(table);
+    new TableBuilder(context, table).build();
 
     final Resource node = model.getResource(BASE + "PUBLIC/BOOKS");
     assertThat(node.hasProperty(RDF.type, RDFS.Class), is(true));

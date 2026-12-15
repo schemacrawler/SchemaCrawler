@@ -14,9 +14,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.EnumSet;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.List;
 import org.jspecify.annotations.Nullable;
 import schemacrawler.schemacrawler.exceptions.ConfigurationException;
 import schemacrawler.semantic.model.SemanticFacet;
@@ -86,11 +84,11 @@ public final class SemanticOptionsBuilder
    * it splits the value at commas; a configuration file gives a comma-separated string.
    *
    * @param value Array or collection of facets, or a list such as {@code header,object-types}
-   * @return Facets, in the order listed
+   * @return Immutable list of facets, in the order listed, without duplicates
    * @throws ConfigurationException If the list is empty or has an unknown facet; the message lists
    *     the valid facets
    */
-  static Set<SemanticFacet> validateFacets(final Object value) {
+  static List<SemanticFacet> validateFacets(final Object value) {
     final String list;
     if (value instanceof final Object[] array) {
       list = join(Arrays.asList(array));
@@ -111,11 +109,11 @@ public final class SemanticOptionsBuilder
   }
 
   private String baseIri;
-  private Set<SemanticFacet> facets;
+  private List<SemanticFacet> facets;
 
   private SemanticOptionsBuilder() {
     baseIri = DEFAULT_BASE_IRI;
-    facets = EnumSet.allOf(SemanticFacet.class);
+    facets = List.of(SemanticFacet.values());
   }
 
   /** {@inheritDoc} */
@@ -142,7 +140,7 @@ public final class SemanticOptionsBuilder
       return this;
     }
     baseIri = options.baseIri();
-    facets = new LinkedHashSet<>(options.facets());
+    facets = options.facets();
     return this;
   }
 
@@ -180,13 +178,13 @@ public final class SemanticOptionsBuilder
    * @return Builder
    * @throws ConfigurationException If there are no facets
    */
-  public SemanticOptionsBuilder withFacets(final Set<SemanticFacet> value) {
+  public SemanticOptionsBuilder withFacets(final Collection<SemanticFacet> value) {
     if (value == null || value.isEmpty()) {
       throw new ConfigurationException(
           "Invalid facets: no facets provided; valid facets are "
               + String.join(", ", SemanticFacet.names()));
     }
-    facets = new LinkedHashSet<>(value);
+    facets = SemanticFacet.distinct(value);
     return this;
   }
 }

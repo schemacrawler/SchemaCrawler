@@ -33,7 +33,11 @@ import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
 
-/** Shared helpers for the builders, which each add the triples for one kind of object. */
+/**
+ * Shared helpers for the builders, which each add the triples for one kind of object. A builder of
+ * an object creates the node of that object and returns it from {@code build()}; the other classes
+ * add properties to the node of a table, with {@code addProperties}.
+ */
 abstract class AbstractShapeBuilder {
 
   private static final Pattern CODE_IDENTIFIER = Pattern.compile("[a-zA-Z_][a-zA-Z0-9_]*");
@@ -42,11 +46,11 @@ abstract class AbstractShapeBuilder {
   final DirectMappingIris iris;
   final IdentifierAdapter identifiers;
 
-  AbstractShapeBuilder(
-      final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
-    this.model = requireNonNull(model, "No model provided");
-    this.iris = requireNonNull(iris, "No Direct Mapping IRIs provided");
-    this.identifiers = requireNonNull(identifiers, "No identifier adapter provided");
+  AbstractShapeBuilder(final ShapeContext context) {
+    requireNonNull(context, "No context provided");
+    model = context.model();
+    iris = context.iris();
+    identifiers = context.identifiers();
   }
 
   /**

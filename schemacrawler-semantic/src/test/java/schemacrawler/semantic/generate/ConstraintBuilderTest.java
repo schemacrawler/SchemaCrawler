@@ -54,7 +54,7 @@ public class ConstraintBuilderTest {
   @Test
   public void checkConstraint() {
     tableConstraint(table, "CK_PRICE_POSITIVE", TableConstraintType.check, "PRICE > 0");
-    builder.build(table, tableNode);
+    builder.addProperties(table, tableNode);
 
     final Resource node =
         model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_PRICE_POSITIVE");
@@ -75,7 +75,7 @@ public class ConstraintBuilderTest {
   @Test
   public void checkConstraintWithoutADefinition() {
     tableConstraint(table, "CK_X", TableConstraintType.check, null);
-    builder.build(table, tableNode);
+    builder.addProperties(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
     assertThat(node.hasProperty(sc(CheckConstraintAnnotation.checkDefinition)), is(false));
@@ -86,7 +86,7 @@ public class ConstraintBuilderTest {
   @CaptureLogs
   public void namelessCheckConstraintIsNotWritten(final CapturedLogs logs) {
     tableConstraint(table, null, TableConstraintType.check, "PRICE > 0");
-    builder.build(table, tableNode);
+    builder.addProperties(table, tableNode);
 
     assertThat(model.isEmpty(), is(true));
     assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
@@ -96,7 +96,7 @@ public class ConstraintBuilderTest {
   public void objectTypeAndSchema() {
     tableConstraint(table, "CK_X", TableConstraintType.check, "PRICE > 0");
     trigger(table, "TRG_X");
-    builder.build(table, tableNode);
+    builder.addProperties(table, tableNode);
 
     final Resource check = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
     final Resource trigger = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_X");
@@ -118,14 +118,16 @@ public class ConstraintBuilderTest {
   @Test
   public void otherConstraintsAreIgnored() {
     tableConstraint(table, "UQ_X", TableConstraintType.unique, null);
-    builder.build(table, tableNode);
+    builder.addProperties(table, tableNode);
     assertThat(model.isEmpty(), is(true));
   }
 
   @BeforeEach
   public void setUp() {
     model = model();
-    builder = new ConstraintBuilder(model, new DirectMappingIris(BASE), new IdentifierAdapter());
+    builder =
+        new ConstraintBuilder(
+            new ShapeContext(model, new DirectMappingIris(BASE), new IdentifierAdapter()));
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
   }
@@ -135,7 +137,7 @@ public class ConstraintBuilderTest {
     final LightTrigger trigger = trigger(table, "TRG_AUDIT");
     trigger.setEventManipulationTypes(Set.of(EventManipulationType.insert));
     trigger.setConditionTiming(ConditionTimingType.before);
-    builder.build(table, tableNode);
+    builder.addProperties(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_AUDIT");
     assertThat(tableNode.hasProperty(sc(TableAnnotation.trigger), node), is(true));
@@ -152,7 +154,7 @@ public class ConstraintBuilderTest {
   @Test
   public void triggerWithoutEventAndTiming() {
     trigger(table, "TRG_PLAIN");
-    builder.build(table, tableNode);
+    builder.addProperties(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_PLAIN");
     assertThat(node.hasProperty(SHACLM.name), is(true));

@@ -12,7 +12,6 @@ import static java.util.Objects.requireNonNull;
 
 import java.util.List;
 import org.apache.jena.irix.IRIx;
-import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.ColumnReference;
@@ -29,9 +28,8 @@ import schemacrawler.semantic.annotations.KeyAnnotation;
  */
 class KeyColumnBuilder extends AbstractShapeBuilder {
 
-  KeyColumnBuilder(
-      final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
-    super(model, iris, identifiers);
+  KeyColumnBuilder(final ShapeContext context) {
+    super(context);
   }
 
   /**

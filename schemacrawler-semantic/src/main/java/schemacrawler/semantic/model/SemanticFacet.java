@@ -12,10 +12,10 @@ import static us.fatehi.utility.Utility.isBlank;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
 
 /**
  * A part of the semantic model that can be built and retrieved on its own. The command-line name of
@@ -30,6 +30,17 @@ public enum SemanticFacet {
   object_types,
   /** The SHACL shapes of the schemas, tables and their columns, keys and constraints. */
   shapes;
+
+  /**
+   * Drops the facets that are listed more than once, and keeps the order in which each was first
+   * listed.
+   *
+   * @param facets Facets, which may repeat
+   * @return Immutable list of facets, without duplicates
+   */
+  public static List<SemanticFacet> distinct(final Collection<SemanticFacet> facets) {
+    return List.copyOf(new LinkedHashSet<>(facets));
+  }
 
   /**
    * Lists the names of all facets, as written on the command line.
@@ -66,11 +77,11 @@ public enum SemanticFacet {
    * Parses a comma-separated list of facet names. A facet that is listed twice counts once.
    *
    * @param value List of facet names
-   * @return Facets, in the order listed
+   * @return Immutable list of facets, in the order listed
    * @throws IllegalArgumentException If the list is blank, or has an empty entry or a name that is
    *     not a facet; the message lists the valid names
    */
-  public static Set<SemanticFacet> parseList(final String value) {
+  public static List<SemanticFacet> parseList(final String value) {
     if (isBlank(value)) {
       throw new IllegalArgumentException("No facets provided; valid facets are " + validNames());
     }
@@ -78,7 +89,7 @@ public enum SemanticFacet {
     for (final String name : value.split(",", -1)) {
       facets.add(parse(name));
     }
-    return new LinkedHashSet<>(facets);
+    return distinct(facets);
   }
 
   private static String validNames() {

@@ -43,14 +43,13 @@ import us.fatehi.test.utility.extensions.CapturedLogs;
 public class SchemaAndHeaderBuilderTest {
 
   private Model model;
-  private SchemaBuilder schemaBuilder;
-  private HeaderBuilder headerBuilder;
+  private ShapeContext context;
 
   @Test
   @CaptureLogs
   public void blankSchemaHasNoLabelAndNoWarning(final CapturedLogs logs) {
     final Schema schema = schema(null, null);
-    schemaBuilder.build(schema, List.of());
+    new SchemaBuilder(context, schema, List.of()).build();
 
     final Resource node = model.getResource(BASE + "_/");
     assertThat(node.hasProperty(RDF.type, DCAT.Dataset), is(true));
@@ -69,7 +68,10 @@ public class SchemaAndHeaderBuilderTest {
     when(info.getProductVersion()).thenReturn("2.7.4");
     when(catalog.getDatabaseInfo()).thenReturn(info);
     final Schema schema = schema(null, "PUBLIC");
-    headerBuilder.build(catalog, List.of(schema), "Shop database");
+    final Schema emptySchema = schema(null, "EMPTY");
+    when(catalog.getSchemas()).thenReturn(List.of(schema, emptySchema));
+    when(catalog.getTables(schema)).thenReturn(List.of(table("PUBLIC", "BOOKS")));
+    new HeaderBuilder(context, catalog, "Shop database").build();
 
     final Resource node = model.getResource(BASE);
     assertThat(node.hasProperty(RDF.type, OWL2.Ontology), is(true));
@@ -78,6 +80,8 @@ public class SchemaAndHeaderBuilderTest {
     assertThat(node.getProperty(DCTerms.title).getString(), is("Shop database"));
     assertThat(node.hasProperty(DCAT.dataset, model.getResource(BASE + "PUBLIC/")), is(true));
     assertThat(node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/")), is(true));
+    // A schema that has no table in the catalog is left out
+    assertThat(node.listProperties(DCAT.dataset).toList().size(), is(1));
     assertThat(
         node.getProperty(model.createProperty(HeaderAnnotation.productName.iri())).getString(),
         is("HSQL Database Engine"));
@@ -89,7 +93,7 @@ public class SchemaAndHeaderBuilderTest {
   @Test
   public void headerWithoutATitleAndNoTimestamp() {
     final Catalog catalog = mock(Catalog.class);
-    headerBuilder.build(catalog, List.of(), "  ");
+    new HeaderBuilder(context, catalog, "  ").build();
 
     final Resource node = model.getResource(BASE);
     assertThat(node.hasProperty(RDFS.label), is(false));
@@ -104,7 +108,7 @@ public class SchemaAndHeaderBuilderTest {
     final Schema schema = schema(null, "PUBLIC");
     final LightTable books = table("PUBLIC", "BOOKS");
     final LightTable authors = table("PUBLIC", "AUTHORS");
-    schemaBuilder.build(schema, List.of(books, authors));
+    new SchemaBuilder(context, schema, List.of(books, authors)).build();
 
     final Resource node = model.getResource(BASE + "PUBLIC/");
     assertThat(node.hasProperty(RDF.type, DCAT.Dataset), is(true));
@@ -123,7 +127,7 @@ public class SchemaAndHeaderBuilderTest {
 
   @Test
   public void schemaIsMatchedToItsIdentifierByExactMatch() {
-    schemaBuilder.build(schema(null, "PUBLIC"), List.of(table("PUBLIC", "BOOKS")));
+    new SchemaBuilder(context, schema(null, "PUBLIC"), List.of(table("PUBLIC", "BOOKS"))).build();
 
     assertThat(
         model
@@ -137,7 +141,6 @@ public class SchemaAndHeaderBuilderTest {
     model = model();
     final DirectMappingIris iris = new DirectMappingIris(BASE);
     final IdentifierAdapter identifiers = new IdentifierAdapter();
-    schemaBuilder = new SchemaBuilder(model, iris, identifiers);
-    headerBuilder = new HeaderBuilder(model, iris, identifiers);
+    context = new ShapeContext(model, iris, identifiers);
   }
 }

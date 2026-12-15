@@ -8,7 +8,7 @@
 
 package schemacrawler.semantic.model;
 
-import java.util.Set;
+import java.util.List;
 import org.apache.jena.rdf.model.Model;
 
 /**
@@ -27,13 +27,14 @@ public interface SemanticModel {
   /**
    * Gets the facets this model was built with.
    *
-   * @return Facets, in the order of {@link SemanticFacet}
+   * @return Immutable list of facets, in the order they were requested, without duplicates
    */
-  Set<SemanticFacet> getFacets();
+  List<SemanticFacet> getFacets();
 
   /**
    * Gets the union of the facet graphs, listing the header first, then the object types, then the
-   * shapes. Each call returns a new graph that the caller owns.
+   * shapes, whatever order the facets were requested in. Each call returns a new graph that the
+   * caller owns.
    *
    * @return New graph with the standard prefixes
    */

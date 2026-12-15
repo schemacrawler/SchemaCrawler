@@ -42,27 +42,20 @@ public class ArgumentChecksTest {
 
   @Test
   public void builderMethodsRejectMissingArguments() {
-    final KeyColumnBuilder keyColumns = new KeyColumnBuilder(model, iris, identifiers);
-    final ColumnBuilder columns = new ColumnBuilder(model, iris, identifiers);
-    final ConstraintBuilder constraints = new ConstraintBuilder(model, iris, identifiers);
-    final ForeignKeyBuilder foreignKeys =
-        new ForeignKeyBuilder(model, iris, identifiers, keyColumns);
-    final UniquenessBuilder uniqueness =
-        new UniquenessBuilder(model, iris, identifiers, keyColumns);
+    final ShapeContext context = new ShapeContext(model, iris, identifiers);
+    final KeyColumnBuilder keyColumns = new KeyColumnBuilder(context);
+    final ColumnBuilder columns = new ColumnBuilder(context);
+    final ConstraintBuilder constraints = new ConstraintBuilder(context);
+    final ForeignKeyBuilder foreignKeys = new ForeignKeyBuilder(context, keyColumns);
+    final UniquenessBuilder uniqueness = new UniquenessBuilder(context, keyColumns);
 
-    assertThrows(NullPointerException.class, () -> columns.build(null, tableNode));
-    assertThrows(NullPointerException.class, () -> columns.build(table, null));
-    assertThrows(NullPointerException.class, () -> constraints.build(table, null));
-    assertThrows(NullPointerException.class, () -> foreignKeys.build(null, tableNode));
-    assertThrows(NullPointerException.class, () -> uniqueness.build(table, null));
+    assertThrows(NullPointerException.class, () -> columns.addProperties(null, tableNode));
+    assertThrows(NullPointerException.class, () -> columns.addProperties(table, null));
+    assertThrows(NullPointerException.class, () -> constraints.addProperties(table, null));
+    assertThrows(NullPointerException.class, () -> foreignKeys.addProperties(null, tableNode));
+    assertThrows(NullPointerException.class, () -> uniqueness.addProperties(table, null));
     assertThrows(NullPointerException.class, () -> keyColumns.keyColumns(null, null, null));
     assertThrows(NullPointerException.class, () -> keyColumns.foreignKeyColumns(tableNode, null));
-    assertThrows(
-        NullPointerException.class,
-        () -> new HeaderBuilder(model, iris, identifiers).build(null, List.of(), ""));
-    assertThrows(
-        NullPointerException.class,
-        () -> new SchemaBuilder(model, iris, identifiers).build(table.getSchema(), null));
   }
 
   @Test
@@ -75,28 +68,18 @@ public class ArgumentChecksTest {
 
   @Test
   public void constructorsRejectMissingCollaborators() {
-    final KeyColumnBuilder keyColumns = new KeyColumnBuilder(model, iris, identifiers);
+    final ShapeContext context = new ShapeContext(model, iris, identifiers);
+    assertThrows(NullPointerException.class, () -> new ShapeContext(null, iris, identifiers));
+    assertThrows(NullPointerException.class, () -> new ShapeContext(model, null, identifiers));
+    assertThrows(NullPointerException.class, () -> new ShapeContext(model, iris, null));
+    assertThrows(NullPointerException.class, () -> new ColumnBuilder(null));
+    assertThrows(NullPointerException.class, () -> new ForeignKeyBuilder(context, null));
+    assertThrows(NullPointerException.class, () -> new UniquenessBuilder(context, null));
+    assertThrows(NullPointerException.class, () -> new TableBuilder(context, null));
+    assertThrows(NullPointerException.class, () -> new SchemaBuilder(context, null, List.of()));
     assertThrows(
-        NullPointerException.class, () -> new ForeignKeyBuilder(model, iris, identifiers, null));
-    assertThrows(
-        NullPointerException.class, () -> new UniquenessBuilder(model, iris, identifiers, null));
-    assertThrows(
-        NullPointerException.class,
-        () ->
-            new TableBuilder(
-                model,
-                iris,
-                identifiers,
-                null,
-                null,
-                null,
-                new ConstraintBuilder(model, iris, identifiers)));
-    assertThrows(NullPointerException.class, () -> new ColumnBuilder(null, iris, identifiers));
-    assertThrows(NullPointerException.class, () -> new SchemaBuilder(model, null, identifiers));
-    assertThrows(NullPointerException.class, () -> new HeaderBuilder(model, iris, null));
-    assertThrows(
-        NullPointerException.class,
-        () -> new ForeignKeyBuilder(model, iris, identifiers, keyColumns).build(table, null));
+        NullPointerException.class, () -> new SchemaBuilder(context, table.getSchema(), null));
+    assertThrows(NullPointerException.class, () -> new HeaderBuilder(context, null, ""));
   }
 
   @Test

@@ -20,7 +20,6 @@ import java.io.InputStream;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -83,7 +82,7 @@ public class SemanticModelTest {
   public void aFacetThatWasNotBuiltIsRejectedByName() {
     final SemanticModel model =
         SemanticModelBuilder.builder(lightCatalog())
-            .withFacets(Set.of(SemanticFacet.shapes))
+            .withFacets(List.of(SemanticFacet.shapes))
             .build();
 
     final IllegalArgumentException e =
@@ -95,7 +94,7 @@ public class SemanticModelTest {
   public void allFacetsAreBuiltByDefault(final DatabaseConnectionSource connectionSource) {
     final SemanticModel model = SemanticModelBuilder.builder(crawl(connectionSource)).build();
 
-    assertThat(model.getFacets(), is(EnumSet.allOf(SemanticFacet.class)));
+    assertThat(model.getFacets(), is(List.of(SemanticFacet.values())));
     assertThat(model.getBaseIri(), is(BASE));
   }
 
@@ -153,17 +152,17 @@ public class SemanticModelTest {
   public void noFacetsAreRejected() {
     assertThrows(
         IllegalArgumentException.class,
-        () -> SemanticModelBuilder.builder(lightCatalog()).withFacets(Set.of()));
+        () -> SemanticModelBuilder.builder(lightCatalog()).withFacets(List.of()));
   }
 
   @Test
   public void onlyRequestedFacetsAreBuilt(final DatabaseConnectionSource connectionSource) {
     final SemanticModel model =
         SemanticModelBuilder.builder(crawl(connectionSource))
-            .withFacets(Set.of(SemanticFacet.shapes))
+            .withFacets(List.of(SemanticFacet.shapes))
             .build();
 
-    assertThat(model.getFacets(), is(EnumSet.of(SemanticFacet.shapes)));
+    assertThat(model.getFacets(), is(List.of(SemanticFacet.shapes)));
     final Model graph = model.getGraph();
     assertThat(graph.contains(null, RDF.type, SHACLM.NodeShape), is(true));
     assertThat(graph.contains(null, RDF.type, SKOS.ConceptScheme), is(false));

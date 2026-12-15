@@ -10,11 +10,9 @@ package schemacrawler.semantic.model.implementation;
 
 import static java.util.Objects.requireNonNull;
 
-import java.util.Collections;
 import java.util.EnumMap;
-import java.util.EnumSet;
+import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.apache.jena.rdf.model.Model;
 import schemacrawler.semantic.generate.FacetModels;
 import schemacrawler.semantic.model.SemanticFacet;
@@ -27,11 +25,19 @@ import schemacrawler.semantic.model.SemanticModel;
 final class ImmutableSemanticModel implements SemanticModel {
 
   private final String baseIri;
+  private final List<SemanticFacet> facets;
   private final Map<SemanticFacet, Model> graphs;
 
+  /**
+   * Creates a model.
+   *
+   * @param baseIri Base IRI
+   * @param graphs Graph of each facet, in the order the facets were requested
+   */
   ImmutableSemanticModel(final String baseIri, final Map<SemanticFacet, Model> graphs) {
     this.baseIri = requireNonNull(baseIri, "No base IRI provided");
     requireNonNull(graphs, "No graphs provided");
+    facets = SemanticFacet.distinct(graphs.keySet());
     this.graphs = new EnumMap<>(SemanticFacet.class);
     this.graphs.putAll(graphs);
   }
@@ -44,17 +50,20 @@ final class ImmutableSemanticModel implements SemanticModel {
 
   /** {@inheritDoc} */
   @Override
-  public Set<SemanticFacet> getFacets() {
-    return Collections.unmodifiableSet(EnumSet.copyOf(graphs.keySet()));
+  public List<SemanticFacet> getFacets() {
+    return facets;
   }
 
   /** {@inheritDoc} */
   @Override
   public Model getGraph() {
     final Model union = FacetModels.newModel();
-    // The enum order is the order of the union
-    for (final SemanticFacet facet : getFacets()) {
-      FacetModels.addTo(union, graphs.get(facet));
+    // The union is in the order of the enum, whatever order the facets were requested in
+    for (final SemanticFacet facet : SemanticFacet.values()) {
+      final Model graph = graphs.get(facet);
+      if (graph != null) {
+        FacetModels.addTo(union, graph);
+      }
     }
     return union;
   }

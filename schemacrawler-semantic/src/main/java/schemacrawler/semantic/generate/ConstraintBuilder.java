@@ -12,7 +12,6 @@ import static java.util.Objects.requireNonNull;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.TableConstraint;
@@ -30,9 +29,8 @@ class ConstraintBuilder extends AbstractShapeBuilder {
 
   private static final Logger LOGGER = Logger.getLogger(ConstraintBuilder.class.getName());
 
-  ConstraintBuilder(
-      final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
-    super(model, iris, identifiers);
+  ConstraintBuilder(final ShapeContext context) {
+    super(context);
   }
 
   /**
@@ -41,7 +39,7 @@ class ConstraintBuilder extends AbstractShapeBuilder {
    * @param table Table
    * @param tableNode Node of the table's shape
    */
-  void build(final Table table, final Resource tableNode) {
+  void addProperties(final Table table, final Resource tableNode) {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     for (final TableConstraint constraint : table.getTableConstraints()) {

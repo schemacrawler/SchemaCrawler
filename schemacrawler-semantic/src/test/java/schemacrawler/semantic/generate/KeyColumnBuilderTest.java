@@ -89,7 +89,9 @@ public class KeyColumnBuilderTest {
   @BeforeEach
   public void setUp() {
     model = model();
-    builder = new KeyColumnBuilder(model, new DirectMappingIris(BASE), new IdentifierAdapter());
+    builder =
+        new KeyColumnBuilder(
+            new ShapeContext(model, new DirectMappingIris(BASE), new IdentifierAdapter()));
     table = table("PUBLIC", "ORDER_LINES");
   }
 

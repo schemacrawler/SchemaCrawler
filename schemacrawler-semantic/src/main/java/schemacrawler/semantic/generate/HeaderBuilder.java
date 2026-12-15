@@ -11,8 +11,6 @@ package schemacrawler.semantic.generate;
 import static java.util.Objects.requireNonNull;
 import static us.fatehi.utility.Utility.trimToEmpty;
 
-import java.util.Collection;
-import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.vocabulary.DCAT;
 import org.apache.jena.vocabulary.DCTerms;
@@ -23,29 +21,38 @@ import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.HeaderAnnotation;
+import us.fatehi.utility.Builder;
 
 /**
  * Writes the header node of the database, which is both an {@code owl:Ontology} and a {@code
  * dcat:Catalog}. It has no generation timestamp.
  */
-class HeaderBuilder extends AbstractShapeBuilder {
+class HeaderBuilder extends AbstractShapeBuilder implements Builder<Resource> {
 
-  HeaderBuilder(
-      final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
-    super(model, iris, identifiers);
+  private final Catalog catalog;
+  private final String title;
+
+  /**
+   * Creates a builder.
+   *
+   * @param context Shared model, IRIs and identifiers
+   * @param catalog Catalog, whose schemas that have tables are listed
+   * @param title Output title, may be blank
+   */
+  HeaderBuilder(final ShapeContext context, final Catalog catalog, final String title) {
+    super(context);
+    this.catalog = requireNonNull(catalog, "No catalog provided");
+    this.title = trimToEmpty(title);
   }
 
   /**
    * Adds the header node.
    *
-   * @param catalog Catalog
-   * @param schemas Schemas that have tables in the catalog
-   * @param title Output title, may be blank
+   * @return Node of the header
    */
-  void build(final Catalog catalog, final Collection<Schema> schemas, final String title) {
-    requireNonNull(catalog, "No catalog provided");
-    requireNonNull(schemas, "No schemas provided");
-    final String headerTitle = trimToEmpty(title);
+  @Override
+  public Resource build() {
+    final String headerTitle = title;
     final Resource node = resource(iris.header());
     node.addProperty(RDF.type, OWL2.Ontology);
     node.addProperty(RDF.type, DCAT.Catalog);
@@ -53,10 +60,11 @@ class HeaderBuilder extends AbstractShapeBuilder {
     addString(node, DCTerms.title, headerTitle);
     addExtracted(node, catalog, HeaderAnnotation.values());
     addObjectType(node, ConceptualObjectType.catalog);
-    for (final Schema schema : schemas) {
+    for (final Schema schema : CatalogSchemas.schemasWithTables(catalog)) {
       final Resource schemaNode = resource(iris.schema(schema));
       node.addProperty(DCAT.dataset, schemaNode);
       node.addProperty(DCTerms.hasPart, schemaNode);
     }
+    return node;
   }
 }

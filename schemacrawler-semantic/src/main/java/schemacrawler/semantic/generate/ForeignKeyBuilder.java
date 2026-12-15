@@ -19,7 +19,6 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
-import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.RDF;
@@ -39,12 +38,8 @@ class ForeignKeyBuilder extends AbstractShapeBuilder {
 
   private final KeyColumnBuilder keyColumns;
 
-  ForeignKeyBuilder(
-      final Model model,
-      final DirectMappingIris iris,
-      final IdentifierAdapter identifiers,
-      final KeyColumnBuilder keyColumns) {
-    super(model, iris, identifiers);
+  ForeignKeyBuilder(final ShapeContext context, final KeyColumnBuilder keyColumns) {
+    super(context);
     this.keyColumns = requireNonNull(keyColumns, "No key columns builder provided");
   }
 
@@ -54,7 +49,7 @@ class ForeignKeyBuilder extends AbstractShapeBuilder {
    * @param table Table
    * @param tableNode Node of the table's shape
    */
-  void build(final Table table, final Resource tableNode) {
+  void addProperties(final Table table, final Resource tableNode) {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     final Map<String, List<ForeignKey>> byPredicate = new LinkedHashMap<>();

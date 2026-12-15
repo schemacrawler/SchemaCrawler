@@ -11,10 +11,8 @@ package schemacrawler.semantic.generate;
 import static java.util.Objects.requireNonNull;
 import static us.fatehi.utility.Utility.trimToEmpty;
 
-import java.util.Collection;
 import org.apache.jena.rdf.model.Model;
 import schemacrawler.schema.Catalog;
-import schemacrawler.schema.Schema;
 import us.fatehi.utility.Builder;
 
 /** Builds the {@code header} facet: the ontology header node of the database. */
@@ -23,25 +21,18 @@ public final class HeaderFacetBuilder implements Builder<Model> {
   private final DirectMappingIris iris;
   private final String title;
   private final Catalog catalog;
-  private final Collection<Schema> schemas;
 
   /**
    * Creates a builder.
    *
    * @param baseIri Base IRI of the Direct Mapping IRIs; a trailing slash is added when missing
    * @param title Output title, used as the label of the header; may be blank
-   * @param catalog Catalog
-   * @param schemas Schemas that have tables in the catalog
+   * @param catalog Catalog, whose schemas that have tables are listed
    */
-  public HeaderFacetBuilder(
-      final String baseIri,
-      final String title,
-      final Catalog catalog,
-      final Collection<Schema> schemas) {
+  public HeaderFacetBuilder(final String baseIri, final String title, final Catalog catalog) {
     iris = new DirectMappingIris(requireNonNull(baseIri, "No base IRI provided"));
     this.title = trimToEmpty(title);
     this.catalog = requireNonNull(catalog, "No catalog provided");
-    this.schemas = requireNonNull(schemas, "No schemas provided");
   }
 
   /**
@@ -52,7 +43,8 @@ public final class HeaderFacetBuilder implements Builder<Model> {
   @Override
   public Model build() {
     final Model model = FacetModels.newModel();
-    new HeaderBuilder(model, iris, new IdentifierAdapter()).build(catalog, schemas, title);
+    final ShapeContext context = new ShapeContext(model, iris, new IdentifierAdapter());
+    new HeaderBuilder(context, catalog, title).build();
     return model;
   }
 }

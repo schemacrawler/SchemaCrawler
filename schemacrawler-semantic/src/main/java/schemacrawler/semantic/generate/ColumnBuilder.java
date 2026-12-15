@@ -13,7 +13,6 @@ import static java.util.Objects.requireNonNull;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.jena.irix.IRIx;
-import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.RDF;
@@ -28,9 +27,8 @@ class ColumnBuilder extends AbstractShapeBuilder {
 
   private static final Logger LOGGER = Logger.getLogger(ColumnBuilder.class.getName());
 
-  ColumnBuilder(
-      final Model model, final DirectMappingIris iris, final IdentifierAdapter identifiers) {
-    super(model, iris, identifiers);
+  ColumnBuilder(final ShapeContext context) {
+    super(context);
   }
 
   /**
@@ -39,7 +37,7 @@ class ColumnBuilder extends AbstractShapeBuilder {
    * @param table Table
    * @param tableNode Node of the table's shape
    */
-  void build(final Table table, final Resource tableNode) {
+  void addProperties(final Table table, final Resource tableNode) {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     for (final Column column : table.getColumns()) {
