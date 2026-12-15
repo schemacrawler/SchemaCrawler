@@ -166,6 +166,31 @@ public class SemanticOptionsBuilderTest {
   }
 
   @Test
+  public void facetsAreReadFromAnArrayAndACollection() {
+    // The command line splits the value at commas, and gives an array of facets
+    final Config fromArray =
+        ConfigUtility.fromMap(
+            Map.of("facets", new SemanticFacet[] {SemanticFacet.shapes, SemanticFacet.header}));
+    assertThat(
+        List.copyOf(SemanticOptionsBuilder.builder().fromConfig(fromArray).toOptions().facets()),
+        is(List.of(SemanticFacet.shapes, SemanticFacet.header)));
+    final Config fromList = ConfigUtility.fromMap(Map.of("facets", List.of(SemanticFacet.shapes)));
+    assertThat(
+        SemanticOptionsBuilder.builder().fromConfig(fromList).toOptions().facets(),
+        is(Set.of(SemanticFacet.shapes)));
+    final Config empty = ConfigUtility.fromMap(Map.of("facets", new SemanticFacet[0]));
+    assertThrows(
+        ConfigurationException.class, () -> SemanticOptionsBuilder.builder().fromConfig(empty));
+  }
+
+  @Test
+  public void nullFacetsMeanAllFacets() {
+    assertThat(
+        new SemanticOptions("https://a.org/", null).facets(),
+        is(EnumSet.allOf(SemanticFacet.class)));
+  }
+
+  @Test
   public void noFacetsAreRejected() {
     assertThrows(
         ConfigurationException.class, () -> SemanticOptionsBuilder.builder().withFacets(Set.of()));

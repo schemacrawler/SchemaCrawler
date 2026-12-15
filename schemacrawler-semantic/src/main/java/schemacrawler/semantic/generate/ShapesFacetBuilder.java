@@ -15,6 +15,7 @@ import java.util.Map;
 import org.apache.jena.rdf.model.Model;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
+import us.fatehi.utility.Builder;
 
 /**
  * Builds the {@code shapes} facet: the schema containers and the SHACL shapes of each table, with
@@ -22,27 +23,30 @@ import schemacrawler.schema.Table;
  * it works on a projection and on an offline snapshot. The shapes of a table do not depend on the
  * other tables.
  */
-public final class ShapesFacetBuilder {
+public final class ShapesFacetBuilder implements Builder<Model> {
 
   private final DirectMappingIris iris;
+  private final Map<Schema, Collection<Table>> tablesBySchema;
 
   /**
    * Creates a builder.
    *
    * @param baseIri Base IRI of the Direct Mapping IRIs; a trailing slash is added when missing
+   * @param tablesBySchema Tables of each schema that has tables, in the order to write them
    */
-  public ShapesFacetBuilder(final String baseIri) {
+  public ShapesFacetBuilder(
+      final String baseIri, final Map<Schema, Collection<Table>> tablesBySchema) {
     iris = new DirectMappingIris(requireNonNull(baseIri, "No base IRI provided"));
+    this.tablesBySchema = requireNonNull(tablesBySchema, "No tables provided");
   }
 
   /**
    * Builds the facet graph.
    *
-   * @param tablesBySchema Tables of each schema that has tables, in the order to write them
    * @return Graph with the shapes
    */
-  public Model build(final Map<Schema, Collection<Table>> tablesBySchema) {
-    requireNonNull(tablesBySchema, "No tables provided");
+  @Override
+  public Model build() {
     final Model model = FacetModels.newModel();
     final IdentifierAdapter identifiers = new IdentifierAdapter();
 

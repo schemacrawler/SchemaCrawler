@@ -68,13 +68,13 @@ public final class SemanticModelBuilder implements Builder<SemanticModel> {
     if (facets.contains(SemanticFacet.header)) {
       graphs.put(
           SemanticFacet.header,
-          new HeaderFacetBuilder(baseIri, title).build(catalog, tablesBySchema.keySet()));
+          new HeaderFacetBuilder(baseIri, title, catalog, tablesBySchema.keySet()).build());
     }
     if (facets.contains(SemanticFacet.object_types)) {
       graphs.put(SemanticFacet.object_types, new ObjectTypesFacetBuilder().build());
     }
     if (facets.contains(SemanticFacet.shapes)) {
-      graphs.put(SemanticFacet.shapes, new ShapesFacetBuilder(baseIri).build(tablesBySchema));
+      graphs.put(SemanticFacet.shapes, new ShapesFacetBuilder(baseIri, tablesBySchema).build());
     }
     return new ImmutableSemanticModel(baseIri, graphs);
   }

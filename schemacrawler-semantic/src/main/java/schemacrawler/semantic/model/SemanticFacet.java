@@ -93,4 +93,14 @@ public enum SemanticFacet {
   public String cliName() {
     return name().replace('_', '-');
   }
+
+  /**
+   * Gives the command-line name, which the command-line parser accepts as well as the enum name.
+   *
+   * @return Name with hyphens
+   */
+  @Override
+  public String toString() {
+    return cliName();
+  }
 }

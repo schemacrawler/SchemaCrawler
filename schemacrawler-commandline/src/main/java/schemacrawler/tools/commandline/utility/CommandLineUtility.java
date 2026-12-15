@@ -303,18 +303,28 @@ public class CommandLineUtility {
   private static OptionSpec toOptionSpec(final PluginCommandOption option) {
     final String optionName = option.getName();
     final String paramName = "<%s>".formatted(optionName);
+    final Class<?> valueClass = option.getValueClass();
+    // A list of values is written as comma-separated values, such as --facets=a,b
+    final boolean isList = valueClass.isArray();
+    final Class<?> elementClass = isList ? valueClass.getComponentType() : valueClass;
     final String[] helpText;
-    if (option.getValueClass().isEnum()) {
+    if (elementClass.isEnum()) {
       helpText = new String[1];
-      helpText[0] = "%s%nUse one of ${COMPLETION-CANDIDATES}".formatted(option.getHelpText()[0]);
+      helpText[0] =
+          "%s%nUse %s ${COMPLETION-CANDIDATES}"
+              .formatted(option.getHelpText()[0], isList ? "any of" : "one of");
     } else {
       helpText = option.getHelpText();
     }
-    return OptionSpec.builder("--" + optionName)
-        .description(helpText)
-        .paramLabel(paramName)
-        .type(option.getValueClass())
-        .build();
+    final OptionSpec.Builder builder =
+        OptionSpec.builder("--" + optionName)
+            .description(helpText)
+            .paramLabel(paramName)
+            .type(valueClass);
+    if (isList) {
+      builder.splitRegex(",");
+    }
+    return builder.build();
   }
 
   private CommandLineUtility() {

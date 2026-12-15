@@ -12,6 +12,8 @@ import static us.fatehi.utility.Utility.isBlank;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.EnumSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -80,19 +82,32 @@ public final class SemanticOptionsBuilder
   }
 
   /**
-   * Parses a comma-separated list of facets.
+   * Reads the facets from a configuration value. The command line gives an array of facets, since
+   * it splits the value at commas; a configuration file gives a comma-separated string.
    *
-   * @param value List such as {@code header,object-types}
+   * @param value Array or collection of facets, or a list such as {@code header,object-types}
    * @return Facets, in the order listed
    * @throws ConfigurationException If the list is empty or has an unknown facet; the message lists
    *     the valid facets
    */
-  static Set<SemanticFacet> validateFacets(final String value) {
+  static Set<SemanticFacet> validateFacets(final Object value) {
+    final String list;
+    if (value instanceof final Object[] array) {
+      list = join(Arrays.asList(array));
+    } else if (value instanceof final Collection<?> collection) {
+      list = join(collection);
+    } else {
+      list = value == null ? "" : value.toString();
+    }
     try {
-      return SemanticFacet.parseList(value);
+      return SemanticFacet.parseList(list);
     } catch (final IllegalArgumentException e) {
       throw new ConfigurationException("Invalid facets: " + e.getMessage(), e);
     }
+  }
+
+  private static String join(final Collection<?> items) {
+    return String.join(",", items.stream().map(String::valueOf).toList());
   }
 
   private String baseIri;
@@ -113,10 +128,9 @@ public final class SemanticOptionsBuilder
     final String key = config.containsKey(CLI_BASE_IRI) ? CLI_BASE_IRI : BASE_IRI;
     baseIri = validateBaseIri(config.getStringValue(key, ""));
     final String facetsKey = config.containsKey(CLI_FACETS) ? CLI_FACETS : FACETS;
-    // A missing option keeps all facets, but an option that is present must name
-    // some
+    // A missing option keeps all facets, but an option that is present must name some
     if (config.containsKey(facetsKey)) {
-      facets = validateFacets(config.getStringValue(facetsKey, ""));
+      facets = validateFacets(config.getMap().get(facetsKey));
     }
     return this;
   }

@@ -53,12 +53,12 @@ public final class SemanticCommandProvider extends AbstractSchemaCrawlerCommandP
         "Base IRI of the table, column and reference IRIs, which must match the IRIs of the "
             + "data; the default is "
             + SemanticOptionsBuilder.DEFAULT_BASE_IRI);
+    // The command line splits the value at commas, and lists the facets as candidates
     pluginCommand.addOption(
         "facets",
-        String.class,
-        "Comma-separated facets to write, any of "
-            + String.join(", ", SemanticFacet.names())
-            + "; the default is all of them, and they are always written in that order");
+        SemanticFacet[].class,
+        "Comma-separated facets to write; the default is all of them, and they are always "
+            + "written in the order of this list");
     return pluginCommand;
   }
 

@@ -11,6 +11,7 @@ package schemacrawler.semantic.command.options;
 import static java.util.Objects.requireNonNull;
 
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import schemacrawler.semantic.model.SemanticFacet;
@@ -22,14 +23,16 @@ import schemacrawler.tools.command.CommandOptions;
  *
  * @param baseIri Base IRI of the Direct Mapping IRIs, absolute, without a fragment, and ending with
  *     a slash
- * @param facets Facets to write, at least one; an immutable copy is kept
+ * @param facets Facets to write, at least one, or null for all of them; an immutable copy is kept
  */
 public record SemanticOptions(String baseIri, Set<SemanticFacet> facets) implements CommandOptions {
 
   public SemanticOptions {
     requireNonNull(baseIri, "No base IRI provided");
-    requireNonNull(facets, "No facets provided");
-    if (facets.isEmpty()) {
+    if (facets == null) {
+      // No facets means all of them
+      facets = EnumSet.allOf(SemanticFacet.class);
+    } else if (facets.isEmpty()) {
       throw new IllegalArgumentException("No facets provided");
     }
     facets = Collections.unmodifiableSet(new LinkedHashSet<>(facets));

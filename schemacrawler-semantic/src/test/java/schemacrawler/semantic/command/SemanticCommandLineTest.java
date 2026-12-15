@@ -141,6 +141,13 @@ public class SemanticCommandLineTest {
     assertThat(text, containsString("owl:Ontology"));
     assertThat(text, containsString("skos:ConceptScheme"));
     assertThat(text, not(containsString("sh:NodeShape")));
+
+    // The enum name is accepted as well as the command-line name
+    final Path underscore =
+        commandlineExecution(connectionInfo, "rdf", args("--facets", "object_types"), "turtle");
+    final String underscoreText = Files.readString(underscore, StandardCharsets.UTF_8);
+    assertThat(underscoreText, containsString("skos:ConceptScheme"));
+    assertThat(underscoreText, not(containsString("sh:NodeShape")));
   }
 
   @Test
