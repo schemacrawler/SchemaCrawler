@@ -150,6 +150,13 @@ Unique constraint on previous edition of books
 
 
 
+booksearch                                               [foreign table]
+------------------------------------------------------------------------
+  title                             VARCHAR(255)                
+  description                       VARCHAR(255)                
+
+
+
 "Celebrities"                                                    [table]
 ------------------------------------------------------------------------
   "Id"                              INTEGER NOT NULL            
@@ -372,6 +379,20 @@ customadd                            [function, does not return a table]
   "returnValue"                     INTEGER, return             
   one                               INTEGER, in                 
   two                               INTEGER, in                 
+
+
+
+file_fdw_handler                     [function, does not return a table]
+------------------------------------------------------------------------
+  "returnValue"                     OTHER, return               
+
+
+
+file_fdw_validator                   [function, does not return a table]
+------------------------------------------------------------------------
+  "returnValue"                     OTHER, return               
+  "$1"                              ARRAY, in                   
+  "$2"                              BIGINT, in                  
 
 
 

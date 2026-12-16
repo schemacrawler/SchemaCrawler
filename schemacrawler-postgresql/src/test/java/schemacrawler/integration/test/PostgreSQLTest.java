@@ -120,7 +120,7 @@ public class PostgreSQLTest extends BaseAdditionalDatabaseTest {
             .includeAllSequences()
             .includeAllSynonyms()
             .includeAllRoutines()
-            .tableTypes("TABLE,VIEW,MATERIALIZED VIEW");
+            .tableTypes("TABLE,VIEW,MATERIALIZED VIEW,FOREIGN TABLE");
     final LoadOptionsBuilder loadOptionsBuilder =
         LoadOptionsBuilder.builder().withSchemaInfoLevel(SchemaInfoLevelBuilder.maximum());
     final SchemaCrawlerOptions schemaCrawlerOptions =
@@ -188,7 +188,7 @@ public class PostgreSQLTest extends BaseAdditionalDatabaseTest {
             .includeAllSequences()
             .includeAllSynonyms()
             .includeAllRoutines()
-            .tableTypes("TABLE,VIEW,MATERIALIZED VIEW");
+            .tableTypes("TABLE,VIEW,MATERIALIZED VIEW,FOREIGN TABLE");
     final LoadOptionsBuilder loadOptionsBuilder =
         LoadOptionsBuilder.builder().withSchemaInfoLevel(SchemaInfoLevelBuilder.maximum());
     final SchemaCrawlerOptions schemaCrawlerOptions =
