@@ -150,6 +150,13 @@ Unique constraint on previous edition of books
 
 
 
+booksearch                                               [foreign table]
+------------------------------------------------------------------------
+  title                             VARCHAR(255)                
+  description                       VARCHAR(255)                
+
+
+
 "Celebrities"                                                    [table]
 ------------------------------------------------------------------------
   "Id"                              INTEGER NOT NULL            
