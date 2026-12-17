@@ -24,7 +24,7 @@ package schemacrawler.vocabulary;
  * @param minTableCoverage The share of tables that must contain a surviving word for the vocabulary
  *     to be trusted
  */
-record VocabularyThresholds(
+public record VocabularyThresholds(
     int minObjectCount,
     double prefixShare,
     int minNamesForPrefixCheck,
@@ -32,9 +32,10 @@ record VocabularyThresholds(
     int minTermCount,
     double minTableCoverage) {
 
-  static final VocabularyThresholds DEFAULT = new VocabularyThresholds(3, 0.3, 10, 0.25, 10, 0.5);
+  public static final VocabularyThresholds DEFAULT =
+      new VocabularyThresholds(3, 0.3, 10, 0.25, 10, 0.5);
 
-  VocabularyThresholds {
+  public VocabularyThresholds {
     requireAtLeastOne(minObjectCount, "minObjectCount");
     requireShare(prefixShare, "prefixShare");
     requireAtLeastOne(minNamesForPrefixCheck, "minNamesForPrefixCheck");

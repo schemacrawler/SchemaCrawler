@@ -104,7 +104,8 @@ public class VocabularySerializationTest {
     }
     final Catalog catalog = builder.build();
     final VocabularyThresholds lenient = new VocabularyThresholds(3, 0.3, 10, 0.25, 1, 0);
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, lenient);
+    final Vocabulary vocabulary =
+        VocabularyBuilder.builder(catalog).withThresholds(lenient).build();
     final NamedObjectKey routineKey = catalog.getRoutines().iterator().next().key();
     assertThat(vocabulary.termsOf(routineKey), is(not(empty())));
 
@@ -157,7 +158,8 @@ public class VocabularySerializationTest {
     final Catalog catalog = builder.build();
     // Lenient thresholds, so that the small catalog gives a trusted vocabulary
     final VocabularyThresholds lenient = new VocabularyThresholds(3, 0.3, 10, 0.25, 1, 0);
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, lenient);
+    final Vocabulary vocabulary =
+        VocabularyBuilder.builder(catalog).withThresholds(lenient).build();
     assertThat(vocabulary.terms(), is(not(empty())));
 
     final Vocabulary copy = roundTrip(vocabulary, Vocabulary.class);

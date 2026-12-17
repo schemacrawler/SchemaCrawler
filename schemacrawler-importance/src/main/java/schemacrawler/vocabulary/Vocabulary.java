@@ -24,7 +24,7 @@ import schemacrawler.schema.NamedObjectKey;
  * serializable, and holds only terms, object keys and a flag, with no reference to the catalog it
  * was built from.
  *
- * <p>A vocabulary is built by {@link CatalogVocabularyAnalyzer}, and cannot be created directly.
+ * <p>A vocabulary is built by {@link VocabularyBuilder}, and cannot be created directly.
  *
  * <p>The vocabulary provides all of its terms, whether or not it is trusted. A caller decides
  * whether to show them, using {@link #isTrusted()}, and how many to show.
@@ -107,7 +107,7 @@ public final class Vocabulary implements Serializable {
 
   /**
    * Returns a vocabulary with the same terms, and the given trust decision. The ranker creates a
-   * vocabulary whose trust is not yet decided, and the analyzer then judges it.
+   * vocabulary whose trust is not yet decided, and the builder then judges it.
    *
    * @param trusted Whether the terms should be shown
    * @return Vocabulary with the same terms
