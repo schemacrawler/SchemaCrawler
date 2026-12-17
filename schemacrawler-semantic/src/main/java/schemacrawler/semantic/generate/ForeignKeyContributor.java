@@ -32,13 +32,13 @@ import schemacrawler.semantic.annotations.ForeignKeyAnnotation;
  * the columns and not on the name of the foreign key, so foreign keys over the same columns share
  * one shape.
  */
-class ForeignKeyBuilder extends AbstractShapeBuilder {
+class ForeignKeyContributor extends AbstractShapeBuilder implements TableShapeContributor {
 
-  private static final Logger LOGGER = Logger.getLogger(ForeignKeyBuilder.class.getName());
+  private static final Logger LOGGER = Logger.getLogger(ForeignKeyContributor.class.getName());
 
   private final KeyColumnBuilder keyColumns;
 
-  ForeignKeyBuilder(final ShapeContext context, final KeyColumnBuilder keyColumns) {
+  ForeignKeyContributor(final ShapeContext context, final KeyColumnBuilder keyColumns) {
     super(context);
     this.keyColumns = requireNonNull(keyColumns, "No key columns builder provided");
   }
@@ -49,7 +49,8 @@ class ForeignKeyBuilder extends AbstractShapeBuilder {
    * @param table Table
    * @param tableNode Node of the table's shape
    */
-  void addProperties(final Table table, final Resource tableNode) {
+  @Override
+  public void contribute(final Table table, final Resource tableNode) {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     final Map<String, List<ForeignKey>> byPredicate = new LinkedHashMap<>();

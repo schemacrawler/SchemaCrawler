@@ -13,10 +13,9 @@ import static us.fatehi.utility.Utility.trimToEmpty;
 
 import org.apache.jena.rdf.model.Model;
 import schemacrawler.schema.Catalog;
-import us.fatehi.utility.Builder;
 
 /** Builds the {@code header} facet: the ontology header node of the database. */
-public final class HeaderFacetBuilder implements Builder<Model> {
+public final class HeaderFacetBuilder implements ModelBuilder {
 
   private final DirectMappingIris iris;
   private final String title;

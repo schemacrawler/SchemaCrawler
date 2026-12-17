@@ -38,16 +38,16 @@ import schemacrawler.semantic.annotations.IndexAnnotation;
  * unique index of a table. A column set that appears in several keys gets one constraint, named by
  * the first key, in that order.
  */
-class UniquenessBuilder extends AbstractShapeBuilder {
+class UniquenessContributor extends AbstractShapeBuilder implements TableShapeContributor {
 
   /** A key that implies uniqueness. */
   private record Key(DatabaseObject object, List<? extends Column> columns) {}
 
-  private static final Logger LOGGER = Logger.getLogger(UniquenessBuilder.class.getName());
+  private static final Logger LOGGER = Logger.getLogger(UniquenessContributor.class.getName());
 
   private final KeyColumnBuilder keyColumns;
 
-  UniquenessBuilder(final ShapeContext context, final KeyColumnBuilder keyColumns) {
+  UniquenessContributor(final ShapeContext context, final KeyColumnBuilder keyColumns) {
     super(context);
     this.keyColumns = requireNonNull(keyColumns, "No key columns builder provided");
   }
@@ -58,7 +58,8 @@ class UniquenessBuilder extends AbstractShapeBuilder {
    * @param table Table
    * @param tableNode Node of the table's shape
    */
-  void addProperties(final Table table, final Resource tableNode) {
+  @Override
+  public void contribute(final Table table, final Resource tableNode) {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     final Set<Set<String>> seen = new HashSet<>();

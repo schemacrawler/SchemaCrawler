@@ -9,14 +9,13 @@
 package schemacrawler.semantic.generate;
 
 import org.apache.jena.rdf.model.Model;
-import us.fatehi.utility.Builder;
 
 /**
  * Builds the {@code object_types} facet: the SKOS concept scheme of the SchemaCrawler object types.
  * The scheme is the same for every catalog, but the resource is read for each build, since a model
  * is mutable.
  */
-public final class ObjectTypesFacetBuilder implements Builder<Model> {
+public final class ObjectTypesFacetBuilder implements ModelBuilder {
 
   /**
    * Builds the facet graph.
@@ -25,8 +24,6 @@ public final class ObjectTypesFacetBuilder implements Builder<Model> {
    */
   @Override
   public Model build() {
-    final Model model = FacetModels.newModel();
-    new ConceptSchemeBuilder().build(model);
-    return model;
+    return new ConceptSchemeBuilder().build();
   }
 }

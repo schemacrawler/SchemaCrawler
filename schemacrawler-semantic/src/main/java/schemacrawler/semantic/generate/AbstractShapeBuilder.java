@@ -34,9 +34,9 @@ import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
 
 /**
- * Shared helpers for the builders, which each add the triples for one kind of object. A builder of
- * an object creates the node of that object and returns it from {@code build()}; the other classes
- * add properties to the node of a table, with {@code addProperties}.
+ * Shared helpers for the builders and contributors, which add the triples for one kind of object. A
+ * builder of an object creates the node of that object and returns it from {@code build()}; table
+ * contributors add details to the table node with {@code contribute}.
  */
 abstract class AbstractShapeBuilder {
 

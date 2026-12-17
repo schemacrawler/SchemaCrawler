@@ -17,24 +17,23 @@ import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import schemacrawler.schema.Table;
 import schemacrawler.semantic.annotations.TableAnnotation;
-import us.fatehi.utility.Builder;
 
 /**
  * Writes each table or view as one node that is both an {@code rdfs:Class} and an {@code
- * sh:NodeShape}, so that every instance of the class is validated against the shape, and has the
- * builders of its columns, foreign keys, keys and constraints add their own triples.
+ * sh:NodeShape}, so that every instance of the class is validated against the shape, and has
+ * contributors add its columns, foreign keys, keys and constraints.
  */
-class TableBuilder extends AbstractShapeBuilder implements Builder<Resource> {
+class TableBuilder extends AbstractShapeBuilder implements ResourceBuilder {
 
   private final Table table;
-  private final ColumnBuilder columns;
-  private final ForeignKeyBuilder foreignKeys;
-  private final UniquenessBuilder uniqueness;
-  private final ConstraintBuilder constraints;
+  private final TableShapeContributor columns;
+  private final TableShapeContributor foreignKeys;
+  private final TableShapeContributor uniqueness;
+  private final TableShapeContributor constraints;
 
   /**
-   * Creates a builder, with the builders of the columns, foreign keys, keys and constraints that it
-   * delegates to.
+   * Creates a builder, with the contributors of the columns, foreign keys, keys and constraints
+   * that it delegates to.
    *
    * @param context Shared model, IRIs and identifiers
    * @param table Table or view
@@ -43,10 +42,10 @@ class TableBuilder extends AbstractShapeBuilder implements Builder<Resource> {
     super(context);
     this.table = requireNonNull(table, "No table provided");
     final KeyColumnBuilder keyColumns = new KeyColumnBuilder(context);
-    columns = new ColumnBuilder(context);
-    foreignKeys = new ForeignKeyBuilder(context, keyColumns);
-    uniqueness = new UniquenessBuilder(context, keyColumns);
-    constraints = new ConstraintBuilder(context);
+    columns = new ColumnContributor(context);
+    foreignKeys = new ForeignKeyContributor(context, keyColumns);
+    uniqueness = new UniquenessContributor(context, keyColumns);
+    constraints = new ConstraintContributor(context);
   }
 
   /**
@@ -66,10 +65,10 @@ class TableBuilder extends AbstractShapeBuilder implements Builder<Resource> {
     addAnnotations(node, table);
     node.addProperty(DCTerms.isPartOf, resource(iris.schema(table.getSchema())));
 
-    columns.addProperties(table, node);
-    foreignKeys.addProperties(table, node);
-    uniqueness.addProperties(table, node);
-    constraints.addProperties(table, node);
+    columns.contribute(table, node);
+    foreignKeys.contribute(table, node);
+    uniqueness.contribute(table, node);
+    constraints.contribute(table, node);
     return node;
   }
 }

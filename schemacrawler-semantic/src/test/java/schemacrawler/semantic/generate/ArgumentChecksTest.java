@@ -44,16 +44,16 @@ public class ArgumentChecksTest {
   public void builderMethodsRejectMissingArguments() {
     final ShapeContext context = new ShapeContext(model, iris, identifiers);
     final KeyColumnBuilder keyColumns = new KeyColumnBuilder(context);
-    final ColumnBuilder columns = new ColumnBuilder(context);
-    final ConstraintBuilder constraints = new ConstraintBuilder(context);
-    final ForeignKeyBuilder foreignKeys = new ForeignKeyBuilder(context, keyColumns);
-    final UniquenessBuilder uniqueness = new UniquenessBuilder(context, keyColumns);
+    final ColumnContributor columns = new ColumnContributor(context);
+    final ConstraintContributor constraints = new ConstraintContributor(context);
+    final ForeignKeyContributor foreignKeys = new ForeignKeyContributor(context, keyColumns);
+    final UniquenessContributor uniqueness = new UniquenessContributor(context, keyColumns);
 
-    assertThrows(NullPointerException.class, () -> columns.addProperties(null, tableNode));
-    assertThrows(NullPointerException.class, () -> columns.addProperties(table, null));
-    assertThrows(NullPointerException.class, () -> constraints.addProperties(table, null));
-    assertThrows(NullPointerException.class, () -> foreignKeys.addProperties(null, tableNode));
-    assertThrows(NullPointerException.class, () -> uniqueness.addProperties(table, null));
+    assertThrows(NullPointerException.class, () -> columns.contribute(null, tableNode));
+    assertThrows(NullPointerException.class, () -> columns.contribute(table, null));
+    assertThrows(NullPointerException.class, () -> constraints.contribute(table, null));
+    assertThrows(NullPointerException.class, () -> foreignKeys.contribute(null, tableNode));
+    assertThrows(NullPointerException.class, () -> uniqueness.contribute(table, null));
     assertThrows(NullPointerException.class, () -> keyColumns.keyColumns(null, null, null));
     assertThrows(NullPointerException.class, () -> keyColumns.foreignKeyColumns(tableNode, null));
   }
@@ -72,9 +72,9 @@ public class ArgumentChecksTest {
     assertThrows(NullPointerException.class, () -> new ShapeContext(null, iris, identifiers));
     assertThrows(NullPointerException.class, () -> new ShapeContext(model, null, identifiers));
     assertThrows(NullPointerException.class, () -> new ShapeContext(model, iris, null));
-    assertThrows(NullPointerException.class, () -> new ColumnBuilder(null));
-    assertThrows(NullPointerException.class, () -> new ForeignKeyBuilder(context, null));
-    assertThrows(NullPointerException.class, () -> new UniquenessBuilder(context, null));
+    assertThrows(NullPointerException.class, () -> new ColumnContributor(null));
+    assertThrows(NullPointerException.class, () -> new ForeignKeyContributor(context, null));
+    assertThrows(NullPointerException.class, () -> new UniquenessContributor(context, null));
     assertThrows(NullPointerException.class, () -> new TableBuilder(context, null));
     assertThrows(NullPointerException.class, () -> new SchemaBuilder(context, null, List.of()));
     assertThrows(

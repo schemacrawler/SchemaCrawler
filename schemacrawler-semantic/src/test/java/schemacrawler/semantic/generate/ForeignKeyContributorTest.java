@@ -47,13 +47,13 @@ import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
 @EnabledOnJava21
-public class ForeignKeyBuilderTest {
+public class ForeignKeyContributorTest {
 
   private static final String BOOKS = BASE + "PUBLIC/BOOKS";
   private static final String AUTHORS = BASE + "PUBLIC/AUTHORS";
 
   private Model model;
-  private ForeignKeyBuilder builder;
+  private ForeignKeyContributor builder;
   private Resource tableNode;
   private LightTable books;
   private LightTable authors;
@@ -68,7 +68,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn line = column(orders, "LINE", JDBCType.INTEGER, false);
     foreignKey(lines, "FK_LINES_ORDERS", orders, new Column[][] {{orderId, id}, {lineNo, line}});
     final Resource linesNode = model.createResource(BASE + "PUBLIC/ORDER_LINES");
-    builder.addProperties(lines, linesNode);
+    builder.contribute(lines, linesNode);
 
     final String link = BASE + "PUBLIC/ORDER_LINES#ref-ORDER_ID;LINE_NO";
     assertThat(model.listObjectsOfProperty(linesNode, SHACLM.property).toList().size(), is(1));
@@ -104,7 +104,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     final Resource identifier =
         model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/FK_BOOKS_AUTHORS");
@@ -122,7 +122,7 @@ public class ForeignKeyBuilderTest {
     primaryKey(authors, "PK_AUTHORS", id);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     foreignKey(books, "FK_BOOKS_EDITORS", editors, authorId, editorsId);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     assertThat(
         model
@@ -137,7 +137,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
     final LightColumn id = column(excluded, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, id);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
     assertThat(node.hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI), is(true));
@@ -154,7 +154,7 @@ public class ForeignKeyBuilderTest {
     primaryKey(authors, "PK_AUTHORS", id);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, excludedId);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     assertThat(
         model
@@ -169,7 +169,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     primaryKey(authors, "PK_AUTHORS", id);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     assertThat(
         model.getResource(BOOKS + "#ref-AUTHOR_ID").hasProperty(SHACLM.nodeKind, SHACLM.IRI),
@@ -181,7 +181,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     assertThat(
         model.getResource(BOOKS + "#ref-AUTHOR_ID").hasProperty(SHACLM.nodeKind, SHACLM.BlankNode),
@@ -196,7 +196,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn excludedId = column(excluded, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, excludedId);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     assertThat(
         model
@@ -211,7 +211,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, null, authors, authorId, id);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
     assertThat(node.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
@@ -227,7 +227,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, true);
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     assertThat(model.getResource(BOOKS + "#ref-AUTHOR_ID").hasProperty(SHACLM.minCount), is(false));
   }
@@ -237,7 +237,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, null, authors, authorId, id);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
     assertThat(
@@ -259,7 +259,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn id = column(orders, "ID", JDBCType.INTEGER, false);
     final LightColumn line = column(orders, "LINE", JDBCType.INTEGER, false);
     foreignKey(lines, "FK", orders, new Column[][] {{orderId, id}, {lineNo, line}});
-    builder.addProperties(lines, model.createResource(BASE + "PUBLIC/ORDER_LINES"));
+    builder.contribute(lines, model.createResource(BASE + "PUBLIC/ORDER_LINES"));
 
     assertThat(
         model
@@ -275,7 +275,7 @@ public class ForeignKeyBuilderTest {
     final LightTable elsewhere = table("OTHER", "PEOPLE");
     final LightColumn id = column(elsewhere, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_PEOPLE", elsewhere, authorId, id);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     assertThat(
         model
@@ -295,7 +295,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn editorKey = column(editors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_A", authors, personId, authorKey);
     foreignKey(books, "FK_B", editors, personId, editorKey);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     assertThat(model.listObjectsOfProperty(tableNode, SHACLM.property).toList().size(), is(1));
     final Resource node = model.getResource(BOOKS + "#ref-PERSON_ID");
@@ -311,7 +311,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn authorKey = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_A", authors, personId, authorKey);
     foreignKey(books, "FK_B", authors, personId, authorKey);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     assertThat(
         model
@@ -327,7 +327,7 @@ public class ForeignKeyBuilderTest {
     model = model();
     final DirectMappingIris iris = new DirectMappingIris(BASE);
     final ShapeContext context = new ShapeContext(model, iris, new IdentifierAdapter());
-    builder = new ForeignKeyBuilder(context, new KeyColumnBuilder(context));
+    builder = new ForeignKeyContributor(context, new KeyColumnBuilder(context));
     books = table("PUBLIC", "BOOKS");
     authors = table("PUBLIC", "AUTHORS");
     tableNode = model.createResource(BOOKS);
@@ -341,7 +341,7 @@ public class ForeignKeyBuilderTest {
     fk.setDeleteRule(ForeignKeyUpdateRule.cascade);
     fk.setUpdateRule(ForeignKeyUpdateRule.unknown);
     fk.setDeferrability(ForeignKeyDeferrability.keyNotDeferrable);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
     assertThat(tableNode.hasProperty(SHACLM.property, node), is(true));
@@ -367,7 +367,7 @@ public class ForeignKeyBuilderTest {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "A/1", authors, authorId, id);
-    builder.addProperties(books, tableNode);
+    builder.contribute(books, tableNode);
 
     assertThat(
         model.contains(

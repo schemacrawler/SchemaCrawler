@@ -21,13 +21,12 @@ import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.HeaderAnnotation;
-import us.fatehi.utility.Builder;
 
 /**
  * Writes the header node of the database, which is both an {@code owl:Ontology} and a {@code
  * dcat:Catalog}. It has no generation timestamp.
  */
-class HeaderBuilder extends AbstractShapeBuilder implements Builder<Resource> {
+class HeaderBuilder extends AbstractShapeBuilder implements ResourceBuilder {
 
   private final Catalog catalog;
   private final String title;

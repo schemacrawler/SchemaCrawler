@@ -20,10 +20,9 @@ import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
-import us.fatehi.utility.Builder;
 
 /** Writes each schema as a {@code dcat:Dataset} that has its tables as parts. */
-class SchemaBuilder extends AbstractShapeBuilder implements Builder<Resource> {
+class SchemaBuilder extends AbstractShapeBuilder implements ResourceBuilder {
 
   private final Schema schema;
   private final Collection<Table> tables;

@@ -23,11 +23,11 @@ import schemacrawler.semantic.datatype.ColumnTypes;
 import schemacrawler.semantic.datatype.XsdType;
 
 /** Writes one property shape for each column of a table. The node is the column's IRI. */
-class ColumnBuilder extends AbstractShapeBuilder {
+class ColumnContributor extends AbstractShapeBuilder implements TableShapeContributor {
 
-  private static final Logger LOGGER = Logger.getLogger(ColumnBuilder.class.getName());
+  private static final Logger LOGGER = Logger.getLogger(ColumnContributor.class.getName());
 
-  ColumnBuilder(final ShapeContext context) {
+  ColumnContributor(final ShapeContext context) {
     super(context);
   }
 
@@ -37,7 +37,8 @@ class ColumnBuilder extends AbstractShapeBuilder {
    * @param table Table
    * @param tableNode Node of the table's shape
    */
-  void addProperties(final Table table, final Resource tableNode) {
+  @Override
+  public void contribute(final Table table, final Resource tableNode) {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     for (final Column column : table.getColumns()) {

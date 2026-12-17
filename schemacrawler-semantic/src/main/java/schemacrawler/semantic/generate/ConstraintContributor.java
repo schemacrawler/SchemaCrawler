@@ -25,11 +25,11 @@ import schemacrawler.semantic.annotations.TriggerAnnotation;
  * Writes CHECK constraints and triggers as named nodes below their table. They only describe the
  * schema and change nothing that the shapes validate.
  */
-class ConstraintBuilder extends AbstractShapeBuilder {
+class ConstraintContributor extends AbstractShapeBuilder implements TableShapeContributor {
 
-  private static final Logger LOGGER = Logger.getLogger(ConstraintBuilder.class.getName());
+  private static final Logger LOGGER = Logger.getLogger(ConstraintContributor.class.getName());
 
-  ConstraintBuilder(final ShapeContext context) {
+  ConstraintContributor(final ShapeContext context) {
     super(context);
   }
 
@@ -39,7 +39,8 @@ class ConstraintBuilder extends AbstractShapeBuilder {
    * @param table Table
    * @param tableNode Node of the table's shape
    */
-  void addProperties(final Table table, final Resource tableNode) {
+  @Override
+  public void contribute(final Table table, final Resource tableNode) {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     for (final TableConstraint constraint : table.getTableConstraints()) {
