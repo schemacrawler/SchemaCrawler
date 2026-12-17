@@ -32,7 +32,7 @@ import us.fatehi.utility.string.StringFormat;
  *   <li>Trust: trust the result only if enough words survive and they cover enough tables.
  * </ol>
  */
-public final class CatalogVocabularyAnalyzer {
+final class CatalogVocabularyAnalyzer {
 
   private static final Logger LOGGER = Logger.getLogger(CatalogVocabularyAnalyzer.class.getName());
 
@@ -42,11 +42,11 @@ public final class CatalogVocabularyAnalyzer {
    * @param catalog Catalog to read the object names from
    * @return Vocabulary, which may not be trusted
    */
-  public static Vocabulary analyze(final Catalog catalog) {
+  static Vocabulary analyze(final Catalog catalog) {
     return analyze(catalog, VocabularyThresholds.DEFAULT);
   }
 
-  public static Vocabulary analyze(final Catalog catalog, final VocabularyThresholds thresholds) {
+  static Vocabulary analyze(final Catalog catalog, final VocabularyThresholds thresholds) {
     requireNonNull(catalog, "No catalog provided");
     requireNonNull(thresholds, "No thresholds provided");
     final Names names = CatalogNames.read(catalog);

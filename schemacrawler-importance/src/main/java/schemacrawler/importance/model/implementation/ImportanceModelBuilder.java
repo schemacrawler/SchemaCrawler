@@ -25,8 +25,8 @@ import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Routine;
 import schemacrawler.schema.Synonym;
 import schemacrawler.schema.Table;
-import schemacrawler.vocabulary.CatalogVocabularyAnalyzer;
 import schemacrawler.vocabulary.Vocabulary;
+import schemacrawler.vocabulary.VocabularyBuilder;
 import us.fatehi.utility.Builder;
 import us.fatehi.utility.Nullable;
 
@@ -104,7 +104,7 @@ public final class ImportanceModelBuilder implements Builder<ImportanceModel> {
         TableClusterDetector.detectClusters(tableSubgraph, assembly.tablesByVertexId());
 
     final Vocabulary modelVocabulary =
-        vocabulary != null ? vocabulary : CatalogVocabularyAnalyzer.analyze(catalog);
+        vocabulary != null ? vocabulary : VocabularyBuilder.builder(catalog).build();
 
     return new ImmutableImportanceModel(
         assembly.catalogGraph(),

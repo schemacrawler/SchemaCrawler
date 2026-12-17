@@ -77,11 +77,12 @@ public class CatalogVocabularyAnalyzerTest {
       builder.table(table, "VBELN", "KUNNR", "MATNR", "ERDAT", "ERNAM", "WAERK");
     }
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(builder.build(), LENIENT);
+    final Vocabulary vocabulary =
+        VocabularyBuilder.builder(builder.build()).withThresholds(LENIENT).build();
 
     // Nothing is credited, so even lenient thresholds find no words
     assertThat(stems(vocabulary), is(empty()));
-    assertThat(CatalogVocabularyAnalyzer.analyze(builder.build()).isTrusted(), is(false));
+    assertThat(VocabularyBuilder.builder(builder.build()).build().isTrusted(), is(false));
   }
 
   @Test
@@ -91,7 +92,7 @@ public class CatalogVocabularyAnalyzerTest {
     withWordRoutines(builder, WORDS);
     builder.table("t1", "alpha_data").table("t2");
 
-    CatalogVocabularyAnalyzer.analyze(builder.build());
+    VocabularyBuilder.builder(builder.build()).build();
 
     final List<String> messages =
         logs.forLogger(CatalogVocabularyAnalyzer.class).messages(Level.INFO);
@@ -106,7 +107,7 @@ public class CatalogVocabularyAnalyzerTest {
   public void defaultThresholdsAreUsed() {
     final Catalog catalog = new TestCatalogBuilder().table("customer", "customer_id").build();
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog);
+    final Vocabulary vocabulary = VocabularyBuilder.builder(catalog).build();
 
     assertThat(vocabulary.isTrusted(), is(false));
   }
@@ -114,7 +115,7 @@ public class CatalogVocabularyAnalyzerTest {
   @Test
   public void emptyCatalog() {
     final Vocabulary vocabulary =
-        CatalogVocabularyAnalyzer.analyze(new TestCatalogBuilder().build());
+        VocabularyBuilder.builder(new TestCatalogBuilder().build()).build();
 
     assertThat(vocabulary.isTrusted(), is(false));
     assertThat(vocabulary.terms(), is(empty()));
@@ -131,7 +132,8 @@ public class CatalogVocabularyAnalyzerTest {
             .table(fullWidth + "_history")
             .build();
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, LENIENT);
+    final Vocabulary vocabulary =
+        VocabularyBuilder.builder(catalog).withThresholds(LENIENT).build();
 
     final List<VocabularyTerm> orderTerms =
         vocabulary.terms().stream().filter(term -> "order".equals(term.stem())).toList();
@@ -165,7 +167,7 @@ public class CatalogVocabularyAnalyzerTest {
       builder.table(words[i] + "_record", words[i] + "_id", next + "_id", afterNext + "_id");
     }
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(builder.build());
+    final Vocabulary vocabulary = VocabularyBuilder.builder(builder.build()).build();
 
     assertThat(vocabulary.isTrusted(), is(true));
     assertThat(vocabulary.terms().size() >= 12, is(true));
@@ -178,7 +180,7 @@ public class CatalogVocabularyAnalyzerTest {
     // Enough words survive, but only 1 of 4 tables has one of them
     builder.table("t1", "alpha_data").table("t2").table("t3").table("t4");
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(builder.build());
+    final Vocabulary vocabulary = VocabularyBuilder.builder(builder.build()).build();
 
     assertThat(vocabulary.isTrusted(), is(false));
     assertThat(vocabulary.terms(), hasSize(10));
@@ -191,14 +193,15 @@ public class CatalogVocabularyAnalyzerTest {
     // Both tables are covered, but only 9 words survive
     builder.table("t1", "alpha_data").table("t2", "bravo_data");
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(builder.build());
+    final Vocabulary vocabulary = VocabularyBuilder.builder(builder.build()).build();
 
     assertThat(vocabulary.isTrusted(), is(false));
     assertThat(vocabulary.terms(), hasSize(9));
     // With a lower threshold the same 9 words are shown
     final Vocabulary lenient =
-        CatalogVocabularyAnalyzer.analyze(
-            builder.build(), new VocabularyThresholds(3, 0.3, 10, 0.25, 9, 0.5));
+        VocabularyBuilder.builder(builder.build())
+            .withThresholds(new VocabularyThresholds(3, 0.3, 10, 0.25, 9, 0.5))
+            .build();
     assertThat(lenient.terms(), hasSize(9));
   }
 
@@ -225,7 +228,7 @@ public class CatalogVocabularyAnalyzerTest {
       builder.table(table, "name", "email", "phone", "street");
     }
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(builder.build());
+    final Vocabulary vocabulary = VocabularyBuilder.builder(builder.build()).build();
 
     assertThat(vocabulary.isTrusted(), is(false));
     assertThat(vocabulary.terms(), is(empty()));
@@ -241,7 +244,8 @@ public class CatalogVocabularyAnalyzerTest {
             .table("shipment", "shipment_id", "order_id")
             .build();
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, LENIENT);
+    final Vocabulary vocabulary =
+        VocabularyBuilder.builder(catalog).withThresholds(LENIENT).build();
 
     // "invoice" and "shipment" are each used by only 1 table, and "name" is generic
     assertThat(stems(vocabulary), contains("customer", "order"));
@@ -256,7 +260,8 @@ public class CatalogVocabularyAnalyzerTest {
   public void tablesHaveTheirTermsInRankOrder() {
     final Catalog catalog = domainCatalog();
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, LENIENT);
+    final Vocabulary vocabulary =
+        VocabularyBuilder.builder(catalog).withThresholds(LENIENT).build();
 
     // Terms from the table name and from column names, in the order of the
     // vocabulary
@@ -278,7 +283,8 @@ public class CatalogVocabularyAnalyzerTest {
             .table("VBAK", "VBELN")
             .build();
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, LENIENT);
+    final Vocabulary vocabulary =
+        VocabularyBuilder.builder(catalog).withThresholds(LENIENT).build();
 
     assertThat(termStems(vocabulary, catalog, "VBAK"), is(empty()));
   }
@@ -290,7 +296,8 @@ public class CatalogVocabularyAnalyzerTest {
     builder.routine("refresh_alpha", "bravo_id").routine("load_bravo").routine("save_bravo");
     final Catalog catalog = builder.build();
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, LENIENT);
+    final Vocabulary vocabulary =
+        VocabularyBuilder.builder(catalog).withThresholds(LENIENT).build();
     final Routine refresh =
         catalog.getRoutines().stream()
             .filter(routine -> "refresh_alpha".equals(routine.getName()))
@@ -308,8 +315,8 @@ public class CatalogVocabularyAnalyzerTest {
     // Needs 5 words, but only 2 survive, so the vocabulary is not trusted
     final VocabularyThresholds strict = new VocabularyThresholds(3, 0.3, 10, 0.25, 5, 0);
 
-    final Vocabulary trusted = CatalogVocabularyAnalyzer.analyze(catalog, LENIENT);
-    final Vocabulary untrusted = CatalogVocabularyAnalyzer.analyze(catalog, strict);
+    final Vocabulary trusted = VocabularyBuilder.builder(catalog).withThresholds(LENIENT).build();
+    final Vocabulary untrusted = VocabularyBuilder.builder(catalog).withThresholds(strict).build();
 
     assertThat(trusted.isTrusted(), is(true));
     assertThat(untrusted.isTrusted(), is(false));
@@ -329,7 +336,8 @@ public class CatalogVocabularyAnalyzerTest {
             .synonym("audit_alias")
             .build();
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog, LENIENT);
+    final Vocabulary vocabulary =
+        VocabularyBuilder.builder(catalog).withThresholds(LENIENT).build();
 
     assertThat(stems(vocabulary), contains("audit"));
     assertThat(vocabulary.terms().get(0).objectCount(), is(3));
@@ -342,7 +350,7 @@ public class CatalogVocabularyAnalyzerTest {
     // Exactly half of the 4 tables are covered
     builder.table("t1", "alpha_data").table("t2", "bravo_data").table("t3").table("t4");
 
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(builder.build());
+    final Vocabulary vocabulary = VocabularyBuilder.builder(builder.build()).build();
 
     assertThat(vocabulary.isTrusted(), is(true));
     assertThat(vocabulary.terms(), hasSize(10));
