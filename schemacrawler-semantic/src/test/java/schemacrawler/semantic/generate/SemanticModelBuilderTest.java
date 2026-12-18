@@ -42,7 +42,9 @@ import org.apache.jena.riot.RDFFormat;
 import org.apache.jena.shacl.Shapes;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.DCAT;
+import org.apache.jena.vocabulary.OWL2;
 import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.Test;
 import schemacrawler.filter.CatalogProjectionBuilder;
 import schemacrawler.inclusionrule.RegularExpressionInclusionRule;
@@ -52,6 +54,8 @@ import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.command.RdfOutputFormat;
 import schemacrawler.semantic.command.options.SemanticOptions;
+import schemacrawler.semantic.model.SemanticFacet;
+import schemacrawler.semantic.model.implementation.SemanticModelBuilder;
 import schemacrawler.semantic.render.RdfWriter;
 import schemacrawler.test.utility.WithTestDatabase;
 import us.fatehi.test.utility.TestOutputStream;
@@ -115,9 +119,10 @@ public class SemanticModelBuilderTest {
   }
 
   @Test
-  public void emptyCatalogGivesOnlyAHeader() {
+  public void emptyCatalogGivesOnlyTheCatalogNode() {
     final Model model = graph(BASE, "Empty", lightCatalog());
 
+    assertThat(model.contains(model.getResource(BASE), RDF.type, OWL2.Ontology), is(true));
     assertThat(model.contains(model.getResource(BASE), RDF.type, DCAT.Catalog), is(true));
     assertThat(model.listSubjectsWithProperty(RDF.type, DCAT.Dataset).hasNext(), is(false));
     assertThat(model.listSubjectsWithProperty(RDF.type, SHACLM.NodeShape).hasNext(), is(false));
@@ -185,12 +190,14 @@ public class SemanticModelBuilderTest {
         subjects.add(subject);
       }
     }
-    final Node header = NodeFactory.createURI(BASE);
+    final Node conceptScheme =
+        model.listResourcesWithProperty(RDF.type, SKOS.ConceptScheme).next().asNode();
+    final Node catalogNode = NodeFactory.createURI(BASE);
     final Node books = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/");
     final Node authors = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS");
     final Node authorId = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS#ID");
-    assertThat(subjects.get(0), is(header));
-    assertThat(subjects.indexOf(books) > subjects.indexOf(header), is(true));
+    assertThat(subjects.get(0), is(conceptScheme));
+    assertThat(subjects.indexOf(books) > subjects.indexOf(catalogNode), is(true));
     assertThat(subjects.indexOf(authors) > subjects.indexOf(books), is(true));
     assertThat(subjects.indexOf(authorId) > subjects.indexOf(authors), is(true));
   }
@@ -214,6 +221,18 @@ public class SemanticModelBuilderTest {
     assertThat(
         model.contains(model.getResource(BASE + "PUBLIC/BOOKS/"), RDF.type, DCAT.Dataset),
         is(true));
+  }
+
+  @Test
+  public void shapesFacetStartsWithTheCatalogNode() {
+    final Model model =
+        SemanticModelBuilder.builder(lightCatalog())
+            .withFacets(List.of(SemanticFacet.shapes))
+            .build()
+            .getGraph();
+    final Iterator<Triple> triples = model.getGraph().find();
+
+    assertThat(triples.next().getSubject(), is(NodeFactory.createURI(BASE)));
   }
 
   @Test
@@ -272,7 +291,8 @@ public class SemanticModelBuilderTest {
         // Ignore
       } finally {
         if (!matches) {
-          // Regenerate the file as the rdf command writes it, with the SchemaCrawler header
+          // Regenerate the file as the rdf command writes it, with the SchemaCrawler
+          // header
           final byte[] regenerated =
               new RdfWriter(new SemanticOptions(BASE, null), "Test database")
                   .write(catalog, RdfOutputFormat.turtle);

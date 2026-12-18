@@ -21,6 +21,7 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import org.apache.jena.graph.Triple;
@@ -33,6 +34,7 @@ import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
 import org.apache.jena.riot.RDFFormat;
 import org.apache.jena.shacl.vocabulary.SHACLM;
+import org.apache.jena.vocabulary.DCAT;
 import org.apache.jena.vocabulary.OWL2;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.SKOS;
@@ -70,6 +72,18 @@ public class SemanticModelTest {
     return new HashSet<>(model.listSubjects().toList());
   }
 
+  private static List<Resource> subjectsInOrder(final Model model) {
+    final List<Resource> subjects = new ArrayList<>();
+    final Iterator<Triple> triples = model.getGraph().find();
+    while (triples.hasNext()) {
+      final Resource subject = model.wrapAsResource(triples.next().getSubject());
+      if (!subjects.contains(subject)) {
+        subjects.add(subject);
+      }
+    }
+    return subjects;
+  }
+
   private static List<Triple> triplesOf(final Model model, final Resource subject) {
     final List<Triple> triples = new ArrayList<>();
     for (final Statement statement : model.listStatements(subject, null, (RDFNode) null).toList()) {
@@ -86,8 +100,8 @@ public class SemanticModelTest {
             .build();
 
     final IllegalArgumentException e =
-        assertThrows(IllegalArgumentException.class, () -> model.getGraph(SemanticFacet.header));
-    assertThat(e.getMessage(), containsString("header"));
+        assertThrows(IllegalArgumentException.class, () -> model.getGraph(SemanticFacet.concepts));
+    assertThat(e.getMessage(), containsString("concepts"));
   }
 
   @Test
@@ -106,12 +120,19 @@ public class SemanticModelTest {
   }
 
   @Test
-  public void anEmptyCatalogGivesOnlyTheHeaderAndTheConceptScheme() {
+  public void anEmptyCatalogGivesOnlyTheCatalogNodeAndTheConceptScheme() {
     final SemanticModel model = SemanticModelBuilder.builder(lightCatalog()).build();
 
-    assertThat(model.getGraph(SemanticFacet.shapes).isEmpty(), is(true));
-    assertThat(
-        model.getGraph(SemanticFacet.header).contains(null, RDF.type, OWL2.Ontology), is(true));
+    final Model shapes = model.getGraph(SemanticFacet.shapes);
+    assertThat(shapes.contains(shapes.getResource(BASE), RDF.type, OWL2.Ontology), is(true));
+    assertThat(shapes.contains(shapes.getResource(BASE), RDF.type, DCAT.Catalog), is(true));
+    assertThat(shapes.contains(null, RDF.type, SHACLM.NodeShape), is(false));
+    assertThat(shapes.contains(null, RDF.type, DCAT.Dataset), is(false));
+    assertThat(subjects(shapes).size(), is(1));
+
+    final Model concepts = model.getGraph(SemanticFacet.concepts);
+    assertThat(concepts.contains(null, RDF.type, SKOS.ConceptScheme), is(true));
+    assertThat(concepts.contains(null, RDF.type, OWL2.Ontology), is(false));
   }
 
   @Test
@@ -166,24 +187,22 @@ public class SemanticModelTest {
     final Model graph = model.getGraph();
     assertThat(graph.contains(null, RDF.type, SHACLM.NodeShape), is(true));
     assertThat(graph.contains(null, RDF.type, SKOS.ConceptScheme), is(false));
-    assertThat(graph.contains(null, RDF.type, OWL2.Ontology), is(false));
+    assertThat(graph.contains(null, RDF.type, OWL2.Ontology), is(true));
   }
 
   @Test
   public void subjectsAreDisjointAcrossFacets(final DatabaseConnectionSource connectionSource) {
     final SemanticModel model = SemanticModelBuilder.builder(crawl(connectionSource)).build();
 
-    final Set<Resource> header = subjects(model.getGraph(SemanticFacet.header));
-    final Set<Resource> types = subjects(model.getGraph(SemanticFacet.object_types));
-    final Set<Resource> shapes = subjects(model.getGraph(SemanticFacet.shapes));
-    assertThat(header.isEmpty() || types.isEmpty() || shapes.isEmpty(), is(false));
-    assertThat(header.stream().noneMatch(types::contains), is(true));
-    assertThat(header.stream().noneMatch(shapes::contains), is(true));
-    assertThat(types.stream().noneMatch(shapes::contains), is(true));
-    // The header facet holds only the ontology header node, which lists the schemas
-    // by IRI
-    assertThat(header.size(), is(1));
-    assertThat(header.iterator().next().getURI(), is(BASE));
+    final Model conceptsGraph = model.getGraph(SemanticFacet.concepts);
+    final Model shapesGraph = model.getGraph(SemanticFacet.shapes);
+    final Set<Resource> concepts = subjects(conceptsGraph);
+    final Set<Resource> shapes = subjects(shapesGraph);
+    assertThat(concepts.isEmpty() || shapes.isEmpty(), is(false));
+    assertThat(concepts.stream().noneMatch(shapes::contains), is(true));
+    final Resource catalog = shapesGraph.getResource(BASE);
+    assertThat(shapes.contains(catalog), is(true));
+    assertThat(concepts.contains(conceptsGraph.getResource(BASE)), is(false));
   }
 
   @Test
@@ -236,19 +255,20 @@ public class SemanticModelTest {
   }
 
   @Test
-  public void theUnionIsInTheOrderOfTheFacetsWhateverOrderWasRequested(
+  public void theUnionListsConceptsThenCatalogAndSchemasWhateverOrderWasRequested(
       final DatabaseConnectionSource connectionSource) {
     final SemanticModel model =
         SemanticModelBuilder.builder(crawl(connectionSource))
-            .withFacets(List.of(SemanticFacet.shapes, SemanticFacet.header))
+            .withFacets(List.of(SemanticFacet.shapes, SemanticFacet.concepts))
             .build();
 
     final Model union = model.getGraph();
-    // The graph lists triples in the order they were added, so the first one is the
-    // header's
-    final Resource header = union.wrapAsResource(union.getGraph().find().next().getSubject());
-    assertThat(header.getURI(), is(BASE));
-    assertThat(union.contains(header, RDF.type, OWL2.Ontology), is(true));
-    assertThat(model.getGraph().contains(null, RDF.type, SKOS.ConceptScheme), is(false));
+    final List<Resource> subjects = subjectsInOrder(union);
+    final Resource conceptScheme =
+        union.listResourcesWithProperty(RDF.type, SKOS.ConceptScheme).next();
+    final Resource catalog = union.getResource(BASE);
+    final Resource schema = union.getResource(BASE + "PUBLIC/BOOKS/");
+    assertThat(subjects.indexOf(conceptScheme) < subjects.indexOf(catalog), is(true));
+    assertThat(subjects.indexOf(catalog) < subjects.indexOf(schema), is(true));
   }
 }

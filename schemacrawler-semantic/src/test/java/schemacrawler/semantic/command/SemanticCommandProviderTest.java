@@ -13,19 +13,29 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static schemacrawler.tools.commandline.utility.CommandLineUtility.addPluginHelpCommands;
+import static schemacrawler.tools.commandline.utility.CommandLineUtility.newCommandLine;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ServiceLoader;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import picocli.CommandLine;
+import picocli.CommandLine.Help;
 import schemacrawler.schemacrawler.exceptions.ConfigurationException;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import schemacrawler.semantic.command.options.SemanticOptionsBuilder;
 import schemacrawler.tools.command.CommandRegistry;
 import schemacrawler.tools.command.SchemaCrawlerCommandProvider;
+import schemacrawler.tools.commandline.SchemaCrawlerShellCommands;
+import schemacrawler.tools.commandline.state.ShellState;
+import schemacrawler.tools.commandline.state.StateFactory;
 import schemacrawler.tools.executable.commandline.PluginCommand;
 import schemacrawler.tools.options.Config;
 import schemacrawler.tools.options.ConfigUtility;
@@ -84,7 +94,20 @@ public class SemanticCommandProviderTest {
     config.put("facets", "shapes,vocabulary");
     final ConfigurationException e =
         assertThrows(ConfigurationException.class, () -> provider.newCommand("rdf", config));
-    assertThat(e.getMessage(), containsString("header, object-types, shapes"));
+    assertThat(e.getMessage(), containsString("concepts, shapes"));
+  }
+
+  @Test
+  public void helpListsTheAvailableFacets() {
+    final CommandLine parent =
+        newCommandLine(new SchemaCrawlerShellCommands(), new StateFactory(new ShellState()));
+    addPluginHelpCommands(parent, () -> List.of(provider.getHelpCommand()));
+    final StringWriter output = new StringWriter();
+    parent.getSubcommands().get("command:rdf").usage(new PrintWriter(output), Help.Ansi.OFF);
+    final String help = output.toString();
+    assertThat(help, containsString("concepts"));
+    assertThat(help, containsString("shapes"));
+    assertThat(help, not(containsString("header")));
   }
 
   @Test

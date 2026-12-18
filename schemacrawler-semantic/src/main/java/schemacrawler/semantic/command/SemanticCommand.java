@@ -35,8 +35,8 @@ public final class SemanticCommand extends AbstractSchemaCrawlerCommand<Semantic
   static final PropertyName COMMAND =
       new PropertyName(
           "rdf",
-          "Generate RDF for the database schema: an ontology header, SKOS concepts and SHACL"
-              + " shapes");
+          "Generate RDF for the database schema: SKOS concepts and SHACL shapes, with the catalog"
+              + " node of the database");
 
   private final IntSupplier javaVersion;
 

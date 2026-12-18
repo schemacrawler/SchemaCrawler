@@ -19,8 +19,7 @@ import java.util.Map;
 import org.apache.jena.rdf.model.Model;
 import schemacrawler.schema.Catalog;
 import schemacrawler.semantic.command.options.SemanticOptionsBuilder;
-import schemacrawler.semantic.generate.HeaderFacetBuilder;
-import schemacrawler.semantic.generate.ObjectTypesFacetBuilder;
+import schemacrawler.semantic.generate.ConceptSchemeBuilder;
 import schemacrawler.semantic.generate.ShapesFacetBuilder;
 import schemacrawler.semantic.model.SemanticFacet;
 import schemacrawler.semantic.model.SemanticModel;
@@ -98,7 +97,7 @@ public final class SemanticModelBuilder implements Builder<SemanticModel> {
   }
 
   /**
-   * Sets the title, which labels the ontology header.
+   * Sets the title, which labels the catalog node.
    *
    * @param title Title, may be blank
    * @return Builder
@@ -110,9 +109,8 @@ public final class SemanticModelBuilder implements Builder<SemanticModel> {
 
   private Model buildFacet(final SemanticFacet facet) {
     return switch (facet) {
-      case header -> new HeaderFacetBuilder(baseIri, title, catalog).build();
-      case object_types -> new ObjectTypesFacetBuilder().build();
-      case shapes -> new ShapesFacetBuilder(baseIri, catalog).build();
+      case concepts -> new ConceptSchemeBuilder().build();
+      case shapes -> new ShapesFacetBuilder(baseIri, title, catalog).build();
     };
   }
 }

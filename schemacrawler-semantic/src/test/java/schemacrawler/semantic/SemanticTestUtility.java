@@ -19,7 +19,7 @@ public final class SemanticTestUtility {
    * Builds the union of all facets of a catalog.
    *
    * @param baseIri Base IRI
-   * @param title Title of the header, may be blank
+   * @param title Title of the catalog node, may be blank
    * @param catalog Catalog or catalog projection
    * @return Graph of all facets
    */

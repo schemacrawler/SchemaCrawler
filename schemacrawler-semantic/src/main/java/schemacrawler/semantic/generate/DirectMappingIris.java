@@ -37,7 +37,7 @@ import schemacrawler.utility.identity.TableId;
  * by {@link IriSafeEncoder}.
  *
  * <ul>
- *   <li>header: {@code <base>}
+ *   <li>catalog: {@code <base>}
  *   <li>schema: {@code <base><schema segment>/}
  *   <li>table: {@code <base><schema segment>/ <table> }
  *   <li>column: {@code <table> #<column>}
@@ -65,6 +65,15 @@ class DirectMappingIris {
     requireNonNull(baseIri, "No base IRI provided");
     base = baseIri.endsWith("/") ? baseIri : baseIri + "/";
     encoder = new IriSafeEncoder();
+  }
+
+  /**
+   * Gets the IRI of the catalog node, which is the base IRI.
+   *
+   * @return IRI
+   */
+  IRIx catalog() {
+    return iri(base);
   }
 
   /**
@@ -101,15 +110,6 @@ class DirectMappingIris {
             .map(reference -> new ColumnId(table, reference.getForeignKeyColumn().getName()))
             .toList();
     return link(table, columns);
-  }
-
-  /**
-   * Gets the IRI of the header, which is the base IRI.
-   *
-   * @return IRI
-   */
-  IRIx header() {
-    return iri(base);
   }
 
   /**

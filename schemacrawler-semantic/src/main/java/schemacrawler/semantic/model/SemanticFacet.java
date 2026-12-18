@@ -18,16 +18,14 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * A part of the semantic model that can be built and retrieved on its own. The command-line name of
- * a facet uses hyphens, as in {@code object-types}. This type holds no Jena type, so that it loads
- * on a Java 17 runtime.
+ * A part of the semantic model that can be built and retrieved on its own. The command-line facet
+ * names are {@code concepts} and {@code shapes}. This type holds no Jena type, so that it loads on
+ * a Java 17 runtime.
  */
 public enum SemanticFacet {
 
-  /** The ontology header node of the database, which lists its schemas. */
-  header,
-  /** The SKOS concept scheme of the SchemaCrawler object types. */
-  object_types,
+  /** The SKOS concept scheme of the SchemaCrawler object types, written as concepts. */
+  concepts,
   /** The SHACL shapes of the schemas, tables and their columns, keys and constraints. */
   shapes;
 
@@ -52,9 +50,9 @@ public enum SemanticFacet {
   }
 
   /**
-   * Parses one facet name, ignoring case, and accepting a hyphen or an underscore.
+   * Parses one facet name, ignoring case.
    *
-   * @param value Facet name, such as {@code object-types}
+   * @param value Facet name, {@code concepts} or {@code shapes}
    * @return Facet
    * @throws IllegalArgumentException If the name is blank or is not a facet; the message lists the
    *     valid names

@@ -8,11 +8,14 @@
 
 package schemacrawler.semantic.command;
 
+import static com.github.stefanbirkner.systemlambda.SystemLambda.restoreSystemProperties;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.startsWith;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static schemacrawler.test.utility.CommandlineTestUtility.commandlineExecution;
 
 import java.io.ByteArrayInputStream;
@@ -28,11 +31,14 @@ import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.test.utility.WithTestDatabase;
 import us.fatehi.test.utility.DatabaseConnectionInfo;
+import us.fatehi.utility.process.SystemExitException;
 
 @EnabledOnJava21
 @WithTestDatabase
@@ -47,6 +53,10 @@ public class SemanticCommandLineTest {
     "# JVM system:"
   };
 
+  private static final String[] PREFIXES = {
+    "sh", "xsd", "rdfs", "dcterms", "dcat", "owl", "skos", "sc", "scc"
+  };
+
   private static Map<String, String> args(final String... keyValues) {
     final Map<String, String> args = new HashMap<>();
     args.put("--info-level", "maximum");
@@ -54,6 +64,31 @@ public class SemanticCommandLineTest {
       args.put(keyValues[i], keyValues[i + 1]);
     }
     return args;
+  }
+
+  private static void assertCommentBlockAndPrefixes(final Path output) throws Exception {
+    final List<String> lines = Files.readAllLines(output, StandardCharsets.UTF_8);
+    for (int i = 0; i < HEADER_LABELS.length; i++) {
+      assertThat(lines.get(i), startsWith(HEADER_LABELS[i]));
+    }
+
+    final List<String> prefixLines =
+        lines.subList(HEADER_LABELS.length + 1, HEADER_LABELS.length + 1 + PREFIXES.length);
+    assertThat(prefixLines.stream().allMatch(line -> line.startsWith("PREFIX ")), is(true));
+    for (final String prefix : PREFIXES) {
+      assertThat(
+          prefixLines.stream().anyMatch(line -> line.startsWith("PREFIX " + prefix + ":")),
+          is(true));
+    }
+  }
+
+  private static int indexOfLineStartingWith(final List<String> lines, final String prefix) {
+    for (int i = 0; i < lines.size(); i++) {
+      if (lines.get(i).startsWith(prefix)) {
+        return i;
+      }
+    }
+    return -1;
   }
 
   private static Lang langOf(final RdfOutputFormat format) {
@@ -127,27 +162,40 @@ public class SemanticCommandLineTest {
   @Test
   public void facetsSelectWhatIsWritten(final DatabaseConnectionInfo connectionInfo)
       throws Exception {
+    final Path allFacets = commandlineExecution(connectionInfo, "rdf", args(), "turtle");
+    final String allFacetsText = Files.readString(allFacets, StandardCharsets.UTF_8);
+    assertCommentBlockAndPrefixes(allFacets);
+    assertThat(allFacetsText, containsString("owl:Ontology"));
+    assertThat(allFacetsText, containsString("dcat:Catalog"));
+    final int conceptScheme = allFacetsText.indexOf("scc:    a");
+    final int catalogNode = allFacetsText.indexOf("<https://example.org/db/>\n        a");
+    final int schema = allFacetsText.indexOf("\n<https://example.org/db/PUBLIC/BOOKS/>\n");
+    final int firstShape = allFacetsText.indexOf("sh:NodeShape");
+    assertThat(conceptScheme, greaterThan(-1));
+    assertThat(catalogNode, greaterThan(conceptScheme));
+    assertThat(schema, greaterThan(catalogNode));
+    assertThat(firstShape, greaterThan(schema));
+
     final Path shapes =
         commandlineExecution(connectionInfo, "rdf", args("--facets", "shapes"), "turtle");
     final String shapesText = Files.readString(shapes, StandardCharsets.UTF_8);
     assertThat(shapesText, containsString("sh:NodeShape"));
     assertThat(shapesText, not(containsString("skos:ConceptScheme")));
-    assertThat(shapesText, not(containsString("owl:Ontology")));
+    assertThat(shapesText, containsString("owl:Ontology"));
+    assertCommentBlockAndPrefixes(shapes);
+    final List<String> shapesLines = Files.readAllLines(shapes, StandardCharsets.UTF_8);
+    final int firstShapesSubject =
+        indexOfLineStartingWith(shapesLines, "<https://example.org/db/>");
+    assertThat(firstShapesSubject, greaterThan(HEADER_LABELS.length + PREFIXES.length));
 
-    final Path headerAndTypes =
-        commandlineExecution(
-            connectionInfo, "rdf", args("--facets", "Header,Object-Types"), "turtle");
-    final String text = Files.readString(headerAndTypes, StandardCharsets.UTF_8);
-    assertThat(text, containsString("owl:Ontology"));
-    assertThat(text, containsString("skos:ConceptScheme"));
-    assertThat(text, not(containsString("sh:NodeShape")));
-
-    // The enum name is accepted as well as the command-line name
-    final Path underscore =
-        commandlineExecution(connectionInfo, "rdf", args("--facets", "object_types"), "turtle");
-    final String underscoreText = Files.readString(underscore, StandardCharsets.UTF_8);
-    assertThat(underscoreText, containsString("skos:ConceptScheme"));
-    assertThat(underscoreText, not(containsString("sh:NodeShape")));
+    final Path concepts =
+        commandlineExecution(connectionInfo, "rdf", args("--facets", "concepts"), "turtle");
+    final String conceptsText = Files.readString(concepts, StandardCharsets.UTF_8);
+    assertThat(conceptsText, containsString("skos:ConceptScheme"));
+    assertThat(conceptsText, not(containsString("owl:Ontology")));
+    assertThat(conceptsText, not(containsString("dcat:Catalog")));
+    assertThat(conceptsText, not(containsString("sh:NodeShape")));
+    assertCommentBlockAndPrefixes(concepts);
   }
 
   @Test
@@ -193,6 +241,24 @@ public class SemanticCommandLineTest {
     final String text = Files.readString(output, StandardCharsets.UTF_8);
     assertThat(text, not(containsString("generated by")));
     assertThat(text, not(containsString("JVM system")));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"header", "object-types", "object_types"})
+  public void retiredFacetNamesAreRejectedWithoutOutput(
+      final String facet, final DatabaseConnectionInfo connectionInfo, @TempDir final Path tempDir)
+      throws Exception {
+    final Path output = tempDir.resolve(facet + ".ttl");
+    restoreSystemProperties(
+        () -> {
+          System.setProperty("SC_EXIT_WITH_EXCEPTION", "true");
+          assertThrows(
+              SystemExitException.class,
+              () ->
+                  commandlineExecution(
+                      connectionInfo, "rdf", args("--facets", facet), null, "turtle", output));
+        });
+    assertThat(Files.exists(output), is(false));
   }
 
   @Test

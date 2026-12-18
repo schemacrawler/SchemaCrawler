@@ -32,9 +32,8 @@ public interface SemanticModel {
   List<SemanticFacet> getFacets();
 
   /**
-   * Gets the union of the facet graphs, listing the header first, then the object types, then the
-   * shapes, whatever order the facets were requested in. Each call returns a new graph that the
-   * caller owns.
+   * Gets the union of the facet graphs, listing the concepts first and then the shapes, whatever
+   * order the facets were requested in. Each call returns a new graph that the caller owns.
    *
    * @return New graph with the standard prefixes
    */

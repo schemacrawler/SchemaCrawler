@@ -19,14 +19,14 @@ import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
+import schemacrawler.semantic.annotations.CatalogAnnotation;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
-import schemacrawler.semantic.annotations.HeaderAnnotation;
 
 /**
- * Writes the header node of the database, which is both an {@code owl:Ontology} and a {@code
+ * Writes the catalog node of the database, which is both an {@code owl:Ontology} and a {@code
  * dcat:Catalog}. It has no generation timestamp.
  */
-class HeaderBuilder extends AbstractShapeBuilder implements ResourceBuilder {
+class CatalogBuilder extends AbstractShapeBuilder implements ResourceBuilder {
 
   private final Catalog catalog;
   private final String title;
@@ -38,26 +38,26 @@ class HeaderBuilder extends AbstractShapeBuilder implements ResourceBuilder {
    * @param catalog Catalog, whose schemas that have tables are listed
    * @param title Output title, may be blank
    */
-  HeaderBuilder(final ShapeContext context, final Catalog catalog, final String title) {
+  CatalogBuilder(final ShapeContext context, final Catalog catalog, final String title) {
     super(context);
     this.catalog = requireNonNull(catalog, "No catalog provided");
     this.title = trimToEmpty(title);
   }
 
   /**
-   * Adds the header node.
+   * Adds the catalog node.
    *
-   * @return Node of the header
+   * @return Node of the catalog
    */
   @Override
   public Resource build() {
-    final String headerTitle = title;
-    final Resource node = resource(iris.header());
+    final String catalogTitle = title;
+    final Resource node = resource(iris.catalog());
     node.addProperty(RDF.type, OWL2.Ontology);
     node.addProperty(RDF.type, DCAT.Catalog);
-    addString(node, RDFS.label, headerTitle);
-    addString(node, DCTerms.title, headerTitle);
-    addExtracted(node, catalog, HeaderAnnotation.values());
+    addString(node, RDFS.label, catalogTitle);
+    addString(node, DCTerms.title, catalogTitle);
+    addExtracted(node, catalog, CatalogAnnotation.values());
     addObjectType(node, ConceptualObjectType.catalog);
     for (final Schema schema : CatalogSchemas.schemasWithTables(catalog)) {
       final Resource schemaNode = resource(iris.schema(schema));

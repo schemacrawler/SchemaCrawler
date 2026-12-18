@@ -33,14 +33,14 @@ import schemacrawler.schema.Catalog;
 import schemacrawler.schema.DatabaseInfo;
 import schemacrawler.schema.Schema;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.semantic.annotations.HeaderAnnotation;
+import schemacrawler.semantic.annotations.CatalogAnnotation;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.test.utility.crawl.LightTable;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
 @EnabledOnJava21
-public class SchemaAndHeaderBuilderTest {
+public class SchemaAndCatalogBuilderTest {
 
   private Model model;
   private ShapeContext context;
@@ -61,7 +61,7 @@ public class SchemaAndHeaderBuilderTest {
   }
 
   @Test
-  public void headerWithATitle() {
+  public void catalogNodeWithATitle() {
     final Catalog catalog = mock(Catalog.class);
     final DatabaseInfo info = mock(DatabaseInfo.class);
     when(info.getProductName()).thenReturn("HSQL Database Engine");
@@ -71,7 +71,7 @@ public class SchemaAndHeaderBuilderTest {
     final Schema emptySchema = schema(null, "EMPTY");
     when(catalog.getSchemas()).thenReturn(List.of(schema, emptySchema));
     when(catalog.hasTables(schema)).thenReturn(true);
-    new HeaderBuilder(context, catalog, "Shop database").build();
+    new CatalogBuilder(context, catalog, "Shop database").build();
 
     final Resource node = model.getResource(BASE);
     assertThat(node.hasProperty(RDF.type, OWL2.Ontology), is(true));
@@ -83,17 +83,17 @@ public class SchemaAndHeaderBuilderTest {
     // A schema that has no table in the catalog is left out
     assertThat(node.listProperties(DCAT.dataset).toList().size(), is(1));
     assertThat(
-        node.getProperty(model.createProperty(HeaderAnnotation.productName.iri())).getString(),
+        node.getProperty(model.createProperty(CatalogAnnotation.productName.iri())).getString(),
         is("HSQL Database Engine"));
     assertThat(
-        node.getProperty(model.createProperty(HeaderAnnotation.productVersion.iri())).getString(),
+        node.getProperty(model.createProperty(CatalogAnnotation.productVersion.iri())).getString(),
         is("2.7.4"));
   }
 
   @Test
-  public void headerWithoutATitleAndNoTimestamp() {
+  public void catalogNodeWithoutATitleAndNoTimestamp() {
     final Catalog catalog = mock(Catalog.class);
-    new HeaderBuilder(context, catalog, "  ").build();
+    new CatalogBuilder(context, catalog, "  ").build();
 
     final Resource node = model.getResource(BASE);
     assertThat(node.hasProperty(RDFS.label), is(false));

@@ -18,7 +18,7 @@ import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
 
-/** Finds the schemas that the header and the shapes describe. */
+/** Finds the schemas that the catalog node and the shapes describe. */
 final class CatalogSchemas {
 
   /**

@@ -79,7 +79,7 @@ public class ArgumentChecksTest {
     assertThrows(NullPointerException.class, () -> new SchemaBuilder(context, null, List.of()));
     assertThrows(
         NullPointerException.class, () -> new SchemaBuilder(context, table.getSchema(), null));
-    assertThrows(NullPointerException.class, () -> new HeaderBuilder(context, null, ""));
+    assertThrows(NullPointerException.class, () -> new CatalogBuilder(context, null, ""));
   }
 
   @Test
