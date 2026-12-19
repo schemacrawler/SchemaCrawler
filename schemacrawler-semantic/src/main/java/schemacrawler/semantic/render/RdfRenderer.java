@@ -25,7 +25,7 @@ import schemacrawler.semantic.command.RdfOutputFormat;
  * Checks that a generated graph is valid SHACL, and then writes it. Nothing is written when the
  * graph is not valid.
  */
-class RdfRenderer {
+final class RdfRenderer {
 
   /**
    * Resolves the Jena format of an output format.

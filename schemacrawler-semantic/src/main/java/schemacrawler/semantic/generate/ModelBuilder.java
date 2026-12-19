@@ -11,12 +11,5 @@ package schemacrawler.semantic.generate;
 import org.apache.jena.rdf.model.Model;
 import us.fatehi.utility.Builder;
 
-/**
- * Convoluted interface to allow for subclasses builders, while maintaining a fluent interface.
- *
- * @param <O> Options to be built
- * @see <a href=
- *     "https://stackoverflow.com/questions/17164375/subclassing-a-java-builder-class">Subclassing a
- *     Java Builder class</a>
- */
+/** Builds the model of one facet, as a graph that the caller owns. */
 public interface ModelBuilder extends Builder<Model> {}

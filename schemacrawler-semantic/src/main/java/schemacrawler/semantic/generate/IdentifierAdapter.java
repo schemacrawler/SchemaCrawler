@@ -23,7 +23,7 @@ import schemacrawler.utility.identity.ObjectIds;
  * Adapts the identifiers of the Core identity package to Jena IRIs. The IRI is the identifier's own
  * URI, unchanged; this class does no encoding of its own, so it cannot drift from Core.
  */
-class IdentifierAdapter {
+final class IdentifierAdapter {
 
   /**
    * Gets the IRI of an identifier, which is its URI.

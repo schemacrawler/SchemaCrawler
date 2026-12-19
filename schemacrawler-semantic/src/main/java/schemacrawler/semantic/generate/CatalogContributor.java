@@ -21,9 +21,11 @@ import schemacrawler.semantic.annotations.ConceptualObjectType;
 
 /**
  * Writes the catalog node of the database, which is both an {@code owl:Ontology} and a {@code
- * dcat:Catalog}, then each of its schemas that has tables. It has no generation timestamp.
+ * dcat:Catalog}, then calls a {@link SchemaContributor} for each of its schemas that has tables. It
+ * is the first level of the catalog, schema and table contributors, and has no generation
+ * timestamp.
  */
-class CatalogContributor extends AbstractShapeBuilder implements ResourceContributor {
+final class CatalogContributor extends AbstractShapeContributor implements ResourceContributor {
 
   /**
    * Creates a contributor.
@@ -47,7 +49,7 @@ class CatalogContributor extends AbstractShapeBuilder implements ResourceContrib
     addExtracted(node, catalog, CatalogAnnotation.values());
     addObjectType(node, ConceptualObjectType.catalog);
 
-    final List<Schema> schemas = CatalogSchemas.schemasWithTables(catalog);
+    final List<Schema> schemas = schemasWithTables();
     for (final Schema schema : schemas) {
       final Resource schemaNode = resource(iris.schema(schema));
       node.addProperty(DCTerms.hasPart, schemaNode);
@@ -56,5 +58,15 @@ class CatalogContributor extends AbstractShapeBuilder implements ResourceContrib
     for (final Schema schema : schemas) {
       new SchemaContributor(context, schema).contribute();
     }
+  }
+
+  /**
+   * Lists the schemas that have tables in the catalog. A schema that has no table in the catalog,
+   * such as one that a projection emptied, is left out.
+   *
+   * @return Schemas that have tables, in the order of the catalog
+   */
+  private List<Schema> schemasWithTables() {
+    return catalog.getSchemas().stream().filter(catalog::hasTables).toList();
   }
 }

@@ -20,10 +20,11 @@ import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 
 /**
- * Writes a schema as a {@code dcat:Dataset} that has its tables as parts, then the shapes of those
- * tables.
+ * Writes a schema as a {@code dcat:Dataset} that has its tables as parts, then calls a {@link
+ * TableContributor} for each of those tables. The catalog contributor calls it for each schema that
+ * has tables.
  */
-class SchemaContributor extends AbstractShapeBuilder implements ResourceContributor {
+final class SchemaContributor extends AbstractShapeContributor implements ResourceContributor {
 
   private final Schema schema;
 

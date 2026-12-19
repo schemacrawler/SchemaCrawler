@@ -25,10 +25,11 @@ import schemacrawler.semantic.annotations.KeyAnnotation;
  * Writes the ordered key-column nodes of primary keys, unique constraints, unique indexes and
  * foreign keys. A key-column node is identified by the SchemaCrawler identifier of the key column,
  * and is anonymous when its key has no identifier. It is descriptive and is not a property shape.
+ * The foreign key and uniqueness contributors call it for the key columns of the keys they write.
  */
-class KeyColumnBuilder extends AbstractShapeBuilder {
+final class KeyColumnContributor extends AbstractShapeContributor {
 
-  KeyColumnBuilder(final ShapeContext context) {
+  KeyColumnContributor(final ShapeContext context) {
     super(context);
   }
 

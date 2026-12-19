@@ -25,7 +25,8 @@ import schemacrawler.semantic.annotations.TriggerAnnotation;
  * Writes CHECK constraints and triggers as named nodes below their table. They only describe the
  * schema and change nothing that the shapes validate.
  */
-class ConstraintContributor extends AbstractShapeBuilder implements TableDetailsContributor {
+final class ConstraintContributor extends AbstractShapeContributor
+    implements TableDetailsContributor {
 
   private static final Logger LOGGER = Logger.getLogger(ConstraintContributor.class.getName());
 

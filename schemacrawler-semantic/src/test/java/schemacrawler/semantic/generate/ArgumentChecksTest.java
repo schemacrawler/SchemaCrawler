@@ -43,7 +43,7 @@ public class ArgumentChecksTest {
   @Test
   public void builderMethodsRejectMissingArguments() {
     final ShapeContext context = new ShapeContext(mock(Catalog.class), model, iris, identifiers);
-    final KeyColumnBuilder keyColumns = new KeyColumnBuilder(context);
+    final KeyColumnContributor keyColumns = new KeyColumnContributor(context);
     final ColumnContributor columns = new ColumnContributor(context);
     final ConstraintContributor constraints = new ConstraintContributor(context);
     final ForeignKeyContributor foreignKeys = new ForeignKeyContributor(context, keyColumns);

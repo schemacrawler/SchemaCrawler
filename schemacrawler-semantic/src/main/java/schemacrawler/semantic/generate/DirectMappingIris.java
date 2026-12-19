@@ -48,7 +48,7 @@ import schemacrawler.utility.identity.TableId;
  * the one that exists when it has only one, and {@code _} when it has neither. The names are used
  * as they are, never in the quoted form of {@code getFullName()}.
  */
-class DirectMappingIris {
+final class DirectMappingIris {
 
   /** The schema segment of a schema that has no name and no catalog. */
   private static final String BLANK_SCHEMA = "_";
@@ -57,7 +57,7 @@ class DirectMappingIris {
   private final NameEncoder encoder;
 
   /**
-   * Creates the builder for a base IRI.
+   * Creates the Direct Mapping IRIs for a base IRI.
    *
    * @param baseIri Absolute base IRI; a trailing slash is added when it is missing
    */

@@ -15,7 +15,8 @@ import schemacrawler.schema.Catalog;
 
 /**
  * Builds the {@code shapes} facet: the catalog node of the database, then the SHACL shapes of its
- * schemas, tables and their columns, keys and constraints.
+ * schemas, tables and their columns, keys and constraints. It starts the {@link
+ * CatalogContributor}, which calls the schema contributors, which call the table contributors.
  */
 public final class ShapesFacetBuilder implements ModelBuilder {
 

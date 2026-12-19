@@ -23,7 +23,7 @@ import schemacrawler.semantic.model.implementation.SemanticModelBuilder;
  * entry point from the command into the classes that load Jena, so the command loads Jena only
  * after its Java version check.
  */
-public class RdfWriter {
+public final class RdfWriter {
 
   private final SemanticOptions options;
 

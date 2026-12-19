@@ -49,14 +49,14 @@ public class ConstraintContributorTest {
   private static final String BOOKS = BASE + "PUBLIC/BOOKS";
 
   private Model model;
-  private ConstraintContributor builder;
+  private ConstraintContributor contributor;
   private Resource tableNode;
   private LightTable table;
 
   @Test
   public void checkConstraint() {
     tableConstraint(table, "CK_PRICE_POSITIVE", TableConstraintType.check, "PRICE > 0");
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node =
         model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_PRICE_POSITIVE");
@@ -77,7 +77,7 @@ public class ConstraintContributorTest {
   @Test
   public void checkConstraintWithoutADefinition() {
     tableConstraint(table, "CK_X", TableConstraintType.check, null);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
     assertThat(node.hasProperty(sc(CheckConstraintAnnotation.checkDefinition)), is(false));
@@ -88,7 +88,7 @@ public class ConstraintContributorTest {
   @CaptureLogs
   public void namelessCheckConstraintIsNotWritten(final CapturedLogs logs) {
     tableConstraint(table, null, TableConstraintType.check, "PRICE > 0");
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(model.isEmpty(), is(true));
     assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
@@ -98,7 +98,7 @@ public class ConstraintContributorTest {
   public void objectTypeAndSchema() {
     tableConstraint(table, "CK_X", TableConstraintType.check, "PRICE > 0");
     trigger(table, "TRG_X");
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource check = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
     final Resource trigger = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_X");
@@ -120,14 +120,14 @@ public class ConstraintContributorTest {
   @Test
   public void otherConstraintsAreIgnored() {
     tableConstraint(table, "UQ_X", TableConstraintType.unique, null);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
     assertThat(model.isEmpty(), is(true));
   }
 
   @BeforeEach
   public void setUp() {
     model = model();
-    builder =
+    contributor =
         new ConstraintContributor(
             new ShapeContext(
                 mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter()));
@@ -140,7 +140,7 @@ public class ConstraintContributorTest {
     final LightTrigger trigger = trigger(table, "TRG_AUDIT");
     trigger.setEventManipulationTypes(Set.of(EventManipulationType.insert));
     trigger.setConditionTiming(ConditionTimingType.before);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_AUDIT");
     assertThat(tableNode.hasProperty(sc(TableAnnotation.trigger), node), is(true));
@@ -157,7 +157,7 @@ public class ConstraintContributorTest {
   @Test
   public void triggerWithoutEventAndTiming() {
     trigger(table, "TRG_PLAIN");
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_PLAIN");
     assertThat(node.hasProperty(SHACLM.name), is(true));

@@ -32,15 +32,16 @@ import schemacrawler.semantic.annotations.ForeignKeyAnnotation;
  * the columns and not on the name of the foreign key, so foreign keys over the same columns share
  * one shape.
  */
-class ForeignKeyContributor extends AbstractShapeBuilder implements TableDetailsContributor {
+final class ForeignKeyContributor extends AbstractShapeContributor
+    implements TableDetailsContributor {
 
   private static final Logger LOGGER = Logger.getLogger(ForeignKeyContributor.class.getName());
 
-  private final KeyColumnBuilder keyColumns;
+  private final KeyColumnContributor keyColumns;
 
-  ForeignKeyContributor(final ShapeContext context, final KeyColumnBuilder keyColumns) {
+  ForeignKeyContributor(final ShapeContext context, final KeyColumnContributor keyColumns) {
     super(context);
-    this.keyColumns = requireNonNull(keyColumns, "No key columns builder provided");
+    this.keyColumns = requireNonNull(keyColumns, "No key column contributor provided");
   }
 
   /**

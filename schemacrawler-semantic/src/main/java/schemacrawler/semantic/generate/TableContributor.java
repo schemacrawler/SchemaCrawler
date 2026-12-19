@@ -19,11 +19,12 @@ import schemacrawler.schema.Table;
 import schemacrawler.semantic.annotations.TableAnnotation;
 
 /**
- * Writes each table or view as one node that is both an {@code rdfs:Class} and an {@code
- * sh:NodeShape}, so that every instance of the class is validated against the shape, and has
- * contributors add its columns, foreign keys, keys and constraints.
+ * Writes a table or view as one node that is both an {@code rdfs:Class} and an {@code
+ * sh:NodeShape}, so that every instance of the class is validated against the shape. It then has
+ * the {@link TableDetailsContributor}s add the columns, foreign keys, keys and constraints to that
+ * node. It is the last level of the catalog, schema and table contributors.
  */
-class TableContributor extends AbstractShapeBuilder implements ResourceContributor {
+final class TableContributor extends AbstractShapeContributor implements ResourceContributor {
 
   private final Table table;
   private final TableDetailsContributor columns;
@@ -41,7 +42,7 @@ class TableContributor extends AbstractShapeBuilder implements ResourceContribut
   TableContributor(final ShapeContext context, final Table table) {
     super(context);
     this.table = requireNonNull(table, "No table provided");
-    final KeyColumnBuilder keyColumns = new KeyColumnBuilder(context);
+    final KeyColumnContributor keyColumns = new KeyColumnContributor(context);
     columns = new ColumnContributor(context);
     foreignKeys = new ForeignKeyContributor(context, keyColumns);
     uniqueness = new UniquenessContributor(context, keyColumns);

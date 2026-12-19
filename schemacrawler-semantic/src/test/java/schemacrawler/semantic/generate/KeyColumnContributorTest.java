@@ -39,10 +39,10 @@ import schemacrawler.test.utility.crawl.LightColumn;
 import schemacrawler.test.utility.crawl.LightTable;
 
 @EnabledOnJava21
-public class KeyColumnBuilderTest {
+public class KeyColumnContributorTest {
 
   private Model model;
-  private KeyColumnBuilder builder;
+  private KeyColumnContributor contributor;
   private LightTable table;
 
   @Test
@@ -52,7 +52,7 @@ public class KeyColumnBuilderTest {
     final PrimaryKey key = primaryKey(table, "PK_LINES", orderId, lineNo);
     final Resource keyNode =
         model.createResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/PK_LINES");
-    builder.keyColumns(keyNode, key, List.of(orderId, lineNo));
+    contributor.keyColumns(keyNode, key, List.of(orderId, lineNo));
 
     final List<RDFNode> nodes =
         model.listObjectsOfProperty(keyNode, sc(KeyAnnotation.keyColumn)).toList();
@@ -80,7 +80,7 @@ public class KeyColumnBuilderTest {
     final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     final Index index = index(table, null, true, isbn);
     final Resource keyNode = model.createResource();
-    builder.keyColumns(keyNode, index, List.of(isbn));
+    contributor.keyColumns(keyNode, index, List.of(isbn));
 
     final RDFNode node = keyNode.getProperty(sc(KeyAnnotation.keyColumn)).getObject();
     assertThat(node.isAnon(), is(true));
@@ -91,8 +91,8 @@ public class KeyColumnBuilderTest {
   @BeforeEach
   public void setUp() {
     model = model();
-    builder =
-        new KeyColumnBuilder(
+    contributor =
+        new KeyColumnContributor(
             new ShapeContext(
                 mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter()));
     table = table("PUBLIC", "ORDER_LINES");
@@ -104,7 +104,7 @@ public class KeyColumnBuilderTest {
     final Index index = index(table, "UQ_IDX", true, isbn);
     final Resource keyNode =
         model.createResource("catalog://tables/PUBLIC.ORDER_LINES/indexes/UQ_IDX");
-    builder.keyColumns(keyNode, index, List.of(isbn));
+    contributor.keyColumns(keyNode, index, List.of(isbn));
 
     assertThat(
         model.contains(

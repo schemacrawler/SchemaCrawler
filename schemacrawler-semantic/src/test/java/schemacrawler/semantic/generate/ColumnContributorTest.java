@@ -47,7 +47,7 @@ public class ColumnContributorTest {
   private static final String XSD = "http://www.w3.org/2001/XMLSchema#";
 
   private Model model;
-  private ColumnContributor builder;
+  private ColumnContributor contributor;
   private Resource tableNode;
   private LightTable table;
 
@@ -57,7 +57,7 @@ public class ColumnContributorTest {
     id.setAutoIncremented(true);
     id.setPartOfForeignKey(true);
     column(table, "NOTE", JDBCType.VARCHAR, true);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(bool(node("ID"), ColumnAnnotation.nullable.iri()), is(false));
     assertThat(bool(node("ID"), ColumnAnnotation.autoIncremented.iri()), is(true));
@@ -77,7 +77,7 @@ public class ColumnContributorTest {
     zero.setSize(0);
     final LightColumn number = column(table, "PRICE", JDBCType.INTEGER, true);
     number.setSize(10);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(node("TITLE").getProperty(SHACLM.maxLength).getInt(), is(100));
     assertThat(
@@ -90,7 +90,7 @@ public class ColumnContributorTest {
   @Test
   public void columnIsMatchedToItsIdentifierByExactMatch() {
     column(table, "TITLE", JDBCType.VARCHAR, false);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = model.getResource(BOOKS + "#TITLE");
     final Resource identifier = model.getResource("catalog://tables/PUBLIC.BOOKS/columns/TITLE");
@@ -100,7 +100,7 @@ public class ColumnContributorTest {
   @Test
   public void columnIsPartOfItsTable() {
     column(table, "ID", JDBCType.INTEGER, false);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(node("ID").getProperty(DCTerms.isPartOf).getResource().getURI(), is(BOOKS));
   }
@@ -108,7 +108,7 @@ public class ColumnContributorTest {
   @Test
   public void columnValuesAreLiterals() {
     column(table, "TITLE", JDBCType.VARCHAR, false);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(
         model.getResource(BOOKS + "#TITLE").hasProperty(SHACLM.nodeKind, SHACLM.Literal), is(true));
@@ -117,7 +117,7 @@ public class ColumnContributorTest {
   @Test
   public void countsAndOrdersAreIntegers() {
     column(table, "ID", JDBCType.INTEGER, false);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = node("ID");
     assertThat(
@@ -133,7 +133,7 @@ public class ColumnContributorTest {
     final LightColumn created = column(table, "CREATED", JDBCType.TIMESTAMP, true);
     created.setDefaultValue("now()");
     column(table, "NO_DEFAULT", JDBCType.TIMESTAMP, true);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(node("CREATED").getProperty(SHACLM.defaultValue).getString(), is("now()"));
     assertThat(
@@ -146,7 +146,7 @@ public class ColumnContributorTest {
   @Test
   public void noTargetClassIsWritten() {
     column(table, "ID", JDBCType.INTEGER, false);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
     assertThat(model.listStatements(null, SHACLM.targetClass, (RDFNode) null).hasNext(), is(false));
     assertThat(node("NOPE").hasProperty(SHACLM.path), is(false));
     assertThat(model.getProperty(node("NOPE"), SHACLM.path), is(nullValue()));
@@ -155,7 +155,7 @@ public class ColumnContributorTest {
   @Test
   public void notNullColumn() {
     column(table, "TITLE", JDBCType.VARCHAR, false);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = node("TITLE");
     assertThat(node.getProperty(SHACLM.minCount).getInt(), is(1));
@@ -166,7 +166,7 @@ public class ColumnContributorTest {
   public void nullableColumn() {
     column(table, "ID", JDBCType.INTEGER, false);
     column(table, "SUBTITLE", JDBCType.VARCHAR, true);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = node("SUBTITLE");
     assertThat(node.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
@@ -186,7 +186,7 @@ public class ColumnContributorTest {
     price.setDecimalDigits(2);
     final LightColumn ratio = column(table, "RATIO", JDBCType.DOUBLE, true);
     ratio.setSize(53);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = node("PRICE");
     assertThat(node.getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "decimal"));
@@ -206,7 +206,7 @@ public class ColumnContributorTest {
   @Test
   public void objectTypeAndSchema() {
     column(table, "ID", JDBCType.INTEGER, false);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = node("ID");
     assertThat(
@@ -222,7 +222,7 @@ public class ColumnContributorTest {
   @Test
   public void parentAndNameAnnotations() {
     column(table, "ID", JDBCType.INTEGER, false);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = node("ID");
     assertThat(
@@ -243,7 +243,7 @@ public class ColumnContributorTest {
   public void primaryKeyColumnRequiresAValue() {
     final LightColumn id = column(table, "ID", JDBCType.INTEGER, true);
     primaryKey(table, "PK_BOOKS", id);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(node("ID").getProperty(SHACLM.minCount).getInt(), is(1));
   }
@@ -252,7 +252,7 @@ public class ColumnContributorTest {
   public void remarksIdentifierAndFullName() {
     final LightColumn title = column(table, "TITLE", JDBCType.VARCHAR, false);
     title.setRemarks("The title");
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = node("TITLE");
     assertThat(node.getProperty(SHACLM.description).getString(), is("The title"));
@@ -270,7 +270,7 @@ public class ColumnContributorTest {
   public void setUp() {
     model = model();
     final DirectMappingIris iris = new DirectMappingIris(BASE);
-    builder =
+    contributor =
         new ColumnContributor(
             new ShapeContext(mock(Catalog.class), model, iris, new IdentifierAdapter()));
     table = table("PUBLIC", "BOOKS");
@@ -282,7 +282,7 @@ public class ColumnContributorTest {
   public void unmappedTypeLogsAWarning(final CapturedLogs logs) {
     column(table, "PAYLOAD", JDBCType.OTHER, true);
     column(table, "TITLE", JDBCType.VARCHAR, true);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(
         node("PAYLOAD").getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "string"));

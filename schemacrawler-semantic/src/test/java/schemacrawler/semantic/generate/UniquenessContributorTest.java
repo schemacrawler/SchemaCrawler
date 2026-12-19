@@ -58,7 +58,7 @@ public class UniquenessContributorTest {
   }
 
   private Model model;
-  private UniquenessContributor builder;
+  private UniquenessContributor contributor;
   private Resource tableNode;
 
   private LightTable table;
@@ -68,7 +68,7 @@ public class UniquenessContributorTest {
     final LightColumn orderId = column(table, "ORDER_ID", JDBCType.INTEGER, false);
     final LightColumn lineNo = column(table, "LINE_NO", JDBCType.INTEGER, false);
     tableConstraint(table, "UQ_LINES", TableConstraintType.unique, null, orderId, lineNo);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = constraint(constraints().get(0));
     assertThat(constraints().size(), is(1));
@@ -88,7 +88,7 @@ public class UniquenessContributorTest {
   public void hostileColumnNameCannotBreakOutOfTheIriBrackets() {
     final LightColumn hostile = column(table, "a> . } # \"x\" \\ b", JDBCType.VARCHAR, false);
     primaryKey(table, "PK_BOOKS", hostile);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = constraint(constraints().get(0));
     final String query = node.getProperty(SHACLM.select).getString();
@@ -101,7 +101,7 @@ public class UniquenessContributorTest {
   public void keyNodeNamesItselfAndHasNoExactMatch() {
     final LightColumn id = column(table, "ID", JDBCType.INTEGER, false);
     primaryKey(table, "PK_BOOKS", id);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
     final Property identifier = model.createProperty(ObjectAnnotation.identifier.iri());
@@ -115,7 +115,7 @@ public class UniquenessContributorTest {
     final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     index(table, null, true, isbn);
     index(table, "UQ_LATER", true, isbn);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(constraints().size(), is(1));
     assertThat(constraint(constraints().get(0)).isAnon(), is(true));
@@ -126,7 +126,7 @@ public class UniquenessContributorTest {
   public void nonUniqueIndexTableWithoutKeysAndNullableColumn() {
     final LightColumn title = column(table, "TITLE", JDBCType.VARCHAR, true);
     index(table, "IDX_TITLE", false, title);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
     assertThat(constraints().isEmpty(), is(true));
   }
 
@@ -136,7 +136,7 @@ public class UniquenessContributorTest {
     final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     primaryKey(table, "PK_BOOKS", id);
     index(table, "UQ_ISBN_IDX", true, isbn);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Property typeName = model.createProperty(ObjectAnnotation.objectType.iri());
     final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
@@ -157,7 +157,7 @@ public class UniquenessContributorTest {
     primaryKey(table, "PK_BOOKS", id);
     tableConstraint(table, "UQ_ID", TableConstraintType.unique, null, id);
     index(table, "IDX_ID", true, id);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(constraints().size(), is(1));
     assertThat(
@@ -171,7 +171,7 @@ public class UniquenessContributorTest {
     final DirectMappingIris iris = new DirectMappingIris(BASE);
     final ShapeContext context =
         new ShapeContext(mock(Catalog.class), model, iris, new IdentifierAdapter());
-    builder = new UniquenessContributor(context, new KeyColumnBuilder(context));
+    contributor = new UniquenessContributor(context, new KeyColumnContributor(context));
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
   }
@@ -180,7 +180,7 @@ public class UniquenessContributorTest {
   public void singleColumnPrimaryKey() {
     final LightColumn id = column(table, "ID", JDBCType.INTEGER, false);
     primaryKey(table, "PK_BOOKS", id);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
     assertThat(constraints(), is(List.of(node)));
@@ -200,7 +200,7 @@ public class UniquenessContributorTest {
   public void uniqueConstraintHasNoIndexType() {
     final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     tableConstraint(table, "UQ_BOOKS_ISBN", TableConstraintType.unique, null, isbn);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(
         model
@@ -214,7 +214,7 @@ public class UniquenessContributorTest {
     final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     index(table, null, true, isbn);
     tableConstraint(table, "UQ_ISBN", TableConstraintType.unique, null, isbn);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(constraints().size(), is(1));
     assertThat(
@@ -227,7 +227,7 @@ public class UniquenessContributorTest {
     final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     tableConstraint(table, "UQ_BOOKS_ISBN", TableConstraintType.unique, null, isbn);
     index(table, "UQ_BOOKS_ISBN", true, isbn);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(constraints().size(), is(1));
     assertThat(
@@ -239,7 +239,7 @@ public class UniquenessContributorTest {
   public void uniqueIndex() {
     final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     index(table, "UQ_BOOKS_ISBN_IDX", true, isbn);
-    builder.contribute(table, tableNode);
+    contributor.contribute(table, tableNode);
 
     assertThat(
         constraint(constraints().get(0)).getURI(),

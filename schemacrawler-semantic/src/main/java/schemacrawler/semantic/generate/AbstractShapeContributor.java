@@ -35,21 +35,25 @@ import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
 
 /**
- * Shared helpers for the builders and contributors, which add the triples for one kind of object. A
- * builder of an object creates the node of that object and returns it from {@code build()}; table
- * contributors add details to the table node with {@code contribute}.
+ * Base class of the contributors, which add the triples for one kind of object to the shared model.
+ * It holds what the {@link ShapeContext} shares, and the helpers that write nodes, literals and
+ * links. A {@link ResourceContributor} writes the node of its object and then contributes its
+ * children, and a {@link TableDetailsContributor} adds details to a table node that already exists.
  */
-abstract class AbstractShapeBuilder {
+abstract class AbstractShapeContributor {
+
+  /** Local name of {@code sh:codeIdentifier}, which Jena's SHACL vocabulary does not define. */
+  private static final String CODE_IDENTIFIER_NAME = "codeIdentifier";
 
   private static final Pattern CODE_IDENTIFIER = Pattern.compile("[a-zA-Z_][a-zA-Z0-9_]*");
 
-  protected final ShapeContext context;
-  protected final Catalog catalog;
-  protected final Model model;
-  protected final DirectMappingIris iris;
-  protected final IdentifierAdapter identifiers;
+  final ShapeContext context;
+  final Catalog catalog;
+  final Model model;
+  final DirectMappingIris iris;
+  final IdentifierAdapter identifiers;
 
-  AbstractShapeBuilder(final ShapeContext context) {
+  AbstractShapeContributor(final ShapeContext context) {
     requireNonNull(context, "No context provided");
     this.context = context;
     catalog = context.catalog();
@@ -97,7 +101,7 @@ abstract class AbstractShapeBuilder {
   void addCodeIdentifier(final Resource node, final String name) {
     requireNonNull(node, "No node provided");
     if (name != null && CODE_IDENTIFIER.matcher(name).matches()) {
-      node.addProperty(model.createProperty(SHACLM.NS, "codeIdentifier"), name);
+      node.addProperty(model.createProperty(SHACLM.NS, CODE_IDENTIFIER_NAME), name);
     }
   }
 

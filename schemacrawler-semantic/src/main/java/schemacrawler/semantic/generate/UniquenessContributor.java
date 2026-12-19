@@ -38,18 +38,19 @@ import schemacrawler.semantic.annotations.IndexAnnotation;
  * unique index of a table. A column set that appears in several keys gets one constraint, named by
  * the first key, in that order.
  */
-class UniquenessContributor extends AbstractShapeBuilder implements TableDetailsContributor {
+final class UniquenessContributor extends AbstractShapeContributor
+    implements TableDetailsContributor {
 
   /** A key that implies uniqueness. */
   private record Key(DatabaseObject object, List<? extends Column> columns) {}
 
   private static final Logger LOGGER = Logger.getLogger(UniquenessContributor.class.getName());
 
-  private final KeyColumnBuilder keyColumns;
+  private final KeyColumnContributor keyColumns;
 
-  UniquenessContributor(final ShapeContext context, final KeyColumnBuilder keyColumns) {
+  UniquenessContributor(final ShapeContext context, final KeyColumnContributor keyColumns) {
     super(context);
-    this.keyColumns = requireNonNull(keyColumns, "No key columns builder provided");
+    this.keyColumns = requireNonNull(keyColumns, "No key column contributor provided");
   }
 
   /**
