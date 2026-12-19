@@ -360,6 +360,20 @@ customadd                            [function, does not return a table]
 
 
 
+file_fdw_handler                     [function, does not return a table]
+------------------------------------------------------------------------
+  "returnValue"                     OTHER, return               
+
+
+
+file_fdw_validator                   [function, does not return a table]
+------------------------------------------------------------------------
+  "returnValue"                     OTHER, return               
+  "$1"                              ARRAY, in                   
+  "$2"                              BIGINT, in                  
+
+
+
 trg_authors                          [function, does not return a table]
 ------------------------------------------------------------------------
   "returnValue"                     OTHER, return               
