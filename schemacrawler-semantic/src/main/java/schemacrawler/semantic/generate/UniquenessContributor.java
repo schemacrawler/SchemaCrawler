@@ -38,18 +38,25 @@ import schemacrawler.semantic.annotations.IndexAnnotation;
  * unique index of a table. A column set that appears in several keys gets one constraint, named by
  * the first key, in that order.
  */
-final class UniquenessContributor extends AbstractShapeContributor
-    implements TableDetailsContributor {
+final class UniquenessContributor implements TableDetailsContributor {
 
   /** A key that implies uniqueness. */
   private record Key(DatabaseObject object, List<? extends Column> columns) {}
 
   private static final Logger LOGGER = Logger.getLogger(UniquenessContributor.class.getName());
+  private final NodeWriter nodeWriter;
+
+  private final DirectMappingIris iris;
+
+  private final IdentifierAdapter identifiers;
 
   private final KeyColumnContributor keyColumns;
 
   UniquenessContributor(final ShapeContext context, final KeyColumnContributor keyColumns) {
-    super(context);
+    requireNonNull(context, "No context provided");
+    nodeWriter = new NodeWriter(context);
+    iris = context.iris();
+    identifiers = context.identifiers();
     this.keyColumns = requireNonNull(keyColumns, "No key column contributor provided");
   }
 
@@ -73,18 +80,18 @@ final class UniquenessContributor extends AbstractShapeContributor
   }
 
   private void addConstraint(final Table table, final Resource tableNode, final Key key) {
-    final Resource node = identifiedOrAnonymous(key.object());
-    addAnnotations(node, key.object());
+    final Resource node = nodeWriter.identifiedOrAnonymous(key.object());
+    nodeWriter.addAnnotations(node, key.object());
     if (identifiers.of(key.object()).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
           "A key on table <%s> has no name, so its uniqueness constraint is anonymous"
               .formatted(table.getFullName()));
     } else {
-      addNameAndLabel(node, key.object().getName());
+      nodeWriter.addNameAndLabel(node, key.object().getName());
     }
     if (key.object() instanceof final Index index) {
-      addExtracted(node, index, IndexAnnotation.values());
+      nodeWriter.addExtracted(node, index, IndexAnnotation.values());
     }
     node.addProperty(RDF.type, SHACLM.SPARQLConstraint);
     node.addProperty(SHACLM.select, query(table, key));

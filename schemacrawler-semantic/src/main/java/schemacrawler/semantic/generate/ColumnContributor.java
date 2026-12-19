@@ -13,6 +13,7 @@ import static java.util.Objects.requireNonNull;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.jena.irix.IRIx;
+import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.RDF;
@@ -23,12 +24,19 @@ import schemacrawler.semantic.datatype.ColumnTypes;
 import schemacrawler.semantic.datatype.XsdType;
 
 /** Writes one property shape for each column of a table. The node is the column's IRI. */
-final class ColumnContributor extends AbstractShapeContributor implements TableDetailsContributor {
+final class ColumnContributor implements TableDetailsContributor {
 
   private static final Logger LOGGER = Logger.getLogger(ColumnContributor.class.getName());
+  private final NodeWriter nodeWriter;
+  private final Model model;
+
+  private final DirectMappingIris iris;
 
   ColumnContributor(final ShapeContext context) {
-    super(context);
+    requireNonNull(context, "No context provided");
+    nodeWriter = new NodeWriter(context);
+    model = context.model();
+    iris = context.iris();
   }
 
   /**
@@ -43,22 +51,22 @@ final class ColumnContributor extends AbstractShapeContributor implements TableD
     requireNonNull(tableNode, "No table node provided");
     for (final Column column : table.getColumns()) {
       final IRIx columnIri = iris.column(column);
-      final Resource node = resource(columnIri);
+      final Resource node = nodeWriter.resource(columnIri);
       tableNode.addProperty(SHACLM.property, node);
 
       node.addProperty(RDF.type, SHACLM.PropertyShape);
       node.addProperty(SHACLM.path, node);
       node.addProperty(SHACLM.nodeKind, SHACLM.Literal);
-      addString(node, SHACLM.name, column.getName());
-      addCodeIdentifier(node, column.getName());
-      node.addLiteral(SHACLM.order, integer(column.getOrdinalPosition()));
-      node.addLiteral(SHACLM.maxCount, integer(1));
+      nodeWriter.addString(node, SHACLM.name, column.getName());
+      nodeWriter.addCodeIdentifier(node, column.getName());
+      node.addLiteral(SHACLM.order, nodeWriter.integer(column.getOrdinalPosition()));
+      node.addLiteral(SHACLM.maxCount, nodeWriter.integer(1));
       addRequired(node, column);
       addDatatype(node, column);
-      addString(node, SHACLM.description, column.getRemarks());
-      addString(node, SHACLM.defaultValue, column.getDefaultValue());
-      addAnnotations(node, column);
-      addExtracted(node, column, ColumnAnnotation.values());
+      nodeWriter.addString(node, SHACLM.description, column.getRemarks());
+      nodeWriter.addString(node, SHACLM.defaultValue, column.getDefaultValue());
+      nodeWriter.addAnnotations(node, column);
+      nodeWriter.addExtracted(node, column, ColumnAnnotation.values());
     }
   }
 
@@ -73,15 +81,15 @@ final class ColumnContributor extends AbstractShapeContributor implements TableD
     }
     final int size = column.getSize();
     if (XsdType.isCharacterType(type) && size > 0 && size < Integer.MAX_VALUE) {
-      node.addLiteral(SHACLM.maxLength, integer(size));
+      node.addLiteral(SHACLM.maxLength, nodeWriter.integer(size));
     }
   }
 
   private void addRequired(final Resource node, final Column column) {
     if (!column.isNullable()) {
-      node.addLiteral(SHACLM.minCount, integer(1));
+      node.addLiteral(SHACLM.minCount, nodeWriter.integer(1));
     } else if (column.isPartOfPrimaryKey()) {
-      node.addLiteral(SHACLM.minCount, integer(1));
+      node.addLiteral(SHACLM.minCount, nodeWriter.integer(1));
     }
   }
 }

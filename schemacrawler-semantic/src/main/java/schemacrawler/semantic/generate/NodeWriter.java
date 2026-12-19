@@ -23,7 +23,6 @@ import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDFS;
 import org.apache.jena.vocabulary.SKOS;
-import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.DependantObject;
@@ -35,28 +34,28 @@ import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
 
 /**
- * Base class of the contributors, which add the triples for one kind of object to the shared model.
- * It holds what the {@link ShapeContext} shares, and the helpers that write nodes, literals and
- * links. A {@link ResourceContributor} writes the node of its object and then contributes its
- * children, and a {@link TableDetailsContributor} adds details to a table node that already exists.
+ * Writes nodes, literals and links onto the shared model for the contributors. A contributor holds
+ * one, built from the {@link ShapeContext} it is given, and calls it instead of inheriting the
+ * helpers.
  */
-abstract class AbstractShapeContributor {
+final class NodeWriter {
 
   /** Local name of {@code sh:codeIdentifier}, which Jena's SHACL vocabulary does not define. */
   private static final String CODE_IDENTIFIER_NAME = "codeIdentifier";
 
   private static final Pattern CODE_IDENTIFIER = Pattern.compile("[a-zA-Z_][a-zA-Z0-9_]*");
 
-  final ShapeContext context;
-  final Catalog catalog;
-  final Model model;
-  final DirectMappingIris iris;
-  final IdentifierAdapter identifiers;
+  private final Model model;
+  private final DirectMappingIris iris;
+  private final IdentifierAdapter identifiers;
 
-  AbstractShapeContributor(final ShapeContext context) {
+  /**
+   * Creates a writer.
+   *
+   * @param context Shared model, IRIs and identifiers
+   */
+  NodeWriter(final ShapeContext context) {
     requireNonNull(context, "No context provided");
-    this.context = context;
-    catalog = context.catalog();
     model = context.model();
     iris = context.iris();
     identifiers = context.identifiers();

@@ -24,7 +24,10 @@ import schemacrawler.semantic.annotations.TableAnnotation;
  * the {@link TableDetailsContributor}s add the columns, foreign keys, keys and constraints to that
  * node. It is the last level of the catalog, schema and table contributors.
  */
-final class TableContributor extends AbstractShapeContributor implements ResourceContributor {
+final class TableContributor implements ResourceContributor {
+
+  private final NodeWriter nodeWriter;
+  private final DirectMappingIris iris;
 
   private final Table table;
   private final TableDetailsContributor columns;
@@ -40,7 +43,9 @@ final class TableContributor extends AbstractShapeContributor implements Resourc
    * @param table Table or view
    */
   TableContributor(final ShapeContext context, final Table table) {
-    super(context);
+    requireNonNull(context, "No context provided");
+    nodeWriter = new NodeWriter(context);
+    iris = context.iris();
     this.table = requireNonNull(table, "No table provided");
     final KeyColumnContributor keyColumns = new KeyColumnContributor(context);
     columns = new ColumnContributor(context);
@@ -52,15 +57,15 @@ final class TableContributor extends AbstractShapeContributor implements Resourc
   /** Adds the shape of a table or view. */
   @Override
   public void contribute() {
-    final Resource node = resource(iris.table(table));
+    final Resource node = nodeWriter.resource(iris.table(table));
     node.addProperty(RDF.type, RDFS.Class);
     node.addProperty(RDF.type, SHACLM.NodeShape);
-    addString(node, SHACLM.name, table.getName());
-    addCodeIdentifier(node, table.getName());
-    addString(node, SHACLM.description, table.getRemarks());
-    addExtracted(node, table, TableAnnotation.tableType);
-    addAnnotations(node, table);
-    node.addProperty(DCTerms.isPartOf, resource(iris.schema(table.getSchema())));
+    nodeWriter.addString(node, SHACLM.name, table.getName());
+    nodeWriter.addCodeIdentifier(node, table.getName());
+    nodeWriter.addString(node, SHACLM.description, table.getRemarks());
+    nodeWriter.addExtracted(node, table, TableAnnotation.tableType);
+    nodeWriter.addAnnotations(node, table);
+    node.addProperty(DCTerms.isPartOf, nodeWriter.resource(iris.schema(table.getSchema())));
 
     columns.contribute(table, node);
     foreignKeys.contribute(table, node);

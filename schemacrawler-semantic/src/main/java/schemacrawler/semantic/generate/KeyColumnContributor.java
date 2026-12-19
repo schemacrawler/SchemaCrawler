@@ -12,6 +12,7 @@ import static java.util.Objects.requireNonNull;
 
 import java.util.List;
 import org.apache.jena.irix.IRIx;
+import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.ColumnReference;
@@ -27,10 +28,19 @@ import schemacrawler.semantic.annotations.KeyAnnotation;
  * and is anonymous when its key has no identifier. It is descriptive and is not a property shape.
  * The foreign key and uniqueness contributors call it for the key columns of the keys they write.
  */
-final class KeyColumnContributor extends AbstractShapeContributor {
+final class KeyColumnContributor {
+
+  private final NodeWriter nodeWriter;
+  private final Model model;
+  private final DirectMappingIris iris;
+  private final IdentifierAdapter identifiers;
 
   KeyColumnContributor(final ShapeContext context) {
-    super(context);
+    requireNonNull(context, "No context provided");
+    nodeWriter = new NodeWriter(context);
+    model = context.model();
+    iris = context.iris();
+    identifiers = context.identifiers();
   }
 
   /**
@@ -49,8 +59,8 @@ final class KeyColumnContributor extends AbstractShapeContributor {
       final Column column = reference.getForeignKeyColumn();
       describe(node, column, position);
       node.addProperty(
-          sc(ForeignKeyAnnotation.references),
-          resource(iris.column(reference.getPrimaryKeyColumn())));
+          nodeWriter.sc(ForeignKeyAnnotation.references),
+          nodeWriter.resource(iris.column(reference.getPrimaryKeyColumn())));
     }
   }
 
@@ -75,17 +85,20 @@ final class KeyColumnContributor extends AbstractShapeContributor {
 
   private void describe(final Resource node, final Column column, final int position) {
     final IRIx columnIri = iris.column(column);
-    addNameAndLabel(node, column.getName());
-    addObjectType(node, ConceptualObjectType.key_column);
-    node.addLiteral(sc(KeyAnnotation.ordinal), integer(position));
-    node.addProperty(sc(KeyAnnotation.column), resource(columnIri));
+    nodeWriter.addNameAndLabel(node, column.getName());
+    nodeWriter.addObjectType(node, ConceptualObjectType.key_column);
+    node.addLiteral(nodeWriter.sc(KeyAnnotation.ordinal), nodeWriter.integer(position));
+    node.addProperty(nodeWriter.sc(KeyAnnotation.column), nodeWriter.resource(columnIri));
   }
 
   private Resource keyColumnNode(
       final Resource keyNode, final DatabaseObject key, final int position) {
     final Resource node =
-        identifiers.ofKeyColumn(key, position).map(this::resource).orElseGet(model::createResource);
-    keyNode.addProperty(sc(KeyAnnotation.keyColumn), node);
+        identifiers
+            .ofKeyColumn(key, position)
+            .map(nodeWriter::resource)
+            .orElseGet(model::createResource);
+    keyNode.addProperty(nodeWriter.sc(KeyAnnotation.keyColumn), node);
     return node;
   }
 }

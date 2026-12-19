@@ -19,6 +19,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.RDF;
@@ -32,15 +33,23 @@ import schemacrawler.semantic.annotations.ForeignKeyAnnotation;
  * the columns and not on the name of the foreign key, so foreign keys over the same columns share
  * one shape.
  */
-final class ForeignKeyContributor extends AbstractShapeContributor
-    implements TableDetailsContributor {
+final class ForeignKeyContributor implements TableDetailsContributor {
 
   private static final Logger LOGGER = Logger.getLogger(ForeignKeyContributor.class.getName());
+  private final NodeWriter nodeWriter;
+  private final Model model;
+  private final DirectMappingIris iris;
+
+  private final IdentifierAdapter identifiers;
 
   private final KeyColumnContributor keyColumns;
 
   ForeignKeyContributor(final ShapeContext context, final KeyColumnContributor keyColumns) {
-    super(context);
+    requireNonNull(context, "No context provided");
+    nodeWriter = new NodeWriter(context);
+    model = context.model();
+    iris = context.iris();
+    identifiers = context.identifiers();
     this.keyColumns = requireNonNull(keyColumns, "No key column contributor provided");
   }
 
@@ -68,23 +77,23 @@ final class ForeignKeyContributor extends AbstractShapeContributor
   }
 
   private void addForeignKey(final Table table, final Resource node, final ForeignKey foreignKey) {
-    addAnnotations(node, foreignKey);
+    nodeWriter.addAnnotations(node, foreignKey);
     if (identifiers.of(foreignKey).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
           "A foreign key on table <%s> has no name; its link property has no name or identifier"
               .formatted(table.getFullName()));
     } else {
-      addNameAndLabel(node, foreignKey.getName());
+      nodeWriter.addNameAndLabel(node, foreignKey.getName());
     }
-    addExtracted(node, foreignKey, ForeignKeyAnnotation.values());
+    nodeWriter.addExtracted(node, foreignKey, ForeignKeyAnnotation.values());
     keyColumns.foreignKeyColumns(node, foreignKey);
   }
 
   private void addLink(final Table table, final Resource node, final List<ForeignKey> foreignKeys) {
     node.addProperty(RDF.type, SHACLM.PropertyShape);
     node.addProperty(SHACLM.path, node);
-    node.addLiteral(SHACLM.maxCount, integer(1));
+    node.addLiteral(SHACLM.maxCount, nodeWriter.integer(1));
     node.addProperty(SHACLM.nodeKind, nodeKind(foreignKeys));
 
     final ForeignKey first = foreignKeys.get(0);
@@ -95,7 +104,7 @@ final class ForeignKeyContributor extends AbstractShapeContributor
               .formatted(table.getFullName()));
     }
     if (isRequired(first)) {
-      node.addLiteral(SHACLM.minCount, integer(1));
+      node.addLiteral(SHACLM.minCount, nodeWriter.integer(1));
     }
     final Set<String> referencedTables =
         foreignKeys.stream()
@@ -104,7 +113,7 @@ final class ForeignKeyContributor extends AbstractShapeContributor
     if (referencedTables.size() == 1) {
       node.addProperty(SHACLM.class_, model.createResource(referencedTables.iterator().next()));
     }
-    addCodeIdentifier(node, first.getName());
+    nodeWriter.addCodeIdentifier(node, first.getName());
 
     for (final ForeignKey foreignKey : foreignKeys) {
       addForeignKey(table, node, foreignKey);
