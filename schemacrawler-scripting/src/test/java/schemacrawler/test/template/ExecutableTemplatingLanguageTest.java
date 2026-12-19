@@ -43,6 +43,8 @@ public class ExecutableTemplatingLanguageTest {
     final SchemaCrawlerExecutable executable = executableOf("template");
     executable.setAdditionalConfiguration(additionalConfig);
     executable.setSchemaRetrievalOptions(schemaRetrievalOptionsDefault);
+    executable.setSchemaCrawlerOptions(
+        executable.getSchemaCrawlerOptions().withTitle("FROM TEST: Database Schema Diagram"));
 
     return executableExecution(connectionSource, executable, "text");
   }

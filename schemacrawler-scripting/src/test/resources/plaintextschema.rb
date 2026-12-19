@@ -1,5 +1,5 @@
 # encoding: utf-8
-puts catalog.getCrawlInfo().toString()
+puts crawl_info.header('--')
 
 catalog.getTables().each do |table|
   # $stderr.puts table.getSchema().toString()

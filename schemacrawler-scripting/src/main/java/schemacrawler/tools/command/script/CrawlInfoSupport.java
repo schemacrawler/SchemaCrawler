@@ -23,8 +23,12 @@ public final class CrawlInfoSupport {
     return crawlInfo.getDatabaseVersion().toString().replace("\"", "");
   }
 
-  public String title() {
-    return crawlInfo.getTitle();
+  public String header() {
+    return crawlInfo.toHeader("");
+  }
+
+  public String header(final String marker) {
+    return crawlInfo.toHeader(marker);
   }
 
   public String schemacrawlerVersion() {
@@ -33,6 +37,10 @@ public final class CrawlInfoSupport {
 
   public String timestamp() {
     return crawlInfo.getCrawlTimestamp();
+  }
+
+  public String title() {
+    return crawlInfo.getTitle();
   }
 
   @Override

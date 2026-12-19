@@ -47,6 +47,7 @@ public class ScriptTestUtility {
     final Map<String, String> argsMap = additionalArgsMap();
     argsMap.put("--template", template);
     argsMap.put("--templating-language", templateLanguage.name());
+    argsMap.put("--title", "FROM TEST: Database Schema Diagram");
     return commandlineExecution(connectionInfo, "template", argsMap, "text");
   }
 

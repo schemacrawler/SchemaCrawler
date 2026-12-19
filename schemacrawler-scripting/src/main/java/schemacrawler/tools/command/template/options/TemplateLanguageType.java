@@ -29,6 +29,12 @@ public enum TemplateLanguageType implements LanguageType<TemplateLanguageType> {
     this.fileExtension = fileExtension;
   }
 
+  @Override
+  public boolean matches(final String languageName) {
+    return name().equalsIgnoreCase(languageName)
+        || fileExtension != null && fileExtension.equalsIgnoreCase(languageName);
+  }
+
   /**
    * Instantiates and returns a new {@link TemplateRenderer} for this language type.
    *
@@ -51,11 +57,5 @@ public enum TemplateLanguageType implements LanguageType<TemplateLanguageType> {
           throw new InternalRuntimeException(
               "Could not instantiate template renderer for <%s>".formatted(this));
     };
-  }
-
-  @Override
-  public boolean matches(final String languageName) {
-    return name().equalsIgnoreCase(languageName)
-        || (fileExtension != null && fileExtension.equalsIgnoreCase(languageName));
   }
 }
