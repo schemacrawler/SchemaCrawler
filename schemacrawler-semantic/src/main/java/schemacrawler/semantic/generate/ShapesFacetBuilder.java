@@ -12,11 +12,13 @@ import static java.util.Objects.requireNonNull;
 
 import org.apache.jena.rdf.model.Model;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.Schema;
+import schemacrawler.schema.Table;
 
 /**
  * Builds the {@code shapes} facet: the catalog node of the database, then the SHACL shapes of its
- * schemas, tables and their columns, keys and constraints. It starts the {@link
- * CatalogContributor}, which calls the schema contributors, which call the table contributors.
+ * schemas, tables and their columns, keys and constraints. It runs the contributors in that order:
+ * the catalog, then each schema that has tables, then the tables of that schema.
  */
 public final class ShapesFacetBuilder implements ModelBuilder {
 
@@ -43,8 +45,13 @@ public final class ShapesFacetBuilder implements ModelBuilder {
   public Model build() {
     final Model model = FacetModels.newModel();
     final ShapeContext context = new ShapeContext(catalog, model, iris, new IdentifierAdapter());
-    // The catalog contributes its schemas, and each schema its tables
     new CatalogContributor(context).contribute();
+    for (final Schema schema : CatalogSchemas.schemasWithTables(catalog)) {
+      new SchemaContributor(context, schema).contribute();
+      for (final Table table : catalog.getTables(schema)) {
+        new TableContributor(context, table).contribute();
+      }
+    }
     return model;
   }
 }

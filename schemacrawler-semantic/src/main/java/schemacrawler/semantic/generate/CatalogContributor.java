@@ -8,7 +8,6 @@
 
 package schemacrawler.semantic.generate;
 
-import java.util.List;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.vocabulary.DCAT;
 import org.apache.jena.vocabulary.DCTerms;
@@ -21,17 +20,16 @@ import schemacrawler.semantic.annotations.ConceptualObjectType;
 
 /**
  * Writes the catalog node of the database, which is both an {@code owl:Ontology} and a {@code
- * dcat:Catalog}, then calls a {@link SchemaContributor} for each of its schemas that has tables. It
- * is the first level of the catalog, schema and table contributors, and has no generation
- * timestamp.
+ * dcat:Catalog}, with the schemas that have tables as its parts. It writes no schema node, since
+ * the {@link ShapesFacetBuilder} runs a {@link SchemaContributor} for each schema. It has no
+ * generation timestamp.
  */
 final class CatalogContributor extends AbstractShapeContributor implements ResourceContributor {
 
   /**
    * Creates a contributor.
    *
-   * @param context Shared model, IRIs, identifiers and catalog, whose schemas that have tables are
-   *     listed
+   * @param context Shared catalog, model, IRIs and identifiers
    */
   CatalogContributor(final ShapeContext context) {
     super(context);
@@ -49,24 +47,9 @@ final class CatalogContributor extends AbstractShapeContributor implements Resou
     addExtracted(node, catalog, CatalogAnnotation.values());
     addObjectType(node, ConceptualObjectType.catalog);
 
-    final List<Schema> schemas = schemasWithTables();
-    for (final Schema schema : schemas) {
+    for (final Schema schema : CatalogSchemas.schemasWithTables(catalog)) {
       final Resource schemaNode = resource(iris.schema(schema));
       node.addProperty(DCTerms.hasPart, schemaNode);
     }
-
-    for (final Schema schema : schemas) {
-      new SchemaContributor(context, schema).contribute();
-    }
-  }
-
-  /**
-   * Lists the schemas that have tables in the catalog. A schema that has no table in the catalog,
-   * such as one that a projection emptied, is left out.
-   *
-   * @return Schemas that have tables, in the order of the catalog
-   */
-  private List<Schema> schemasWithTables() {
-    return catalog.getSchemas().stream().filter(catalog::hasTables).toList();
   }
 }

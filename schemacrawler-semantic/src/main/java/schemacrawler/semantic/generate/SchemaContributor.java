@@ -20,9 +20,8 @@ import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 
 /**
- * Writes a schema as a {@code dcat:Dataset} that has its tables as parts, then calls a {@link
- * TableContributor} for each of those tables. The catalog contributor calls it for each schema that
- * has tables.
+ * Writes a schema node with its tables as parts. It writes no table shape, since the {@link
+ * ShapesFacetBuilder} runs a {@link TableContributor} for each table.
  */
 final class SchemaContributor extends AbstractShapeContributor implements ResourceContributor {
 
@@ -31,7 +30,7 @@ final class SchemaContributor extends AbstractShapeContributor implements Resour
   /**
    * Creates a contributor.
    *
-   * @param context Shared model, IRIs and identifiers
+   * @param context Shared catalog, model, IRIs and identifiers
    * @param schema Schema
    */
   SchemaContributor(final ShapeContext context, final Schema schema) {
@@ -52,10 +51,6 @@ final class SchemaContributor extends AbstractShapeContributor implements Resour
     final Collection<Table> tables = catalog.getTables(schema);
     for (final Table table : tables) {
       node.addProperty(DCTerms.hasPart, resource(iris.table(table)));
-    }
-
-    for (final Table table : tables) {
-      new TableContributor(context, table).contribute();
     }
   }
 }

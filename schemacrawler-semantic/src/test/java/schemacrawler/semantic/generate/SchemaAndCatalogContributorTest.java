@@ -19,6 +19,7 @@ import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
 import java.util.List;
 import java.util.logging.Level;
 import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.vocabulary.DCAT;
 import org.apache.jena.vocabulary.DCTerms;
@@ -71,6 +72,11 @@ public class SchemaAndCatalogContributorTest {
     assertThat(node.hasProperty(RDF.type, DCAT.Catalog), is(true));
     assertThat(node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/")), is(true));
     // A schema that has no table in the catalog is left out
+    assertThat(node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "EMPTY/")), is(false));
+    assertThat(node.listProperties(DCTerms.hasPart).toList().size(), is(1));
+    // The catalog contributor writes the catalog node alone, and no schema node
+    assertThat(
+        model.contains(model.getResource(BASE + "PUBLIC/"), null, (RDFNode) null), is(false));
     assertThat(
         node.getProperty(model.createProperty(CatalogAnnotation.productName.iri())).getString(),
         is("Test Database"));
@@ -92,7 +98,7 @@ public class SchemaAndCatalogContributorTest {
   }
 
   @Test
-  public void namedSchemaIsADatasetWithItsTablesAsParts() {
+  public void namedSchemaHasItsTablesAsParts() {
     final LightTable books = table("PUBLIC", "BOOKS");
     final LightTable authors = table("PUBLIC", "AUTHORS");
     new SchemaContributor(contextFor(lightCatalog(books, authors)), books.getSchema()).contribute();
@@ -109,6 +115,9 @@ public class SchemaAndCatalogContributorTest {
         node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/BOOKS")), is(true));
     assertThat(
         node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/AUTHORS")), is(true));
+    // The schema contributor writes the schema node alone, and no table shape
+    assertThat(
+        model.contains(model.getResource(BASE + "PUBLIC/BOOKS"), null, (RDFNode) null), is(false));
   }
 
   @Test
