@@ -67,7 +67,10 @@ public abstract sealed class BaseJacksonSerializedCatalog implements CatalogSeri
 
     @Override
     public void serializeAsProperty(
-        Object pojo, JsonGenerator g, SerializationContext provider, PropertyWriter writer)
+        final Object pojo,
+        final JsonGenerator g,
+        final SerializationContext provider,
+        final PropertyWriter writer)
         throws Exception {
       if (include(writer)) {
         try {

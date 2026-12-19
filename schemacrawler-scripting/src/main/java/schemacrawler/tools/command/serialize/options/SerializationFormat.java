@@ -96,6 +96,10 @@ public enum SerializationFormat implements OutputFormat {
     return outputFormatState.getFormats();
   }
 
+  public boolean isBinaryFormat() {
+    return isBinaryFormat;
+  }
+
   /**
    * Instantiates and returns a new {@link CatalogSerializer} for this format.
    *
@@ -115,10 +119,6 @@ public enum SerializationFormat implements OutputFormat {
       case yaml -> new YamlSerializedCatalog(catalog);
       case compact_json -> new CompactSerializedCatalog(catalog);
     };
-  }
-
-  public boolean isBinaryFormat() {
-    return isBinaryFormat;
   }
 
   @Override
