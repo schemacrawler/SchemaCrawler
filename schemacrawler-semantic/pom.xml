@@ -15,7 +15,7 @@
   <name>SchemaCrawler Semantic</name>
   <description>SchemaCrawler Semantic builds a semantic model of a database schema, with an ontology header, a SKOS concept scheme and SHACL shapes, and writes it as RDF</description>
   <properties>
-    <jena.version>6.3.0</jena.version>
+    <jena.version>6.4.0</jena.version>
   </properties>
   <dependencyManagement>
     <dependencies>
