@@ -10,21 +10,17 @@ package schemacrawler.semantic.generate;
 
 import static java.util.Objects.requireNonNull;
 
-import java.util.Collection;
-import java.util.Map;
 import org.apache.jena.rdf.model.Model;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
-import us.fatehi.utility.Builder;
 
 /**
- * Builds the {@code shapes} facet: the schema containers and the SHACL shapes of each table, with
- * its columns, links, keys, CHECK constraints and triggers. It uses only the tables it is given, so
- * it works on a projection and on an offline snapshot. The shapes of a table do not depend on the
- * other tables.
+ * Builds the {@code shapes} facet: the catalog node of the database, then the SHACL shapes of its
+ * schemas, tables and their columns, keys and constraints. It runs the contributors in that order:
+ * the catalog, then each schema that has tables, then the tables of that schema.
  */
-public final class ShapesFacetBuilder implements Builder<Model> {
+public final class ShapesFacetBuilder implements ModelBuilder {
 
   private final DirectMappingIris iris;
   private final Catalog catalog;
@@ -48,15 +44,12 @@ public final class ShapesFacetBuilder implements Builder<Model> {
   @Override
   public Model build() {
     final Model model = FacetModels.newModel();
-    final ShapeContext context = new ShapeContext(model, iris, new IdentifierAdapter());
-
-    final Map<Schema, Collection<Table>> tablesBySchema = CatalogSchemas.tablesBySchema(catalog);
-    for (final Map.Entry<Schema, Collection<Table>> entry : tablesBySchema.entrySet()) {
-      final Schema schema = entry.getKey();
-      final Collection<Table> tables = entry.getValue();
-      new SchemaBuilder(context, schema, tables).build();
-      for (final Table table : tables) {
-        new TableBuilder(context, table).build();
+    final ShapeContext context = new ShapeContext(catalog, model, iris, new IdentifierAdapter());
+    new CatalogContributor(context).contribute();
+    for (final Schema schema : CatalogSchemas.schemasWithTables(catalog)) {
+      new SchemaContributor(context, schema).contribute();
+      for (final Table table : catalog.getTables(schema)) {
+        new TableContributor(context, table).contribute();
       }
     }
     return model;

@@ -12,8 +12,8 @@ import java.util.function.Function;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.DatabaseInfo;
 
-/** Annotations of the catalog header. */
-public enum HeaderAnnotation implements SemanticAnnotation<Catalog> {
+/** Annotations of the catalog node. */
+public enum CatalogAnnotation implements SemanticAnnotation<Catalog> {
   productName(catalog -> productInfo(catalog, true)),
   productVersion(catalog -> productInfo(catalog, false));
 
@@ -27,11 +27,11 @@ public enum HeaderAnnotation implements SemanticAnnotation<Catalog> {
 
   private final Function<Catalog, Object> extractor;
 
-  HeaderAnnotation() {
+  CatalogAnnotation() {
     this(null);
   }
 
-  HeaderAnnotation(final Function<Catalog, Object> extractor) {
+  CatalogAnnotation(final Function<Catalog, Object> extractor) {
     this.extractor = extractor;
   }
 

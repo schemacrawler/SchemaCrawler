@@ -19,16 +19,11 @@ public final class SemanticTestUtility {
    * Builds the union of all facets of a catalog.
    *
    * @param baseIri Base IRI
-   * @param title Title of the header, may be blank
    * @param catalog Catalog or catalog projection
    * @return Graph of all facets
    */
-  public static Model graph(final String baseIri, final String title, final Catalog catalog) {
-    return SemanticModelBuilder.builder(catalog)
-        .withBaseIri(baseIri)
-        .withTitle(title)
-        .build()
-        .getGraph();
+  public static Model graph(final String baseIri, final Catalog catalog) {
+    return SemanticModelBuilder.builder(catalog).withBaseIri(baseIri).build().getGraph();
   }
 
   private SemanticTestUtility() {

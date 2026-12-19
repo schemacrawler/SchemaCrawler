@@ -83,7 +83,7 @@ public final class SemanticOptionsBuilder
    * Reads the facets from a configuration value. The command line gives an array of facets, since
    * it splits the value at commas; a configuration file gives a comma-separated string.
    *
-   * @param value Array or collection of facets, or a list such as {@code header,object-types}
+   * @param value Array or collection of facets, or a list such as {@code concepts,shapes}
    * @return Immutable list of facets, in the order listed, without duplicates
    * @throws ConfigurationException If the list is empty or has an unknown facet; the message lists
    *     the valid facets
@@ -126,7 +126,8 @@ public final class SemanticOptionsBuilder
     final String key = config.containsKey(CLI_BASE_IRI) ? CLI_BASE_IRI : BASE_IRI;
     baseIri = validateBaseIri(config.getStringValue(key, ""));
     final String facetsKey = config.containsKey(CLI_FACETS) ? CLI_FACETS : FACETS;
-    // A missing option keeps all facets, but an option that is present must name some
+    // A missing option keeps all facets, but an option that is present must name
+    // some
     if (config.containsKey(facetsKey)) {
       facets = validateFacets(config.getMap().get(facetsKey));
     }

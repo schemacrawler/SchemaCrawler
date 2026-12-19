@@ -29,7 +29,7 @@ public class SemanticAnnotationTest {
   private static List<SemanticAnnotation<?>> all() {
     return Stream.<SemanticAnnotation<?>[]>of(
             ObjectAnnotation.values(),
-            HeaderAnnotation.values(),
+            CatalogAnnotation.values(),
             TableAnnotation.values(),
             ColumnAnnotation.values(),
             KeyAnnotation.values(),
@@ -77,6 +77,11 @@ public class SemanticAnnotationTest {
     assertThat(
         ColumnAnnotation.autoIncremented.iri(),
         is("https://www.schemacrawler.com/ns/model#autoIncremented"));
+    assertThat(
+        CatalogAnnotation.productName.iri(), is(SemanticAnnotation.NAMESPACE + "productName"));
+    assertThat(
+        CatalogAnnotation.productVersion.iri(),
+        is(SemanticAnnotation.NAMESPACE + "productVersion"));
   }
 
   @Test

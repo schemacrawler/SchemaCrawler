@@ -37,7 +37,7 @@ import schemacrawler.utility.identity.TableId;
  * by {@link IriSafeEncoder}.
  *
  * <ul>
- *   <li>header: {@code <base>}
+ *   <li>catalog: {@code <base>}
  *   <li>schema: {@code <base><schema segment>/}
  *   <li>table: {@code <base><schema segment>/ <table> }
  *   <li>column: {@code <table> #<column>}
@@ -48,7 +48,7 @@ import schemacrawler.utility.identity.TableId;
  * the one that exists when it has only one, and {@code _} when it has neither. The names are used
  * as they are, never in the quoted form of {@code getFullName()}.
  */
-class DirectMappingIris {
+final class DirectMappingIris {
 
   /** The schema segment of a schema that has no name and no catalog. */
   private static final String BLANK_SCHEMA = "_";
@@ -57,7 +57,7 @@ class DirectMappingIris {
   private final NameEncoder encoder;
 
   /**
-   * Creates the builder for a base IRI.
+   * Creates the Direct Mapping IRIs for a base IRI.
    *
    * @param baseIri Absolute base IRI; a trailing slash is added when it is missing
    */
@@ -65,6 +65,15 @@ class DirectMappingIris {
     requireNonNull(baseIri, "No base IRI provided");
     base = baseIri.endsWith("/") ? baseIri : baseIri + "/";
     encoder = new IriSafeEncoder();
+  }
+
+  /**
+   * Gets the IRI of the catalog node, which is the base IRI.
+   *
+   * @return IRI
+   */
+  IRIx catalog() {
+    return iri(base);
   }
 
   /**
@@ -101,15 +110,6 @@ class DirectMappingIris {
             .map(reference -> new ColumnId(table, reference.getForeignKeyColumn().getName()))
             .toList();
     return link(table, columns);
-  }
-
-  /**
-   * Gets the IRI of the header, which is the base IRI.
-   *
-   * @return IRI
-   */
-  IRIx header() {
-    return iri(base);
   }
 
   /**

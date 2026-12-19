@@ -10,16 +10,16 @@ package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.model;
 import static schemacrawler.semantic.generate.MockMetadata.schema;
 import static schemacrawler.semantic.generate.MockMetadata.table;
+import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
 
 import java.util.List;
 import java.util.logging.Level;
 import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.vocabulary.DCAT;
 import org.apache.jena.vocabulary.DCTerms;
@@ -30,17 +30,18 @@ import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
-import schemacrawler.schema.DatabaseInfo;
 import schemacrawler.schema.Schema;
+import schemacrawler.schemacrawler.Version;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.semantic.annotations.HeaderAnnotation;
+import schemacrawler.semantic.annotations.CatalogAnnotation;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
+import schemacrawler.test.utility.crawl.LightProcedure;
 import schemacrawler.test.utility.crawl.LightTable;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 
 @EnabledOnJava21
-public class SchemaAndHeaderBuilderTest {
+public class SchemaAndCatalogContributorTest {
 
   private Model model;
   private ShapeContext context;
@@ -49,10 +50,9 @@ public class SchemaAndHeaderBuilderTest {
   @CaptureLogs
   public void blankSchemaHasNoLabelAndNoWarning(final CapturedLogs logs) {
     final Schema schema = schema(null, null);
-    new SchemaBuilder(context, schema, List.of()).build();
+    new SchemaContributor(context, schema).contribute();
 
     final Resource node = model.getResource(BASE + "_/");
-    assertThat(node.hasProperty(RDF.type, DCAT.Dataset), is(true));
     assertThat(node.hasProperty(RDFS.label), is(false));
     assertThat(node.hasProperty(DCTerms.title), is(false));
     assertThat(
@@ -61,39 +61,33 @@ public class SchemaAndHeaderBuilderTest {
   }
 
   @Test
-  public void headerWithATitle() {
-    final Catalog catalog = mock(Catalog.class);
-    final DatabaseInfo info = mock(DatabaseInfo.class);
-    when(info.getProductName()).thenReturn("HSQL Database Engine");
-    when(info.getProductVersion()).thenReturn("2.7.4");
-    when(catalog.getDatabaseInfo()).thenReturn(info);
-    final Schema schema = schema(null, "PUBLIC");
-    final Schema emptySchema = schema(null, "EMPTY");
-    when(catalog.getSchemas()).thenReturn(List.of(schema, emptySchema));
-    when(catalog.hasTables(schema)).thenReturn(true);
-    new HeaderBuilder(context, catalog, "Shop database").build();
+  public void catalogNodeListsOnlySchemasThatHaveTables() {
+    final LightTable books = table("PUBLIC", "BOOKS");
+    final LightProcedure procedure = new LightProcedure(schema(null, "EMPTY"), "REPORT");
+    final Catalog catalog = lightCatalog(List.of(books), List.of(procedure), List.of(), List.of());
+    new CatalogContributor(contextFor(catalog)).contribute();
 
     final Resource node = model.getResource(BASE);
     assertThat(node.hasProperty(RDF.type, OWL2.Ontology), is(true));
     assertThat(node.hasProperty(RDF.type, DCAT.Catalog), is(true));
-    assertThat(node.getProperty(RDFS.label).getString(), is("Shop database"));
-    assertThat(node.getProperty(DCTerms.title).getString(), is("Shop database"));
-    assertThat(node.hasProperty(DCAT.dataset, model.getResource(BASE + "PUBLIC/")), is(true));
     assertThat(node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/")), is(true));
     // A schema that has no table in the catalog is left out
-    assertThat(node.listProperties(DCAT.dataset).toList().size(), is(1));
+    assertThat(node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "EMPTY/")), is(false));
+    assertThat(node.listProperties(DCTerms.hasPart).toList().size(), is(1));
+    // The catalog contributor writes the catalog node alone, and no schema node
     assertThat(
-        node.getProperty(model.createProperty(HeaderAnnotation.productName.iri())).getString(),
-        is("HSQL Database Engine"));
+        model.contains(model.getResource(BASE + "PUBLIC/"), null, (RDFNode) null), is(false));
     assertThat(
-        node.getProperty(model.createProperty(HeaderAnnotation.productVersion.iri())).getString(),
-        is("2.7.4"));
+        node.getProperty(model.createProperty(CatalogAnnotation.productName.iri())).getString(),
+        is("Test Database"));
+    assertThat(
+        node.getProperty(model.createProperty(CatalogAnnotation.productVersion.iri())).getString(),
+        is(Version.version().getProductVersion()));
   }
 
   @Test
-  public void headerWithoutATitleAndNoTimestamp() {
-    final Catalog catalog = mock(Catalog.class);
-    new HeaderBuilder(context, catalog, "  ").build();
+  public void catalogNodeWithoutATitleAndNoTimestamp() {
+    new CatalogContributor(contextFor(lightCatalog())).contribute();
 
     final Resource node = model.getResource(BASE);
     assertThat(node.hasProperty(RDFS.label), is(false));
@@ -104,14 +98,12 @@ public class SchemaAndHeaderBuilderTest {
   }
 
   @Test
-  public void namedSchemaIsADatasetWithItsTablesAsParts() {
-    final Schema schema = schema(null, "PUBLIC");
+  public void namedSchemaHasItsTablesAsParts() {
     final LightTable books = table("PUBLIC", "BOOKS");
     final LightTable authors = table("PUBLIC", "AUTHORS");
-    new SchemaBuilder(context, schema, List.of(books, authors)).build();
+    new SchemaContributor(contextFor(lightCatalog(books, authors)), books.getSchema()).contribute();
 
     final Resource node = model.getResource(BASE + "PUBLIC/");
-    assertThat(node.hasProperty(RDF.type, DCAT.Dataset), is(true));
     assertThat(node.getProperty(RDFS.label).getString(), is("PUBLIC"));
     assertThat(node.getProperty(DCTerms.title).getString(), is("PUBLIC"));
     assertThat(
@@ -123,11 +115,15 @@ public class SchemaAndHeaderBuilderTest {
         node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/BOOKS")), is(true));
     assertThat(
         node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/AUTHORS")), is(true));
+    // The schema contributor writes the schema node alone, and no table shape
+    assertThat(
+        model.contains(model.getResource(BASE + "PUBLIC/BOOKS"), null, (RDFNode) null), is(false));
   }
 
   @Test
   public void schemaIsMatchedToItsIdentifierByExactMatch() {
-    new SchemaBuilder(context, schema(null, "PUBLIC"), List.of(table("PUBLIC", "BOOKS"))).build();
+    final LightTable books = table("PUBLIC", "BOOKS");
+    new SchemaContributor(contextFor(lightCatalog(books)), books.getSchema()).contribute();
 
     assertThat(
         model
@@ -139,8 +135,10 @@ public class SchemaAndHeaderBuilderTest {
   @BeforeEach
   public void setUp() {
     model = model();
-    final DirectMappingIris iris = new DirectMappingIris(BASE);
-    final IdentifierAdapter identifiers = new IdentifierAdapter();
-    context = new ShapeContext(model, iris, identifiers);
+    context = contextFor(lightCatalog());
+  }
+
+  private ShapeContext contextFor(final Catalog catalog) {
+    return new ShapeContext(catalog, model, new DirectMappingIris(BASE), new IdentifierAdapter());
   }
 }

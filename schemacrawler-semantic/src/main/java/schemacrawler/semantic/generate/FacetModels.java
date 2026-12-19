@@ -10,6 +10,7 @@ package schemacrawler.semantic.generate;
 
 import static java.util.Objects.requireNonNull;
 
+import java.util.Map;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.shacl.vocabulary.SHACLM;
@@ -24,6 +25,19 @@ import schemacrawler.semantic.annotations.SemanticAnnotation;
 
 /** Creates the models that hold the facets, with the standard prefixes and in creation order. */
 public final class FacetModels {
+
+  /** Each prefix of the output with its namespace, so that every prefix sits next to its IRI. */
+  private static final Map<String, String> PREFIXES =
+      Map.ofEntries(
+          Map.entry("sh", SHACLM.NS),
+          Map.entry("xsd", XSD.NS),
+          Map.entry("rdfs", RDFS.getURI()),
+          Map.entry("dcterms", DCTerms.NS),
+          Map.entry("dcat", DCAT.NS),
+          Map.entry("owl", OWL2.NS),
+          Map.entry("skos", SKOS.getURI()),
+          Map.entry(SemanticAnnotation.PREFIX, SemanticAnnotation.NAMESPACE),
+          Map.entry(ConceptualObjectType.PREFIX, ConceptualObjectType.NAMESPACE));
 
   /**
    * Adds the triples and the prefixes of one model to another, in the order of the triples of the
@@ -47,15 +61,7 @@ public final class FacetModels {
    */
   public static Model newModel() {
     final Model model = ModelFactory.createModelForGraph(new InsertionOrderedGraph());
-    model.setNsPrefix("sh", SHACLM.NS);
-    model.setNsPrefix("xsd", XSD.NS);
-    model.setNsPrefix("rdfs", RDFS.getURI());
-    model.setNsPrefix("dcterms", DCTerms.NS);
-    model.setNsPrefix("dcat", DCAT.NS);
-    model.setNsPrefix("owl", OWL2.NS);
-    model.setNsPrefix("skos", SKOS.getURI());
-    model.setNsPrefix(SemanticAnnotation.PREFIX, SemanticAnnotation.NAMESPACE);
-    model.setNsPrefix(ConceptualObjectType.PREFIX, ConceptualObjectType.NAMESPACE);
+    model.setNsPrefixes(PREFIXES);
     return model;
   }
 

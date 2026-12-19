@@ -63,10 +63,17 @@ public class DirectMappingIrisTest {
   @Test
   public void baseIriGetsATrailingSlash() {
     final DirectMappingIris withoutSlash = new DirectMappingIris("https://data.example.com/shop");
-    assertThat(withoutSlash.header().str(), is("https://data.example.com/shop/"));
+    assertThat(withoutSlash.catalog().str(), is("https://data.example.com/shop/"));
     assertThat(
         withoutSlash.table(table(new SchemaReference(null, "PUBLIC"), "BOOKS")).str(),
         is("https://data.example.com/shop/PUBLIC/BOOKS"));
+  }
+
+  @Test
+  public void catalogAndSchema() {
+    assertThat(iris.catalog().str(), is(BASE));
+    assertThat(iris.schema(new SchemaReference(null, "PUBLIC")).str(), is(BASE + "PUBLIC/"));
+    assertThat(iris.schema(new SchemaReference()).str(), is(BASE + "_/"));
   }
 
   @Test
@@ -85,13 +92,6 @@ public class DirectMappingIrisTest {
     when(foreignKey.getColumnReferences()).thenReturn(List.of(second, first));
     assertThat(
         iris.foreignKey(foreignKey).str(), is(BASE + "PUBLIC/ORDER_LINES#ref-ORDER_ID;LINE_NO"));
-  }
-
-  @Test
-  public void headerAndSchema() {
-    assertThat(iris.header().str(), is(BASE));
-    assertThat(iris.schema(new SchemaReference(null, "PUBLIC")).str(), is(BASE + "PUBLIC/"));
-    assertThat(iris.schema(new SchemaReference()).str(), is(BASE + "_/"));
   }
 
   @Test

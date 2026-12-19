@@ -34,19 +34,27 @@ import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
 
 /**
- * Shared helpers for the builders, which each add the triples for one kind of object. A builder of
- * an object creates the node of that object and returns it from {@code build()}; the other classes
- * add properties to the node of a table, with {@code addProperties}.
+ * Writes nodes, literals and links onto the shared model for the contributors. A contributor holds
+ * one, built from the {@link ShapeContext} it is given, and calls it instead of inheriting the
+ * helpers.
  */
-abstract class AbstractShapeBuilder {
+final class NodeWriter {
+
+  /** Local name of {@code sh:codeIdentifier}, which Jena's SHACL vocabulary does not define. */
+  private static final String CODE_IDENTIFIER_NAME = "codeIdentifier";
 
   private static final Pattern CODE_IDENTIFIER = Pattern.compile("[a-zA-Z_][a-zA-Z0-9_]*");
 
-  final Model model;
-  final DirectMappingIris iris;
-  final IdentifierAdapter identifiers;
+  private final Model model;
+  private final DirectMappingIris iris;
+  private final IdentifierAdapter identifiers;
 
-  AbstractShapeBuilder(final ShapeContext context) {
+  /**
+   * Creates a writer.
+   *
+   * @param context Shared model, IRIs and identifiers
+   */
+  NodeWriter(final ShapeContext context) {
     requireNonNull(context, "No context provided");
     model = context.model();
     iris = context.iris();
@@ -92,7 +100,7 @@ abstract class AbstractShapeBuilder {
   void addCodeIdentifier(final Resource node, final String name) {
     requireNonNull(node, "No node provided");
     if (name != null && CODE_IDENTIFIER.matcher(name).matches()) {
-      node.addProperty(model.createProperty(SHACLM.NS, "codeIdentifier"), name);
+      node.addProperty(model.createProperty(SHACLM.NS, CODE_IDENTIFIER_NAME), name);
     }
   }
 

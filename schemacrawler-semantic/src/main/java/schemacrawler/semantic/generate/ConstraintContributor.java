@@ -25,12 +25,17 @@ import schemacrawler.semantic.annotations.TriggerAnnotation;
  * Writes CHECK constraints and triggers as named nodes below their table. They only describe the
  * schema and change nothing that the shapes validate.
  */
-class ConstraintBuilder extends AbstractShapeBuilder {
+final class ConstraintContributor implements TableDetailsContributor {
 
-  private static final Logger LOGGER = Logger.getLogger(ConstraintBuilder.class.getName());
+  private static final Logger LOGGER = Logger.getLogger(ConstraintContributor.class.getName());
+  private final NodeWriter nodeWriter;
 
-  ConstraintBuilder(final ShapeContext context) {
-    super(context);
+  private final IdentifierAdapter identifiers;
+
+  ConstraintContributor(final ShapeContext context) {
+    requireNonNull(context, "No context provided");
+    nodeWriter = new NodeWriter(context);
+    identifiers = context.identifiers();
   }
 
   /**
@@ -39,7 +44,8 @@ class ConstraintBuilder extends AbstractShapeBuilder {
    * @param table Table
    * @param tableNode Node of the table's shape
    */
-  void addProperties(final Table table, final Resource tableNode) {
+  @Override
+  public void contribute(final Table table, final Resource tableNode) {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     for (final TableConstraint constraint : table.getTableConstraints()) {
@@ -61,11 +67,11 @@ class ConstraintBuilder extends AbstractShapeBuilder {
               .formatted(table.getFullName()));
       return;
     }
-    final Resource node = identifiedOrAnonymous(constraint);
-    addNameAndLabel(node, constraint.getName());
-    addAnnotations(node, constraint);
-    addExtracted(node, constraint, CheckConstraintAnnotation.values());
-    tableNode.addProperty(sc(TableAnnotation.checkConstraint), node);
+    final Resource node = nodeWriter.identifiedOrAnonymous(constraint);
+    nodeWriter.addNameAndLabel(node, constraint.getName());
+    nodeWriter.addAnnotations(node, constraint);
+    nodeWriter.addExtracted(node, constraint, CheckConstraintAnnotation.values());
+    tableNode.addProperty(nodeWriter.sc(TableAnnotation.checkConstraint), node);
   }
 
   private void addTrigger(final Table table, final Resource tableNode, final Trigger trigger) {
@@ -76,10 +82,10 @@ class ConstraintBuilder extends AbstractShapeBuilder {
               .formatted(table.getFullName()));
       return;
     }
-    final Resource node = identifiedOrAnonymous(trigger);
-    addNameAndLabel(node, trigger.getName());
-    addAnnotations(node, trigger);
-    addExtracted(node, trigger, TriggerAnnotation.values());
-    tableNode.addProperty(sc(TableAnnotation.trigger), node);
+    final Resource node = nodeWriter.identifiedOrAnonymous(trigger);
+    nodeWriter.addNameAndLabel(node, trigger.getName());
+    nodeWriter.addAnnotations(node, trigger);
+    nodeWriter.addExtracted(node, trigger, TriggerAnnotation.values());
+    tableNode.addProperty(nodeWriter.sc(TableAnnotation.trigger), node);
   }
 }

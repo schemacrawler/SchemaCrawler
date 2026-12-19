@@ -53,6 +53,41 @@ public class VocabularyBuilderTest {
   }
 
   @Test
+  public void usesDefaultThresholdsForNull() {
+    final Catalog catalog = catalog();
+    final Vocabulary expected = CatalogVocabularyAnalyzer.analyze(catalog);
+
+    final Vocabulary actual = VocabularyBuilder.builder(catalog).withThresholds(null).build();
+
+    assertSameVocabulary(actual, expected, catalog);
+  }
+
+  @Test
+  public void nullThresholdsReplacePreviousThresholds() {
+    final Catalog catalog = catalog();
+    final Vocabulary expected = CatalogVocabularyAnalyzer.analyze(catalog);
+
+    final Vocabulary actual =
+        VocabularyBuilder.builder(catalog).withThresholds(LENIENT).withThresholds(null).build();
+
+    assertSameVocabulary(actual, expected, catalog);
+  }
+
+  @Test
+  public void lastThresholdsWin() {
+    final Catalog catalog = catalog();
+    final Vocabulary expected = CatalogVocabularyAnalyzer.analyze(catalog, LENIENT);
+
+    final Vocabulary actual =
+        VocabularyBuilder.builder(catalog)
+            .withThresholds(VocabularyThresholds.DEFAULT)
+            .withThresholds(LENIENT)
+            .build();
+
+    assertSameVocabulary(actual, expected, catalog);
+  }
+
+  @Test
   public void rejectsNullCatalog() {
     assertThrows(NullPointerException.class, () -> VocabularyBuilder.builder(null));
   }

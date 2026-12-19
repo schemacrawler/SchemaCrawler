@@ -24,29 +24,29 @@ public class SemanticFacetTest {
 
   @Test
   public void namesUseHyphens() {
-    assertThat(SemanticFacet.names(), is(List.of("header", "object-types", "shapes")));
-    assertThat(SemanticFacet.object_types.cliName(), is("object-types"));
+    assertThat(SemanticFacet.names(), is(List.of("concepts", "shapes")));
+    assertThat(SemanticFacet.concepts.cliName(), is("concepts"));
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"object-types", "Object-Types", "OBJECT_TYPES", " object_types "})
-  public void parseAcceptsHyphensUnderscoresAndAnyCase(final String value) {
-    assertThat(SemanticFacet.parse(value), is(SemanticFacet.object_types));
+  @ValueSource(strings = {"concepts", "Concepts", "CONCEPTS", " concepts "})
+  public void parseAcceptsConceptsIgnoringCase(final String value) {
+    assertThat(SemanticFacet.parse(value), is(SemanticFacet.concepts));
   }
 
   @Test
   public void parseListCountsADuplicateOnceAndKeepsTheOrderListed() {
     assertThat(
-        SemanticFacet.parseList("shapes,header,SHAPES"),
-        contains(SemanticFacet.shapes, SemanticFacet.header));
+        SemanticFacet.parseList("shapes,concepts,SHAPES"),
+        contains(SemanticFacet.shapes, SemanticFacet.concepts));
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"", "  ", "shapes,", ",shapes", "shapes,,header"})
+  @ValueSource(strings = {"", "  ", "shapes,", ",shapes", "shapes,,concepts"})
   public void parseListRejectsAnEmptyListAndEmptyEntries(final String value) {
     final IllegalArgumentException e =
         assertThrows(IllegalArgumentException.class, () -> SemanticFacet.parseList(value));
-    assertThat(e.getMessage(), containsString("header, object-types, shapes"));
+    assertThat(e.getMessage(), containsString("concepts, shapes"));
   }
 
   @Test
@@ -62,6 +62,15 @@ public class SemanticFacetTest {
     final IllegalArgumentException e =
         assertThrows(IllegalArgumentException.class, () -> SemanticFacet.parse("vocabulary"));
     assertThat(e.getMessage(), containsString("vocabulary"));
-    assertThat(e.getMessage(), containsString("header, object-types, shapes"));
+    assertThat(e.getMessage(), containsString("concepts, shapes"));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"header", "object-types", "object_types"})
+  public void parseRejectsTheRetiredObjectTypesNames(final String value) {
+    final IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> SemanticFacet.parse(value));
+    assertThat(e.getMessage(), containsString(value));
+    assertThat(e.getMessage(), containsString("concepts, shapes"));
   }
 }

@@ -23,6 +23,7 @@ import static schemacrawler.test.utility.DatabaseTestUtility.schemaRetrievalOpti
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
 import java.util.Map;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
@@ -30,7 +31,10 @@ import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.schemacrawler.exceptions.ConfigurationException;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import schemacrawler.semantic.EnabledOnJava21;
@@ -46,8 +50,16 @@ import us.fatehi.utility.datasource.DatabaseConnectionSource;
 @WithTestDatabase
 public class SemanticCommandTest {
 
-  private static Catalog crawl(final DatabaseConnectionSource connectionSource) {
-    return getCatalog(connectionSource.get(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+  private static Catalog crawl(final DatabaseConnectionSource connectionSource) throws Exception {
+    return crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+  }
+
+  private static Catalog crawl(
+      final DatabaseConnectionSource connectionSource, final SchemaCrawlerOptions options)
+      throws Exception {
+    try (final Connection connection = connectionSource.get()) {
+      return getCatalog(connection, options);
+    }
   }
 
   private static String write(
@@ -78,16 +90,17 @@ public class SemanticCommandTest {
             ConfigurationException.class,
             () -> SemanticOptionsBuilder.builder().fromConfig(config));
     assertThat(e.getMessage(), containsString("vocabulary"));
-    assertThat(e.getMessage(), containsString("header, object-types, shapes"));
+    assertThat(e.getMessage(), containsString("concepts, shapes"));
     assertThat(Files.exists(tempDir.resolve("out.ttl")), is(false));
   }
 
   @Test
-  public void defaultFacetsWriteTheHeaderTheConceptSchemeAndTheShapes(
+  public void defaultFacetsWriteTheConceptsTheCatalogNodeAndTheShapes(
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
       throws Exception {
     final String turtle = write(connectionSource, tempDir, null);
-    assertThat(turtle, containsString("owl:Ontology"));
+    assertThat(turtle.indexOf("skos:ConceptScheme"), greaterThan(-1));
+    assertThat(turtle.indexOf("owl:Ontology"), greaterThan(turtle.indexOf("skos:ConceptScheme")));
     assertThat(turtle, containsString("skos:ConceptScheme"));
     assertThat(turtle, containsString("sh:NodeShape"));
   }
@@ -113,8 +126,7 @@ public class SemanticCommandTest {
   public void facetNamesIgnoreCase(
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
       throws Exception {
-    assertThat(
-        write(connectionSource, tempDir, "Object-Types"), containsString("skos:ConceptScheme"));
+    assertThat(write(connectionSource, tempDir, "Concepts"), containsString("skos:ConceptScheme"));
   }
 
   @Test
@@ -136,12 +148,13 @@ public class SemanticCommandTest {
   }
 
   @Test
-  public void headerAndObjectTypesHaveNoShapes(
+  public void onlyTheConcepts(
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
       throws Exception {
-    final String turtle = write(connectionSource, tempDir, "header,object-types");
-    assertThat(turtle, containsString("owl:Ontology"));
+    final String turtle = write(connectionSource, tempDir, "concepts");
     assertThat(turtle, containsString("skos:ConceptScheme"));
+    assertThat(turtle, not(containsString("owl:Ontology")));
+    assertThat(turtle, not(containsString("dcat:Catalog")));
     assertThat(turtle, not(containsString("sh:NodeShape")));
   }
 
@@ -152,12 +165,13 @@ public class SemanticCommandTest {
     final String turtle = write(connectionSource, tempDir, "shapes");
     assertThat(turtle, containsString("sh:NodeShape"));
     assertThat(turtle, not(containsString("skos:ConceptScheme")));
-    assertThat(turtle, not(containsString("owl:Ontology")));
+    assertThat(turtle, containsString("owl:Ontology"));
   }
 
   @Test
   public void outputEncodingOtherThanUtf8IsRejectedAndWritesNothing(
-      final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir) {
+      final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
+      throws Exception {
     final Path output = tempDir.resolve("shapes.ttl");
     final SemanticCommand command = new SemanticCommand();
     command.setCatalog(crawl(connectionSource));
@@ -176,24 +190,40 @@ public class SemanticCommandTest {
     assertThat(Files.exists(output), is(false));
   }
 
+  @ParameterizedTest
+  @ValueSource(strings = {"header", "object-types"})
+  public void retiredFacetsFailBeforeAnyOutput(
+      final String facet,
+      final DatabaseConnectionSource connectionSource,
+      @TempDir final Path tempDir) {
+    final ConfigurationException e =
+        assertThrows(ConfigurationException.class, () -> write(connectionSource, tempDir, facet));
+    assertThat(e.getMessage(), containsString(facet));
+    assertThat(e.getMessage(), containsString("concepts, shapes"));
+    assertThat(Files.exists(tempDir.resolve("out.ttl")), is(false));
+  }
+
   @Test
   public void theOrderOfTheOptionDoesNotMatter(
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
       throws Exception {
-    final String turtle = write(connectionSource, tempDir, "shapes,header");
+    final String turtle = write(connectionSource, tempDir, "shapes,concepts");
     assertThat(turtle.indexOf("owl:Ontology"), greaterThan(-1));
+    assertThat(turtle.indexOf("skos:ConceptScheme"), greaterThan(-1));
+    assertThat(turtle.indexOf("owl:Ontology"), greaterThan(turtle.indexOf("skos:ConceptScheme")));
     assertThat(turtle.indexOf("sh:NodeShape"), greaterThan(turtle.indexOf("owl:Ontology")));
   }
 
   @Test
-  public void titleIsFromTheSchemaCrawlerOptions(
+  public void titleIsFromTheCrawlInfoOfTheCatalog(
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
       throws Exception {
     final Path output = tempDir.resolve("shapes.ttl");
+    final SchemaCrawlerOptions options =
+        schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withTitle("Shop database");
     final SemanticCommand command = new SemanticCommand();
-    command.setCatalog(crawl(connectionSource));
-    command.setSchemaCrawlerOptions(
-        schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withTitle("Shop database"));
+    command.setCatalog(crawl(connectionSource, options));
+    command.setSchemaCrawlerOptions(options);
     command.setOutputOptions(
         OutputOptionsBuilder.builder()
             .withOutputFile(output)
@@ -207,7 +237,8 @@ public class SemanticCommandTest {
 
   @Test
   public void unsupportedFormatWritesNothing(
-      final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir) {
+      final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
+      throws Exception {
     final Path output = tempDir.resolve("shapes.out");
     final SemanticCommand command = new SemanticCommand();
     command.setCatalog(crawl(connectionSource));

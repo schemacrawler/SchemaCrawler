@@ -9,7 +9,6 @@
 package schemacrawler.semantic.render;
 
 import static java.util.Objects.requireNonNull;
-import static us.fatehi.utility.Utility.trimToEmpty;
 
 import java.io.ByteArrayOutputStream;
 import org.apache.jena.rdf.model.Model;
@@ -24,14 +23,12 @@ import schemacrawler.semantic.model.implementation.SemanticModelBuilder;
  * entry point from the command into the classes that load Jena, so the command loads Jena only
  * after its Java version check.
  */
-public class RdfWriter {
+public final class RdfWriter {
 
   private final SemanticOptions options;
-  private final String title;
 
-  public RdfWriter(final SemanticOptions options, final String title) {
+  public RdfWriter(final SemanticOptions options) {
     this.options = requireNonNull(options, "No options provided");
-    this.title = trimToEmpty(title);
   }
 
   /**
@@ -48,7 +45,6 @@ public class RdfWriter {
     final SemanticModel semanticModel =
         SemanticModelBuilder.builder(catalog)
             .withBaseIri(options.baseIri())
-            .withTitle(title)
             .withFacets(options.facets())
             .build();
     final Model model = semanticModel.getGraph();

@@ -8,8 +8,6 @@
 
 package schemacrawler.semantic.generate;
 
-import static java.util.Objects.requireNonNull;
-
 import java.io.IOException;
 import java.io.InputStream;
 import org.apache.jena.rdf.model.Model;
@@ -19,21 +17,25 @@ import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import us.fatehi.utility.ioresource.ClasspathInputResource;
 
 /**
- * Adds the SchemaCrawler concept scheme of object types to the model. The scheme is a Turtle
- * resource, so that its definitions can be read and edited without touching code. It is the same
- * for every catalog.
+ * Builds the {@code concepts} facet: the SKOS concept scheme of the SchemaCrawler object types. The
+ * scheme is a Turtle resource, so that its definitions can be read and edited without touching
+ * code. It is the same for every catalog.
  */
-class ConceptSchemeBuilder {
+public final class ConceptSchemeBuilder implements ModelBuilder {
 
   private static final String RESOURCE = "/schemacrawler/semantic/concept-scheme.ttl";
 
+  /** Creates a builder for the {@code concepts} facet. */
+  public ConceptSchemeBuilder() {}
+
   /**
-   * Reads the concept scheme into the model, after all triples that are already in it.
+   * Builds the concept scheme model.
    *
-   * @param model Model to add the scheme to
+   * @return Model with the concept scheme
    */
-  void build(final Model model) {
-    requireNonNull(model, "No model provided");
+  @Override
+  public Model build() {
+    final Model model = FacetModels.newModel();
     try (final InputStream in = new ClasspathInputResource(RESOURCE).openNewInputStream()) {
       if (in == null) {
         throw new ExecutionRuntimeException(
@@ -44,5 +46,6 @@ class ConceptSchemeBuilder {
       throw new ExecutionRuntimeException(
           "Cannot read the concept scheme <%s>".formatted(RESOURCE), e);
     }
+    return model;
   }
 }

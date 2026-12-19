@@ -58,7 +58,8 @@ final class ImmutableSemanticModel implements SemanticModel {
   @Override
   public Model getGraph() {
     final Model union = FacetModels.newModel();
-    // The union is in the order of the enum, whatever order the facets were requested in
+    // The union is in the order of the enum, whatever order the facets were
+    // requested in
     for (final SemanticFacet facet : SemanticFacet.values()) {
       final Model graph = graphs.get(facet);
       if (graph != null) {

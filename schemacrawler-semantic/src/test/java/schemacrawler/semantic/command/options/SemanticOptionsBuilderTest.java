@@ -79,21 +79,39 @@ public class SemanticOptionsBuilderTest {
   }
 
   @Test
+  public void facetsAreReadFromAnArrayAndACollection() {
+    // The command line splits the value at commas, and gives an array of facets
+    final Config fromArray =
+        ConfigUtility.fromMap(
+            Map.of("facets", new SemanticFacet[] {SemanticFacet.shapes, SemanticFacet.concepts}));
+    assertThat(
+        SemanticOptionsBuilder.builder().fromConfig(fromArray).toOptions().facets(),
+        is(List.of(SemanticFacet.shapes, SemanticFacet.concepts)));
+    final Config fromList = ConfigUtility.fromMap(Map.of("facets", List.of(SemanticFacet.shapes)));
+    assertThat(
+        SemanticOptionsBuilder.builder().fromConfig(fromList).toOptions().facets(),
+        is(List.of(SemanticFacet.shapes)));
+    final Config empty = ConfigUtility.fromMap(Map.of("facets", new SemanticFacet[0]));
+    assertThrows(
+        ConfigurationException.class, () -> SemanticOptionsBuilder.builder().fromConfig(empty));
+  }
+
+  @Test
   public void facetsAreReadFromTheCommandLineKeyInTheOrderListed() {
-    final Config config = ConfigUtility.fromMap(Map.of("facets", "shapes,Object-Types"));
+    final Config config = ConfigUtility.fromMap(Map.of("facets", "shapes,Concepts"));
     assertThat(
         SemanticOptionsBuilder.builder().fromConfig(config).toOptions().facets(),
-        is(List.of(SemanticFacet.shapes, SemanticFacet.object_types)));
+        is(List.of(SemanticFacet.shapes, SemanticFacet.concepts)));
   }
 
   @Test
   public void facetsAreReadFromThePrefixedKeyAndTheCommandLineKeyWins() {
-    final Config prefixed = ConfigUtility.fromMap(Map.of("schemacrawler.rdf.facets", "header"));
+    final Config prefixed = ConfigUtility.fromMap(Map.of("schemacrawler.rdf.facets", "concepts"));
     assertThat(
         SemanticOptionsBuilder.builder().fromConfig(prefixed).toOptions().facets(),
-        is(List.of(SemanticFacet.header)));
+        is(List.of(SemanticFacet.concepts)));
     final Config both =
-        ConfigUtility.fromMap(Map.of("facets", "shapes", "schemacrawler.rdf.facets", "header"));
+        ConfigUtility.fromMap(Map.of("facets", "shapes", "schemacrawler.rdf.facets", "concepts"));
     assertThat(
         SemanticOptionsBuilder.builder().fromConfig(both).toOptions().facets(),
         is(List.of(SemanticFacet.shapes)));
@@ -159,31 +177,7 @@ public class SemanticOptionsBuilderTest {
         assertThrows(
             ConfigurationException.class,
             () -> SemanticOptionsBuilder.builder().fromConfig(config));
-    assertThat(e.getMessage(), containsString("header, object-types, shapes"));
-  }
-
-  @Test
-  public void facetsAreReadFromAnArrayAndACollection() {
-    // The command line splits the value at commas, and gives an array of facets
-    final Config fromArray =
-        ConfigUtility.fromMap(
-            Map.of("facets", new SemanticFacet[] {SemanticFacet.shapes, SemanticFacet.header}));
-    assertThat(
-        SemanticOptionsBuilder.builder().fromConfig(fromArray).toOptions().facets(),
-        is(List.of(SemanticFacet.shapes, SemanticFacet.header)));
-    final Config fromList = ConfigUtility.fromMap(Map.of("facets", List.of(SemanticFacet.shapes)));
-    assertThat(
-        SemanticOptionsBuilder.builder().fromConfig(fromList).toOptions().facets(),
-        is(List.of(SemanticFacet.shapes)));
-    final Config empty = ConfigUtility.fromMap(Map.of("facets", new SemanticFacet[0]));
-    assertThrows(
-        ConfigurationException.class, () -> SemanticOptionsBuilder.builder().fromConfig(empty));
-  }
-
-  @Test
-  public void nullFacetsMeanAllFacets() {
-    assertThat(
-        new SemanticOptions("https://a.org/", null).facets(), is(List.of(SemanticFacet.values())));
+    assertThat(e.getMessage(), containsString("concepts, shapes"));
   }
 
   @Test
@@ -192,6 +186,12 @@ public class SemanticOptionsBuilderTest {
         ConfigurationException.class, () -> SemanticOptionsBuilder.builder().withFacets(List.of()));
     assertThrows(
         IllegalArgumentException.class, () -> new SemanticOptions("https://a.org/", List.of()));
+  }
+
+  @Test
+  public void nullFacetsMeanAllFacets() {
+    assertThat(
+        new SemanticOptions("https://a.org/", null).facets(), is(List.of(SemanticFacet.values())));
   }
 
   @Test

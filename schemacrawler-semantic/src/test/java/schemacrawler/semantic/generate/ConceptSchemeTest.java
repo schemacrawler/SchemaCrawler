@@ -53,7 +53,7 @@ public class ConceptSchemeTest {
   }
 
   private static Model generate(final Catalog catalog) {
-    return graph(BASE, "T", catalog);
+    return graph(BASE, catalog);
   }
 
   private static Resource scheme(final Model model) {
@@ -273,7 +273,7 @@ public class ConceptSchemeTest {
   }
 
   @Test
-  public void schemeComesAfterTheHeaderAndBeforeTheSchemas(
+  public void schemeComesBeforeTheCatalogNodeAndTheSchemas(
       final DatabaseConnectionSource connectionSource) {
     final Model model = generate(crawl(connectionSource));
 
@@ -285,12 +285,10 @@ public class ConceptSchemeTest {
         subjects.add(subject);
       }
     }
-    final int header = subjects.indexOf(model.getResource(BASE).asNode());
+    final int catalog = subjects.indexOf(model.getResource(BASE).asNode());
     final int firstConcept = subjects.indexOf(scheme(model).asNode());
     final int firstSchema = subjects.indexOf(model.getResource(BASE + "PUBLIC/BOOKS/").asNode());
-    assertThat(header, is(0));
-    assertThat(firstConcept, is(1));
-    assertThat(firstSchema > firstConcept, is(true));
+    assertThat(firstConcept, is(0));
     final int lastConcept =
         subjects.stream()
             .filter(Node::isURI)
@@ -298,6 +296,7 @@ public class ConceptSchemeTest {
             .mapToInt(subjects::indexOf)
             .max()
             .orElseThrow();
-    assertThat(lastConcept < firstSchema, is(true));
+    assertThat(lastConcept < catalog, is(true));
+    assertThat(catalog < firstSchema, is(true));
   }
 }
