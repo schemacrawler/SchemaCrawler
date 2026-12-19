@@ -76,11 +76,10 @@ public final class SemanticCommand extends AbstractSchemaCrawlerCommand<Semantic
     }
 
     final SemanticOptions options = getCommandOptions();
-    final String title = getSchemaCrawlerOptions().title();
 
     // Everything is rendered before the output is opened, so a failure writes
     // nothing
-    final byte[] shapes = new RdfWriter(options, title).write(getCatalog(), format);
+    final byte[] shapes = new RdfWriter(options).write(getCatalog(), format);
     try (final PrintWriter out = getOutputOptions().openNewOutputWriter()) {
       out.write(new String(shapes, UTF_8));
     }

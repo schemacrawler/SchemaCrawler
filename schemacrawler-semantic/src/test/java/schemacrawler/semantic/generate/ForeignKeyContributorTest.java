@@ -10,6 +10,7 @@ package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
+import static org.mockito.Mockito.mock;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.column;
 import static schemacrawler.semantic.generate.MockMetadata.foreignKey;
@@ -31,6 +32,7 @@ import org.apache.jena.vocabulary.RDFS;
 import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.ForeignKeyDeferrability;
 import schemacrawler.schema.ForeignKeyUpdateRule;
@@ -326,7 +328,8 @@ public class ForeignKeyContributorTest {
   public void setUp() {
     model = model();
     final DirectMappingIris iris = new DirectMappingIris(BASE);
-    final ShapeContext context = new ShapeContext(model, iris, new IdentifierAdapter());
+    final ShapeContext context =
+        new ShapeContext(mock(Catalog.class), model, iris, new IdentifierAdapter());
     builder = new ForeignKeyContributor(context, new KeyColumnBuilder(context));
     books = table("PUBLIC", "BOOKS");
     authors = table("PUBLIC", "AUTHORS");

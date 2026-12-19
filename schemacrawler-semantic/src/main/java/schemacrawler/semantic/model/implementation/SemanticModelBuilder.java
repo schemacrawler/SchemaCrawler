@@ -10,7 +10,6 @@ package schemacrawler.semantic.model.implementation;
 
 import static java.util.Objects.requireNonNull;
 import static us.fatehi.utility.Utility.isBlank;
-import static us.fatehi.utility.Utility.trimToEmpty;
 
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -44,13 +43,11 @@ public final class SemanticModelBuilder implements Builder<SemanticModel> {
 
   private final Catalog catalog;
   private String baseIri;
-  private String title;
   private List<SemanticFacet> facets;
 
   private SemanticModelBuilder(final Catalog catalog) {
     this.catalog = requireNonNull(catalog, "No catalog provided");
     baseIri = SemanticOptionsBuilder.DEFAULT_BASE_IRI;
-    title = "";
     facets = List.of(SemanticFacet.values());
   }
 
@@ -96,21 +93,10 @@ public final class SemanticModelBuilder implements Builder<SemanticModel> {
     return this;
   }
 
-  /**
-   * Sets the title, which labels the catalog node.
-   *
-   * @param title Title, may be blank
-   * @return Builder
-   */
-  public SemanticModelBuilder withTitle(final String title) {
-    this.title = trimToEmpty(title);
-    return this;
-  }
-
   private Model buildFacet(final SemanticFacet facet) {
     return switch (facet) {
       case concepts -> new ConceptSchemeBuilder().build();
-      case shapes -> new ShapesFacetBuilder(baseIri, title, catalog).build();
+      case shapes -> new ShapesFacetBuilder(baseIri, catalog).build();
     };
   }
 }

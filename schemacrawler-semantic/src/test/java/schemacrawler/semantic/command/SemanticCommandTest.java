@@ -34,6 +34,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.schemacrawler.exceptions.ConfigurationException;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import schemacrawler.semantic.EnabledOnJava21;
@@ -50,8 +51,14 @@ import us.fatehi.utility.datasource.DatabaseConnectionSource;
 public class SemanticCommandTest {
 
   private static Catalog crawl(final DatabaseConnectionSource connectionSource) throws Exception {
+    return crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+  }
+
+  private static Catalog crawl(
+      final DatabaseConnectionSource connectionSource, final SchemaCrawlerOptions options)
+      throws Exception {
     try (final Connection connection = connectionSource.get()) {
-      return getCatalog(connection, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+      return getCatalog(connection, options);
     }
   }
 
@@ -208,14 +215,15 @@ public class SemanticCommandTest {
   }
 
   @Test
-  public void titleIsFromTheSchemaCrawlerOptions(
+  public void titleIsFromTheCrawlInfoOfTheCatalog(
       final DatabaseConnectionSource connectionSource, @TempDir final Path tempDir)
       throws Exception {
     final Path output = tempDir.resolve("shapes.ttl");
+    final SchemaCrawlerOptions options =
+        schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withTitle("Shop database");
     final SemanticCommand command = new SemanticCommand();
-    command.setCatalog(crawl(connectionSource));
-    command.setSchemaCrawlerOptions(
-        schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withTitle("Shop database"));
+    command.setCatalog(crawl(connectionSource, options));
+    command.setSchemaCrawlerOptions(options);
     command.setOutputOptions(
         OutputOptionsBuilder.builder()
             .withOutputFile(output)

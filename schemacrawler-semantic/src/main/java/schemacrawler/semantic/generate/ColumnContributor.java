@@ -23,7 +23,7 @@ import schemacrawler.semantic.datatype.ColumnTypes;
 import schemacrawler.semantic.datatype.XsdType;
 
 /** Writes one property shape for each column of a table. The node is the column's IRI. */
-class ColumnContributor extends AbstractShapeBuilder implements TableShapeContributor {
+class ColumnContributor extends AbstractShapeBuilder implements TableDetailsContributor {
 
   private static final Logger LOGGER = Logger.getLogger(ColumnContributor.class.getName());
 

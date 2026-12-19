@@ -10,6 +10,7 @@ package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
+import static org.mockito.Mockito.mock;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.model;
 import static schemacrawler.semantic.generate.MockMetadata.table;
@@ -26,6 +27,7 @@ import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDFS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import schemacrawler.schema.Catalog;
 import schemacrawler.schema.ConditionTimingType;
 import schemacrawler.schema.EventManipulationType;
 import schemacrawler.schema.TableConstraintType;
@@ -127,7 +129,8 @@ public class ConstraintContributorTest {
     model = model();
     builder =
         new ConstraintContributor(
-            new ShapeContext(model, new DirectMappingIris(BASE), new IdentifierAdapter()));
+            new ShapeContext(
+                mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter()));
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
   }

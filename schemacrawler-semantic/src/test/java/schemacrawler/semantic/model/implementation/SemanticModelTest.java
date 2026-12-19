@@ -226,13 +226,14 @@ public class SemanticModelTest {
   public void theDefaultUnionEqualsTheReviewedTurtle(
       final DatabaseConnectionSource connectionSource) throws Exception {
     final SchemaCrawlerOptions options =
-        schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withLimitOptions(
-            LimitOptionsBuilder.builder()
-                .includeSchemas(new RegularExpressionInclusionRule(".*\\.BOOKS"))
-                .toOptions());
+        schemaCrawlerOptionsWithMaximumSchemaInfoLevel
+            .withLimitOptions(
+                LimitOptionsBuilder.builder()
+                    .includeSchemas(new RegularExpressionInclusionRule(".*\\.BOOKS"))
+                    .toOptions())
+            .withTitle("Test database");
     final Catalog catalog = getCatalog(connectionSource.get(), options);
-    final Model union =
-        SemanticModelBuilder.builder(catalog).withTitle("Test database").build().getGraph();
+    final Model union = SemanticModelBuilder.builder(catalog).build().getGraph();
 
     final Model expected = ModelFactory.createDefaultModel();
     try (final InputStream in =

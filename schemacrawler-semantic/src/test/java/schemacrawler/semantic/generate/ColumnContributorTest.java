@@ -11,6 +11,7 @@ package schemacrawler.semantic.generate;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.nullValue;
+import static org.mockito.Mockito.mock;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.column;
 import static schemacrawler.semantic.generate.MockMetadata.model;
@@ -29,6 +30,7 @@ import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import schemacrawler.schema.Catalog;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.ColumnAnnotation;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
@@ -268,7 +270,9 @@ public class ColumnContributorTest {
   public void setUp() {
     model = model();
     final DirectMappingIris iris = new DirectMappingIris(BASE);
-    builder = new ColumnContributor(new ShapeContext(model, iris, new IdentifierAdapter()));
+    builder =
+        new ColumnContributor(
+            new ShapeContext(mock(Catalog.class), model, iris, new IdentifierAdapter()));
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
   }

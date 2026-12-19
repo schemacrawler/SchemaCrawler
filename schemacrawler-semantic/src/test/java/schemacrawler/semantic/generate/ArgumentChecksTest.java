@@ -9,11 +9,11 @@
 package schemacrawler.semantic.generate;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.model;
 import static schemacrawler.semantic.generate.MockMetadata.table;
 
-import java.util.List;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,7 +42,7 @@ public class ArgumentChecksTest {
 
   @Test
   public void builderMethodsRejectMissingArguments() {
-    final ShapeContext context = new ShapeContext(model, iris, identifiers);
+    final ShapeContext context = new ShapeContext(mock(Catalog.class), model, iris, identifiers);
     final KeyColumnBuilder keyColumns = new KeyColumnBuilder(context);
     final ColumnContributor columns = new ColumnContributor(context);
     final ConstraintContributor constraints = new ConstraintContributor(context);
@@ -62,24 +62,29 @@ public class ArgumentChecksTest {
   public void columnTypesAndWriterRejectMissingArguments() {
     assertThrows(NullPointerException.class, () -> ColumnTypes.javaSqlType(null));
     assertThrows(NullPointerException.class, () -> ColumnTypes.vendorTypeName(null));
-    final RdfWriter writer = new RdfWriter(SemanticOptionsBuilder.builder().toOptions(), null);
+    final RdfWriter writer = new RdfWriter(SemanticOptionsBuilder.builder().toOptions());
     assertThrows(NullPointerException.class, () -> writer.write(null, RdfOutputFormat.turtle));
   }
 
   @Test
   public void constructorsRejectMissingCollaborators() {
-    final ShapeContext context = new ShapeContext(model, iris, identifiers);
-    assertThrows(NullPointerException.class, () -> new ShapeContext(null, iris, identifiers));
-    assertThrows(NullPointerException.class, () -> new ShapeContext(model, null, identifiers));
-    assertThrows(NullPointerException.class, () -> new ShapeContext(model, iris, null));
+    final ShapeContext context = new ShapeContext(mock(Catalog.class), model, iris, identifiers);
+    assertThrows(
+        NullPointerException.class,
+        () -> new ShapeContext(mock(Catalog.class), null, iris, identifiers));
+    assertThrows(
+        NullPointerException.class,
+        () -> new ShapeContext(mock(Catalog.class), model, null, identifiers));
+    assertThrows(
+        NullPointerException.class, () -> new ShapeContext(mock(Catalog.class), model, iris, null));
+    assertThrows(
+        NullPointerException.class, () -> new ShapeContext(null, model, iris, identifiers));
     assertThrows(NullPointerException.class, () -> new ColumnContributor(null));
     assertThrows(NullPointerException.class, () -> new ForeignKeyContributor(context, null));
     assertThrows(NullPointerException.class, () -> new UniquenessContributor(context, null));
-    assertThrows(NullPointerException.class, () -> new TableBuilder(context, null));
-    assertThrows(NullPointerException.class, () -> new SchemaBuilder(context, null, List.of()));
-    assertThrows(
-        NullPointerException.class, () -> new SchemaBuilder(context, table.getSchema(), null));
-    assertThrows(NullPointerException.class, () -> new CatalogBuilder(context, null, ""));
+    assertThrows(NullPointerException.class, () -> new TableContributor(context, null));
+    assertThrows(NullPointerException.class, () -> new SchemaContributor(context, null));
+    assertThrows(NullPointerException.class, () -> new CatalogContributor(null));
   }
 
   @Test

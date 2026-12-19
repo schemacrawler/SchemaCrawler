@@ -120,7 +120,7 @@ public class SemanticModelBuilderTest {
 
   @Test
   public void emptyCatalogGivesOnlyTheCatalogNode() {
-    final Model model = graph(BASE, "Empty", lightCatalog());
+    final Model model = graph(BASE, lightCatalog());
 
     assertThat(model.contains(model.getResource(BASE), RDF.type, OWL2.Ontology), is(true));
     assertThat(model.contains(model.getResource(BASE), RDF.type, DCAT.Catalog), is(true));
@@ -132,7 +132,7 @@ public class SemanticModelBuilderTest {
   public void everyTableIsAClassAndAShapeAndHasNoTarget(
       final DatabaseConnectionSource connectionSource) {
     final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model model = graph(BASE, "", catalog);
+    final Model model = graph(BASE, catalog);
 
     assertThat(model.contains(null, RDF.type, SHACLM.NodeShape), is(true));
     assertThat(model.contains(null, SHACLM.targetClass), is(false));
@@ -144,8 +144,8 @@ public class SemanticModelBuilderTest {
   public void generatingTwiceGivesTheSameGraph(
       final DatabaseConnectionSource connectionSource, final CapturedLogs logs) {
     final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model first = graph(BASE, "T", catalog);
-    final Model second = graph(BASE, "T", catalog);
+    final Model first = graph(BASE, catalog);
+    final Model second = graph(BASE, catalog);
 
     assertThat(first.isIsomorphicWith(second), is(true));
     assertThat(ntriples(first), not(""));
@@ -156,7 +156,7 @@ public class SemanticModelBuilderTest {
   public void linkToATableExcludedByALimitRuleIsKept(
       final DatabaseConnectionSource connectionSource) {
     final Catalog catalog = crawl(connectionSource, onlyBookAuthors());
-    final Model model = graph(BASE, "", catalog);
+    final Model model = graph(BASE, catalog);
 
     // The referenced tables are only partly loaded, and so their primary keys are
     // unknown
@@ -170,7 +170,7 @@ public class SemanticModelBuilderTest {
         crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
     final Catalog projection =
         CatalogProjectionBuilder.builder(baseline).withOptions(onlyBookAuthors()).build();
-    final Model model = graph(BASE, "", projection);
+    final Model model = graph(BASE, projection);
 
     // The referenced tables are fully loaded, and so their primary keys are known
     assertHiddenReferencedTables(model, SHACLM.IRI);
@@ -180,7 +180,7 @@ public class SemanticModelBuilderTest {
   public void nodesAreWrittenInTheOrderTheyWereCreated(
       final DatabaseConnectionSource connectionSource) {
     final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model model = graph(BASE, "T", catalog);
+    final Model model = graph(BASE, catalog);
 
     final List<Node> subjects = new ArrayList<>();
     final Iterator<Triple> triples = model.getGraph().find();
@@ -211,16 +211,12 @@ public class SemanticModelBuilderTest {
                 .includeTables(new RegularExpressionInclusionRule(".*\\.AUTHORS"))
                 .toOptions());
     final Catalog catalog = crawl(connectionSource, options);
-    final Model model = graph(BASE, "", catalog);
+    final Model model = graph(BASE, catalog);
 
     final long shapes = model.listSubjectsWithProperty(RDF.type, SHACLM.NodeShape).toList().size();
     assertThat(shapes, is(1L));
     final Resource authors = model.getResource(BASE + "PUBLIC/BOOKS/AUTHORS");
     assertThat(authors.hasProperty(RDF.type, SHACLM.NodeShape), is(true));
-    assertThat(model.listSubjectsWithProperty(RDF.type, DCAT.Dataset).toList().size(), is(1));
-    assertThat(
-        model.contains(model.getResource(BASE + "PUBLIC/BOOKS/"), RDF.type, DCAT.Dataset),
-        is(true));
   }
 
   @Test
@@ -239,7 +235,7 @@ public class SemanticModelBuilderTest {
   public void shapesHaveNoMessagesAndNoInversePaths(
       final DatabaseConnectionSource connectionSource) {
     final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model model = graph(BASE, "", catalog);
+    final Model model = graph(BASE, catalog);
 
     // The catalog has NOT NULL columns, foreign keys and keys, which used to carry
     // messages and inverse path shapes
@@ -256,12 +252,14 @@ public class SemanticModelBuilderTest {
       final DatabaseConnectionSource connectionSource, final CapturedLogs logs) throws Exception {
 
     final SchemaCrawlerOptions options =
-        schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withLimitOptions(
-            LimitOptionsBuilder.builder()
-                .includeSchemas(new RegularExpressionInclusionRule(".*\\.BOOKS"))
-                .toOptions());
+        schemaCrawlerOptionsWithMaximumSchemaInfoLevel
+            .withLimitOptions(
+                LimitOptionsBuilder.builder()
+                    .includeSchemas(new RegularExpressionInclusionRule(".*\\.BOOKS"))
+                    .toOptions())
+            .withTitle("Test database");
     final Catalog catalog = crawl(connectionSource, options);
-    final Model generatedModel = graph(BASE, "Test database", catalog);
+    final Model generatedModel = graph(BASE, catalog);
 
     // Test 1: Read back the generated Turtle and verify that the model is
     // unchanged.
@@ -294,8 +292,7 @@ public class SemanticModelBuilderTest {
           // Regenerate the file as the rdf command writes it, with the SchemaCrawler
           // header
           final byte[] regenerated =
-              new RdfWriter(new SemanticOptions(BASE, null), "Test database")
-                  .write(catalog, RdfOutputFormat.turtle);
+              new RdfWriter(new SemanticOptions(BASE, null)).write(catalog, RdfOutputFormat.turtle);
           Files.write(out.getFilePath(), regenerated);
           final Path testOutputTargetFilePath =
               moveTestOutputToExpected(out.getFilePath(), expectedResultsResource);

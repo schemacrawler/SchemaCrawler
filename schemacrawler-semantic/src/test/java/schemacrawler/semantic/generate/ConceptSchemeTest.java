@@ -53,7 +53,7 @@ public class ConceptSchemeTest {
   }
 
   private static Model generate(final Catalog catalog) {
-    return graph(BASE, "T", catalog);
+    return graph(BASE, catalog);
   }
 
   private static Resource scheme(final Model model) {

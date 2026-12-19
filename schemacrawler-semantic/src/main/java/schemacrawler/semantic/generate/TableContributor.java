@@ -23,22 +23,22 @@ import schemacrawler.semantic.annotations.TableAnnotation;
  * sh:NodeShape}, so that every instance of the class is validated against the shape, and has
  * contributors add its columns, foreign keys, keys and constraints.
  */
-class TableBuilder extends AbstractShapeBuilder implements ResourceBuilder {
+class TableContributor extends AbstractShapeBuilder implements ResourceContributor {
 
   private final Table table;
-  private final TableShapeContributor columns;
-  private final TableShapeContributor foreignKeys;
-  private final TableShapeContributor uniqueness;
-  private final TableShapeContributor constraints;
+  private final TableDetailsContributor columns;
+  private final TableDetailsContributor foreignKeys;
+  private final TableDetailsContributor uniqueness;
+  private final TableDetailsContributor constraints;
 
   /**
-   * Creates a builder, with the contributors of the columns, foreign keys, keys and constraints
+   * Creates a contributor, with the contributors of the columns, foreign keys, keys and constraints
    * that it delegates to.
    *
    * @param context Shared model, IRIs and identifiers
    * @param table Table or view
    */
-  TableBuilder(final ShapeContext context, final Table table) {
+  TableContributor(final ShapeContext context, final Table table) {
     super(context);
     this.table = requireNonNull(table, "No table provided");
     final KeyColumnBuilder keyColumns = new KeyColumnBuilder(context);
@@ -48,13 +48,9 @@ class TableBuilder extends AbstractShapeBuilder implements ResourceBuilder {
     constraints = new ConstraintContributor(context);
   }
 
-  /**
-   * Adds the shape of a table or view.
-   *
-   * @return Node of the table
-   */
+  /** Adds the shape of a table or view. */
   @Override
-  public Resource build() {
+  public void contribute() {
     final Resource node = resource(iris.table(table));
     node.addProperty(RDF.type, RDFS.Class);
     node.addProperty(RDF.type, SHACLM.NodeShape);
@@ -69,6 +65,5 @@ class TableBuilder extends AbstractShapeBuilder implements ResourceBuilder {
     foreignKeys.contribute(table, node);
     uniqueness.contribute(table, node);
     constraints.contribute(table, node);
-    return node;
   }
 }

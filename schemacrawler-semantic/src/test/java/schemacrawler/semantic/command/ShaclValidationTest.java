@@ -81,7 +81,6 @@ public class ShaclValidationTest {
     final Model model =
         graph(
             BASE,
-            "",
             getCatalog(connectionSource.get(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel));
     shapes = Shapes.parse(model);
   }

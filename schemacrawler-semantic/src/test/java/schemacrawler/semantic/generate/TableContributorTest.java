@@ -10,6 +10,7 @@ package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
+import static org.mockito.Mockito.mock;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.column;
 import static schemacrawler.semantic.generate.MockMetadata.model;
@@ -26,6 +27,7 @@ import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import schemacrawler.schema.Catalog;
 import schemacrawler.schema.TableType;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
@@ -34,7 +36,7 @@ import schemacrawler.semantic.annotations.TableAnnotation;
 import schemacrawler.test.utility.crawl.LightTable;
 
 @EnabledOnJava21
-public class TableBuilderTest {
+public class TableContributorTest {
 
   private Model model;
   private ShapeContext context;
@@ -43,7 +45,7 @@ public class TableBuilderTest {
   public void noTargetClassIsWritten() {
     final LightTable table = table("PUBLIC", "BOOKS");
     column(table, "ID", JDBCType.INTEGER, false);
-    new TableBuilder(context, table).build();
+    new TableContributor(context, table).contribute();
 
     assertThat(model.listStatements(null, SHACLM.targetClass, (RDFNode) null).hasNext(), is(false));
   }
@@ -52,8 +54,8 @@ public class TableBuilderTest {
   public void objectTypeAndSchema() {
     final LightTable view = table("PUBLIC", "BOOK_TITLES");
     view.setTableType(new TableType("view"));
-    new TableBuilder(context, table("PUBLIC", "BOOKS")).build();
-    new TableBuilder(context, view).build();
+    new TableContributor(context, table("PUBLIC", "BOOKS")).contribute();
+    new TableContributor(context, view).contribute();
 
     final Property typeName = model.createProperty(ObjectAnnotation.objectType.iri());
     final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
@@ -77,7 +79,9 @@ public class TableBuilderTest {
   @BeforeEach
   public void setUp() {
     model = model();
-    context = new ShapeContext(model, new DirectMappingIris(BASE), new IdentifierAdapter());
+    context =
+        new ShapeContext(
+            mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter());
   }
 
   @Test
@@ -86,8 +90,8 @@ public class TableBuilderTest {
     remarkless.setRemarks("  ");
     final LightTable view = table("PUBLIC", "BOOK_TITLES");
     view.setTableType(new TableType("view"));
-    new TableBuilder(context, remarkless).build();
-    new TableBuilder(context, view).build();
+    new TableContributor(context, remarkless).contribute();
+    new TableContributor(context, view).contribute();
 
     assertThat(
         model.getResource(BASE + "PUBLIC/AUTHORS").hasProperty(SHACLM.description), is(false));
@@ -110,7 +114,7 @@ public class TableBuilderTest {
     final LightTable table = table("PUBLIC", "BOOKS");
     table.setRemarks("Books in the catalog");
     column(table, "ID", JDBCType.INTEGER, false);
-    new TableBuilder(context, table).build();
+    new TableContributor(context, table).contribute();
 
     final Resource node = model.getResource(BASE + "PUBLIC/BOOKS");
     assertThat(node.hasProperty(RDF.type, RDFS.Class), is(true));

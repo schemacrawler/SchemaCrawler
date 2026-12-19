@@ -11,6 +11,7 @@ package schemacrawler.semantic.generate;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
+import static org.mockito.Mockito.mock;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.column;
 import static schemacrawler.semantic.generate.MockMetadata.index;
@@ -27,6 +28,7 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Index;
 import schemacrawler.schema.PrimaryKey;
 import schemacrawler.semantic.EnabledOnJava21;
@@ -91,7 +93,8 @@ public class KeyColumnBuilderTest {
     model = model();
     builder =
         new KeyColumnBuilder(
-            new ShapeContext(model, new DirectMappingIris(BASE), new IdentifierAdapter()));
+            new ShapeContext(
+                mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter()));
     table = table("PUBLIC", "ORDER_LINES");
   }
 

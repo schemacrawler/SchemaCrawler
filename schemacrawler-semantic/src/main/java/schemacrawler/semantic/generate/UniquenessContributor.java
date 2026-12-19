@@ -38,7 +38,7 @@ import schemacrawler.semantic.annotations.IndexAnnotation;
  * unique index of a table. A column set that appears in several keys gets one constraint, named by
  * the first key, in that order.
  */
-class UniquenessContributor extends AbstractShapeBuilder implements TableShapeContributor {
+class UniquenessContributor extends AbstractShapeBuilder implements TableDetailsContributor {
 
   /** A key that implies uniqueness. */
   private record Key(DatabaseObject object, List<? extends Column> columns) {}

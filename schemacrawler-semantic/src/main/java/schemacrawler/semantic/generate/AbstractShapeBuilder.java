@@ -23,6 +23,7 @@ import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDFS;
 import org.apache.jena.vocabulary.SKOS;
+import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.DependantObject;
@@ -42,12 +43,16 @@ abstract class AbstractShapeBuilder {
 
   private static final Pattern CODE_IDENTIFIER = Pattern.compile("[a-zA-Z_][a-zA-Z0-9_]*");
 
-  final Model model;
-  final DirectMappingIris iris;
-  final IdentifierAdapter identifiers;
+  protected final ShapeContext context;
+  protected final Catalog catalog;
+  protected final Model model;
+  protected final DirectMappingIris iris;
+  protected final IdentifierAdapter identifiers;
 
   AbstractShapeBuilder(final ShapeContext context) {
     requireNonNull(context, "No context provided");
+    this.context = context;
+    catalog = context.catalog();
     model = context.model();
     iris = context.iris();
     identifiers = context.identifiers();

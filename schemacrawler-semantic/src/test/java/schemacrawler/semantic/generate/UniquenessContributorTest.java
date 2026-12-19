@@ -12,6 +12,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
+import static org.mockito.Mockito.mock;
 import static schemacrawler.semantic.generate.MockMetadata.BASE;
 import static schemacrawler.semantic.generate.MockMetadata.column;
 import static schemacrawler.semantic.generate.MockMetadata.index;
@@ -35,6 +36,7 @@ import org.apache.jena.vocabulary.RDFS;
 import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import schemacrawler.schema.Catalog;
 import schemacrawler.schema.TableConstraintType;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.ConceptualObjectType;
@@ -167,7 +169,8 @@ public class UniquenessContributorTest {
   public void setUp() {
     model = model();
     final DirectMappingIris iris = new DirectMappingIris(BASE);
-    final ShapeContext context = new ShapeContext(model, iris, new IdentifierAdapter());
+    final ShapeContext context =
+        new ShapeContext(mock(Catalog.class), model, iris, new IdentifierAdapter());
     builder = new UniquenessContributor(context, new KeyColumnBuilder(context));
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);

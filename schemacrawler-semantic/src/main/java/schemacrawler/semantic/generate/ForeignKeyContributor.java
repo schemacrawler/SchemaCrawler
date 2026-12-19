@@ -32,7 +32,7 @@ import schemacrawler.semantic.annotations.ForeignKeyAnnotation;
  * the columns and not on the name of the foreign key, so foreign keys over the same columns share
  * one shape.
  */
-class ForeignKeyContributor extends AbstractShapeBuilder implements TableShapeContributor {
+class ForeignKeyContributor extends AbstractShapeBuilder implements TableDetailsContributor {
 
   private static final Logger LOGGER = Logger.getLogger(ForeignKeyContributor.class.getName());
 

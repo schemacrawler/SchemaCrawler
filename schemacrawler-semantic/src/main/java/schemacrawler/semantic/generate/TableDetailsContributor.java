@@ -12,7 +12,7 @@ import org.apache.jena.rdf.model.Resource;
 import schemacrawler.schema.Table;
 
 /** Adds a table's shape details to the shared model. */
-interface TableShapeContributor {
+interface TableDetailsContributor {
 
   void contribute(final Table table, final Resource tableNode);
 }
