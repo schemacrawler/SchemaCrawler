@@ -67,7 +67,7 @@ jobs:
         echo "NEXUS_USERNAME length: ${#NEXUS_USERNAME}, NEXUS_PASSWORD length: ${#NEXUS_PASSWORD}"
         STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
           -H "Authorization: Bearer $(printf '%s:%s' "$NEXUS_USERNAME" "$NEXUS_PASSWORD" | base64 -w0)" \
-          "https://central.sonatype.com/api/v1/publisher/published?namespace=us.fatehi&name=schemacrawler&version=18.0.5")
+          "https://central.sonatype.com/api/v1/publisher/published?namespace=us.fatehi&name=schemacrawler&version=18.1.0")
         echo "Central API HTTP status: $STATUS"
         if [[ ! "$STATUS" =~ ^2[0-9][0-9]$ ]]
           then
