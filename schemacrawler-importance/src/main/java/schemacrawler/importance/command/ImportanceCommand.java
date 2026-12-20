@@ -36,7 +36,11 @@ public final class ImportanceCommand extends AbstractSchemaCrawlerCommand<Import
 
     final ImportanceReportOutputFormat outputFormat =
         ImportanceReportOutputFormat.fromFormat(getOutputOptions().getOutputFormatValue());
-    final ImportanceModel importanceModel = ImportanceModelBuilder.builder(getCatalog()).build();
+    final ImportanceModelBuilder modelBuilder = ImportanceModelBuilder.builder(getCatalog());
+    if (hasERModel()) {
+      modelBuilder.withERModel(getERModel());
+    }
+    final ImportanceModel importanceModel = modelBuilder.build();
     final ImportanceReport report =
         new ImportanceReportGenerator(importanceModel).report(getCommandOptions());
     try {

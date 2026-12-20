@@ -8,9 +8,9 @@
 
 package schemacrawler.importance.model.implementation;
 
-import static schemacrawler.schema.TableConstraintType.implicit_association;
-
 import java.util.logging.Logger;
+import schemacrawler.ermodel.model.ERModel;
+import schemacrawler.ermodel.utility.ERModelUtility;
 import schemacrawler.importance.model.EdgeType;
 import schemacrawler.importance.model.SchemaEdge;
 import schemacrawler.schema.DatabaseObject;
@@ -20,7 +20,6 @@ import schemacrawler.schema.ReferencingObject;
 import schemacrawler.schema.Routine;
 import schemacrawler.schema.Synonym;
 import schemacrawler.schema.Table;
-import schemacrawler.schema.TableConstraint;
 import schemacrawler.schema.TableReference;
 import schemacrawler.schema.View;
 import us.fatehi.utility.UtilityMarker;
@@ -30,6 +29,30 @@ import us.fatehi.utility.UtilityMarker;
 final class EdgeFactory {
 
   private static final Logger LOGGER = Logger.getLogger(EdgeFactory.class.getName());
+
+  /**
+   * Adds an edge for each implicit association that the ER model inferred for the table, from the
+   * referencing table to the referenced table.
+   */
+  static void addImplicitAssociationEdges(
+      final SchemaGraphAssembly assembly, final Table table, final ERModel erModel) {
+    if (erModel == null) {
+      return;
+    }
+    for (final TableReference reference :
+        ERModelUtility.collectImplicitAssociations(table, erModel)) {
+      // The same association is also found from the referenced table, so add it once
+      if (!table.equals(reference.getForeignKeyTable())) {
+        continue;
+      }
+      addEdge(
+          table,
+          reference.getPrimaryKeyTable(),
+          EdgeType.IMPLICIT_ASSOCIATION,
+          reference.key(),
+          assembly);
+    }
+  }
 
   static void addRoutineEdges(final SchemaGraphAssembly assembly, final Routine routine) {
     addReferencedObjectEdges(routine, EdgeType.ROUTINE_DEPENDENCY, assembly);
@@ -43,7 +66,6 @@ final class EdgeFactory {
 
   static void addTableEdges(final SchemaGraphAssembly assembly, final Table table) {
     addForeignKeyEdges(table, assembly);
-    addImpliedAssociationEdges(table, assembly);
     if (table instanceof final View view) {
       addReferencedObjectEdges(view, EdgeType.VIEW_DEPENDENCY, assembly);
     }
@@ -72,21 +94,6 @@ final class EdgeFactory {
     for (final ForeignKey foreignKey : table.getImportedForeignKeys()) {
       addEdge(
           table, foreignKey.getPrimaryKeyTable(), EdgeType.FOREIGN_KEY, foreignKey.key(), assembly);
-    }
-  }
-
-  private static void addImpliedAssociationEdges(
-      final Table table, final SchemaGraphAssembly assembly) {
-    for (final TableConstraint constraint : table.getTableConstraints()) {
-      if (constraint.getType() == implicit_association
-          && constraint instanceof final TableReference reference) {
-        addEdge(
-            table,
-            reference.getPrimaryKeyTable(),
-            EdgeType.IMPLICIT_ASSOCIATION,
-            reference.key(),
-            assembly);
-      }
     }
   }
 

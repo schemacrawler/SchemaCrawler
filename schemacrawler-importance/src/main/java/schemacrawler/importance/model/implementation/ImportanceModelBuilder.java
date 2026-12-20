@@ -16,6 +16,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.AsUndirectedGraph;
+import schemacrawler.ermodel.model.ERModel;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
 import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.importance.model.SchemaEdge;
@@ -41,6 +42,7 @@ public final class ImportanceModelBuilder implements Builder<ImportanceModel> {
   private final Catalog catalog;
   private final SchemaGraphAssembly assembly;
   private Vocabulary vocabulary;
+  private boolean implicitAssociationsAdded;
 
   private ImportanceModelBuilder(final Catalog catalog) {
     this.catalog = requireNonNull(catalog, "No catalog provided");
@@ -112,6 +114,24 @@ public final class ImportanceModelBuilder implements Builder<ImportanceModel> {
         assembly.objectsByVertexId(),
         tableClusters,
         modelVocabulary);
+  }
+
+  /**
+   * Adds the implicit associations that the ER model inferred to the dependency graph, as
+   * implicit-association edges from the referencing table to the referenced table. Without an ER
+   * model, or with one that has no inferred associations, the model is the same as without them.
+   *
+   * @param erModel ER model, which may be null
+   * @return This builder
+   */
+  public ImportanceModelBuilder withERModel(@Nullable final ERModel erModel) {
+    if (erModel != null && !implicitAssociationsAdded) {
+      for (final Table table : catalog.getTables()) {
+        EdgeFactory.addImplicitAssociationEdges(assembly, table, erModel);
+      }
+      implicitAssociationsAdded = true;
+    }
+    return this;
   }
 
   /**

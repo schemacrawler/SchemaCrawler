@@ -28,6 +28,8 @@ import us.fatehi.utility.string.StringFormat;
  *   <li>Prefixes: drop a word that starts a large share of the names of one kind of object.
  *   <li>Generic: drop a word used in the columns of many tables that is never in a table or routine
  *       name.
+ *   <li>Ignored: drop a word from a fixed list of words that carry no meaning, such as {@code
+ *       null}.
  *   <li>Rank: count the distinct objects using each remaining word, and drop rare words.
  *   <li>Trust: trust the result only if enough words survive and they cover enough tables.
  * </ol>
@@ -88,6 +90,7 @@ final class CatalogVocabularyAnalyzer {
             new CreditFilter(names)
                 .andThen(new PrefixFilter(names, thresholds))
                 .andThen(new GenericWordFilter(names, thresholds))
+                .andThen(new IgnoredWordFilter())
                 .apply(set);
     final Set<String> stems = stemFilters.apply(names.allStems());
 

@@ -17,12 +17,14 @@ import schemacrawler.schema.Routine;
 import schemacrawler.schema.Sequence;
 import schemacrawler.schema.Synonym;
 import schemacrawler.schema.Table;
+import schemacrawler.schema.TableConstraintType;
 import schemacrawler.schemacrawler.SchemaReference;
 import schemacrawler.test.utility.crawl.LightProcedure;
 import schemacrawler.test.utility.crawl.LightProcedureParameter;
 import schemacrawler.test.utility.crawl.LightSequence;
 import schemacrawler.test.utility.crawl.LightSynonym;
 import schemacrawler.test.utility.crawl.LightTable;
+import schemacrawler.test.utility.crawl.LightTableConstraint;
 import schemacrawler.test.utility.crawl.LightTrigger;
 
 /** Builds small hand-made catalogs from names, for testing the vocabulary. */
@@ -36,6 +38,16 @@ final class TestCatalogBuilder {
 
   Catalog build() {
     return lightCatalog(tables, routines, sequences, synonyms);
+  }
+
+  /** Adds CHECK constraints with the given names to the last table. */
+  TestCatalogBuilder constraints(final String... constraintNames) {
+    final LightTable table = (LightTable) tables.get(tables.size() - 1);
+    for (final String constraintName : constraintNames) {
+      table.addTableConstraint(
+          new LightTableConstraint(table, constraintName, TableConstraintType.check, null));
+    }
+    return this;
   }
 
   TestCatalogBuilder routine(final String name, final String... parameterNames) {
