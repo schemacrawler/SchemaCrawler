@@ -16,9 +16,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static schemacrawler.tools.commandline.utility.CommandLineUtility.newCommandLine;
 import static us.fatehi.test.utility.extensions.FileHasContent.contentsOf;
 
-import java.util.logging.Handler;
-import java.util.logging.Level;
-import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -28,7 +25,9 @@ import schemacrawler.tools.commandline.state.ConnectionDetails;
 import schemacrawler.tools.commandline.state.ShellState;
 import schemacrawler.tools.commandline.utility.CommandLineLogger;
 import schemacrawler.tools.commandline.utility.CommandLineUtility;
+import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CaptureSystemStreams;
+import us.fatehi.test.utility.extensions.CapturedLogs;
 import us.fatehi.test.utility.extensions.CapturedSystemStreams;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 
@@ -154,35 +153,19 @@ public class ConnectionInfoTest {
 
   @Test
   @DisplayName("INFO log lists product and driver, not connection URL or user")
-  public void infoLog(final DatabaseConnectionSource connectionSource) {
+  @CaptureLogs
+  public void infoLog(final DatabaseConnectionSource connectionSource, final CapturedLogs logs) {
     final ShellState state = new ShellState();
     state.setConnectionSource(connectionSource);
 
-    final StringBuilder logged = new StringBuilder();
-    final Logger logger = Logger.getAnonymousLogger();
-    logger.setUseParentHandlers(false);
-    logger.setLevel(Level.INFO);
-    logger.addHandler(
-        new Handler() {
-          @Override
-          public void close() {}
+    new CommandLineLogger(Logger.getLogger(CommandLineLogger.class.getName())).logState(state);
 
-          @Override
-          public void flush() {}
-
-          @Override
-          public void publish(final LogRecord record) {
-            logged.append(record.getMessage()).append('\n');
-          }
-        });
-
-    new CommandLineLogger(logger).logState(state);
-
-    assertThat(logged.toString(), containsString("Database Product:"));
-    assertThat(logged.toString(), containsString("JDBC Driver:"));
-    assertThat(logged.toString(), not(containsString("JDBC URL:")));
-    assertThat(logged.toString(), not(containsString("Database user:")));
-    assertThat(logged.toString(), not(containsString("someuser")));
+    final String logged = String.join("\n", logs.forLogger(CommandLineLogger.class).messages());
+    assertThat(logged, containsString("Database Product:"));
+    assertThat(logged, containsString("JDBC Driver:"));
+    assertThat(logged, not(containsString("JDBC URL:")));
+    assertThat(logged, not(containsString("Database user:")));
+    assertThat(logged, not(containsString("someuser")));
   }
 
   /** Runs a connect without a hook that fails, as the interactive shell would. */
