@@ -10,6 +10,7 @@ package schemacrawler.semantic.annotations;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.ForeignKey;
@@ -17,7 +18,6 @@ import schemacrawler.schema.Index;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.TableConstraint;
 import schemacrawler.schema.TableConstraintType;
-import schemacrawler.schema.TableReference;
 import schemacrawler.schema.Trigger;
 
 /**
@@ -28,62 +28,102 @@ import schemacrawler.schema.Trigger;
  * loading it never loads Jena.
  */
 public enum ConceptualObjectType {
-  catalog("The top-level namespace of a relational database, grouping its schemas."),
+  catalog(
+      """
+      The top-level namespace of a relational
+      database, grouping its schemas.
+      """),
   schema(
-      "A named namespace within a catalog that groups tables, views and other database objects."),
+      """
+      A named namespace within a catalog that
+      groups tables, views and other database
+      objects.
+      """),
   table(
-      "A collection of rows with a fixed set of typed columns, in a schema of a relational"
-          + " database."),
+      """
+      A collection of rows with a fixed set of
+      typed columns, in a schema of a relational
+      database.
+      """),
   view(
       table,
       "view",
       List.of("viewed table"),
-      "A named, stored query in a relational database that presents its result as a virtual"
-          + " table."),
-  column("A named, typed attribute of a table or view, holding one value for each row."),
+      """
+      A named, stored query in a relational
+      database that presents its result as a
+      virtual table.
+      """),
+  column(
+      """
+      A named, typed attribute of a table or
+      view, holding one value for each row.
+      """),
   key_column(
       column,
-      "A column that takes part in a key, at a given position within that key. This is a"
-          + " SchemaCrawler term, not defined by ISO/IEC 9075."),
+      """
+      A column that takes part in a key, at a
+      given position within that key. This is a
+      SchemaCrawler term, not defined by ISO/IEC
+      9075.
+      """),
   index(
       """
-      A database structure over one or more columns of a table that speeds up lookup and may\
-       enforce uniqueness. This term is not defined by ISO/IEC 9075, and its behavior is\
-       implementation-defined.\
+      A database structure over one or more
+      columns of a table that speeds up lookup
+      and may enforce uniqueness. This term is
+      not defined by ISO/IEC 9075, and its
+      behavior is implementation-defined.
       """),
-  table_constraint("A rule declared on a table that the rows must satisfy."),
+  table_constraint(
+      """
+      A rule declared on a table that the rows
+      must satisfy.
+      """),
   primary_key(
       table_constraint,
       "primary key constraint",
       List.of(),
-      "A primary key constraint: a table constraint that names the column or columns whose values"
-          + " uniquely identify each row of a table and are never null."),
+      """
+      A primary key constraint is a table
+      constraint that names the column or
+      columns whose values uniquely identify
+      each row of a table and are never null.
+      """),
   unique_key(
       table_constraint,
       "unique constraint",
       List.of("unique key"),
-      "A unique constraint: a table constraint that requires the values of one or more columns to"
-          + " be distinct across the rows of a table."),
+      """
+      A unique constraint is a table constraint
+      that requires the values of one or more
+      columns to be distinct across the rows of
+      a table.
+      """),
   check_constraint(
       table_constraint,
       "check constraint",
       List.of(),
-      "A table constraint that requires every row of a table to satisfy a stated condition."),
-  table_reference(
       """
-      A rule that ties the values of one or more columns in a table to the key columns of a\
-       referenced table, whether declared in the relational database or inferred. This is\
-       a SchemaCrawler term, not defined by ISO/IEC 9075.\
+      A table constraint that requires every row
+      of a table to satisfy a stated condition.
       """),
   foreign_key(
-      table_reference,
+      table_constraint,
       "referential constraint",
       List.of("foreign key constraint"),
-      "A table constraint that requires the values of one or more columns to match the values of a"
-          + " unique or primary key of a referenced table."),
+      """
+      A table constraint that requires the
+      values of one or more columns to match the
+      values of a unique or primary key of a
+      referenced table.
+      """),
   trigger(
-      "A named procedure that a relational database runs automatically when rows of a table are"
-          + " inserted, updated or deleted.");
+      """
+      A named procedure that a relational
+      database runs automatically when rows of a
+      table are inserted, updated or deleted.
+      """);
 
   /** Namespace of the concept scheme, which is also the IRI of the scheme itself. */
   public static final String NAMESPACE = "https://www.schemacrawler.com/ns/concept#";
@@ -92,9 +132,10 @@ public enum ConceptualObjectType {
   public static final String PREFIX = "scc";
 
   /**
-   * Finds the most specific object type of a database object. A constraint or a table reference of
-   * a kind that SchemaCrawler does not know gets the general type. The types of a schema, the
-   * catalog and a key column are not found here, since none of them is a database object.
+   * Finds the most specific object type of a database object. A constraint of a kind that
+   * SchemaCrawler does not know, such as an inferred table reference, gets the general type. The
+   * types of a schema, the catalog and a key column are not found here, since none of them is a
+   * database object.
    *
    * @param object Database object
    * @return Object type, or empty when the object is of no known kind
@@ -109,12 +150,9 @@ public enum ConceptualObjectType {
     if (object instanceof Index) {
       return Optional.of(index);
     }
-    // A table reference is also a table constraint, so it has to be checked first
+    // A foreign key is also a table constraint, so it has to be checked first
     if (object instanceof ForeignKey) {
       return Optional.of(foreign_key);
-    }
-    if (object instanceof TableReference) {
-      return Optional.of(table_reference);
     }
     if (object instanceof final TableConstraint constraint) {
       return Optional.of(ofConstraint(constraint));
@@ -157,7 +195,7 @@ public enum ConceptualObjectType {
     this.broader = broader;
     this.preferredLabel = preferredLabel == null ? name().replace('_', ' ') : preferredLabel;
     this.alternateLabels = List.copyOf(alternateLabels);
-    this.definition = definition;
+    this.definition = definition.lines().map(String::strip).collect(Collectors.joining(" "));
   }
 
   ConceptualObjectType(final String definition) {

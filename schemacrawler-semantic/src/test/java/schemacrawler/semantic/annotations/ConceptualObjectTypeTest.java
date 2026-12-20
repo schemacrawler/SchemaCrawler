@@ -68,7 +68,7 @@ public class ConceptualObjectTypeTest {
 
   @Test
   public void everyConceptHasAnIri() {
-    assertThat(ConceptualObjectType.values().length, is(14));
+    assertThat(ConceptualObjectType.values().length, is(13));
     assertThat(
         ConceptualObjectType.primary_key.iri(),
         is("https://www.schemacrawler.com/ns/concept#primary_key"));
@@ -93,7 +93,6 @@ public class ConceptualObjectTypeTest {
                 "primary_key",
                 "unique_key",
                 "check_constraint",
-                "table_reference",
                 "foreign_key",
                 "trigger")));
     final Map<ConceptualObjectType, String> preferred =
@@ -132,7 +131,7 @@ public class ConceptualObjectTypeTest {
             ConceptualObjectType.primary_key, ConceptualObjectType.table_constraint,
             ConceptualObjectType.unique_key, ConceptualObjectType.table_constraint,
             ConceptualObjectType.check_constraint, ConceptualObjectType.table_constraint,
-            ConceptualObjectType.foreign_key, ConceptualObjectType.table_reference);
+            ConceptualObjectType.foreign_key, ConceptualObjectType.table_constraint);
     final Map<ConceptualObjectType, List<ConceptualObjectType>> related =
         Map.of(
             ConceptualObjectType.catalog, List.of(ConceptualObjectType.schema),
@@ -171,9 +170,10 @@ public class ConceptualObjectTypeTest {
     assertThat(
         ConceptualObjectType.of(mock(ForeignKey.class)),
         is(Optional.of(ConceptualObjectType.foreign_key)));
+    // An inferred reference is a constraint of unknown type
     assertThat(
         ConceptualObjectType.of(mock(TableReference.class)),
-        is(Optional.of(ConceptualObjectType.table_reference)));
+        is(Optional.of(ConceptualObjectType.table_constraint)));
   }
 
   @Test

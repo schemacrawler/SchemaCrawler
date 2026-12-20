@@ -78,7 +78,7 @@ public class ConceptSchemeBuilderTest {
     final Model second = new ConceptSchemeBuilder().build();
 
     assertThat(first == second, is(false));
-    assertThat(first.listResourcesWithProperty(RDF.type, SKOS.Concept).toList(), hasSize(14));
+    assertThat(first.listResourcesWithProperty(RDF.type, SKOS.Concept).toList(), hasSize(13));
     assertThat(
         first.contains(
             first.createResource(ConceptualObjectType.NAMESPACE), RDF.type, SKOS.ConceptScheme),

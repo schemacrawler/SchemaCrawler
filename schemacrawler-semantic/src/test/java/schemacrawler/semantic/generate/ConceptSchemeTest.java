@@ -126,7 +126,7 @@ public class ConceptSchemeTest {
     final Model model = generate(lightCatalog());
 
     assertThat(model.contains(scheme(model), RDF.type, SKOS.ConceptScheme), is(true));
-    assertThat(model.listSubjectsWithProperty(RDF.type, SKOS.Concept).toList(), hasSize(14));
+    assertThat(model.listSubjectsWithProperty(RDF.type, SKOS.Concept).toList(), hasSize(13));
     for (final ConceptualObjectType type : ConceptualObjectType.values()) {
       final Resource concept = concept(model, type);
       assertThat(type.name(), concept.hasProperty(RDF.type, SKOS.Concept), is(true));
@@ -183,10 +183,7 @@ public class ConceptSchemeTest {
     final Model model = generate(lightCatalog());
 
     for (final ConceptualObjectType type :
-        List.of(
-            ConceptualObjectType.index,
-            ConceptualObjectType.table_reference,
-            ConceptualObjectType.key_column)) {
+        List.of(ConceptualObjectType.index, ConceptualObjectType.key_column)) {
       assertThat(
           type.name(),
           concept(model, type)
@@ -227,7 +224,7 @@ public class ConceptSchemeTest {
         is(true));
     assertThat(
         concept(model, ConceptualObjectType.foreign_key)
-            .hasProperty(SKOS.broader, concept(model, ConceptualObjectType.table_reference)),
+            .hasProperty(SKOS.broader, concept(model, ConceptualObjectType.table_constraint)),
         is(true));
     assertThat(
         concept(model, ConceptualObjectType.key_column)
@@ -237,7 +234,8 @@ public class ConceptSchemeTest {
         List.of(
             ConceptualObjectType.primary_key,
             ConceptualObjectType.unique_key,
-            ConceptualObjectType.check_constraint)) {
+            ConceptualObjectType.check_constraint,
+            ConceptualObjectType.foreign_key)) {
       assertThat(
           type.name(),
           concept(model, type)
