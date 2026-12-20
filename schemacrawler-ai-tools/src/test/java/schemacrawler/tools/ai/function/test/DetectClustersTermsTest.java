@@ -26,8 +26,8 @@ import schemacrawler.tools.ai.functions.DetectClustersFunctionDefinition;
 import schemacrawler.tools.ai.functions.DetectClustersFunctionParameters;
 import schemacrawler.tools.ai.tools.FunctionExecutor;
 import schemacrawler.tools.ai.tools.JsonFunctionReturn;
-import schemacrawler.vocabulary.CatalogVocabularyAnalyzer;
 import schemacrawler.vocabulary.Vocabulary;
+import schemacrawler.vocabulary.VocabularyBuilder;
 import tools.jackson.databind.JsonNode;
 
 /**
@@ -73,7 +73,7 @@ public class DetectClustersTermsTest extends AbstractFunctionTest {
     tables.add(books);
 
     final Vocabulary vocabulary =
-        CatalogVocabularyAnalyzer.analyze(lightCatalog(tables, List.of(), List.of(), List.of()));
+        VocabularyBuilder.builder(lightCatalog(tables, List.of(), List.of(), List.of())).build();
     assertThat("Vocabulary should be trusted", vocabulary.isTrusted(), is(true));
     return vocabulary;
   }
