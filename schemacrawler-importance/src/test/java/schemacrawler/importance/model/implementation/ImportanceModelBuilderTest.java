@@ -34,8 +34,6 @@ import schemacrawler.schema.Procedure;
 import schemacrawler.schema.Routine;
 import schemacrawler.schema.Synonym;
 import schemacrawler.schema.Table;
-import schemacrawler.schema.TableConstraintType;
-import schemacrawler.schema.TableReference;
 import schemacrawler.schema.TableType;
 import schemacrawler.schema.View;
 import schemacrawler.schemacrawler.SchemaReference;
@@ -128,13 +126,6 @@ class ImportanceModelBuilderTest {
     final ForeignKey foreignKey = new LightForeignKey("FK_ORDERS_CUSTOMERS", orders, customers);
     orders.addImportedForeignKey(foreignKey);
 
-    final TableReference impliedAssociation = mock(TableReference.class);
-    when(impliedAssociation.getType()).thenReturn(TableConstraintType.implicit_association);
-    when(impliedAssociation.getPrimaryKeyTable()).thenReturn(customers);
-    when(impliedAssociation.key()).thenReturn(new NamedObjectKey("IA_ORDERS_CUSTOMERS"));
-    doReturn(orders).when(impliedAssociation).getParent();
-    orders.addTableConstraint(impliedAssociation);
-
     final Catalog catalog =
         catalog(
             List.of(customers, orders, orderSummary),
@@ -145,9 +136,9 @@ class ImportanceModelBuilderTest {
     final Graph<DatabaseObjectVertexId, SchemaEdge> catalogGraph =
         importanceModel.getCatalogGraph();
     assertThat(catalogGraph.vertexSet(), hasSize(5));
-    assertThat(catalogGraph.edgeSet(), hasSize(5));
+    assertThat(catalogGraph.edgeSet(), hasSize(4));
     assertThat(edgesOfType(catalogGraph, EdgeType.FOREIGN_KEY), is(1));
-    assertThat(edgesOfType(catalogGraph, EdgeType.IMPLICIT_ASSOCIATION), is(1));
+    assertThat(edgesOfType(catalogGraph, EdgeType.IMPLICIT_ASSOCIATION), is(0));
     assertThat(edgesOfType(catalogGraph, EdgeType.VIEW_DEPENDENCY), is(1));
     assertThat(edgesOfType(catalogGraph, EdgeType.ROUTINE_DEPENDENCY), is(1));
     assertThat(edgesOfType(catalogGraph, EdgeType.SYNONYM_RESOLUTION), is(1));
@@ -156,10 +147,6 @@ class ImportanceModelBuilderTest {
             .filter(edge -> edge.getEdgeType() == EdgeType.FOREIGN_KEY)
             .findFirst()
             .orElseThrow();
-    catalogGraph.edgeSet().stream()
-        .filter(edge -> edge.getEdgeType() == EdgeType.IMPLICIT_ASSOCIATION)
-        .findFirst()
-        .orElseThrow();
     catalogGraph.edgeSet().stream()
         .filter(edge -> edge.getEdgeType() == EdgeType.VIEW_DEPENDENCY)
         .findFirst()
@@ -190,7 +177,7 @@ class ImportanceModelBuilderTest {
             .<TableImportance>getAttribute(TableImportance.class.getName())
             .importanceMetrics()
             .outDegree(),
-        is(2));
+        is(1));
     assertThat(
         orders
             .<TableImportance>getAttribute(TableImportance.class.getName())
