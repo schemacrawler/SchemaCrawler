@@ -12,29 +12,37 @@ import static java.util.Objects.requireNonNull;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
+import us.fatehi.utility.database.IgnoreClassWords;
+import us.fatehi.utility.database.IgnoreSystemWords;
 
 /**
- * Drops an ignored word: one from a fixed list of words that carry no meaning, such as {@code null}
- * from a {@code not_null} constraint name, and the generic words that databases put in generated
- * names, such as {@code pkey}. The filter does not depend on where a word was found, or on any
- * other name in the catalog.
+ * Drops an ignored word: a word that a predicate says carries no meaning for the schema, such as
+ * {@code null} from a {@code not_null} constraint name, {@code rowguid} from the name of an index
+ * on a column that the database engine adds, or a class word such as {@code number}. The words are
+ * defined by the predicate, which is given the stem of each word. By default, the words are system
+ * words and class words. The filter does not depend on where a word was found, or on any other name
+ * in the catalog.
  */
 final class IgnoredWordFilter implements UnaryOperator<Set<String>> {
 
-  /**
-   * Words are compared as stems, in the same way as the stems of names, so that the list is written
-   * as plain words. Words shorter than {@link NameTokenizer#MIN_TOKEN_LENGTH} never reach the
-   * filter, and are listed here only for completeness.
-   */
-  private static final Set<String> IGNORED_STEMS =
-      Set.of("null", "pkey", "fkey", "ibfk", "idx", "seq");
+  private final Predicate<String> ignoredWords;
+
+  /** Ignores system words and class words. */
+  IgnoredWordFilter() {
+    this(new IgnoreSystemWords().or(new IgnoreClassWords()));
+  }
+
+  IgnoredWordFilter(final Predicate<String> ignoredWords) {
+    this.ignoredWords = requireNonNull(ignoredWords, "No ignored words provided");
+  }
 
   @Override
   public Set<String> apply(final Set<String> stems) {
     requireNonNull(stems, "No stems provided");
     final Set<String> kept = new HashSet<>(stems);
-    kept.removeAll(IGNORED_STEMS);
+    kept.removeIf(ignoredWords);
     return Set.copyOf(kept);
   }
 }

@@ -79,6 +79,67 @@ public class GeneratedNamesVocabularyTest {
   }
 
   @Test
+  public void systemColumnWordInConstraintNamesIsDropped() {
+    final Catalog catalog =
+        new TestCatalogBuilder()
+            .table("customer_account", "account_id", "rowguid")
+            .constraints("ak_customer_account_rowguid")
+            .table("customer_address", "address_id", "rowguid")
+            .constraints("ak_customer_address_rowguid")
+            .table("customer_contact", "contact_id", "rowguid")
+            .constraints("ak_customer_contact_rowguid")
+            .build();
+
+    final List<String> stems = stems(catalog);
+
+    assertThat(stems, hasItem("customer"));
+    assertThat(stems, not(hasItem("rowguid")));
+  }
+
+  @Test
+  public void engineAddedWordInAUserColumnIsDropped() {
+    final Catalog catalog =
+        new TestCatalogBuilder()
+            .table("customer_account", "account_id", "customer_rowid")
+            .table("customer_address", "address_id", "address_rowid")
+            .table("customer_contact", "contact_id", "contact_rowid")
+            .build();
+
+    final List<String> stems = stems(catalog);
+
+    assertThat(stems, hasItem("customer"));
+    assertThat(stems, not(hasItem("rowid")));
+  }
+
+  @Test
+  public void classWordsAreDropped() {
+    final Catalog catalog =
+        new TestCatalogBuilder()
+            .table("customer_account", "account_number", "created_dttm")
+            .table("customer_address", "address_number", "created_dttm")
+            .table("customer_contact", "contact_number", "created_dttm")
+            .build();
+
+    final List<String> stems = stems(catalog);
+
+    assertThat(stems, hasItem("customer"));
+    assertThat(stems, not(hasItem("number")));
+    assertThat(stems, not(hasItem("dttm")));
+  }
+
+  @Test
+  public void classWordsAreDroppedInAnyLetterCase() {
+    final Catalog catalog =
+        new TestCatalogBuilder()
+            .table("customer_account", "ACCOUNT_NUMBER")
+            .table("customer_address", "Address_Number")
+            .table("customer_contact", "contactNumber")
+            .build();
+
+    assertThat(stems(catalog), not(hasItem("number")));
+  }
+
+  @Test
   public void userChosenConstraintNamesStillContribute() {
     final Catalog catalog =
         new TestCatalogBuilder()
