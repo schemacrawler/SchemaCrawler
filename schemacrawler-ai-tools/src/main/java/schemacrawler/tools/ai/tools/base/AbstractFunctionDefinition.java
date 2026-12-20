@@ -12,11 +12,11 @@ import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 import static tools.jackson.databind.util.NamingStrategyImpls.SNAKE_CASE;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import schemacrawler.tools.ai.jsonschema.McpJsonSchemaUtility;
 import schemacrawler.tools.ai.tools.FunctionDefinition;
 import schemacrawler.tools.ai.tools.FunctionParameters;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
-import us.fatehi.mcp_json_schema.utility.McpJsonSchemaUtility;
 
 public abstract class AbstractFunctionDefinition<P extends FunctionParameters>
     implements FunctionDefinition<P> {
