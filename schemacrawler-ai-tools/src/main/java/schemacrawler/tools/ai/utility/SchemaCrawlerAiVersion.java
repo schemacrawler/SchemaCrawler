@@ -22,6 +22,6 @@ public class SchemaCrawlerAiVersion extends BaseProductVersion {
   }
 
   private SchemaCrawlerAiVersion() {
-    super("SchemaCrawler AI", "18.0.5-1");
+    super("SchemaCrawler AI", "18.1.0-1");
   }
 }
