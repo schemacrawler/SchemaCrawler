@@ -8,22 +8,21 @@
 
 package schemacrawler.semantic.generate;
 
-import java.io.IOException;
-import java.io.InputStream;
 import org.apache.jena.rdf.model.Model;
-import org.apache.jena.riot.Lang;
-import org.apache.jena.riot.RDFDataMgr;
-import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
-import us.fatehi.utility.ioresource.ClasspathInputResource;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.SKOS;
+import schemacrawler.semantic.annotations.ConceptualObjectType;
 
 /**
  * Builds the {@code concepts} facet: the SKOS concept scheme of the SchemaCrawler object types. The
- * scheme is a Turtle resource, so that its definitions can be read and edited without touching
- * code. It is the same for every catalog.
+ * whole scheme comes from {@link ConceptualObjectType}: the labels, the definitions, the hierarchy,
+ * the top concepts and the related concepts. Each concept is written with its labels before its
+ * definition. It is the same for every catalog.
  */
 public final class ConceptSchemeBuilder implements ModelBuilder {
 
-  private static final String RESOURCE = "/schemacrawler/semantic/concept-scheme.ttl";
+  private static final String LANGUAGE = "en";
 
   /** Creates a builder for the {@code concepts} facet. */
   public ConceptSchemeBuilder() {}
@@ -36,15 +35,30 @@ public final class ConceptSchemeBuilder implements ModelBuilder {
   @Override
   public Model build() {
     final Model model = FacetModels.newModel();
-    try (final InputStream in = new ClasspathInputResource(RESOURCE).openNewInputStream()) {
-      if (in == null) {
-        throw new ExecutionRuntimeException(
-            "Cannot find the concept scheme <%s>".formatted(RESOURCE));
+    final Resource scheme = model.createResource(ConceptualObjectType.NAMESPACE);
+    scheme.addProperty(RDF.type, SKOS.ConceptScheme);
+    for (final ConceptualObjectType type : ConceptualObjectType.values()) {
+      if (type.isTopConcept()) {
+        scheme.addProperty(SKOS.hasTopConcept, model.createResource(type.iri()));
       }
-      RDFDataMgr.read(model, in, Lang.TURTLE);
-    } catch (final IOException e) {
-      throw new ExecutionRuntimeException(
-          "Cannot read the concept scheme <%s>".formatted(RESOURCE), e);
+    }
+    for (final ConceptualObjectType type : ConceptualObjectType.values()) {
+      final Resource concept = model.createResource(type.iri());
+      concept.addProperty(RDF.type, SKOS.Concept);
+      concept.addProperty(SKOS.inScheme, scheme);
+      concept.addProperty(SKOS.prefLabel, type.preferredLabel(), LANGUAGE);
+      for (final String alternateLabel : type.alternateLabels()) {
+        concept.addProperty(SKOS.altLabel, alternateLabel, LANGUAGE);
+      }
+      concept.addProperty(SKOS.definition, type.definition(), LANGUAGE);
+      if (type.isTopConcept()) {
+        concept.addProperty(SKOS.topConceptOf, scheme);
+      } else {
+        concept.addProperty(SKOS.broader, model.createResource(type.broader().get().iri()));
+      }
+      for (final ConceptualObjectType related : type.related()) {
+        concept.addProperty(SKOS.related, model.createResource(related.iri()));
+      }
     }
     return model;
   }

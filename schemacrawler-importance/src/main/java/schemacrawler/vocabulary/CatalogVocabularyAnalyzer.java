@@ -76,7 +76,6 @@ final class CatalogVocabularyAnalyzer {
   }
 
   private final Names names;
-
   private final VocabularyThresholds thresholds;
 
   private CatalogVocabularyAnalyzer(final Names names, final VocabularyThresholds thresholds) {

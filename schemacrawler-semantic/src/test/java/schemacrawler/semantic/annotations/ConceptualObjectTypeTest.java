@@ -13,6 +13,9 @@ import static org.hamcrest.Matchers.is;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Column;
@@ -71,6 +74,85 @@ public class ConceptualObjectTypeTest {
         is("https://www.schemacrawler.com/ns/concept#primary_key"));
     assertThat(ConceptualObjectType.NAMESPACE, is("https://www.schemacrawler.com/ns/concept#"));
     assertThat(ConceptualObjectType.PREFIX, is("scc"));
+  }
+
+  @Test
+  public void labelsMatchTheDesign() {
+    assertThat(
+        Arrays.stream(ConceptualObjectType.values()).map(Enum::name).toList(),
+        is(
+            List.of(
+                "catalog",
+                "schema",
+                "table",
+                "view",
+                "column",
+                "key_column",
+                "index",
+                "table_constraint",
+                "primary_key",
+                "unique_key",
+                "check_constraint",
+                "table_reference",
+                "foreign_key",
+                "trigger")));
+    final Map<ConceptualObjectType, String> preferred =
+        Map.of(
+            ConceptualObjectType.primary_key, "primary key constraint",
+            ConceptualObjectType.unique_key, "unique constraint",
+            ConceptualObjectType.check_constraint, "check constraint",
+            ConceptualObjectType.foreign_key, "referential constraint");
+    final Map<ConceptualObjectType, List<String>> alternate =
+        Map.of(
+            ConceptualObjectType.view, List.of("viewed table"),
+            ConceptualObjectType.unique_key, List.of("unique key"),
+            ConceptualObjectType.foreign_key, List.of("foreign key constraint"));
+    for (final ConceptualObjectType type : ConceptualObjectType.values()) {
+      assertThat(type.name(), type.iri(), is(ConceptualObjectType.NAMESPACE + type.name()));
+      assertThat(type.name(), type.toString(), is(type.name()));
+      assertThat(type.name(), type.preferredLabel().isBlank(), is(false));
+      assertThat(
+          type.name(),
+          type.preferredLabel(),
+          is(preferred.getOrDefault(type, type.name().replace('_', ' '))));
+      assertThat(type.name(), type.alternateLabels(), is(alternate.getOrDefault(type, List.of())));
+      assertThat(type.name(), type.preferredLabel().contains("_"), is(false));
+      for (final String label : type.alternateLabels()) {
+        assertThat(type.name(), label.contains("_"), is(false));
+      }
+    }
+  }
+
+  @Test
+  public void definitionsAndStructure() {
+    final Map<ConceptualObjectType, ConceptualObjectType> broader =
+        Map.of(
+            ConceptualObjectType.view, ConceptualObjectType.table,
+            ConceptualObjectType.key_column, ConceptualObjectType.column,
+            ConceptualObjectType.primary_key, ConceptualObjectType.table_constraint,
+            ConceptualObjectType.unique_key, ConceptualObjectType.table_constraint,
+            ConceptualObjectType.check_constraint, ConceptualObjectType.table_constraint,
+            ConceptualObjectType.foreign_key, ConceptualObjectType.table_reference);
+    final Map<ConceptualObjectType, List<ConceptualObjectType>> related =
+        Map.of(
+            ConceptualObjectType.catalog, List.of(ConceptualObjectType.schema),
+            ConceptualObjectType.schema, List.of(ConceptualObjectType.table),
+            ConceptualObjectType.table,
+                List.of(
+                    ConceptualObjectType.column,
+                    ConceptualObjectType.index,
+                    ConceptualObjectType.trigger),
+            ConceptualObjectType.key_column,
+                List.of(
+                    ConceptualObjectType.primary_key,
+                    ConceptualObjectType.unique_key,
+                    ConceptualObjectType.foreign_key));
+    for (final ConceptualObjectType type : ConceptualObjectType.values()) {
+      assertThat(type.name(), type.definition().isBlank(), is(false));
+      assertThat(type.name(), type.broader(), is(Optional.ofNullable(broader.get(type))));
+      assertThat(type.name(), type.isTopConcept(), is(!broader.containsKey(type)));
+      assertThat(type.name(), type.related(), is(related.getOrDefault(type, List.of())));
+    }
   }
 
   @Test

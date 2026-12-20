@@ -27,8 +27,9 @@ import org.apache.jena.util.iterator.WrappedIterator;
  * An in-memory graph that lists its triples in the order they were added. Jena's own in-memory
  * graphs list triples in hash order, so the writers that follow the graph order (Turtle blocks,
  * N-Triples, JSON-LD and others) would otherwise write the shapes in an arbitrary order. Lookups
- * with a pattern are delegated to the wrapped graph, and only a request for all triples is answered
- * in insertion order.
+ * with a pattern are delegated to the wrapped graph, and only a request for all triples, or for all
+ * the triples of one subject, is answered in insertion order. The Turtle writer asks for the
+ * triples of one subject, so a subject's predicates are written in the order they were added.
  */
 final class InsertionOrderedGraph extends GraphWrapper {
 
@@ -88,6 +89,15 @@ final class InsertionOrderedGraph extends GraphWrapper {
     requireNonNull(triple, "No triple provided");
     if (Triple.ANY.equals(triple)) {
       return find();
+    }
+    if (triple.getSubject().isConcrete()
+        && !triple.getPredicate().isConcrete()
+        && !triple.getObject().isConcrete()) {
+      final Set<Triple> triples = insertionOrder.get(triple.getSubject());
+      return WrappedIterator.create(
+          triples == null
+              ? new ArrayList<Triple>().iterator()
+              : new ArrayList<>(triples).iterator());
     }
     return super.find(triple);
   }

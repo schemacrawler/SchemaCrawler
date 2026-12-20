@@ -20,6 +20,8 @@ import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.apache.jena.graph.Node;
 import org.apache.jena.graph.Triple;
 import org.apache.jena.rdf.model.Model;
@@ -46,6 +48,21 @@ public class ConceptSchemeTest {
 
   private static Resource concept(final Model model, final ConceptualObjectType type) {
     return model.getResource(type.iri());
+  }
+
+  private static void assertLabels(
+      final Model model,
+      final ConceptualObjectType type,
+      final String preferred,
+      final String... alternates) {
+    final Resource concept = concept(model, type);
+    assertThat(type.name(), concept.getProperty(SKOS.prefLabel).getString(), is(preferred));
+    assertThat(
+        type.name(),
+        concept.listProperties(SKOS.altLabel).toList().stream()
+            .map(Statement::getString)
+            .collect(Collectors.toSet()),
+        is(Set.of(alternates)));
   }
 
   private static Catalog crawl(final DatabaseConnectionSource connectionSource) {
@@ -116,12 +133,67 @@ public class ConceptSchemeTest {
       assertThat(type.name(), concept.hasProperty(SKOS.inScheme, scheme(model)), is(true));
       final List<Statement> labels = concept.listProperties(SKOS.prefLabel).toList();
       assertThat(type.name(), labels, hasSize(1));
-      assertThat(labels.get(0).getString(), is(type.name()));
+      assertThat(labels.get(0).getString(), is(type.preferredLabel()));
       assertThat(labels.get(0).getLanguage(), is("en"));
+      final List<Statement> alternates = concept.listProperties(SKOS.altLabel).toList();
+      assertThat(
+          type.name(),
+          alternates.stream().map(Statement::getString).collect(Collectors.toSet()),
+          is(Set.copyOf(type.alternateLabels())));
+      for (final Statement alternate : alternates) {
+        assertThat(alternate.getLanguage(), is("en"));
+      }
       final List<Statement> definitions = concept.listProperties(SKOS.definition).toList();
       assertThat(type.name(), definitions, hasSize(1));
       assertThat(definitions.get(0).getString().isBlank(), is(false));
       assertThat(definitions.get(0).getLanguage(), is("en"));
+    }
+  }
+
+  @Test
+  public void databaseObjectsCarryNoLabels(final DatabaseConnectionSource connectionSource) {
+    final Model model = generate(crawl(connectionSource));
+
+    for (final String iri :
+        List.of(BASE + "PUBLIC/BOOKS/BOOKS", BASE + "PUBLIC/BOOKS/BOOKS#TITLE")) {
+      final Resource node = model.getResource(iri);
+      assertThat(iri, node.hasProperty(SKOS.prefLabel), is(false));
+      assertThat(iri, node.hasProperty(SKOS.altLabel), is(false));
+      assertThat(iri, node.hasProperty(SKOS.definition), is(false));
+    }
+  }
+
+  @Test
+  public void isoLabels() {
+    final Model model = generate(lightCatalog());
+
+    assertLabels(model, ConceptualObjectType.primary_key, "primary key constraint");
+    assertLabels(model, ConceptualObjectType.unique_key, "unique constraint", "unique key");
+    assertLabels(model, ConceptualObjectType.check_constraint, "check constraint");
+    assertLabels(
+        model,
+        ConceptualObjectType.foreign_key,
+        "referential constraint",
+        "foreign key constraint");
+    assertLabels(model, ConceptualObjectType.view, "view", "viewed table");
+  }
+
+  @Test
+  public void definitionsStateWhereATermIsNotIso() {
+    final Model model = generate(lightCatalog());
+
+    for (final ConceptualObjectType type :
+        List.of(
+            ConceptualObjectType.index,
+            ConceptualObjectType.table_reference,
+            ConceptualObjectType.key_column)) {
+      assertThat(
+          type.name(),
+          concept(model, type)
+              .getProperty(SKOS.definition)
+              .getString()
+              .contains("not defined by ISO/IEC 9075"),
+          is(true));
     }
   }
 

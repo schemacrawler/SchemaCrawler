@@ -12,8 +12,12 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.Test;
@@ -22,6 +26,51 @@ import schemacrawler.semantic.annotations.ConceptualObjectType;
 
 @EnabledOnJava21
 public class ConceptSchemeBuilderTest {
+
+  @Test
+  public void labelsComeBeforeDefinitions() {
+    final Model model = new ConceptSchemeBuilder().build();
+
+    for (final ConceptualObjectType type : ConceptualObjectType.values()) {
+      // Only a request for all triples is answered in insertion order
+      final List<String> predicates =
+          model.getGraph().find().toList().stream()
+              .filter(triple -> triple.getSubject().getURI().equals(type.iri()))
+              .map(triple -> triple.getPredicate().getURI())
+              .toList();
+      final int definition = predicates.indexOf(SKOS.definition.getURI());
+      assertThat(type.name(), definition > 0, is(true));
+      assertThat(
+          type.name(), predicates.lastIndexOf(SKOS.prefLabel.getURI()) < definition, is(true));
+      assertThat(
+          type.name(), predicates.lastIndexOf(SKOS.altLabel.getURI()) < definition, is(true));
+      final String definitionText =
+          model.getResource(type.iri()).getProperty(SKOS.definition).getString();
+      assertThat(type.name(), definitionText, is(type.definition()));
+    }
+  }
+
+  @Test
+  public void labelsComeFromTheEnum() {
+    final Model model = new ConceptSchemeBuilder().build();
+
+    for (final ConceptualObjectType type : ConceptualObjectType.values()) {
+      final Resource concept = model.getResource(type.iri());
+      final List<Statement> preferred = concept.listProperties(SKOS.prefLabel).toList();
+      assertThat(type.name(), preferred, hasSize(1));
+      assertThat(type.name(), preferred.get(0).getString(), is(type.preferredLabel()));
+      assertThat(type.name(), preferred.get(0).getLanguage(), is("en"));
+      final List<Statement> alternate = concept.listProperties(SKOS.altLabel).toList();
+      assertThat(
+          type.name(),
+          alternate.stream().map(Statement::getString).collect(Collectors.toSet()),
+          is(Set.copyOf(type.alternateLabels())));
+      assertThat(type.name(), alternate, hasSize(type.alternateLabels().size()));
+      for (final Statement statement : alternate) {
+        assertThat(type.name(), statement.getLanguage(), is("en"));
+      }
+    }
+  }
 
   @Test
   public void buildsTheConceptSchemeInFreshModels() {
