@@ -12,9 +12,9 @@ module us.fatehi.schemacrawler.ai_core {
   requires us.fatehi.schemacrawler.dbconnectors;
   requires us.fatehi.schemacrawler.lint;
   requires us.fatehi.schemacrawler.importance;
-  requires us.fatehi.mcp_json_schema;
 
   // Other dependencies
+  requires jakarta.validation;
   requires tools.jackson.core;
   requires transitive tools.jackson.databind;
 
@@ -37,6 +37,7 @@ module us.fatehi.schemacrawler.ai_core {
   // Export only the public API packages
   exports schemacrawler.tools.ai.tools;
   exports schemacrawler.tools.ai.utility;
+  exports schemacrawler.tools.ai.jsonschema;
 
   // Keep internal implementation packages encapsulated
   // not exported, but open to Jackson for reflection
