@@ -28,8 +28,9 @@ import us.fatehi.utility.string.StringFormat;
  *   <li>Prefixes: drop a word that starts a large share of the names of one kind of object.
  *   <li>Generic: drop a word used in the columns of many tables that is never in a table or routine
  *       name.
- *   <li>Ignored: drop a word from a fixed list of words that carry no meaning, such as {@code
- *       null}.
+ *   <li>Ignored: drop a system word that carries no meaning, such as {@code null} or {@code
+ *       rowguid}, and a class word that names the kind of value, such as {@code number} or {@code
+ *       type}, or its standard abbreviation.
  *   <li>Rank: count the distinct objects using each remaining word, and drop rare words.
  *   <li>Trust: trust the result only if enough words survive and they cover enough tables.
  * </ol>

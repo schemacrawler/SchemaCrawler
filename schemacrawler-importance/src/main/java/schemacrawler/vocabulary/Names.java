@@ -18,11 +18,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.Predicate;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import schemacrawler.schema.DependantObject;
 import schemacrawler.schema.NamedObject;
 import schemacrawler.schema.NamedObjectKey;
+import us.fatehi.utility.database.IgnoreSystemGeneratedNames;
 import us.fatehi.utility.string.StringFormat;
 
 /**
@@ -35,6 +37,7 @@ final class Names {
   static final class Builder {
 
     private final List<NamedItem> items = new ArrayList<>();
+    private final Predicate<String> systemGeneratedNames = new IgnoreSystemGeneratedNames();
 
     void add(final ObjectKind kind, final DependantObject<?> object) {
       requireNonNull(kind, "No object kind provided");
@@ -59,7 +62,7 @@ final class Names {
      * @param key The key that identifies the object
      * @param parentKey The key of the table or routine that contains the object, or null for a
      *     top-level object
-     * @param name The name of the object, which may be blank
+     * @param name The name of the object, which may be blank. A system-generated name is left out.
      */
     private void add(
         final ObjectKind kind,
@@ -70,6 +73,10 @@ final class Names {
       requireNonNull(key, new StringFormat("No key for %s <%s>", kind, name));
       if (isBlank(name)) {
         LOGGER.log(Level.WARNING, new StringFormat("No name for %s <%s>", kind, key));
+        return;
+      }
+      if (systemGeneratedNames.test(name)) {
+        // The database made up the name, so it says nothing about the schema
         return;
       }
       final Tokenization tokenization = NameTokenizer.tokenize(name);
