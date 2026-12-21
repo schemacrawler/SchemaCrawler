@@ -20,6 +20,7 @@ import static tools.jackson.databind.SerializationFeature.USE_EQUALITY_FOR_OBJEC
 
 import com.fasterxml.jackson.annotation.JsonFilter;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -36,7 +37,10 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
+import schemacrawler.schema.Grant;
+import schemacrawler.schema.NamedObject;
 import schemacrawler.schema.PartialDatabaseObject;
+import schemacrawler.schema.Privilege;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import tools.jackson.core.JacksonException;
@@ -45,6 +49,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.PropertyNamingStrategies;
 import tools.jackson.databind.SerializationContext;
 import tools.jackson.databind.annotation.JsonNaming;
+import tools.jackson.databind.annotation.JsonSerialize;
 import tools.jackson.databind.cfg.MapperBuilder;
 import tools.jackson.databind.jsontype.BasicPolymorphicTypeValidator;
 import tools.jackson.databind.jsontype.PolymorphicTypeValidator;
@@ -54,10 +59,67 @@ import tools.jackson.databind.ser.PropertyFilter;
 import tools.jackson.databind.ser.PropertyWriter;
 import tools.jackson.databind.ser.std.SimpleBeanPropertyFilter;
 import tools.jackson.databind.ser.std.SimpleFilterProvider;
+import tools.jackson.databind.util.StdConverter;
+import us.fatehi.utility.OptionalBoolean;
 
 /** Decorates a database to allow for serialization to and from plain Java serialization. */
 public abstract sealed class BaseJacksonSerializedCatalog implements CatalogSerializer
     permits CompactSerializedCatalog, JsonSerializedCatalog, YamlSerializedCatalog {
+
+  /** Serializes an unknown grantable value as null, like an information schema. */
+  public static final class GrantableConverter extends StdConverter<OptionalBoolean, Boolean> {
+    @Override
+    public Boolean convert(final OptionalBoolean value) {
+      if (value == null || !value.isKnown()) {
+        return null;
+      }
+      return value.toBoolean();
+    }
+  }
+
+  /**
+   * Serializes the object a privilege is granted on by its full name, like an information schema.
+   */
+  public static final class GrantedOnConverter extends StdConverter<NamedObject, String> {
+    @Override
+    public String convert(final NamedObject value) {
+      if (value == null) {
+        return null;
+      }
+      return value.getFullName();
+    }
+  }
+
+  /** Shapes a grant like a row of the information schema privilege views. */
+  @JsonPropertyOrder(
+      value = {"privilege-type", "granted-on", "grantor", "grantee", "grantable"},
+      alphabetic = false)
+  abstract static class GrantMixIn {
+
+    @JsonSerialize(converter = GrantableConverter.class)
+    abstract OptionalBoolean getGrantable();
+
+    @JsonSerialize(converter = GrantedOnConverter.class)
+    abstract Object getGrantedOn();
+
+    @JsonIgnore
+    abstract boolean isGrantable();
+  }
+
+  /** Shapes a privilege by its type and grants, like the information schema privilege views. */
+  @JsonIgnoreProperties({
+    "name",
+    "full-name",
+    "short-name",
+    "schema",
+    "attributes",
+    "parent",
+    "parent-partial"
+  })
+  @JsonPropertyOrder(
+      value = {"privilege-type", "grants"},
+      alphabetic = false)
+  abstract static class PrivilegeMixIn {}
 
   private static class IgnoreExceptionBeanPropertyFilter extends SimpleBeanPropertyFilter {
 
@@ -159,6 +221,8 @@ public abstract sealed class BaseJacksonSerializedCatalog implements CatalogSeri
         BasicPolymorphicTypeValidator.builder().allowIfSubType(Object.class).build();
 
     mapperBuilder.addMixIn(Object.class, JacksonAnnotationMixIn.class);
+    mapperBuilder.addMixIn(Privilege.class, PrivilegeMixIn.class);
+    mapperBuilder.addMixIn(Grant.class, GrantMixIn.class);
     mapperBuilder.filterProvider(filters);
     mapperBuilder.activateDefaultTyping(typeValidator);
 
