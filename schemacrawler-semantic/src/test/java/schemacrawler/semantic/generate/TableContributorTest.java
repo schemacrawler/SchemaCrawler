@@ -28,9 +28,9 @@ import org.apache.jena.vocabulary.RDFS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.TableType;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.TableAnnotation;
 import schemacrawler.test.utility.crawl.LightTable;
@@ -57,23 +57,25 @@ public class TableContributorTest {
     new TableContributor(context, table("PUBLIC", "BOOKS")).contribute();
     new TableContributor(context, view).contribute();
 
-    final Property typeName = model.createProperty(ObjectAnnotation.objectType.iri());
-    final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
+    final Property typeName = model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType));
+    final Property schema = model.createProperty(FacetIRIs.iri(ObjectAnnotation.schema));
     final Resource books = model.getResource(BASE + "PUBLIC/BOOKS");
     assertThat(
-        books.getProperty(typeName).getResource().getURI(), is(ConceptualObjectType.table.iri()));
+        books.getProperty(typeName).getResource().getURI(),
+        is(FacetIRIs.iri(ConceptualObjectType.table)));
     assertThat(books.getProperty(schema).getString(), is("PUBLIC"));
     // A table is not a dependent object
-    assertThat(books.hasProperty(model.createProperty(ObjectAnnotation.parent.iri())), is(false));
     assertThat(
-        books.hasProperty(model.createProperty(ObjectAnnotation.parentIdentifier.iri())),
+        books.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parent))), is(false));
+    assertThat(
+        books.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parentIdentifier))),
         is(false));
     assertThat(
-        books.getProperty(model.createProperty(ObjectAnnotation.name.iri())).getString(),
+        books.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.name))).getString(),
         is("BOOKS"));
     assertThat(
         model.getResource(BASE + "PUBLIC/BOOK_TITLES").getProperty(typeName).getResource().getURI(),
-        is(ConceptualObjectType.view.iri()));
+        is(FacetIRIs.iri(ConceptualObjectType.view)));
   }
 
   @BeforeEach
@@ -98,13 +100,13 @@ public class TableContributorTest {
     assertThat(
         model
             .getResource(BASE + "PUBLIC/BOOK_TITLES")
-            .getProperty(model.createProperty(TableAnnotation.tableType.iri()))
+            .getProperty(model.createProperty(FacetIRIs.iri(TableAnnotation.tableType)))
             .getString(),
         is("view"));
     assertThat(
         model
             .getResource(BASE + "PUBLIC/AUTHORS")
-            .getProperty(model.createProperty(TableAnnotation.tableType.iri()))
+            .getProperty(model.createProperty(FacetIRIs.iri(TableAnnotation.tableType)))
             .getString(),
         is("table"));
   }
@@ -122,15 +124,17 @@ public class TableContributorTest {
     assertThat(node.getProperty(SHACLM.name).getString(), is("BOOKS"));
     assertThat(node.getProperty(SHACLM.description).getString(), is("Books in the catalog"));
     assertThat(
-        node.getProperty(model.createProperty(TableAnnotation.tableType.iri())).getString(),
+        node.getProperty(model.createProperty(FacetIRIs.iri(TableAnnotation.tableType)))
+            .getString(),
         is("table"));
     assertThat(
-        node.getProperty(model.createProperty(ObjectAnnotation.identifier.iri()))
+        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
-        is("catalog://tables/PUBLIC.BOOKS"));
+        is("urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS"));
     assertThat(
-        node.getProperty(model.createProperty(ObjectAnnotation.fullName.iri())).getString(),
+        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.fullName)))
+            .getString(),
         is("PUBLIC.BOOKS"));
     assertThat(node.getProperty(DCTerms.isPartOf).getResource().getURI(), is(BASE + "PUBLIC/"));
     assertThat(node.listProperties(SHACLM.property).toList().size(), is(1));

@@ -76,11 +76,14 @@ public class OkfFrontMatterUtilityTest {
 
     final DatabaseObjectDescription table =
         FrontMatterUtility.objectDescription(new LightTable(schema, "order details"));
-    assertThat(table.resource().toString(), is("catalog://tables/PUBLIC.BOOKS.order%20details"));
+    assertThat(
+        table.resource().toString(), is("urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/order%20details"));
 
     final DatabaseObjectDescription routine =
         FrontMatterUtility.objectDescription(new LightProcedure(schema, "find order"));
-    assertThat(routine.resource().toString(), is("catalog://routines/PUBLIC.BOOKS.find%20order"));
+    assertThat(
+        routine.resource().toString(),
+        is("urn:dbcatalog:v1:_:procedure:PUBLIC/BOOKS/find%20order/find%20order_specific"));
   }
 
   @Test
@@ -88,7 +91,17 @@ public class OkfFrontMatterUtilityTest {
     final Schema schema = new SchemaReference("PUBLIC", "BOOKS");
     final DatabaseObjectDescription table =
         FrontMatterUtility.objectDescription(new LightTable(schema, "a/b"));
-    assertThat(table.resource().toString(), is("catalog://tables/PUBLIC.BOOKS.a%2Fb"));
+    assertThat(table.resource().toString(), is("urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/a%2Fb"));
+  }
+
+  @Test
+  public void objectDescriptionResourceIsAsciiForSpaceSlashAndNonAscii() {
+    final Schema schema = new SchemaReference("PUBLIC", "BOOKS");
+    final DatabaseObjectDescription table =
+        FrontMatterUtility.objectDescription(new LightTable(schema, "caf\u00E9 a/b"));
+    final String resource = table.resource().toString();
+    assertThat(resource, is("urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/caf%C3%A9%20a%2Fb"));
+    assertThat(table.resource().toASCIIString(), is(resource));
   }
 
   @Test

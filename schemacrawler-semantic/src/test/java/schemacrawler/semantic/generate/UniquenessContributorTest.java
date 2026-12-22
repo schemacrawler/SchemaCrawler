@@ -37,9 +37,9 @@ import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.TableConstraintType;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.IndexAnnotation;
 import schemacrawler.semantic.annotations.KeyAnnotation;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
@@ -72,13 +72,14 @@ public class UniquenessContributorTest {
 
     final Resource node = constraint(constraints().get(0));
     assertThat(constraints().size(), is(1));
-    assertThat(node.getURI(), is("catalog://tables/PUBLIC.BOOKS/constraints/UQ_LINES"));
+    assertThat(node.getURI(), is("urn:dbcatalog:v1:_:unique_key:_/PUBLIC/BOOKS/UQ_LINES"));
     final String query = node.getProperty(SHACLM.select).getString();
     assertThat(query, containsString("#ORDER_ID> ?v1"));
     assertThat(query, containsString("#LINE_NO> ?v2"));
     assertThat(
         model
-            .listObjectsOfProperty(node, model.createProperty(KeyAnnotation.keyColumn.iri()))
+            .listObjectsOfProperty(
+                node, model.createProperty(FacetIRIs.iri(KeyAnnotation.keyColumn)))
             .toList()
             .size(),
         is(2));
@@ -103,8 +104,9 @@ public class UniquenessContributorTest {
     primaryKey(table, "PK_BOOKS", id);
     contributor.contribute(table, tableNode);
 
-    final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
-    final Property identifier = model.createProperty(ObjectAnnotation.identifier.iri());
+    final Resource node =
+        model.getResource("urn:dbcatalog:v1:_:primary_key:_/PUBLIC/BOOKS/PK_BOOKS");
+    final Property identifier = model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier));
     assertThat(node.hasProperty(identifier, node), is(true));
     assertThat(node.hasProperty(SKOS.exactMatch), is(false));
   }
@@ -138,15 +140,16 @@ public class UniquenessContributorTest {
     index(table, "UQ_ISBN_IDX", true, isbn);
     contributor.contribute(table, tableNode);
 
-    final Property typeName = model.createProperty(ObjectAnnotation.objectType.iri());
-    final Property schema = model.createProperty(ObjectAnnotation.schema.iri());
-    final Resource pk = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
-    final Resource idx = model.getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_ISBN_IDX");
+    final Property typeName = model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType));
+    final Property schema = model.createProperty(FacetIRIs.iri(ObjectAnnotation.schema));
+    final Resource pk = model.getResource("urn:dbcatalog:v1:_:primary_key:_/PUBLIC/BOOKS/PK_BOOKS");
+    final Resource idx = model.getResource("urn:dbcatalog:v1:_:index:_/PUBLIC/BOOKS/UQ_ISBN_IDX");
     assertThat(
         pk.getProperty(typeName).getResource().getURI(),
-        is(ConceptualObjectType.primary_key.iri()));
+        is(FacetIRIs.iri(ConceptualObjectType.primary_key)));
     assertThat(
-        idx.getProperty(typeName).getResource().getURI(), is(ConceptualObjectType.index.iri()));
+        idx.getProperty(typeName).getResource().getURI(),
+        is(FacetIRIs.iri(ConceptualObjectType.index)));
     assertThat(pk.getProperty(schema).getString(), is("PUBLIC"));
     assertThat(idx.getProperty(schema).getString(), is("PUBLIC"));
   }
@@ -162,7 +165,7 @@ public class UniquenessContributorTest {
     assertThat(constraints().size(), is(1));
     assertThat(
         constraint(constraints().get(0)).getURI(),
-        is("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS"));
+        is("urn:dbcatalog:v1:_:primary_key:_/PUBLIC/BOOKS/PK_BOOKS"));
   }
 
   @BeforeEach
@@ -182,7 +185,8 @@ public class UniquenessContributorTest {
     primaryKey(table, "PK_BOOKS", id);
     contributor.contribute(table, tableNode);
 
-    final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS");
+    final Resource node =
+        model.getResource("urn:dbcatalog:v1:_:primary_key:_/PUBLIC/BOOKS/PK_BOOKS");
     assertThat(constraints(), is(List.of(node)));
     assertThat(node.hasProperty(RDF.type, SHACLM.SPARQLConstraint), is(true));
     assertThat(node.getProperty(SHACLM.name).getString(), is("PK_BOOKS"));
@@ -204,8 +208,8 @@ public class UniquenessContributorTest {
 
     assertThat(
         model
-            .getResource("catalog://tables/PUBLIC.BOOKS/constraints/UQ_BOOKS_ISBN")
-            .hasProperty(model.createProperty(IndexAnnotation.indexType.iri())),
+            .getResource("urn:dbcatalog:v1:_:unique_key:_/PUBLIC/BOOKS/UQ_BOOKS_ISBN")
+            .hasProperty(model.createProperty(FacetIRIs.iri(IndexAnnotation.indexType))),
         is(false));
   }
 
@@ -219,7 +223,7 @@ public class UniquenessContributorTest {
     assertThat(constraints().size(), is(1));
     assertThat(
         constraint(constraints().get(0)).getURI(),
-        is("catalog://tables/PUBLIC.BOOKS/constraints/UQ_ISBN"));
+        is("urn:dbcatalog:v1:_:unique_key:_/PUBLIC/BOOKS/UQ_ISBN"));
   }
 
   @Test
@@ -232,7 +236,7 @@ public class UniquenessContributorTest {
     assertThat(constraints().size(), is(1));
     assertThat(
         constraint(constraints().get(0)).getURI(),
-        is("catalog://tables/PUBLIC.BOOKS/constraints/UQ_BOOKS_ISBN"));
+        is("urn:dbcatalog:v1:_:unique_key:_/PUBLIC/BOOKS/UQ_BOOKS_ISBN"));
   }
 
   @Test
@@ -243,22 +247,23 @@ public class UniquenessContributorTest {
 
     assertThat(
         constraint(constraints().get(0)).getURI(),
-        is("catalog://tables/PUBLIC.BOOKS/indexes/UQ_BOOKS_ISBN_IDX"));
+        is("urn:dbcatalog:v1:_:index:_/PUBLIC/BOOKS/UQ_BOOKS_ISBN_IDX"));
     assertThat(
         model.contains(
-            model.getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_BOOKS_ISBN_IDX/1"),
-            model.createProperty(KeyAnnotation.column.iri()),
+            model.getResource(
+                "urn:dbcatalog:v1:_:index:key_column:_/PUBLIC/BOOKS/UQ_BOOKS_ISBN_IDX/ISBN"),
+            model.createProperty(FacetIRIs.iri(KeyAnnotation.column)),
             model.getResource(BOOKS + "#ISBN")),
         is(true));
     assertThat(
         model
-            .getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_BOOKS_ISBN_IDX")
-            .getProperty(model.createProperty(IndexAnnotation.indexType.iri()))
+            .getResource("urn:dbcatalog:v1:_:index:_/PUBLIC/BOOKS/UQ_BOOKS_ISBN_IDX")
+            .getProperty(model.createProperty(FacetIRIs.iri(IndexAnnotation.indexType)))
             .getString(),
         is("hashed"));
     assertThat(
         model
-            .getResource("catalog://tables/PUBLIC.BOOKS/indexes/UQ_BOOKS_ISBN_IDX")
+            .getResource("urn:dbcatalog:v1:_:index:_/PUBLIC/BOOKS/UQ_BOOKS_ISBN_IDX")
             .getProperty(DCTerms.isPartOf)
             .getResource()
             .getURI(),

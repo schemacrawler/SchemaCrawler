@@ -15,9 +15,9 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDFS;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.Schema;
 import schemacrawler.schema.Table;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 
 /**

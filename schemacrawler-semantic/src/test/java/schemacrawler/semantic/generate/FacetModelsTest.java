@@ -16,8 +16,6 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.vocabulary.XSD;
 import org.junit.jupiter.api.Test;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
-import schemacrawler.semantic.annotations.SemanticAnnotation;
 import schemacrawler.semantic.datatype.XsdType;
 
 @EnabledOnJava21
@@ -34,8 +32,8 @@ public class FacetModelsTest {
     assertThat(prefixes.get("owl"), is("http://www.w3.org/2002/07/owl#"));
     assertThat(prefixes.get("skos"), is("http://www.w3.org/2004/02/skos/core#"));
     assertThat(prefixes.get("rdfs"), is("http://www.w3.org/2000/01/rdf-schema#"));
-    assertThat(prefixes.get(SemanticAnnotation.PREFIX), is(SemanticAnnotation.NAMESPACE));
-    assertThat(prefixes.get(ConceptualObjectType.PREFIX), is(ConceptualObjectType.NAMESPACE));
+    assertThat(prefixes.get(FacetIRIs.MODEL_PREFIX), is(FacetIRIs.MODEL_NAMESPACE));
+    assertThat(prefixes.get(FacetIRIs.CONCEPT_PREFIX), is(FacetIRIs.CONCEPT_NAMESPACE));
   }
 
   @Test

@@ -20,8 +20,6 @@ import org.apache.jena.vocabulary.OWL2;
 import org.apache.jena.vocabulary.RDFS;
 import org.apache.jena.vocabulary.SKOS;
 import org.apache.jena.vocabulary.XSD;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
-import schemacrawler.semantic.annotations.SemanticAnnotation;
 
 /** Creates the models that hold the facets, with the standard prefixes and in creation order. */
 public final class FacetModels {
@@ -36,8 +34,8 @@ public final class FacetModels {
           Map.entry("dcat", DCAT.NS),
           Map.entry("owl", OWL2.NS),
           Map.entry("skos", SKOS.getURI()),
-          Map.entry(SemanticAnnotation.PREFIX, SemanticAnnotation.NAMESPACE),
-          Map.entry(ConceptualObjectType.PREFIX, ConceptualObjectType.NAMESPACE));
+          Map.entry(FacetIRIs.MODEL_PREFIX, FacetIRIs.MODEL_NAMESPACE),
+          Map.entry(FacetIRIs.CONCEPT_PREFIX, FacetIRIs.CONCEPT_NAMESPACE));
 
   /**
    * Adds the triples and the prefixes of one model to another, in the order of the triples of the

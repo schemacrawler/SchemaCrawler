@@ -11,7 +11,6 @@ package schemacrawler.semantic.annotations;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.nullValue;
-import static org.hamcrest.Matchers.startsWith;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -51,11 +50,10 @@ public class SemanticAnnotationTest {
   }
 
   @Test
-  public void everyTermIsInTheNamespaceAndUnique() {
+  public void everyTermIsUnique() {
     final Set<String> terms = new HashSet<>();
     for (final SemanticAnnotation<?> term : all()) {
-      assertThat(term.iri(), startsWith(SemanticAnnotation.NAMESPACE));
-      assertThat(term.name(), terms.add(term.iri()), is(true));
+      assertThat(term.name(), terms.add(term.name()), is(true));
     }
     assertThat(terms.size(), is(29));
   }
@@ -70,24 +68,6 @@ public class SemanticAnnotationTest {
     assertThat(ColumnAnnotation.nullable.extract(column), is(Optional.of(true)));
     assertThat(ColumnAnnotation.autoIncremented.extract(column), is(Optional.of(false)));
     assertThat(ColumnAnnotation.isSignificant.extract(column), is(Optional.of(true)));
-  }
-
-  @Test
-  public void iriIsTheNamespaceAndLocalName() {
-    assertThat(
-        ColumnAnnotation.autoIncremented.iri(),
-        is("https://www.schemacrawler.com/ns/model#autoIncremented"));
-    assertThat(
-        CatalogAnnotation.productName.iri(), is(SemanticAnnotation.NAMESPACE + "productName"));
-    assertThat(
-        CatalogAnnotation.productVersion.iri(),
-        is(SemanticAnnotation.NAMESPACE + "productVersion"));
-  }
-
-  @Test
-  public void namespace() {
-    assertThat(SemanticAnnotation.NAMESPACE, is("https://www.schemacrawler.com/ns/model#"));
-    assertThat(SemanticAnnotation.PREFIX, is("sc"));
   }
 
   @Test

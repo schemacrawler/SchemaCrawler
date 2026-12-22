@@ -33,10 +33,9 @@ import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
-import schemacrawler.semantic.annotations.SemanticAnnotation;
 import schemacrawler.test.utility.WithTestDatabase;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 
@@ -47,7 +46,7 @@ public class ConceptSchemeTest {
   private static final String BASE = "https://example.org/db/";
 
   private static Resource concept(final Model model, final ConceptualObjectType type) {
-    return model.getResource(type.iri());
+    return model.getResource(FacetIRIs.iri(type));
   }
 
   private static void assertLabels(
@@ -74,14 +73,14 @@ public class ConceptSchemeTest {
   }
 
   private static Resource scheme(final Model model) {
-    return model.getResource(ConceptualObjectType.NAMESPACE);
+    return model.getResource(FacetIRIs.CONCEPT_NAMESPACE);
   }
 
   private static String type(final Model model, final String iri) {
     final List<Statement> types =
         model
             .getResource(iri)
-            .listProperties(model.createProperty(ObjectAnnotation.objectType.iri()))
+            .listProperties(model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType)))
             .toList();
     assertThat(iri, types, hasSize(1));
     return types.get(0).getResource().getURI();
@@ -127,7 +126,7 @@ public class ConceptSchemeTest {
 
     assertThat(model.contains(scheme(model), RDF.type, SKOS.ConceptScheme), is(true));
     assertThat(model.listSubjectsWithProperty(RDF.type, SKOS.Concept).toList(), hasSize(13));
-    for (final ConceptualObjectType type : ConceptualObjectType.values()) {
+    for (final ConceptualObjectType type : ConceptSchemeBuilder.publishedTypes()) {
       final Resource concept = concept(model, type);
       assertThat(type.name(), concept.hasProperty(RDF.type, SKOS.Concept), is(true));
       assertThat(type.name(), concept.hasProperty(SKOS.inScheme, scheme(model)), is(true));
@@ -198,7 +197,7 @@ public class ConceptSchemeTest {
   public void everyKeyColumnIsAKeyColumn(final DatabaseConnectionSource connectionSource) {
     final Model model = generate(crawl(connectionSource));
 
-    final Property keyColumn = model.createProperty(SemanticAnnotation.NAMESPACE + "keyColumn");
+    final Property keyColumn = model.createProperty(FacetIRIs.MODEL_NAMESPACE + "keyColumn");
     final List<Statement> keyColumns =
         model.listStatements(null, keyColumn, (RDFNode) null).toList();
     assertThat(keyColumns.isEmpty(), is(false));
@@ -207,10 +206,25 @@ public class ConceptSchemeTest {
           statement
               .getObject()
               .asResource()
-              .getProperty(model.createProperty(ObjectAnnotation.objectType.iri()))
+              .getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType)))
               .getResource()
               .getURI(),
-          is(ConceptualObjectType.key_column.iri()));
+          is(FacetIRIs.iri(ConceptualObjectType.key_column)));
+    }
+  }
+
+  @Test
+  public void everyObjectTypeOfANodeIsADeclaredConcept(
+      final DatabaseConnectionSource connectionSource) {
+    final Model model = generate(crawl(connectionSource));
+
+    final Property objectType = model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType));
+    final List<Statement> statements =
+        model.listStatements(null, objectType, (RDFNode) null).toList();
+    assertThat(statements.isEmpty(), is(false));
+    for (final Statement statement : statements) {
+      final Resource type = statement.getObject().asResource();
+      assertThat(type.getURI(), type.hasProperty(RDF.type, SKOS.Concept), is(true));
     }
   }
 
@@ -250,7 +264,7 @@ public class ConceptSchemeTest {
             ConceptualObjectType.unique_key,
             ConceptualObjectType.check_constraint,
             ConceptualObjectType.foreign_key);
-    for (final ConceptualObjectType type : ConceptualObjectType.values()) {
+    for (final ConceptualObjectType type : ConceptSchemeBuilder.publishedTypes()) {
       final boolean top = !narrower.contains(type);
       assertThat(
           type.name(), concept(model, type).hasProperty(SKOS.topConceptOf, scheme(model)), is(top));
@@ -280,28 +294,32 @@ public class ConceptSchemeTest {
   public void objectTypesOfTheTestDatabase(final DatabaseConnectionSource connectionSource) {
     final Model model = generate(crawl(connectionSource));
 
-    assertThat(type(model, BASE), is(ConceptualObjectType.catalog.iri()));
-    assertThat(type(model, BASE + "PUBLIC/BOOKS/"), is(ConceptualObjectType.schema.iri()));
-    assertThat(type(model, BASE + "PUBLIC/BOOKS/BOOKS"), is(ConceptualObjectType.table.iri()));
-    assertThat(type(model, BASE + "PUBLIC/BOOKS/AUTHORSLIST"), is(ConceptualObjectType.view.iri()));
+    assertThat(type(model, BASE), is(FacetIRIs.iri(ConceptualObjectType.catalog)));
+    assertThat(type(model, BASE + "PUBLIC/BOOKS/"), is(FacetIRIs.iri(ConceptualObjectType.schema)));
     assertThat(
-        type(model, BASE + "PUBLIC/BOOKS/BOOKS#TITLE"), is(ConceptualObjectType.column.iri()));
+        type(model, BASE + "PUBLIC/BOOKS/BOOKS"), is(FacetIRIs.iri(ConceptualObjectType.table)));
     assertThat(
-        type(model, "catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS"),
-        is(ConceptualObjectType.primary_key.iri()));
+        type(model, BASE + "PUBLIC/BOOKS/AUTHORSLIST"),
+        is(FacetIRIs.iri(ConceptualObjectType.view)));
+    assertThat(
+        type(model, BASE + "PUBLIC/BOOKS/BOOKS#TITLE"),
+        is(FacetIRIs.iri(ConceptualObjectType.column)));
+    assertThat(
+        type(model, "urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS"),
+        is(FacetIRIs.iri(ConceptualObjectType.primary_key)));
     // The one object type is not repeated as a broader concept
-    final Property objectType = model.createProperty(ObjectAnnotation.objectType.iri());
+    final Property objectType = model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType));
     for (final Statement statement :
         model.listStatements(null, objectType, (RDFNode) null).toList()) {
       assertThat(
-          statement.getObject().asResource().getURI(), startsWith(ConceptualObjectType.NAMESPACE));
+          statement.getObject().asResource().getURI(), startsWith(FacetIRIs.CONCEPT_NAMESPACE));
     }
     assertThat(
         model.contains(
             null, model.createProperty("https://www.schemacrawler.com/ns/shacl#simpleTypeName")),
         is(false));
     assertThat(
-        model.contains(null, model.createProperty(SemanticAnnotation.NAMESPACE + "simpleTypeName")),
+        model.contains(null, model.createProperty(FacetIRIs.MODEL_NAMESPACE + "simpleTypeName")),
         is(false));
   }
 
@@ -362,7 +380,7 @@ public class ConceptSchemeTest {
     final int lastConcept =
         subjects.stream()
             .filter(Node::isURI)
-            .filter(node -> node.getURI().startsWith(ConceptualObjectType.NAMESPACE))
+            .filter(node -> node.getURI().startsWith(FacetIRIs.CONCEPT_NAMESPACE))
             .mapToInt(subjects::indexOf)
             .max()
             .orElseThrow();

@@ -22,14 +22,13 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDFS;
-import org.apache.jena.vocabulary.SKOS;
 import schemacrawler.schema.Column;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.DependantObject;
 import schemacrawler.schema.Index;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.Trigger;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
 
@@ -120,19 +119,11 @@ final class NodeWriter {
     }
   }
 
-  /**
-   * Adds the SchemaCrawler identifier of a node as {@code sc:identifier}, and, when the node is
-   * identified by a Direct Mapping IRI and not by the identifier itself, links the two with {@code
-   * skos:exactMatch}.
-   */
+  /** Adds the SchemaCrawler identifier of a node as {@code sc:identifier}. */
   void addIdentifier(final Resource node, final IRIx identifier) {
     requireNonNull(node, "No node provided");
     requireNonNull(identifier, "No identifier provided");
-    final Resource identifierNode = resource(identifier);
-    node.addProperty(sc(ObjectAnnotation.identifier), identifierNode);
-    if (!identifierNode.equals(node)) {
-      node.addProperty(SKOS.exactMatch, identifierNode);
-    }
+    node.addProperty(sc(ObjectAnnotation.identifier), resource(identifier));
   }
 
   /** Adds a name as {@code sh:name} and {@code rdfs:label}, unless it is blank. */
@@ -146,7 +137,7 @@ final class NodeWriter {
   void addObjectType(final Resource node, final ConceptualObjectType type) {
     requireNonNull(node, "No node provided");
     requireNonNull(type, "No object type provided");
-    node.addProperty(sc(ObjectAnnotation.objectType), model.createResource(type.iri()));
+    node.addProperty(sc(ObjectAnnotation.objectType), model.createResource(FacetIRIs.iri(type)));
   }
 
   /** Adds a plain string literal, unless the value is blank. */
@@ -176,7 +167,7 @@ final class NodeWriter {
 
   Property sc(final SemanticAnnotation<?> term) {
     requireNonNull(term, "No annotation provided");
-    return model.createProperty(term.iri());
+    return model.createProperty(FacetIRIs.iri(term));
   }
 
   private void addValue(final Resource node, final Property property, final Object value) {

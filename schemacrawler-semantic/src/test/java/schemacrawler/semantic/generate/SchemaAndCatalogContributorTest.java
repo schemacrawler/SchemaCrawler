@@ -48,7 +48,7 @@ public class SchemaAndCatalogContributorTest {
 
   @Test
   @CaptureLogs
-  public void blankSchemaHasNoLabelAndNoWarning(final CapturedLogs logs) {
+  public void blankSchemaHasAnIdentifierButNoLabelAndNoWarning(final CapturedLogs logs) {
     final Schema schema = schema(null, null);
     new SchemaContributor(context, schema).contribute();
 
@@ -56,7 +56,10 @@ public class SchemaAndCatalogContributorTest {
     assertThat(node.hasProperty(RDFS.label), is(false));
     assertThat(node.hasProperty(DCTerms.title), is(false));
     assertThat(
-        node.hasProperty(model.createProperty(ObjectAnnotation.identifier.iri())), is(false));
+        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
+            .getResource()
+            .getURI(),
+        is("urn:dbcatalog:v1:_:schema:_/_"));
     assertThat(logs.contains(Level.WARNING, ""), is(false));
   }
 
@@ -78,10 +81,12 @@ public class SchemaAndCatalogContributorTest {
     assertThat(
         model.contains(model.getResource(BASE + "PUBLIC/"), null, (RDFNode) null), is(false));
     assertThat(
-        node.getProperty(model.createProperty(CatalogAnnotation.productName.iri())).getString(),
+        node.getProperty(model.createProperty(FacetIRIs.iri(CatalogAnnotation.productName)))
+            .getString(),
         is("Test Database"));
     assertThat(
-        node.getProperty(model.createProperty(CatalogAnnotation.productVersion.iri())).getString(),
+        node.getProperty(model.createProperty(FacetIRIs.iri(CatalogAnnotation.productVersion)))
+            .getString(),
         is(Version.version().getProductVersion()));
   }
 
@@ -107,10 +112,10 @@ public class SchemaAndCatalogContributorTest {
     assertThat(node.getProperty(RDFS.label).getString(), is("PUBLIC"));
     assertThat(node.getProperty(DCTerms.title).getString(), is("PUBLIC"));
     assertThat(
-        node.getProperty(model.createProperty(ObjectAnnotation.identifier.iri()))
+        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
-        is("catalog://schemas/PUBLIC"));
+        is("urn:dbcatalog:v1:_:schema:_/PUBLIC"));
     assertThat(
         node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/BOOKS")), is(true));
     assertThat(
@@ -121,15 +126,11 @@ public class SchemaAndCatalogContributorTest {
   }
 
   @Test
-  public void schemaIsMatchedToItsIdentifierByExactMatch() {
+  public void schemaHasNoExactMatch() {
     final LightTable books = table("PUBLIC", "BOOKS");
     new SchemaContributor(contextFor(lightCatalog(books)), books.getSchema()).contribute();
 
-    assertThat(
-        model
-            .getResource(BASE + "PUBLIC/")
-            .hasProperty(SKOS.exactMatch, model.getResource("catalog://schemas/PUBLIC")),
-        is(true));
+    assertThat(model.getResource(BASE + "PUBLIC/").hasProperty(SKOS.exactMatch), is(false));
   }
 
   @BeforeEach
