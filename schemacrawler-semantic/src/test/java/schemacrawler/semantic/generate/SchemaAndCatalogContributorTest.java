@@ -56,7 +56,8 @@ public class SchemaAndCatalogContributorTest {
     assertThat(node.hasProperty(RDFS.label), is(false));
     assertThat(node.hasProperty(DCTerms.title), is(false));
     assertThat(
-        node.hasProperty(model.createProperty(ObjectAnnotation.identifier.iri())), is(false));
+        node.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier))),
+        is(false));
     assertThat(logs.contains(Level.WARNING, ""), is(false));
   }
 
@@ -78,10 +79,12 @@ public class SchemaAndCatalogContributorTest {
     assertThat(
         model.contains(model.getResource(BASE + "PUBLIC/"), null, (RDFNode) null), is(false));
     assertThat(
-        node.getProperty(model.createProperty(CatalogAnnotation.productName.iri())).getString(),
+        node.getProperty(model.createProperty(FacetIRIs.iri(CatalogAnnotation.productName)))
+            .getString(),
         is("Test Database"));
     assertThat(
-        node.getProperty(model.createProperty(CatalogAnnotation.productVersion.iri())).getString(),
+        node.getProperty(model.createProperty(FacetIRIs.iri(CatalogAnnotation.productVersion)))
+            .getString(),
         is(Version.version().getProductVersion()));
   }
 
@@ -107,7 +110,7 @@ public class SchemaAndCatalogContributorTest {
     assertThat(node.getProperty(RDFS.label).getString(), is("PUBLIC"));
     assertThat(node.getProperty(DCTerms.title).getString(), is("PUBLIC"));
     assertThat(
-        node.getProperty(model.createProperty(ObjectAnnotation.identifier.iri()))
+        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
         is("catalog://schemas/PUBLIC"));

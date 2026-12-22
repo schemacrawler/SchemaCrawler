@@ -17,9 +17,9 @@ import org.apache.jena.vocabulary.OWL2;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.Schema;
 import schemacrawler.semantic.annotations.CatalogAnnotation;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
 
 /**
  * Writes the catalog node of the database, which is both an {@code owl:Ontology} and a {@code

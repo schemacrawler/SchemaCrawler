@@ -34,10 +34,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.ForeignKeyDeferrability;
 import schemacrawler.schema.ForeignKeyUpdateRule;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ForeignKeyAnnotation;
 import schemacrawler.semantic.annotations.KeyAnnotation;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
@@ -244,7 +244,7 @@ public class ForeignKeyContributorTest {
     final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
     assertThat(
         node.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
-        is(ConceptualObjectType.foreign_key.iri()));
+        is(FacetIRIs.iri(ConceptualObjectType.foreign_key)));
     assertThat(node.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
     assertThat(node.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
     // No name, so no name, full name or identifier
@@ -381,6 +381,6 @@ public class ForeignKeyContributorTest {
   }
 
   private Property sc(final SemanticAnnotation term) {
-    return model.createProperty(term.iri());
+    return model.createProperty(FacetIRIs.iri(term));
   }
 }

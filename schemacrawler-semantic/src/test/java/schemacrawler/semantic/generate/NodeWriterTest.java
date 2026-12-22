@@ -24,8 +24,8 @@ import org.apache.jena.vocabulary.RDFS;
 import org.apache.jena.vocabulary.SKOS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.test.utility.crawl.LightTable;
 
@@ -44,8 +44,11 @@ public class NodeWriterTest {
 
     nodeWriter.addAnnotations(node, table);
 
-    assertThat(node.hasProperty(model.createProperty(ObjectAnnotation.name.iri())), is(true));
-    assertThat(node.hasProperty(model.createProperty(ObjectAnnotation.objectType.iri())), is(true));
+    assertThat(
+        node.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.name))), is(true));
+    assertThat(
+        node.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType))),
+        is(true));
   }
 
   @Test
@@ -68,7 +71,9 @@ public class NodeWriterTest {
 
     nodeWriter.addIdentifier(node, identifier);
 
-    assertThat(node.hasProperty(model.createProperty(ObjectAnnotation.identifier.iri())), is(true));
+    assertThat(
+        node.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier))),
+        is(true));
     assertThat(node.hasProperty(SKOS.exactMatch, nodeWriter.resource(identifier)), is(true));
   }
 
@@ -88,10 +93,10 @@ public class NodeWriterTest {
     nodeWriter.addObjectType(node, ConceptualObjectType.table);
 
     assertThat(
-        node.getProperty(model.createProperty(ObjectAnnotation.objectType.iri()))
+        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType)))
             .getResource()
             .getURI(),
-        is(ConceptualObjectType.table.iri()));
+        is(FacetIRIs.iri(ConceptualObjectType.table)));
   }
 
   @Test

@@ -28,12 +28,12 @@ import org.apache.jena.vocabulary.RDFS;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.ConditionTimingType;
 import schemacrawler.schema.EventManipulationType;
 import schemacrawler.schema.TableConstraintType;
 import schemacrawler.semantic.EnabledOnJava21;
 import schemacrawler.semantic.annotations.CheckConstraintAnnotation;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
 import schemacrawler.semantic.annotations.TableAnnotation;
@@ -104,10 +104,10 @@ public class ConstraintContributorTest {
     final Resource trigger = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_X");
     assertThat(
         check.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
-        is(ConceptualObjectType.check_constraint.iri()));
+        is(FacetIRIs.iri(ConceptualObjectType.check_constraint)));
     assertThat(
         trigger.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
-        is(ConceptualObjectType.trigger.iri()));
+        is(FacetIRIs.iri(ConceptualObjectType.trigger)));
     assertThat(check.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
     assertThat(check.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
     assertThat(trigger.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
@@ -166,6 +166,6 @@ public class ConstraintContributorTest {
   }
 
   private Property sc(final SemanticAnnotation term) {
-    return model.createProperty(term.iri());
+    return model.createProperty(FacetIRIs.iri(term));
   }
 }

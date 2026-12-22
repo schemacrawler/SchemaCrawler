@@ -24,12 +24,12 @@ import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDFS;
 import org.apache.jena.vocabulary.SKOS;
 import schemacrawler.schema.Column;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.DependantObject;
 import schemacrawler.schema.Index;
 import schemacrawler.schema.Table;
 import schemacrawler.schema.Trigger;
-import schemacrawler.semantic.annotations.ConceptualObjectType;
 import schemacrawler.semantic.annotations.ObjectAnnotation;
 import schemacrawler.semantic.annotations.SemanticAnnotation;
 
@@ -146,7 +146,7 @@ final class NodeWriter {
   void addObjectType(final Resource node, final ConceptualObjectType type) {
     requireNonNull(node, "No node provided");
     requireNonNull(type, "No object type provided");
-    node.addProperty(sc(ObjectAnnotation.objectType), model.createResource(type.iri()));
+    node.addProperty(sc(ObjectAnnotation.objectType), model.createResource(FacetIRIs.iri(type)));
   }
 
   /** Adds a plain string literal, unless the value is blank. */
@@ -176,7 +176,7 @@ final class NodeWriter {
 
   Property sc(final SemanticAnnotation<?> term) {
     requireNonNull(term, "No annotation provided");
-    return model.createProperty(term.iri());
+    return model.createProperty(FacetIRIs.iri(term));
   }
 
   private void addValue(final Resource node, final Property property, final Object value) {

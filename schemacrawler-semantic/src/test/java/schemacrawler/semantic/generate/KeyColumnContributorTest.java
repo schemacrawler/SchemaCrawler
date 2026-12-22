@@ -115,6 +115,6 @@ public class KeyColumnContributorTest {
   }
 
   private Property sc(final SemanticAnnotation term) {
-    return model.createProperty(term.iri());
+    return model.createProperty(FacetIRIs.iri(term));
   }
 }
