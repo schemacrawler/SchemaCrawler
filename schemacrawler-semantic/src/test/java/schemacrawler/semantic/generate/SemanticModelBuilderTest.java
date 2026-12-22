@@ -9,6 +9,7 @@
 package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -77,7 +78,7 @@ public class SemanticModelBuilderTest {
     final Resource bookAuthorsShape = model.getResource(bookAuthors);
     assertThat(bookAuthorsShape.hasProperty(RDF.type, SHACLM.NodeShape), is(true));
     for (final String column : new String[] {"BOOKID", "AUTHORID"}) {
-      final Resource link = model.getResource(bookAuthors + "#ref-" + column);
+      final Resource link = linkShape(model, bookAuthors + "#ref-" + column);
       assertThat(bookAuthorsShape.hasProperty(SHACLM.property, link), is(true));
       assertThat(link.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
       assertThat(link.hasProperty(SHACLM.nodeKind, nodeKind), is(true));
@@ -87,11 +88,11 @@ public class SemanticModelBuilderTest {
       assertThat(hiddenTable.hasProperty(SHACLM.name), is(false));
       assertThat(model.contains(hiddenTable, null, (RDFNode) null), is(false));
     }
-    final Resource bookLink = model.getResource(bookAuthors + "#ref-BOOKID");
+    final Resource bookLink = linkShape(model, bookAuthors + "#ref-BOOKID");
     assertThat(
         bookLink.getProperty(SHACLM.class_).getResource().getURI(),
         is(BASE + "PUBLIC/BOOKS/BOOKS"));
-    final Resource authorLink = model.getResource(bookAuthors + "#ref-AUTHORID");
+    final Resource authorLink = linkShape(model, bookAuthors + "#ref-AUTHORID");
     assertThat(
         authorLink.getProperty(SHACLM.class_).getResource().getURI(),
         is(BASE + "PUBLIC/BOOKS/AUTHORS"));
@@ -101,6 +102,10 @@ public class SemanticModelBuilderTest {
       final DatabaseConnectionSource connectionSource, final SchemaCrawlerOptions options) {
     final Connection connection = connectionSource.get();
     return getCatalog(connection, options);
+  }
+
+  private static Resource linkShape(final Model model, final String path) {
+    return model.listSubjectsWithProperty(SHACLM.path, model.getResource(path)).next();
   }
 
   private static String ntriples(final Model model) {
@@ -195,11 +200,37 @@ public class SemanticModelBuilderTest {
     final Node catalogNode = NodeFactory.createURI(BASE);
     final Node books = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/");
     final Node authors = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS");
-    final Node authorId = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS#ID");
+    final Node authorId =
+        NodeFactory.createURI("urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ID");
     assertThat(subjects.get(0), is(conceptScheme));
     assertThat(subjects.indexOf(books) > subjects.indexOf(catalogNode), is(true));
     assertThat(subjects.indexOf(authors) > subjects.indexOf(books), is(true));
     assertThat(subjects.indexOf(authorId) > subjects.indexOf(authors), is(true));
+  }
+
+  @Test
+  public void predicatesAreNeverSubjectsAndPropertiesAreShapes(
+      final DatabaseConnectionSource connectionSource) {
+    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+    final Model model = graph(BASE, catalog);
+
+    // Column and foreign key Direct Mapping IRIs are the only IRIs under the base IRI
+    // that have a fragment
+    assertThat(
+        model.listSubjects().toList().stream()
+            .filter(Resource::isURIResource)
+            .map(Resource::getURI)
+            .filter(uri -> uri.startsWith(BASE) && uri.contains("#"))
+            .toList(),
+        is(empty()));
+    final List<RDFNode> properties = model.listObjectsOfProperty(SHACLM.property).toList();
+    assertThat(properties, is(not(empty())));
+    for (final RDFNode property : properties) {
+      assertThat(
+          property.toString(),
+          property.asResource().hasProperty(RDF.type, SHACLM.PropertyShape),
+          is(true));
+    }
   }
 
   @Test

@@ -12,7 +12,6 @@ import static java.util.Objects.requireNonNull;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.apache.jena.irix.IRIx;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
@@ -23,7 +22,10 @@ import schemacrawler.semantic.annotations.ColumnAnnotation;
 import schemacrawler.semantic.datatype.ColumnTypes;
 import schemacrawler.semantic.datatype.XsdType;
 
-/** Writes one property shape for each column of a table. The node is the column's IRI. */
+/**
+ * Writes one property shape for each column of a table. The node is the column's SchemaCrawler
+ * identifier, and its path is the column's Direct Mapping IRI.
+ */
 final class ColumnContributor implements TableDetailsContributor {
 
   private static final Logger LOGGER = Logger.getLogger(ColumnContributor.class.getName());
@@ -50,12 +52,11 @@ final class ColumnContributor implements TableDetailsContributor {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     for (final Column column : table.getColumns()) {
-      final IRIx columnIri = iris.column(column);
-      final Resource node = nodeWriter.resource(columnIri);
+      final Resource node = nodeWriter.identifiedOrAnonymous(column);
       tableNode.addProperty(SHACLM.property, node);
 
       node.addProperty(RDF.type, SHACLM.PropertyShape);
-      node.addProperty(SHACLM.path, node);
+      node.addProperty(SHACLM.path, nodeWriter.resource(iris.column(column)));
       node.addProperty(SHACLM.nodeKind, SHACLM.Literal);
       nodeWriter.addString(node, SHACLM.name, column.getName());
       nodeWriter.addCodeIdentifier(node, column.getName());

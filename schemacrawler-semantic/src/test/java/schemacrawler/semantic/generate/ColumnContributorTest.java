@@ -93,8 +93,8 @@ public class ColumnContributorTest {
     column(table, "TITLE", JDBCType.VARCHAR, false);
     contributor.contribute(table, tableNode);
 
-    final Resource node = model.getResource(BOOKS + "#TITLE");
-    final Resource identifier = model.getResource("urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/TITLE");
+    final Resource node = node("TITLE");
+    final Resource identifier = node;
     final Property identifierProperty =
         model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier));
     assertThat(node.hasProperty(identifierProperty, identifier), is(true));
@@ -114,8 +114,7 @@ public class ColumnContributorTest {
     column(table, "TITLE", JDBCType.VARCHAR, false);
     contributor.contribute(table, tableNode);
 
-    assertThat(
-        model.getResource(BOOKS + "#TITLE").hasProperty(SHACLM.nodeKind, SHACLM.Literal), is(true));
+    assertThat(node("TITLE").hasProperty(SHACLM.nodeKind, SHACLM.Literal), is(true));
   }
 
   @Test
@@ -157,6 +156,16 @@ public class ColumnContributorTest {
   }
 
   @Test
+  public void nonAsciiColumn() {
+    column(table, "TÍTULO", JDBCType.VARCHAR, false);
+    contributor.contribute(table, tableNode);
+
+    final Resource node = node("T%C3%8DTULO");
+    assertThat(node.hasProperty(SHACLM.path, model.getResource(BOOKS + "#TÍTULO")), is(true));
+    assertThat(tableNode.hasProperty(SHACLM.property, node), is(true));
+  }
+
+  @Test
   public void notNullColumn() {
     column(table, "TITLE", JDBCType.VARCHAR, false);
     contributor.contribute(table, tableNode);
@@ -174,7 +183,7 @@ public class ColumnContributorTest {
 
     final Resource node = node("SUBTITLE");
     assertThat(node.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
-    assertThat(node.hasProperty(SHACLM.path, node), is(true));
+    assertThat(node.hasProperty(SHACLM.path, model.getResource(BOOKS + "#SUBTITLE")), is(true));
     assertThat(tableNode.hasProperty(SHACLM.property, node), is(true));
     assertThat(node.getProperty(SHACLM.name).getString(), is("SUBTITLE"));
     assertThat(node.getProperty(SHACLM.order).getLiteral().getLexicalForm(), is("2"));
@@ -305,6 +314,6 @@ public class ColumnContributorTest {
   }
 
   private Resource node(final String column) {
-    return model.getResource(BOOKS + "#" + column);
+    return model.getResource("urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/" + column);
   }
 }

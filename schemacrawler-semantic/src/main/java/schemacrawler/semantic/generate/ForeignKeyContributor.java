@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -29,9 +30,10 @@ import schemacrawler.semantic.annotations.ForeignKeyAnnotation;
 
 /**
  * Writes one link property shape for each distinct list of referencing columns of the imported
- * foreign keys of a table. The node is the Direct Mapping reference property IRI, which depends on
+ * foreign keys of a table. The path is the Direct Mapping reference property IRI, which depends on
  * the columns and not on the name of the foreign key, so foreign keys over the same columns share
- * one shape.
+ * one shape. The node is the SchemaCrawler identifier of the first of those foreign keys that has
+ * one, and is anonymous when none does.
  */
 final class ForeignKeyContributor implements TableDetailsContributor {
 
@@ -70,8 +72,10 @@ final class ForeignKeyContributor implements TableDetailsContributor {
           .add(foreignKey);
     }
     for (final Map.Entry<String, List<ForeignKey>> entry : byPredicate.entrySet()) {
-      final Resource node = model.createResource(entry.getKey());
+      final Resource node = linkNode(entry.getValue());
       tableNode.addProperty(SHACLM.property, node);
+      node.addProperty(RDF.type, SHACLM.PropertyShape);
+      node.addProperty(SHACLM.path, model.createResource(entry.getKey()));
       addLink(table, node, entry.getValue());
     }
   }
@@ -91,8 +95,6 @@ final class ForeignKeyContributor implements TableDetailsContributor {
   }
 
   private void addLink(final Table table, final Resource node, final List<ForeignKey> foreignKeys) {
-    node.addProperty(RDF.type, SHACLM.PropertyShape);
-    node.addProperty(SHACLM.path, node);
     node.addLiteral(SHACLM.maxCount, nodeWriter.integer(1));
     node.addProperty(SHACLM.nodeKind, nodeKind(foreignKeys));
 
@@ -124,6 +126,15 @@ final class ForeignKeyContributor implements TableDetailsContributor {
   private boolean isRequired(final ForeignKey foreignKey) {
     return foreignKey.getColumnReferences().stream()
         .noneMatch(reference -> reference.getForeignKeyColumn().isNullable());
+  }
+
+  private Resource linkNode(final List<ForeignKey> foreignKeys) {
+    return foreignKeys.stream()
+        .map(identifiers::of)
+        .flatMap(Optional::stream)
+        .findFirst()
+        .map(nodeWriter::resource)
+        .orElseGet(model::createResource);
   }
 
   /**

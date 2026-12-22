@@ -10,6 +10,7 @@ package schemacrawler.semantic.command;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.startsWith;
 import static schemacrawler.semantic.SemanticTestUtility.graph;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
@@ -26,6 +27,7 @@ import org.apache.jena.shacl.ShaclValidator;
 import org.apache.jena.shacl.Shapes;
 import org.apache.jena.shacl.ValidationReport;
 import org.apache.jena.shacl.validation.ReportEntry;
+import org.apache.jena.sparql.path.P_Link;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import schemacrawler.semantic.EnabledOnJava21;
@@ -76,6 +78,17 @@ public class ShaclValidationTest {
 
   private static Shapes shapes;
 
+  /** Checks the column shape and predicate that the only violation of the data names. */
+  private static void assertSalesColumnViolation(final String data, final String column) {
+    final ReportEntry entry = validate(data).getEntries().iterator().next();
+    assertThat(
+        entry.source().getURI(),
+        is("urn:dbcatalog:v1:_:column:PUBLIC/PUBLISHER%20SALES/" + column));
+    assertThat(
+        ((P_Link) entry.resultPath()).getNode().getURI(),
+        is(SALES_SCHEMA + column.replace("/", "#")));
+  }
+
   @BeforeAll
   public static void generateShapes(final DatabaseConnectionSource connectionSource) {
     final Model model =
@@ -85,12 +98,15 @@ public class ShaclValidationTest {
     shapes = Shapes.parse(model);
   }
 
-  private static Map<String, Integer> violations(final String turtle) {
+  private static ValidationReport validate(final String turtle) {
     final Model data = ModelFactory.createDefaultModel();
     RDFDataMgr.read(data, new StringReader(turtle), BASE, Lang.TURTLE);
     final Graph graph = data.getGraph();
-    final ValidationReport report = ShaclValidator.get().validate(shapes, graph);
+    return ShaclValidator.get().validate(shapes, graph);
+  }
 
+  private static Map<String, Integer> violations(final String turtle) {
+    final ValidationReport report = validate(turtle);
     final Map<String, Integer> counts = new TreeMap<>();
     for (final ReportEntry entry : report.getEntries()) {
       final String component = entry.sourceConstraintComponent().getURI().replaceAll(".*#", "");
@@ -111,6 +127,7 @@ public class ShaclValidationTest {
             "\"12.5\"^^<http://www.w3.org/2001/XMLSchema#double>",
             "\"12.5\"^^<http://www.w3.org/2001/XMLSchema#string>");
     assertThat(violations(data), is(Map.of("DatatypeConstraintComponent", 1)));
+    assertSalesColumnViolation(data, "SALES/TOTALAMOUNT");
   }
 
   @Test
@@ -123,12 +140,20 @@ public class ShaclValidationTest {
             "#ref-POSTALCODE;COUNTRY> <%1$sSALES/1>".formatted(SALES_SCHEMA));
     assertThat(data.equals(CONFORMING), is(false));
     assertThat(violations(data), is(Map.of("ClassConstraintComponent", 1)));
+    final ReportEntry entry = validate(data).getEntries().iterator().next();
+    assertThat(
+        entry.source().getURI(),
+        startsWith("urn:dbcatalog:v1:_:foreign_key:PUBLIC/PUBLISHER%20SALES/SALES/"));
+    assertThat(
+        ((P_Link) entry.resultPath()).getNode().getURI(),
+        is(SALES_SCHEMA + "SALES#ref-POSTALCODE;COUNTRY"));
   }
 
   @Test
   public void maxLengthViolation() {
     final String data = CONFORMING.replace("\"MA\"", "\"MAS\"");
     assertThat(violations(data), is(Map.of("MaxLengthConstraintComponent", 1)));
+    assertSalesColumnViolation(data, "REGIONS/STATE");
   }
 
   @Test
@@ -136,6 +161,7 @@ public class ShaclValidationTest {
     final String data = CONFORMING.replaceAll("(?m)^.*SALES#POSTALCODE> \"02134\" ;\n", "");
     assertThat(data.equals(CONFORMING), is(false));
     assertThat(violations(data), is(Map.of("MinCountConstraintComponent", 1)));
+    assertSalesColumnViolation(data, "SALES/POSTALCODE");
   }
 
   @Test
