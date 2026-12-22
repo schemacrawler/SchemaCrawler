@@ -55,8 +55,8 @@ final class KeyColumnContributor {
     requireNonNull(foreignKey, "No foreign key provided");
     for (final ColumnReference reference : foreignKey.getColumnReferences()) {
       final int position = reference.getKeySequence();
-      final Resource node = keyColumnNode(linkNode, foreignKey, position);
       final Column column = reference.getForeignKeyColumn();
+      final Resource node = keyColumnNode(linkNode, foreignKey, column);
       describe(node, column, position);
       node.addProperty(
           nodeWriter.sc(ForeignKeyAnnotation.references),
@@ -79,7 +79,7 @@ final class KeyColumnContributor {
     int position = 0;
     for (final Column column : columns) {
       position++;
-      describe(keyColumnNode(keyNode, key, position), column, position);
+      describe(keyColumnNode(keyNode, key, column), column, position);
     }
   }
 
@@ -92,10 +92,10 @@ final class KeyColumnContributor {
   }
 
   private Resource keyColumnNode(
-      final Resource keyNode, final DatabaseObject key, final int position) {
+      final Resource keyNode, final DatabaseObject key, final Column column) {
     final Resource node =
         identifiers
-            .ofKeyColumn(key, position)
+            .ofKeyColumn(key, column.getName())
             .map(nodeWriter::resource)
             .orElseGet(model::createResource);
     keyNode.addProperty(nodeWriter.sc(KeyAnnotation.keyColumn), node);

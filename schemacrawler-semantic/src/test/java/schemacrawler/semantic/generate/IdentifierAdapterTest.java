@@ -18,8 +18,8 @@ import org.apache.jena.irix.IRIx;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Index;
 import schemacrawler.schema.Schema;
@@ -60,7 +60,7 @@ public class IdentifierAdapterTest {
     final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
     assertThat(
         adapter.of(column(table, "TITLE")).get().str(),
-        is("catalog://tables/PUBLIC.BOOKS/columns/TITLE"));
+        is("urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/TITLE"));
   }
 
   @ParameterizedTest
@@ -73,11 +73,26 @@ public class IdentifierAdapterTest {
   @Test
   public void keyColumnIri() {
     final TableId tableId = new TableId(new SchemaId(null, "PUBLIC"), "BOOKS");
-    final ConstraintId keyId = new ConstraintId(tableId, "PK_BOOKS");
-    final KeyColumnId keyColumnId = ObjectIds.keyColumn(keyId, 2).get();
+    final ConstraintId keyId =
+        new ConstraintId(tableId, "PK_BOOKS", ConceptualObjectType.primary_key);
+    final KeyColumnId keyColumnId = ObjectIds.keyColumn(keyId, "ISBN").get();
     assertThat(
-        adapter.iri(keyColumnId).str(), is("catalog://tables/PUBLIC.BOOKS/constraints/PK_BOOKS/2"));
+        adapter.iri(keyColumnId).str(),
+        is("urn:dbcatalog:v1:_:primary_key:key_column:_/PUBLIC/BOOKS/PK_BOOKS/ISBN"));
     assertThat(adapter.iri(keyColumnId).str(), is(keyColumnId.toUri().toString()));
+  }
+
+  @Test
+  public void namelessKeyColumnHasNoIri() {
+    final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
+    final Index index = mock(Index.class);
+    when(index.getName()).thenReturn("IDX_TITLE");
+    when(index.getParent()).thenReturn(table);
+    assertThat(
+        adapter.ofKeyColumn(index, "TITLE").get().str(),
+        is("urn:dbcatalog:v1:_:index:key_column:_/PUBLIC/BOOKS/IDX_TITLE/TITLE"));
+    assertThat(adapter.ofKeyColumn(index, null).isPresent(), is(false));
+    assertThat(adapter.ofKeyColumn(index, " ").isPresent(), is(false));
   }
 
   @Test
@@ -93,20 +108,21 @@ public class IdentifierAdapterTest {
   public void nothingForNamelessObjects() {
     final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
     assertThat(adapter.of(column(table, " ")).isPresent(), is(false));
-    assertThat(adapter.of(new SchemaReference()).isPresent(), is(false));
-    final Catalog catalog = mock(Catalog.class);
-    when(catalog.getName()).thenReturn("");
-    assertThat(adapter.of(catalog).isPresent(), is(false));
   }
 
   @Test
-  public void schemaAndCatalog() {
+  public void schemaWithoutName() {
+    assertThat(adapter.of(new SchemaReference()).get().str(), is("urn:dbcatalog:v1:_:schema:_/_"));
+    assertThat(
+        adapter.of(new SchemaReference("shop", null)).get().str(),
+        is("urn:dbcatalog:v1:_:schema:shop/_"));
+  }
+
+  @Test
+  public void schema() {
     assertThat(
         adapter.of(new SchemaReference(null, "PUBLIC")).get().str(),
-        is("catalog://schemas/PUBLIC"));
-    final Catalog catalog = mock(Catalog.class);
-    when(catalog.getName()).thenReturn("SHOP");
-    assertThat(adapter.of(catalog).get().str(), is("catalog://catalogs/SHOP"));
+        is("urn:dbcatalog:v1:_:schema:_/PUBLIC"));
   }
 
   @Test
@@ -115,7 +131,7 @@ public class IdentifierAdapterTest {
     assertIri(table(null, "BOOKS"));
     assertThat(
         adapter.of(table(new SchemaReference(null, "PUBLIC"), "BOOKS")).get().str(),
-        is("catalog://tables/PUBLIC.BOOKS"));
+        is("urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS"));
   }
 
   private void assertIri(final DatabaseObject object) {

@@ -80,9 +80,13 @@ public class ForeignKeyContributorTest {
     assertThat(pairs.size(), is(2));
 
     final Resource pair1 =
-        model.getResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/FK_LINES_ORDERS/1");
+        model.getResource(
+            "urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/FK_LINES_ORDERS/"
+                + "ORDER_ID");
     final Resource pair2 =
-        model.getResource("catalog://tables/PUBLIC.ORDER_LINES/constraints/FK_LINES_ORDERS/2");
+        model.getResource(
+            "urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/"
+                + "FK_LINES_ORDERS/LINE_NO");
     assertThat(pairs.contains(pair1), is(true));
     assertThat(pairs.contains(pair2), is(true));
     assertThat(pair1.getProperty(SHACLM.name).getString(), is("ORDER_ID"));
@@ -102,17 +106,17 @@ public class ForeignKeyContributorTest {
   }
 
   @Test
-  public void linkIsMatchedToItsIdentifierByExactMatch() {
+  public void linkHasItsIdentifierAndNoExactMatch() {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     contributor.contribute(books, tableNode);
 
     final Resource identifier =
-        model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/FK_BOOKS_AUTHORS");
+        model.getResource("urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_BOOKS_AUTHORS");
     final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
     assertThat(node.hasProperty(sc(ObjectAnnotation.identifier), identifier), is(true));
-    assertThat(node.hasProperty(SKOS.exactMatch, identifier), is(true));
+    assertThat(node.hasProperty(SKOS.exactMatch), is(false));
   }
 
   @Test
@@ -358,7 +362,7 @@ public class ForeignKeyContributorTest {
     assertThat(node.hasProperty(SHACLM.message), is(false));
     assertThat(
         node.getProperty(sc(ObjectAnnotation.identifier)).getResource().getURI(),
-        is("catalog://tables/PUBLIC.BOOKS/constraints/FK_BOOKS_AUTHORS"));
+        is("urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_BOOKS_AUTHORS"));
     assertThat(node.getProperty(sc(ForeignKeyAnnotation.deleteRule)).getString(), is("cascade"));
     assertThat(node.hasProperty(sc(ForeignKeyAnnotation.updateRule)), is(false));
     assertThat(
@@ -376,7 +380,8 @@ public class ForeignKeyContributorTest {
         model.contains(
             model.getResource(BOOKS + "#ref-AUTHOR_ID"),
             sc(KeyAnnotation.keyColumn),
-            model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/A%2F1/1")),
+            model.getResource(
+                "urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/BOOKS/A%2F1/AUTHOR_ID")),
         is(true));
   }
 

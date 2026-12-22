@@ -66,8 +66,7 @@ public class TableContributorTest {
     assertThat(books.getProperty(schema).getString(), is("PUBLIC"));
     // A table is not a dependent object
     assertThat(
-        books.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parent))),
-        is(false));
+        books.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parent))), is(false));
     assertThat(
         books.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parentIdentifier))),
         is(false));
@@ -132,7 +131,7 @@ public class TableContributorTest {
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
-        is("catalog://tables/PUBLIC.BOOKS"));
+        is("urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS"));
     assertThat(
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.fullName)))
             .getString(),

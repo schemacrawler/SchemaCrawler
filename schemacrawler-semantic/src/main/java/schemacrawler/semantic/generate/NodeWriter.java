@@ -22,7 +22,6 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDFS;
-import org.apache.jena.vocabulary.SKOS;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
@@ -120,19 +119,11 @@ final class NodeWriter {
     }
   }
 
-  /**
-   * Adds the SchemaCrawler identifier of a node as {@code sc:identifier}, and, when the node is
-   * identified by a Direct Mapping IRI and not by the identifier itself, links the two with {@code
-   * skos:exactMatch}.
-   */
+  /** Adds the SchemaCrawler identifier of a node as {@code sc:identifier}. */
   void addIdentifier(final Resource node, final IRIx identifier) {
     requireNonNull(node, "No node provided");
     requireNonNull(identifier, "No identifier provided");
-    final Resource identifierNode = resource(identifier);
-    node.addProperty(sc(ObjectAnnotation.identifier), identifierNode);
-    if (!identifierNode.equals(node)) {
-      node.addProperty(SKOS.exactMatch, identifierNode);
-    }
+    node.addProperty(sc(ObjectAnnotation.identifier), resource(identifier));
   }
 
   /** Adds a name as {@code sh:name} and {@code rdfs:label}, unless it is blank. */

@@ -12,7 +12,6 @@ import static java.util.Objects.requireNonNull;
 
 import java.util.Optional;
 import org.apache.jena.irix.IRIx;
-import schemacrawler.schema.Catalog;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Schema;
 import schemacrawler.utility.identity.KeyId;
@@ -34,17 +33,6 @@ final class IdentifierAdapter {
   IRIx iri(final ObjectId id) {
     requireNonNull(id, "No identifier provided");
     return IRIx.create(id.toUri().toString());
-  }
-
-  /**
-   * Gets the IRI of a catalog.
-   *
-   * @param catalog Catalog
-   * @return IRI, or empty if the catalog has no name
-   */
-  Optional<IRIx> of(final Catalog catalog) {
-    requireNonNull(catalog, "No catalog provided");
-    return ObjectIds.of(catalog).map(this::iri);
   }
 
   /**
@@ -73,15 +61,15 @@ final class IdentifierAdapter {
    * Gets the IRI of a column of a primary key, unique constraint, unique index or foreign key.
    *
    * @param key Primary key, unique constraint, unique index or foreign key
-   * @param position Position of the column in the key, counting from 1
-   * @return IRI, or empty if the key has no identifier
+   * @param columnName Name of the column, which is that of the referencing column for a foreign key
+   * @return IRI, or empty if the key has no identifier or the column has no name
    */
-  Optional<IRIx> ofKeyColumn(final DatabaseObject key, final int position) {
+  Optional<IRIx> ofKeyColumn(final DatabaseObject key, final String columnName) {
     requireNonNull(key, "No key provided");
     return ObjectIds.of(key)
         .filter(KeyId.class::isInstance)
         .map(KeyId.class::cast)
-        .flatMap(keyId -> ObjectIds.keyColumn(keyId, position))
+        .flatMap(keyId -> ObjectIds.keyColumn(keyId, columnName))
         .map(this::iri);
   }
 }

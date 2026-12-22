@@ -89,10 +89,9 @@ public class ArgumentChecksTest {
 
   @Test
   public void identifiersAndIrisRejectMissingArguments() {
-    assertThrows(NullPointerException.class, () -> identifiers.of((Catalog) null));
     assertThrows(NullPointerException.class, () -> identifiers.of((DatabaseObject) null));
     assertThrows(NullPointerException.class, () -> identifiers.of((Schema) null));
-    assertThrows(NullPointerException.class, () -> identifiers.ofKeyColumn(null, 1));
+    assertThrows(NullPointerException.class, () -> identifiers.ofKeyColumn(null, "ID"));
     assertThrows(NullPointerException.class, () -> iris.schema((Schema) null));
     assertThrows(NullPointerException.class, () -> iris.table((Table) null));
     assertThrows(NullPointerException.class, () -> iris.column((Column) null));

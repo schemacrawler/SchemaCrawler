@@ -22,6 +22,7 @@ import java.sql.JDBCType;
 import java.util.logging.Level;
 import org.apache.jena.datatypes.xsd.XSDDatatype;
 import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
@@ -88,13 +89,16 @@ public class ColumnContributorTest {
   }
 
   @Test
-  public void columnIsMatchedToItsIdentifierByExactMatch() {
+  public void columnHasItsIdentifierAndNoExactMatch() {
     column(table, "TITLE", JDBCType.VARCHAR, false);
     contributor.contribute(table, tableNode);
 
     final Resource node = model.getResource(BOOKS + "#TITLE");
-    final Resource identifier = model.getResource("catalog://tables/PUBLIC.BOOKS/columns/TITLE");
-    assertThat(node.hasProperty(SKOS.exactMatch, identifier), is(true));
+    final Resource identifier = model.getResource("urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/TITLE");
+    final Property identifierProperty =
+        model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier));
+    assertThat(node.hasProperty(identifierProperty, identifier), is(true));
+    assertThat(node.hasProperty(SKOS.exactMatch), is(false));
   }
 
   @Test
@@ -195,8 +199,7 @@ public class ColumnContributorTest {
             .getString(),
         is("DECIMAL"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ColumnAnnotation.precision)))
-            .getInt(),
+        node.getProperty(model.createProperty(FacetIRIs.iri(ColumnAnnotation.precision))).getInt(),
         is(10));
     assertThat(
         node.getProperty(model.createProperty(FacetIRIs.iri(ColumnAnnotation.scale))).getInt(),
@@ -220,8 +223,7 @@ public class ColumnContributorTest {
             .getURI(),
         is(FacetIRIs.iri(ConceptualObjectType.column)));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.schema)))
-            .getString(),
+        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.schema))).getString(),
         is("PUBLIC"));
   }
 
@@ -240,7 +242,7 @@ public class ColumnContributorTest {
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parentIdentifier)))
             .getResource()
             .getURI(),
-        is("catalog://tables/PUBLIC.BOOKS"));
+        is("urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS"));
     assertThat(
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.name))).getString(),
         is("ID"));
@@ -271,7 +273,7 @@ public class ColumnContributorTest {
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
-        is("catalog://tables/PUBLIC.BOOKS/columns/TITLE"));
+        is("urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/TITLE"));
   }
 
   @BeforeEach

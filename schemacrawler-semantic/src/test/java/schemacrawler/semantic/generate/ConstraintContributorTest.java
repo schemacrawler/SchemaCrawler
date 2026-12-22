@@ -59,7 +59,7 @@ public class ConstraintContributorTest {
     contributor.contribute(table, tableNode);
 
     final Resource node =
-        model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_PRICE_POSITIVE");
+        model.getResource("urn:dbcatalog:v1:_:check_constraint:_/PUBLIC/BOOKS/CK_PRICE_POSITIVE");
     assertThat(tableNode.hasProperty(sc(TableAnnotation.checkConstraint), node), is(true));
     assertThat(node.getProperty(SHACLM.name).getString(), is("CK_PRICE_POSITIVE"));
     assertThat(node.getProperty(RDFS.label).getString(), is("CK_PRICE_POSITIVE"));
@@ -79,7 +79,8 @@ public class ConstraintContributorTest {
     tableConstraint(table, "CK_X", TableConstraintType.check, null);
     contributor.contribute(table, tableNode);
 
-    final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
+    final Resource node =
+        model.getResource("urn:dbcatalog:v1:_:check_constraint:_/PUBLIC/BOOKS/CK_X");
     assertThat(node.hasProperty(sc(CheckConstraintAnnotation.checkDefinition)), is(false));
     assertThat(node.hasProperty(SHACLM.name), is(true));
   }
@@ -100,8 +101,9 @@ public class ConstraintContributorTest {
     trigger(table, "TRG_X");
     contributor.contribute(table, tableNode);
 
-    final Resource check = model.getResource("catalog://tables/PUBLIC.BOOKS/constraints/CK_X");
-    final Resource trigger = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_X");
+    final Resource check =
+        model.getResource("urn:dbcatalog:v1:_:check_constraint:_/PUBLIC/BOOKS/CK_X");
+    final Resource trigger = model.getResource("urn:dbcatalog:v1:_:trigger:_/PUBLIC/BOOKS/TRG_X");
     assertThat(
         check.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
         is(FacetIRIs.iri(ConceptualObjectType.check_constraint)));
@@ -142,7 +144,7 @@ public class ConstraintContributorTest {
     trigger.setConditionTiming(ConditionTimingType.before);
     contributor.contribute(table, tableNode);
 
-    final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_AUDIT");
+    final Resource node = model.getResource("urn:dbcatalog:v1:_:trigger:_/PUBLIC/BOOKS/TRG_AUDIT");
     assertThat(tableNode.hasProperty(sc(TableAnnotation.trigger), node), is(true));
     assertThat(node.getProperty(SHACLM.name).getString(), is("TRG_AUDIT"));
     assertThat(node.getProperty(RDFS.label).getString(), is("TRG_AUDIT"));
@@ -159,7 +161,7 @@ public class ConstraintContributorTest {
     trigger(table, "TRG_PLAIN");
     contributor.contribute(table, tableNode);
 
-    final Resource node = model.getResource("catalog://tables/PUBLIC.BOOKS/triggers/TRG_PLAIN");
+    final Resource node = model.getResource("urn:dbcatalog:v1:_:trigger:_/PUBLIC/BOOKS/TRG_PLAIN");
     assertThat(node.hasProperty(SHACLM.name), is(true));
     assertThat(node.hasProperty(sc(TriggerAnnotation.triggerEvent)), is(false));
     assertThat(node.hasProperty(sc(TriggerAnnotation.triggerTiming)), is(false));

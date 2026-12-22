@@ -65,7 +65,7 @@ public class NodeWriterTest {
   }
 
   @Test
-  public void addIdentifierLinksTheTwoNodes() {
+  public void addIdentifierAddsNoExactMatch() {
     final LightTable table = table("PUBLIC", "BOOKS");
     final var identifier = identifiers.of(table).orElseThrow();
 
@@ -74,7 +74,7 @@ public class NodeWriterTest {
     assertThat(
         node.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier))),
         is(true));
-    assertThat(node.hasProperty(SKOS.exactMatch, nodeWriter.resource(identifier)), is(true));
+    assertThat(node.hasProperty(SKOS.exactMatch), is(false));
   }
 
   @Test

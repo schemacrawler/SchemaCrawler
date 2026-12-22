@@ -295,8 +295,7 @@ public class ConceptSchemeTest {
     final Model model = generate(crawl(connectionSource));
 
     assertThat(type(model, BASE), is(FacetIRIs.iri(ConceptualObjectType.catalog)));
-    assertThat(
-        type(model, BASE + "PUBLIC/BOOKS/"), is(FacetIRIs.iri(ConceptualObjectType.schema)));
+    assertThat(type(model, BASE + "PUBLIC/BOOKS/"), is(FacetIRIs.iri(ConceptualObjectType.schema)));
     assertThat(
         type(model, BASE + "PUBLIC/BOOKS/BOOKS"), is(FacetIRIs.iri(ConceptualObjectType.table)));
     assertThat(
@@ -306,7 +305,7 @@ public class ConceptSchemeTest {
         type(model, BASE + "PUBLIC/BOOKS/BOOKS#TITLE"),
         is(FacetIRIs.iri(ConceptualObjectType.column)));
     assertThat(
-        type(model, "catalog://tables/PUBLIC.BOOKS.AUTHORS/constraints/PK_AUTHORS"),
+        type(model, "urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS"),
         is(FacetIRIs.iri(ConceptualObjectType.primary_key)));
     // The one object type is not repeated as a broader concept
     final Property objectType = model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType));
