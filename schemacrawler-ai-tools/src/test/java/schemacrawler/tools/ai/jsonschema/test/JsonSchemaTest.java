@@ -1,8 +1,9 @@
 package schemacrawler.tools.ai.jsonschema.test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.notNullValue;
+import static org.hamcrest.Matchers.nullValue;
 
 import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
@@ -31,7 +32,7 @@ public class JsonSchemaTest {
     final JsonNode expected = mapper.readTree(expectedJson);
     final JsonNode actual = mapper.readTree(schemaJson);
 
-    assertEquals(expected, actual);
+    assertThat(actual, is(expected));
   }
 
   @Test
@@ -41,7 +42,7 @@ public class JsonSchemaTest {
 
     // For blank input, we expect an object instantiated from an empty JSON object.
     // Fields not provided should be null unless defaults are applied by the mapper.
-    assertNull(params);
+    assertThat(params, is(nullValue()));
   }
 
   @Test
@@ -50,7 +51,7 @@ public class JsonSchemaTest {
         DeserializationUtility.instantiateArguments("{", SampleParameters.class);
 
     // Malformed JSON should be handled gracefully and return null
-    assertNull(params);
+    assertThat(params, is(nullValue()));
   }
 
   @Test
@@ -60,7 +61,7 @@ public class JsonSchemaTest {
 
     // For blank input, we expect an object instantiated from an empty JSON object.
     // Fields not provided should be null unless defaults are applied by the mapper.
-    assertNull(params);
+    assertThat(params, is(nullValue()));
   }
 
   @Test
@@ -76,9 +77,9 @@ public class JsonSchemaTest {
     final SampleParameters params =
         DeserializationUtility.instantiateArguments(args, SampleParameters.class);
 
-    assertNotNull(params);
-    assertEquals(SampleParameters.DependantObjectType.COLUMNS, params.dependantObjectType());
-    assertEquals("my_table", params.tableName());
+    assertThat(params, is(notNullValue()));
+    assertThat(params.dependantObjectType(), is(SampleParameters.DependantObjectType.COLUMNS));
+    assertThat(params.tableName(), is("my_table"));
   }
 
   @Test
@@ -98,6 +99,6 @@ public class JsonSchemaTest {
     final JsonNode expected = mapper.readTree(expectedJson);
     final JsonNode actual = mapper.readTree(schemaJson);
 
-    assertEquals(expected, actual);
+    assertThat(actual, is(expected));
   }
 }

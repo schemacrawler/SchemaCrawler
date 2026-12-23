@@ -1,6 +1,7 @@
 package schemacrawler.tools.ai.jsonschema.test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
 
 import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
@@ -25,6 +26,6 @@ public class MinMaxParametersTest {
     final JsonNode expected = mapper.readTree(expectedJson);
     final JsonNode actual = mapper.readTree(schemaJson);
 
-    assertEquals(expected, actual);
+    assertThat(actual, is(expected));
   }
 }

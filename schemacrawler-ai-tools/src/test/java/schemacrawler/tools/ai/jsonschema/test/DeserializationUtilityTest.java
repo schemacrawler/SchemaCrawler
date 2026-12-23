@@ -1,8 +1,8 @@
 package schemacrawler.tools.ai.jsonschema.test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.notNullValue;
 
 import org.junit.jupiter.api.Test;
 import schemacrawler.tools.ai.jsonschema.DeserializationUtility;
@@ -16,50 +16,50 @@ public class DeserializationUtilityTest {
   @Test
   public void testDeserialize_null_returnsEmptyObject() {
     final JsonNode node = DeserializationUtility.toJsonObject(null);
-    assertNotNull(node, "Should never return null");
-    assertTrue(node.isObject());
-    assertEquals(mapper.createObjectNode(), node, "Null input should yield empty object");
+    assertThat("Should never return null", node, is(notNullValue()));
+    assertThat(node.isObject(), is(true));
+    assertThat("Null input should yield empty object", node, is(mapper.createObjectNode()));
   }
 
   @Test
   public void testDeserialize_blank_returnsEmptyObject() {
     final JsonNode node = DeserializationUtility.toJsonObject("   \n\t");
-    assertNotNull(node);
-    assertTrue(node.isObject());
-    assertEquals(mapper.createObjectNode(), node, "Blank input should yield empty object");
+    assertThat(node, is(notNullValue()));
+    assertThat(node.isObject(), is(true));
+    assertThat("Blank input should yield empty object", node, is(mapper.createObjectNode()));
   }
 
   @Test
   public void testDeserialize_validObject_returnsObject() {
     final String json = "{\n  \"name\": \"alpha\",\n  \"value\": 42\n}";
     final JsonNode node = DeserializationUtility.toJsonObject(json);
-    assertNotNull(node);
-    assertTrue(node.isObject());
-    assertEquals("alpha", node.path("name").asString());
-    assertEquals(42, node.path("value").asInt());
+    assertThat(node, is(notNullValue()));
+    assertThat(node.isObject(), is(true));
+    assertThat(node.path("name").asString(), is("alpha"));
+    assertThat(node.path("value").asInt(), is(42));
   }
 
   @Test
   public void testDeserialize_array_returnsEmptyObject() {
     final JsonNode node = DeserializationUtility.toJsonObject("[1,2,3]");
-    assertNotNull(node);
-    assertTrue(node.isObject());
-    assertEquals(0, node.size(), "Array input should yield empty object");
+    assertThat(node, is(notNullValue()));
+    assertThat(node.isObject(), is(true));
+    assertThat("Array input should yield empty object", node.size(), is(0));
   }
 
   @Test
   public void testDeserialize_primitive_returnsEmptyObject() {
     final JsonNode node = DeserializationUtility.toJsonObject("123");
-    assertNotNull(node);
-    assertTrue(node.isObject());
-    assertEquals(0, node.size(), "Primitive input should yield empty object");
+    assertThat(node, is(notNullValue()));
+    assertThat(node.isObject(), is(true));
+    assertThat("Primitive input should yield empty object", node.size(), is(0));
   }
 
   @Test
   public void testDeserialize_malformed_returnsEmptyObject() {
     final JsonNode node = DeserializationUtility.toJsonObject("{");
-    assertNotNull(node);
-    assertTrue(node.isObject());
-    assertEquals(0, node.size(), "Malformed input should yield empty object");
+    assertThat(node, is(notNullValue()));
+    assertThat(node.isObject(), is(true));
+    assertThat("Malformed input should yield empty object", node.size(), is(0));
   }
 }

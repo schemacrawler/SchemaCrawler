@@ -10,10 +10,9 @@ package schemacrawler.tools.ai.function.test;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.notNullValue;
 import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 
 import java.nio.file.Files;
@@ -42,9 +41,9 @@ public class TableSampleFunctionTest extends AbstractFunctionTest {
 
     assertAll(
         "top-level JSON",
-        () -> assertEquals(17, root.size(), "Root field count"),
-        () -> assertEquals("HSQL Database Engine", root.get("db").asString()),
-        () -> assertEquals("tablesample", root.get("operation").asString()));
+        () -> assertThat("Root field count", root.size(), is(17)),
+        () -> assertThat(root.get("db").asString(), is("HSQL Database Engine")),
+        () -> assertThat(root.get("operation").asString(), is("tablesample")));
 
     assertAll(
         () -> assertRowCount(root, "AUTHORS", 10),
@@ -72,9 +71,9 @@ public class TableSampleFunctionTest extends AbstractFunctionTest {
 
     assertAll(
         "top-level JSON",
-        () -> assertEquals(5, root.size(), "Root field count"),
-        () -> assertEquals("HSQL Database Engine", root.get("db").asString()),
-        () -> assertEquals("tablesample", root.get("operation").asString()));
+        () -> assertThat("Root field count", root.size(), is(5)),
+        () -> assertThat(root.get("db").asString(), is("HSQL Database Engine")),
+        () -> assertThat(root.get("operation").asString(), is("tablesample")));
 
     assertAll(
         () -> assertRowCount(root, "AUTHORS", 10),
@@ -103,12 +102,12 @@ public class TableSampleFunctionTest extends AbstractFunctionTest {
       }
     }
 
-    assertNotNull(table, "Table not found: " + tableName);
+    assertThat("Table not found: " + tableName, table, is(notNullValue()));
 
     final JsonNode data = table.path("data");
 
-    assertTrue(data.isArray(), "data is not an array: " + tableName);
-    assertEquals(expectedCount, data.size(), tableName);
+    assertThat("data is not an array: " + tableName, data.isArray(), is(true));
+    assertThat(tableName, data.size(), is(expectedCount));
   }
 
   private JsonNode sampleTable(
