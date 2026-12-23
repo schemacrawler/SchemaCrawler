@@ -65,8 +65,7 @@ public class FacetIRIsTest {
         FacetIRIs.iri(ConceptualObjectType.primary_key),
         is("https://www.schemacrawler.com/ns/concept#primary_key"));
     for (final ConceptualObjectType type : ConceptualObjectType.values()) {
-      assertThat(
-          type.name(), FacetIRIs.iri(type), is(FacetIRIs.CONCEPT_NAMESPACE + type.name()));
+      assertThat(type.name(), FacetIRIs.iri(type), is(FacetIRIs.CONCEPT_NAMESPACE + type.name()));
     }
   }
 

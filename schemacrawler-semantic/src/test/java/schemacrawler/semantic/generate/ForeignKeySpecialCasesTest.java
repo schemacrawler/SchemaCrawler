@@ -46,8 +46,29 @@ public class ForeignKeySpecialCasesTest {
   private LightTable books;
   private LightTable authors;
 
-  // The Direct Mapping names a link by its columns only, so (A, B) and (B, A) are two predicates.
-  // Keys over the same columns in a different order must stay two shapes, and must not be merged by
+  // A key with no name has no identifier, so its shape and key column nodes are
+  // blank nodes, with
+  // no
+  // name. A crawl generates missing names, so only a catalog built by other code
+  // has such a key.
+  @Test
+  @CaptureLogs
+  public void namelessForeignKeyHasAnAnonymousShapeAndPairs(final CapturedLogs logs)
+      throws Exception {
+    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
+    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
+    foreignKey(books, null, authors, authorId, id);
+    contributor.contribute(books, tableNode);
+
+    final String expectedResource = "expected/foreign-key-without-a-name.ttl";
+    assertThat(outputOf(model), hasSameGraphAs(classpathResource(expectedResource)));
+    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
+  }
+
+  // The Direct Mapping names a link by its columns only, so (A, B) and (B, A) are
+  // two predicates.
+  // Keys over the same columns in a different order must stay two shapes, and
+  // must not be merged by
   // sorting the column names.
   @Test
   public void sameColumnsInADifferentOrderAreTwoLinks() throws Exception {
@@ -65,7 +86,8 @@ public class ForeignKeySpecialCasesTest {
     assertThat(outputOf(model), hasSameGraphAs(classpathResource(expectedResource)));
   }
 
-  // Keys over the same columns have one predicate, so they share one shape, named by the first key.
+  // Keys over the same columns have one predicate, so they share one shape, named
+  // by the first key.
   // They reference different tables, so the shape cannot require a class.
   @Test
   @CaptureLogs
@@ -84,7 +106,8 @@ public class ForeignKeySpecialCasesTest {
     assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
   }
 
-  // Keys over the same columns that reference the same table share one shape, which keeps the class
+  // Keys over the same columns that reference the same table share one shape,
+  // which keeps the class
   // of that table, and carries the name and identifier of each key.
   @Test
   public void sameColumnsToTheSameTableKeepTheClass() throws Exception {
@@ -108,22 +131,5 @@ public class ForeignKeySpecialCasesTest {
     books = table("PUBLIC", "BOOKS");
     authors = table("PUBLIC", "AUTHORS");
     tableNode = model.createResource(BASE + "PUBLIC/BOOKS");
-  }
-
-  // A key with no name has no identifier, so its shape and key column nodes are blank nodes, with
-  // no
-  // name. A crawl generates missing names, so only a catalog built by other code has such a key.
-  @Test
-  @CaptureLogs
-  public void namelessForeignKeyHasAnAnonymousShapeAndPairs(final CapturedLogs logs)
-      throws Exception {
-    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
-    foreignKey(books, null, authors, authorId, id);
-    contributor.contribute(books, tableNode);
-
-    final String expectedResource = "expected/foreign-key-without-a-name.ttl";
-    assertThat(outputOf(model), hasSameGraphAs(classpathResource(expectedResource)));
-    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
   }
 }

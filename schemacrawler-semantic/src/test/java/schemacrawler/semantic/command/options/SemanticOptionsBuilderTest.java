@@ -60,6 +60,41 @@ public class SemanticOptionsBuilderTest {
   }
 
   @Test
+  public void databaseScopeDefaultsAndBlankGivesTheDefault() {
+    assertThat(SemanticOptionsBuilder.builder().toOptions().databaseScope(), is("_"));
+    final Config blank = ConfigUtility.fromMap(Map.of("database-scope", "   "));
+    assertThat(
+        SemanticOptionsBuilder.builder().fromConfig(blank).toOptions().databaseScope(), is("_"));
+  }
+
+  @Test
+  public void databaseScopeIsReadFromEitherKeyAndTheCommandLineKeyWins() {
+    final Config prefixed =
+        ConfigUtility.fromMap(Map.of("schemacrawler.rdf.database-scope", " example.com/books "));
+    final SemanticOptions options =
+        SemanticOptionsBuilder.builder().fromConfig(prefixed).toOptions();
+    assertThat(options.databaseScope(), is("example.com/books"));
+    assertThat(SemanticOptionsBuilder.builder().fromOptions(options).toOptions(), is(options));
+    assertThat(
+        SemanticOptionsBuilder.builder()
+            .fromOptions(options)
+            .toConfig()
+            .getStringValue("schemacrawler.rdf.database-scope", ""),
+        is("example.com/books"));
+
+    final Config both =
+        ConfigUtility.fromMap(
+            Map.of(
+                "database-scope",
+                "example.com/bare",
+                "schemacrawler.rdf.database-scope",
+                "example.com/prefixed"));
+    assertThat(
+        SemanticOptionsBuilder.builder().fromConfig(both).toOptions().databaseScope(),
+        is("example.com/bare"));
+  }
+
+  @Test
   public void defaults() {
     final SemanticOptions options = SemanticOptionsBuilder.builder().toOptions();
     assertThat(options.baseIri(), is("https://example.org/db/"));
@@ -170,6 +205,24 @@ public class SemanticOptionsBuilderTest {
   }
 
   @ParameterizedTest
+  @ValueSource(
+      strings = {
+        "books",
+        "Example.com/books",
+        "example.com/my books",
+        "0B9F4C1E-6A2D-4F7B-9C31-5E8A2D4B7F10"
+      })
+  public void invalidDatabaseScopeNamesTheValueAndTheValidForms(final String value) {
+    final Config config = ConfigUtility.fromMap(Map.of("database-scope", value));
+    final ConfigurationException e =
+        assertThrows(
+            ConfigurationException.class,
+            () -> SemanticOptionsBuilder.builder().fromConfig(config));
+    assertThat(e.getMessage(), containsString("<" + value + ">"));
+    assertThat(e.getMessage(), containsString("UUID, or domain/name"));
+  }
+
+  @ParameterizedTest
   @ValueSource(strings = {"", "  ", "shapes,vocabulary", "shapes,"})
   public void invalidFacetsAreRejectedAndTheMessageListsTheValidOnes(final String value) {
     final Config config = ConfigUtility.fromMap(Map.of("facets", value));
@@ -185,13 +238,15 @@ public class SemanticOptionsBuilderTest {
     assertThrows(
         ConfigurationException.class, () -> SemanticOptionsBuilder.builder().withFacets(List.of()));
     assertThrows(
-        IllegalArgumentException.class, () -> new SemanticOptions("https://a.org/", List.of()));
+        IllegalArgumentException.class,
+        () -> new SemanticOptions("https://a.org/", List.of(), "_"));
   }
 
   @Test
   public void nullFacetsMeanAllFacets() {
     assertThat(
-        new SemanticOptions("https://a.org/", null).facets(), is(List.of(SemanticFacet.values())));
+        new SemanticOptions("https://a.org/", null, "_").facets(),
+        is(List.of(SemanticFacet.values())));
   }
 
   @Test

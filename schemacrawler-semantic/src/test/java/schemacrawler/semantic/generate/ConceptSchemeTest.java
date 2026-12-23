@@ -45,10 +45,6 @@ public class ConceptSchemeTest {
 
   private static final String BASE = "https://example.org/db/";
 
-  private static Resource concept(final Model model, final ConceptualObjectType type) {
-    return model.getResource(FacetIRIs.iri(type));
-  }
-
   private static void assertLabels(
       final Model model,
       final ConceptualObjectType type,
@@ -62,6 +58,10 @@ public class ConceptSchemeTest {
             .map(Statement::getString)
             .collect(Collectors.toSet()),
         is(Set.of(alternates)));
+  }
+
+  private static Resource concept(final Model model, final ConceptualObjectType type) {
+    return model.getResource(FacetIRIs.iri(type));
   }
 
   private static Catalog crawl(final DatabaseConnectionSource connectionSource) {
@@ -164,21 +164,6 @@ public class ConceptSchemeTest {
   }
 
   @Test
-  public void isoLabels() {
-    final Model model = generate(lightCatalog());
-
-    assertLabels(model, ConceptualObjectType.primary_key, "primary key constraint");
-    assertLabels(model, ConceptualObjectType.unique_key, "unique constraint", "unique key");
-    assertLabels(model, ConceptualObjectType.check_constraint, "check constraint");
-    assertLabels(
-        model,
-        ConceptualObjectType.foreign_key,
-        "referential constraint",
-        "foreign key constraint");
-    assertLabels(model, ConceptualObjectType.view, "view", "viewed table");
-  }
-
-  @Test
   public void definitionsStateWhereATermIsNotIso() {
     final Model model = generate(lightCatalog());
 
@@ -274,6 +259,21 @@ public class ConceptSchemeTest {
           scheme(model).hasProperty(SKOS.hasTopConcept, concept(model, type)),
           is(top));
     }
+  }
+
+  @Test
+  public void isoLabels() {
+    final Model model = generate(lightCatalog());
+
+    assertLabels(model, ConceptualObjectType.primary_key, "primary key constraint");
+    assertLabels(model, ConceptualObjectType.unique_key, "unique constraint", "unique key");
+    assertLabels(model, ConceptualObjectType.check_constraint, "check constraint");
+    assertLabels(
+        model,
+        ConceptualObjectType.foreign_key,
+        "referential constraint",
+        "foreign key constraint");
+    assertLabels(model, ConceptualObjectType.view, "view", "viewed table");
   }
 
   @Test

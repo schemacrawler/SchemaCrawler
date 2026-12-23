@@ -77,6 +77,12 @@ public class SemanticCommandProviderTest {
   }
 
   @Test
+  public void databaseScopeOptionAppearsInTheCommandAndHelp() {
+    assertThat(optionNames(provider.getCommandLineCommand()), hasItem("database-scope"));
+    assertThat(optionNames(provider.getHelpCommand()), hasItem("database-scope"));
+  }
+
+  @Test
   public void discoveredThroughTheServiceLoader() {
     boolean found = false;
     for (final SchemaCrawlerCommandProvider found1 :

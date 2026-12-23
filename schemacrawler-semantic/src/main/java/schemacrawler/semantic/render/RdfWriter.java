@@ -45,6 +45,7 @@ public final class RdfWriter {
     final SemanticModel semanticModel =
         SemanticModelBuilder.builder(catalog)
             .withBaseIri(options.baseIri())
+            .withDatabaseScope(options.databaseScope())
             .withFacets(options.facets())
             .build();
     final Model model = semanticModel.getGraph();

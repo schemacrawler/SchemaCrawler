@@ -60,6 +60,14 @@ public final class SemanticCommandProvider extends AbstractSchemaCrawlerCommandP
         SemanticFacet[].class,
         "Comma-separated facets to write; the default is all of them, and they are always "
             + "written in the same order: concepts, shapes");
+    pluginCommand.addOption(
+        "database-scope",
+        String.class,
+        """
+        Scope of the urn:dbcatalog identifiers, which says which database they belong to: \
+        domain/name, such as example.com/books, or a lower-case UUID; the default is _, \
+        which keeps them local\
+        """);
     return pluginCommand;
   }
 

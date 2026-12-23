@@ -34,17 +34,6 @@ public final class FacetIRIs {
   public static final String MODEL_PREFIX = "sc";
 
   /**
-   * Gets the full IRI of an annotation.
-   *
-   * @param term Annotation
-   * @return IRI, which is the model namespace followed by the name of the annotation
-   */
-  public static String iri(final SemanticAnnotation<?> term) {
-    requireNonNull(term, "No annotation provided");
-    return MODEL_NAMESPACE + term.name();
-  }
-
-  /**
    * Gets the full IRI of an object type concept.
    *
    * @param type Object type
@@ -53,6 +42,17 @@ public final class FacetIRIs {
   public static String iri(final ConceptualObjectType type) {
     requireNonNull(type, "No object type provided");
     return CONCEPT_NAMESPACE + type.name();
+  }
+
+  /**
+   * Gets the full IRI of an annotation.
+   *
+   * @param term Annotation
+   * @return IRI, which is the model namespace followed by the name of the annotation
+   */
+  public static String iri(final SemanticAnnotation<?> term) {
+    requireNonNull(term, "No annotation provided");
+    return MODEL_NAMESPACE + term.name();
   }
 
   private FacetIRIs() {

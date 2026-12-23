@@ -34,9 +34,12 @@ public class IriNamingTest {
   private Model model;
   private ShapeContext context;
 
-  // Known limit, shared with the Direct Mapping: a column named "ref-X" has the same predicate as a
-  // foreign key on column X. The two shapes have their own IRIs but the same sh:path, and one
-  // requires a literal and the other does not allow one, so data with that predicate cannot
+  // Known limit, shared with the Direct Mapping: a column named "ref-X" has the
+  // same predicate as a
+  // foreign key on column X. The two shapes have their own IRIs but the same
+  // sh:path, and one
+  // requires a literal and the other does not allow one, so data with that
+  // predicate cannot
   // conform.
   @Test
   public void columnNamedLikeALinkPredicateSharesItsPath() throws Exception {
@@ -52,8 +55,10 @@ public class IriNamingTest {
     assertThat(outputOf(model), hasSameGraphAs(classpathResource(expectedResource)));
   }
 
-  // The two IRI families encode names differently. Identifiers are ASCII, so "\u00e9" is
-  // percent-encoded, while Direct Mapping IRIs keep it. Both encode spaces and slashes.
+  // The two IRI families encode names differently. Identifiers are ASCII, so
+  // "\u00e9" is
+  // percent-encoded, while Direct Mapping IRIs keep it. Both encode spaces and
+  // slashes.
   @Test
   public void namesThatNeedEncoding() throws Exception {
     final LightTable details = table("SALES", "Order Details");

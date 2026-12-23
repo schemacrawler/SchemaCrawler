@@ -78,6 +78,15 @@ public class ShaclValidationTest {
 
   private static Shapes shapes;
 
+  @BeforeAll
+  public static void generateShapes(final DatabaseConnectionSource connectionSource) {
+    final Model model =
+        graph(
+            BASE,
+            getCatalog(connectionSource.get(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel));
+    shapes = Shapes.parse(model);
+  }
+
   /** Checks the column shape and predicate that the only violation of the data names. */
   private static void assertSalesColumnViolation(final String data, final String column) {
     final ReportEntry entry = validate(data).getEntries().iterator().next();
@@ -87,15 +96,6 @@ public class ShaclValidationTest {
     assertThat(
         ((P_Link) entry.resultPath()).getNode().getURI(),
         is(SALES_SCHEMA + column.replace("/", "#")));
-  }
-
-  @BeforeAll
-  public static void generateShapes(final DatabaseConnectionSource connectionSource) {
-    final Model model =
-        graph(
-            BASE,
-            getCatalog(connectionSource.get(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel));
-    shapes = Shapes.parse(model);
   }
 
   private static ValidationReport validate(final String turtle) {

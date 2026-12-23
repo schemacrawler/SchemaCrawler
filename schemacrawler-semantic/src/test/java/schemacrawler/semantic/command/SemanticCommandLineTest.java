@@ -106,6 +106,13 @@ public class SemanticCommandLineTest {
     return model;
   }
 
+  private static Model readNTriples(final String text) {
+    final Model model = ModelFactory.createDefaultModel();
+    RDFDataMgr.read(
+        model, new ByteArrayInputStream(text.getBytes(StandardCharsets.UTF_8)), Lang.NTRIPLES);
+    return model;
+  }
+
   @Test
   public void baseIriAndTitleAreUsed(final DatabaseConnectionInfo connectionInfo) throws Exception {
     final Path output =
@@ -119,6 +126,29 @@ public class SemanticCommandLineTest {
     assertThat(text, containsString("<https://data.example.com/shop/PUBLIC/BOOKS/AUTHORS>"));
     assertThat(text.contains("https://example.org/db/"), is(false));
     assertThat(text, containsString("Shop database"));
+  }
+
+  @Test
+  public void databaseScopeAppliesToEveryIdentifierIriOnly(
+      final DatabaseConnectionInfo connectionInfo) throws Exception {
+    final String local =
+        Files.readString(
+            commandlineExecution(connectionInfo, "rdf", args(), "ntriples"),
+            StandardCharsets.UTF_8);
+    final String scoped =
+        Files.readString(
+            commandlineExecution(
+                connectionInfo, "rdf", args("--database-scope", "example.com/books"), "ntriples"),
+            StandardCharsets.UTF_8);
+
+    assertThat(local, containsString("<urn:dbcatalog:v1:_:"));
+    assertThat(scoped, containsString("<urn:dbcatalog:v1:example.com/books:"));
+    assertThat(scoped, not(containsString("urn:dbcatalog:v1:_:")));
+
+    // Apart from the scope, the graphs are the same, so no other IRI has changed
+    final Model expected =
+        readNTriples(local.replace("urn:dbcatalog:v1:_:", "urn:dbcatalog:v1:example.com/books:"));
+    assertThat(readNTriples(scoped).isIsomorphicWith(expected), is(true));
   }
 
   @Test

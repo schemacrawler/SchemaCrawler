@@ -29,6 +29,25 @@ import schemacrawler.semantic.EnabledOnJava21;
 public class ConceptSchemeBuilderTest {
 
   @Test
+  public void buildsTheConceptSchemeInFreshModels() {
+    final Model first = new ConceptSchemeBuilder().build();
+    final Model second = new ConceptSchemeBuilder().build();
+
+    assertThat(first == second, is(false));
+    assertThat(first.listResourcesWithProperty(RDF.type, SKOS.Concept).toList(), hasSize(13));
+    assertThat(
+        first.contains(
+            first.createResource(FacetIRIs.CONCEPT_NAMESPACE), RDF.type, SKOS.ConceptScheme),
+        is(true));
+    assertThat(first.getNsPrefixURI(FacetIRIs.CONCEPT_PREFIX), is(FacetIRIs.CONCEPT_NAMESPACE));
+
+    final Resource marker = first.createResource("urn:test:marker");
+    final Resource markerType = first.createResource("urn:test:type");
+    first.add(marker, RDF.type, markerType);
+    assertThat(second.contains(marker, RDF.type, markerType), is(false));
+  }
+
+  @Test
   public void labelsComeBeforeDefinitions() {
     final Model model = new ConceptSchemeBuilder().build();
 
@@ -48,6 +67,28 @@ public class ConceptSchemeBuilderTest {
       final String definitionText =
           model.getResource(FacetIRIs.iri(type)).getProperty(SKOS.definition).getString();
       assertThat(type.name(), definitionText, is(type.definition()));
+    }
+  }
+
+  @Test
+  public void labelsComeFromTheEnum() {
+    final Model model = new ConceptSchemeBuilder().build();
+
+    for (final ConceptualObjectType type : ConceptSchemeBuilder.publishedTypes()) {
+      final Resource concept = model.getResource(FacetIRIs.iri(type));
+      final List<Statement> preferred = concept.listProperties(SKOS.prefLabel).toList();
+      assertThat(type.name(), preferred, hasSize(1));
+      assertThat(type.name(), preferred.get(0).getString(), is(type.preferredLabel()));
+      assertThat(type.name(), preferred.get(0).getLanguage(), is("en"));
+      final List<Statement> alternate = concept.listProperties(SKOS.altLabel).toList();
+      assertThat(
+          type.name(),
+          alternate.stream().map(Statement::getString).collect(Collectors.toSet()),
+          is(Set.copyOf(type.alternateLabels())));
+      assertThat(type.name(), alternate, hasSize(type.alternateLabels().size()));
+      for (final Statement statement : alternate) {
+        assertThat(type.name(), statement.getLanguage(), is("en"));
+      }
     }
   }
 
@@ -89,46 +130,5 @@ public class ConceptSchemeBuilderTest {
           model.containsResource(model.createResource(FacetIRIs.iri(type))),
           is(false));
     }
-  }
-
-  @Test
-  public void labelsComeFromTheEnum() {
-    final Model model = new ConceptSchemeBuilder().build();
-
-    for (final ConceptualObjectType type : ConceptSchemeBuilder.publishedTypes()) {
-      final Resource concept = model.getResource(FacetIRIs.iri(type));
-      final List<Statement> preferred = concept.listProperties(SKOS.prefLabel).toList();
-      assertThat(type.name(), preferred, hasSize(1));
-      assertThat(type.name(), preferred.get(0).getString(), is(type.preferredLabel()));
-      assertThat(type.name(), preferred.get(0).getLanguage(), is("en"));
-      final List<Statement> alternate = concept.listProperties(SKOS.altLabel).toList();
-      assertThat(
-          type.name(),
-          alternate.stream().map(Statement::getString).collect(Collectors.toSet()),
-          is(Set.copyOf(type.alternateLabels())));
-      assertThat(type.name(), alternate, hasSize(type.alternateLabels().size()));
-      for (final Statement statement : alternate) {
-        assertThat(type.name(), statement.getLanguage(), is("en"));
-      }
-    }
-  }
-
-  @Test
-  public void buildsTheConceptSchemeInFreshModels() {
-    final Model first = new ConceptSchemeBuilder().build();
-    final Model second = new ConceptSchemeBuilder().build();
-
-    assertThat(first == second, is(false));
-    assertThat(first.listResourcesWithProperty(RDF.type, SKOS.Concept).toList(), hasSize(13));
-    assertThat(
-        first.contains(
-            first.createResource(FacetIRIs.CONCEPT_NAMESPACE), RDF.type, SKOS.ConceptScheme),
-        is(true));
-    assertThat(first.getNsPrefixURI(FacetIRIs.CONCEPT_PREFIX), is(FacetIRIs.CONCEPT_NAMESPACE));
-
-    final Resource marker = first.createResource("urn:test:marker");
-    final Resource markerType = first.createResource("urn:test:type");
-    first.add(marker, RDF.type, markerType);
-    assertThat(second.contains(marker, RDF.type, markerType), is(false));
   }
 }

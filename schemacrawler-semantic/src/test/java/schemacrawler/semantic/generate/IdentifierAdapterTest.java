@@ -111,18 +111,18 @@ public class IdentifierAdapterTest {
   }
 
   @Test
+  public void schema() {
+    assertThat(
+        adapter.of(new SchemaReference(null, "PUBLIC")).get().str(),
+        is("urn:dbcatalog:v1:_:schema:_/PUBLIC"));
+  }
+
+  @Test
   public void schemaWithoutName() {
     assertThat(adapter.of(new SchemaReference()).get().str(), is("urn:dbcatalog:v1:_:schema:_/_"));
     assertThat(
         adapter.of(new SchemaReference("shop", null)).get().str(),
         is("urn:dbcatalog:v1:_:schema:shop/_"));
-  }
-
-  @Test
-  public void schema() {
-    assertThat(
-        adapter.of(new SchemaReference(null, "PUBLIC")).get().str(),
-        is("urn:dbcatalog:v1:_:schema:_/PUBLIC"));
   }
 
   @Test
