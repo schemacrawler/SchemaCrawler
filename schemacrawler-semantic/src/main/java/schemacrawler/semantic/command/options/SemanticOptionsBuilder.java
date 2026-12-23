@@ -21,11 +21,12 @@ import schemacrawler.semantic.model.SemanticFacet;
 import schemacrawler.tools.options.Config;
 import schemacrawler.tools.options.ConfigOptionsBuilder;
 import schemacrawler.tools.options.ConfigUtility;
+import schemacrawler.utility.identity.ObjectId;
 import us.fatehi.utility.OptionsBuilder;
 
 /**
- * Builds {@link SemanticOptions}, and validates the base IRI and the facets before any generation
- * starts.
+ * Builds {@link SemanticOptions}, and validates the base IRI, the facets and the database scope
+ * before any generation starts.
  */
 public final class SemanticOptionsBuilder
     implements OptionsBuilder<SemanticOptionsBuilder, SemanticOptions>,
@@ -37,6 +38,8 @@ public final class SemanticOptionsBuilder
   private static final String BASE_IRI = "schemacrawler.rdf." + CLI_BASE_IRI;
   private static final String CLI_FACETS = "facets";
   private static final String FACETS = "schemacrawler.rdf." + CLI_FACETS;
+  private static final String CLI_DATABASE_SCOPE = "database-scope";
+  private static final String DATABASE_SCOPE = "schemacrawler.rdf." + CLI_DATABASE_SCOPE;
 
   /**
    * Creates a new builder, with the default option values.
@@ -80,6 +83,24 @@ public final class SemanticOptionsBuilder
   }
 
   /**
+   * Checks that a database scope is valid. It is not re-encoded.
+   *
+   * @param value Database scope, blank for the default
+   * @return Valid database scope, without surrounding white space
+   * @throws ConfigurationException If the database scope is not valid
+   */
+  static String validateDatabaseScope(final String value) {
+    if (isBlank(value)) {
+      return ObjectId.SCOPE;
+    }
+    try {
+      return ObjectId.requireScope(value.trim());
+    } catch (final IllegalArgumentException e) {
+      throw new ConfigurationException("Invalid database scope", e);
+    }
+  }
+
+  /**
    * Reads the facets from a configuration value. The command line gives an array of facets, since
    * it splits the value at commas; a configuration file gives a comma-separated string.
    *
@@ -110,10 +131,12 @@ public final class SemanticOptionsBuilder
 
   private String baseIri;
   private List<SemanticFacet> facets;
+  private String databaseScope;
 
   private SemanticOptionsBuilder() {
     baseIri = DEFAULT_BASE_IRI;
     facets = List.of(SemanticFacet.values());
+    databaseScope = ObjectId.SCOPE;
   }
 
   /** {@inheritDoc} */
@@ -131,6 +154,9 @@ public final class SemanticOptionsBuilder
     if (config.containsKey(facetsKey)) {
       facets = validateFacets(config.getMap().get(facetsKey));
     }
+    final String databaseScopeKey =
+        config.containsKey(CLI_DATABASE_SCOPE) ? CLI_DATABASE_SCOPE : DATABASE_SCOPE;
+    databaseScope = validateDatabaseScope(config.getStringValue(databaseScopeKey, ""));
     return this;
   }
 
@@ -142,6 +168,7 @@ public final class SemanticOptionsBuilder
     }
     baseIri = options.baseIri();
     facets = options.facets();
+    databaseScope = options.databaseScope();
     return this;
   }
 
@@ -151,13 +178,14 @@ public final class SemanticOptionsBuilder
     final Config config = ConfigUtility.newConfig();
     config.put(BASE_IRI, baseIri);
     config.put(FACETS, String.join(",", facets.stream().map(SemanticFacet::cliName).toList()));
+    config.put(DATABASE_SCOPE, databaseScope);
     return config;
   }
 
   /** {@inheritDoc} */
   @Override
   public SemanticOptions toOptions() {
-    return new SemanticOptions(baseIri, facets);
+    return new SemanticOptions(baseIri, facets, databaseScope);
   }
 
   /**
@@ -169,6 +197,18 @@ public final class SemanticOptionsBuilder
    */
   public SemanticOptionsBuilder withBaseIri(final String value) {
     baseIri = validateBaseIri(value);
+    return this;
+  }
+
+  /**
+   * Sets the database scope.
+   *
+   * @param value Database scope, blank for the default
+   * @return Builder
+   * @throws ConfigurationException If the database scope is not valid
+   */
+  public SemanticOptionsBuilder withDatabaseScope(final String value) {
+    databaseScope = validateDatabaseScope(value);
     return this;
   }
 

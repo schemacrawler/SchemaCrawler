@@ -147,15 +147,6 @@ public class ColumnContributorTest {
   }
 
   @Test
-  public void noTargetClassIsWritten() {
-    column(table, "ID", JDBCType.INTEGER, false);
-    contributor.contribute(table, tableNode);
-    assertThat(model.listStatements(null, SHACLM.targetClass, (RDFNode) null).hasNext(), is(false));
-    assertThat(node("NOPE").hasProperty(SHACLM.path), is(false));
-    assertThat(model.getProperty(node("NOPE"), SHACLM.path), is(nullValue()));
-  }
-
-  @Test
   public void nonAsciiColumn() {
     column(table, "TÍTULO", JDBCType.VARCHAR, false);
     contributor.contribute(table, tableNode);
@@ -163,6 +154,15 @@ public class ColumnContributorTest {
     final Resource node = node("T%C3%8DTULO");
     assertThat(node.hasProperty(SHACLM.path, model.getResource(BOOKS + "#TÍTULO")), is(true));
     assertThat(tableNode.hasProperty(SHACLM.property, node), is(true));
+  }
+
+  @Test
+  public void noTargetClassIsWritten() {
+    column(table, "ID", JDBCType.INTEGER, false);
+    contributor.contribute(table, tableNode);
+    assertThat(model.listStatements(null, SHACLM.targetClass, (RDFNode) null).hasNext(), is(false));
+    assertThat(node("NOPE").hasProperty(SHACLM.path), is(false));
+    assertThat(model.getProperty(node("NOPE"), SHACLM.path), is(nullValue()));
   }
 
   @Test

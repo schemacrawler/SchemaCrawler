@@ -22,6 +22,7 @@ import schemacrawler.semantic.generate.ConceptSchemeBuilder;
 import schemacrawler.semantic.generate.ShapesFacetBuilder;
 import schemacrawler.semantic.model.SemanticFacet;
 import schemacrawler.semantic.model.SemanticModel;
+import schemacrawler.utility.identity.ObjectId;
 import us.fatehi.utility.Builder;
 
 /**
@@ -32,7 +33,7 @@ import us.fatehi.utility.Builder;
 public final class SemanticModelBuilder implements Builder<SemanticModel> {
 
   /**
-   * Creates a builder, with the default base IRI and all facets.
+   * Creates a builder, with the default base IRI and database scope, and all facets.
    *
    * @param catalog Catalog or catalog projection
    * @return New builder
@@ -43,11 +44,13 @@ public final class SemanticModelBuilder implements Builder<SemanticModel> {
 
   private final Catalog catalog;
   private String baseIri;
+  private String databaseScope;
   private List<SemanticFacet> facets;
 
   private SemanticModelBuilder(final Catalog catalog) {
     this.catalog = requireNonNull(catalog, "No catalog provided");
     baseIri = SemanticOptionsBuilder.DEFAULT_BASE_IRI;
+    databaseScope = ObjectId.SCOPE;
     facets = List.of(SemanticFacet.values());
   }
 
@@ -78,6 +81,18 @@ public final class SemanticModelBuilder implements Builder<SemanticModel> {
   }
 
   /**
+   * Sets the database scope of the {@code urn:dbcatalog} identifier IRIs.
+   *
+   * @param databaseScope Scope, as {@link ObjectId#requireScope(String)} accepts it
+   * @return Builder
+   * @throws IllegalArgumentException If the scope is not valid
+   */
+  public SemanticModelBuilder withDatabaseScope(final String databaseScope) {
+    this.databaseScope = ObjectId.requireScope(databaseScope);
+    return this;
+  }
+
+  /**
    * Sets the facets to build.
    *
    * @param facets Facets, at least one; a facet listed twice counts once. The model reports them in
@@ -96,7 +111,7 @@ public final class SemanticModelBuilder implements Builder<SemanticModel> {
   private Model buildFacet(final SemanticFacet facet) {
     return switch (facet) {
       case concepts -> new ConceptSchemeBuilder().build();
-      case shapes -> new ShapesFacetBuilder(baseIri, catalog).build();
+      case shapes -> new ShapesFacetBuilder(baseIri, databaseScope, catalog).build();
     };
   }
 }

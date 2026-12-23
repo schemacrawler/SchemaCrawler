@@ -213,7 +213,8 @@ public class SemanticModelBuilderTest {
     final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
     final Model model = graph(BASE, catalog);
 
-    // Column and foreign key Direct Mapping IRIs are the only IRIs under the base IRI
+    // Column and foreign key Direct Mapping IRIs are the only IRIs under the base
+    // IRI
     // that have a fragment
     assertThat(
         model.listSubjects().toList().stream()
@@ -306,12 +307,14 @@ public class SemanticModelBuilderTest {
       deleteIfPossible(roundTrip.getFilePath());
     }
 
-    // Test 2: Compare the output of the rdf command, which has the SchemaCrawler header, with the
+    // Test 2: Compare the output of the rdf command, which has the SchemaCrawler
+    // header, with the
     // reviewed model.
     final TestOutputStream out = new TestOutputStream();
     try (out) {
       out.write(
-          new RdfWriter(new SemanticOptions(BASE, null)).write(catalog, RdfOutputFormat.turtle));
+          new RdfWriter(new SemanticOptions(BASE, null, "_"))
+              .write(catalog, RdfOutputFormat.turtle));
     }
     final String expectedResource = "expected/books-database.ttl";
     assertThat(outputOf(out.getFilePath()), hasSameGraphAs(classpathResource(expectedResource)));

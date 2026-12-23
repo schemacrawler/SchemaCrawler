@@ -24,6 +24,23 @@ import schemacrawler.utility.identity.ObjectIds;
  */
 final class IdentifierAdapter {
 
+  private final String databaseScope;
+
+  /** Creates an adapter that gives identifiers the placeholder scope. */
+  IdentifierAdapter() {
+    this(ObjectId.SCOPE);
+  }
+
+  /**
+   * Creates an adapter.
+   *
+   * @param databaseScope Database scope of the identifiers
+   * @throws IllegalArgumentException If the scope is not valid
+   */
+  IdentifierAdapter(final String databaseScope) {
+    this.databaseScope = ObjectId.requireScope(databaseScope);
+  }
+
   /**
    * Gets the IRI of an identifier, which is its URI.
    *
@@ -32,7 +49,7 @@ final class IdentifierAdapter {
    */
   IRIx iri(final ObjectId id) {
     requireNonNull(id, "No identifier provided");
-    return IRIx.create(id.toUri().toString());
+    return IRIx.create(id.toUri(databaseScope).toString());
   }
 
   /**
