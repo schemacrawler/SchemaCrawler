@@ -1,0 +1,53 @@
+PREFIX sc: <https://www.schemacrawler.com/ns/model#>
+PREFIX scc: <https://www.schemacrawler.com/ns/concept#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+<https://example.org/db/PUBLIC/BOOKS>
+        sh:property  <urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_A> .
+
+<urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_A>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/BOOKS#ref-PERSON_ID>;
+        sh:maxCount          1;
+        sh:nodeKind          sh:BlankNode;
+        sh:minCount          1;
+        sh:class             <https://example.org/db/PUBLIC/AUTHORS>;
+        sh:codeIdentifier    "FK_A";
+        sc:schema            "PUBLIC";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS>;
+        sc:name              "FK_A";
+        sc:fullName          "PUBLIC.BOOKS.FK_A";
+        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_A>;
+        sc:objectType        scc:foreign_key;
+        sh:name              "FK_A";
+        rdfs:label           "FK_A";
+        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/BOOKS/FK_A/PERSON_ID>;
+        sc:name              "FK_B";
+        sc:fullName          "PUBLIC.BOOKS.FK_B";
+        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_B>;
+        sh:name              "FK_B";
+        rdfs:label           "FK_B";
+        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/BOOKS/FK_B/PERSON_ID> .
+
+<urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/BOOKS/FK_A/PERSON_ID>
+        sh:name        "PERSON_ID";
+        rdfs:label     "PERSON_ID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS#PERSON_ID>;
+        sc:references  <https://example.org/db/PUBLIC/AUTHORS#ID> .
+
+<urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/BOOKS/FK_B/PERSON_ID>
+        sh:name        "PERSON_ID";
+        rdfs:label     "PERSON_ID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS#PERSON_ID>;
+        sc:references  <https://example.org/db/PUBLIC/AUTHORS#ID> .

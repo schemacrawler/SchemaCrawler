@@ -12,11 +12,13 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static schemacrawler.semantic.test.utility.extensions.RdfHasContent.hasSameGraphAs;
+import static schemacrawler.semantic.test.utility.extensions.RdfHasContent.outputOf;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
+import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
 
-import java.io.InputStream;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,7 +32,6 @@ import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.rdf.model.Statement;
-import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
 import org.apache.jena.riot.RDFFormat;
 import org.apache.jena.shacl.vocabulary.SHACLM;
@@ -236,12 +237,8 @@ public class SemanticModelTest {
     final Catalog catalog = getCatalog(connectionSource.get(), options);
     final Model union = SemanticModelBuilder.builder(catalog).build().getGraph();
 
-    final Model expected = ModelFactory.createDefaultModel();
-    try (final InputStream in =
-        SemanticModelTest.class.getResourceAsStream("/expected/books-database.ttl")) {
-      RDFDataMgr.read(expected, in, Lang.TURTLE);
-    }
-    assertThat(union.isIsomorphicWith(expected), is(true));
+    final String expectedResource = "expected/books-database.ttl";
+    assertThat(outputOf(union), hasSameGraphAs(classpathResource(expectedResource)));
   }
 
   @Test

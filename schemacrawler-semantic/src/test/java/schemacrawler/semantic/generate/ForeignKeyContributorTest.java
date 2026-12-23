@@ -21,7 +21,6 @@ import static schemacrawler.semantic.generate.MockMetadata.table;
 
 import java.sql.JDBCType;
 import java.util.List;
-import java.util.logging.Level;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.RDFNode;
@@ -45,8 +44,6 @@ import schemacrawler.semantic.annotations.SemanticAnnotation;
 import schemacrawler.test.utility.crawl.LightColumn;
 import schemacrawler.test.utility.crawl.LightForeignKey;
 import schemacrawler.test.utility.crawl.LightTable;
-import us.fatehi.test.utility.extensions.CaptureLogs;
-import us.fatehi.test.utility.extensions.CapturedLogs;
 
 @EnabledOnJava21
 public class ForeignKeyContributorTest {
@@ -201,26 +198,6 @@ public class ForeignKeyContributorTest {
   }
 
   @Test
-  @CaptureLogs
-  public void namelessForeignKeyHasAnAnonymousShapeAndPairs(final CapturedLogs logs) {
-    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
-    foreignKey(books, null, authors, authorId, id);
-    contributor.contribute(books, tableNode);
-
-    final Resource node = onlyLink();
-    assertThat(node.isAnon(), is(true));
-    assertThat(
-        node.hasProperty(SHACLM.path, model.getResource(BOOKS + "#ref-AUTHOR_ID")), is(true));
-    assertThat(node.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
-    assertThat(node.hasProperty(SHACLM.name), is(false));
-    assertThat(node.hasProperty(sc(ObjectAnnotation.identifier)), is(false));
-    final RDFNode pair = node.getProperty(sc(KeyAnnotation.keyColumn)).getObject();
-    assertThat(pair.isAnon(), is(true));
-    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
-  }
-
-  @Test
   public void nullableColumnGivesNoMinCount() {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, true);
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
@@ -278,38 +255,6 @@ public class ForeignKeyContributorTest {
     assertThat(
         link("FK_BOOKS_PEOPLE").getProperty(SHACLM.class_).getResource().getURI(),
         is(BASE + "OTHER/PEOPLE"));
-  }
-
-  @Test
-  @CaptureLogs
-  public void sameColumnsToDifferentTablesShareOneLinkWithoutAClass(final CapturedLogs logs) {
-    final LightTable editors = table("PUBLIC", "EDITORS");
-    final LightColumn personId = column(books, "PERSON_ID", JDBCType.INTEGER, false);
-    final LightColumn authorKey = column(authors, "ID", JDBCType.INTEGER, false);
-    final LightColumn editorKey = column(editors, "ID", JDBCType.INTEGER, false);
-    foreignKey(books, "FK_A", authors, personId, authorKey);
-    foreignKey(books, "FK_B", editors, personId, editorKey);
-    contributor.contribute(books, tableNode);
-
-    assertThat(model.listObjectsOfProperty(tableNode, SHACLM.property).toList().size(), is(1));
-    final Resource node = link("FK_A");
-    assertThat(
-        node.hasProperty(SHACLM.path, model.getResource(BOOKS + "#ref-PERSON_ID")), is(true));
-    assertThat(node.hasProperty(SHACLM.class_), is(false));
-    assertThat(node.listProperties(SHACLM.name).toList().size(), is(2));
-    assertThat(node.listProperties(sc(ObjectAnnotation.identifier)).toList().size(), is(2));
-    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
-  }
-
-  @Test
-  public void sameColumnsToTheSameTableKeepTheClass() {
-    final LightColumn personId = column(books, "PERSON_ID", JDBCType.INTEGER, false);
-    final LightColumn authorKey = column(authors, "ID", JDBCType.INTEGER, false);
-    foreignKey(books, "FK_A", authors, personId, authorKey);
-    foreignKey(books, "FK_B", authors, personId, authorKey);
-    contributor.contribute(books, tableNode);
-
-    assertThat(link("FK_A").getProperty(SHACLM.class_).getResource().getURI(), is(AUTHORS));
   }
 
   @BeforeEach

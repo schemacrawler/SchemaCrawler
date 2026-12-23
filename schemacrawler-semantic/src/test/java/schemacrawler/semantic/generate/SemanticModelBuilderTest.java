@@ -12,18 +12,18 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
-import static org.junit.jupiter.api.Assertions.fail;
 import static schemacrawler.semantic.SemanticTestUtility.graph;
+import static schemacrawler.semantic.test.utility.extensions.RdfHasContent.hasSameGraphAs;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
 import static us.fatehi.test.utility.TestUtility.deleteIfPossible;
-import static us.fatehi.test.utility.TestUtility.moveTestOutputToExpected;
+import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
+import static us.fatehi.test.utility.extensions.FileHasContent.outputOf;
 
 import java.io.InputStream;
 import java.io.StringWriter;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -63,7 +63,6 @@ import us.fatehi.test.utility.TestOutputStream;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
-import us.fatehi.utility.ioresource.ClasspathInputResource;
 
 @EnabledOnJava21
 @WithTestDatabase
@@ -294,44 +293,27 @@ public class SemanticModelBuilderTest {
 
     // Test 1: Read back the generated Turtle and verify that the model is
     // unchanged.
+    final TestOutputStream roundTrip = new TestOutputStream();
+    try (roundTrip) {
+      RDFDataMgr.write(roundTrip, generatedModel, RDFFormat.TURTLE_BLOCKS);
+    }
+    try (final InputStream in = Files.newInputStream(roundTrip.getFilePath())) {
+      final Model actualModel = ModelFactory.createDefaultModel();
+      RDFDataMgr.read(actualModel, in, Lang.TURTLE);
+      assertThat(
+          "Generated Turtle round-trip", generatedModel.isIsomorphicWith(actualModel), is(true));
+    } finally {
+      deleteIfPossible(roundTrip.getFilePath());
+    }
+
+    // Test 2: Compare the output of the rdf command, which has the SchemaCrawler header, with the
+    // reviewed model.
     final TestOutputStream out = new TestOutputStream();
     try (out) {
-      RDFDataMgr.write(out, generatedModel, RDFFormat.TURTLE_BLOCKS);
+      out.write(
+          new RdfWriter(new SemanticOptions(BASE, null)).write(catalog, RdfOutputFormat.turtle));
     }
-
-    try {
-      try (final InputStream in = Files.newInputStream(out.getFilePath())) {
-        final Model actualModel = ModelFactory.createDefaultModel();
-        RDFDataMgr.read(actualModel, in, Lang.TURTLE);
-        assertThat(
-            "Generated Turtle round-trip", generatedModel.isIsomorphicWith(actualModel), is(true));
-      }
-
-      // Test 2: Compare the reviewed model and regenerate output under target on
-      // mismatch.
-      final String expectedResultsResource = "expected/books-database.ttl";
-      final Model expectedModel = ModelFactory.createDefaultModel();
-      boolean matches = false;
-      try (final InputStream in =
-          new ClasspathInputResource(expectedResultsResource).openNewInputStream()) {
-        RDFDataMgr.read(expectedModel, in, Lang.TURTLE);
-        matches = generatedModel.isIsomorphicWith(expectedModel);
-      } catch (final Exception e) {
-        // Ignore
-      } finally {
-        if (!matches) {
-          // Regenerate the file as the rdf command writes it, with the SchemaCrawler
-          // header
-          final byte[] regenerated =
-              new RdfWriter(new SemanticOptions(BASE, null)).write(catalog, RdfOutputFormat.turtle);
-          Files.write(out.getFilePath(), regenerated);
-          final Path testOutputTargetFilePath =
-              moveTestOutputToExpected(out.getFilePath(), expectedResultsResource);
-          fail("Expected results in " + testOutputTargetFilePath);
-        }
-      }
-    } finally {
-      deleteIfPossible(out.getFilePath());
-    }
+    final String expectedResource = "expected/books-database.ttl";
+    assertThat(outputOf(out.getFilePath()), hasSameGraphAs(classpathResource(expectedResource)));
   }
 }

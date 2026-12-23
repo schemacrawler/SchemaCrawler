@@ -1,0 +1,96 @@
+PREFIX sc: <https://www.schemacrawler.com/ns/model#>
+PREFIX scc: <https://www.schemacrawler.com/ns/concept#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+<https://example.org/db/PUBLIC/BOOKS>
+        a                  rdfs:Class;
+        a                  sh:NodeShape;
+        sh:name            "BOOKS";
+        sh:codeIdentifier  "BOOKS";
+        sc:tableType       "table";
+        sc:schema          "PUBLIC";
+        sc:name            "BOOKS";
+        sc:fullName        "PUBLIC.BOOKS";
+        sc:identifier      <urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS>;
+        sc:objectType      scc:table;
+        dcterms:isPartOf   <https://example.org/db/PUBLIC/>;
+        sh:property        <urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/AUTHOR_ID>;
+        sh:property        <urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/ref-AUTHOR_ID>;
+        sh:property        <urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_BOOKS_AUTHORS> .
+
+<urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/AUTHOR_ID>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/BOOKS#AUTHOR_ID>;
+        sh:nodeKind          sh:Literal;
+        sh:name              "AUTHOR_ID";
+        sh:codeIdentifier    "AUTHOR_ID";
+        sh:order             1;
+        sh:maxCount          1;
+        sh:minCount          1;
+        sh:datatype          xsd:integer;
+        sc:schema            "PUBLIC";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS>;
+        dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS>;
+        sc:name              "AUTHOR_ID";
+        sc:fullName          "PUBLIC.BOOKS.AUTHOR_ID";
+        sc:identifier        <urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/AUTHOR_ID>;
+        sc:objectType        scc:column;
+        sc:dataType          "INTEGER";
+        sc:nullable          false;
+        sc:autoIncremented   false;
+        sc:isSignificant     false .
+
+<urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/ref-AUTHOR_ID>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/BOOKS#ref-AUTHOR_ID>;
+        sh:nodeKind          sh:Literal;
+        sh:name              "ref-AUTHOR_ID";
+        sh:order             2;
+        sh:maxCount          1;
+        sh:datatype          xsd:string;
+        sc:schema            "PUBLIC";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS>;
+        dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS>;
+        sc:name              "ref-AUTHOR_ID";
+        sc:fullName          "PUBLIC.BOOKS.ref-AUTHOR_ID";
+        sc:identifier        <urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/ref-AUTHOR_ID>;
+        sc:objectType        scc:column;
+        sc:dataType          "VARCHAR";
+        sc:nullable          true;
+        sc:autoIncremented   false;
+        sc:isSignificant     false .
+
+<urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_BOOKS_AUTHORS>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/BOOKS#ref-AUTHOR_ID>;
+        sh:maxCount          1;
+        sh:nodeKind          sh:BlankNode;
+        sh:minCount          1;
+        sh:class             <https://example.org/db/PUBLIC/AUTHORS>;
+        sh:codeIdentifier    "FK_BOOKS_AUTHORS";
+        sc:schema            "PUBLIC";
+        sc:parent            <https://example.org/db/PUBLIC/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS>;
+        sc:name              "FK_BOOKS_AUTHORS";
+        sc:fullName          "PUBLIC.BOOKS.FK_BOOKS_AUTHORS";
+        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_BOOKS_AUTHORS>;
+        sc:objectType        scc:foreign_key;
+        sh:name              "FK_BOOKS_AUTHORS";
+        rdfs:label           "FK_BOOKS_AUTHORS";
+        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/BOOKS/FK_BOOKS_AUTHORS/AUTHOR_ID> .
+
+<urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/BOOKS/FK_BOOKS_AUTHORS/AUTHOR_ID>
+        sh:name        "AUTHOR_ID";
+        rdfs:label     "AUTHOR_ID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/BOOKS#AUTHOR_ID>;
+        sc:references  <https://example.org/db/PUBLIC/AUTHORS#ID> .
