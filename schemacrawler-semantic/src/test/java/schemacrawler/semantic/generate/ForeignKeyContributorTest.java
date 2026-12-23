@@ -21,7 +21,6 @@ import static schemacrawler.semantic.generate.MockMetadata.table;
 
 import java.sql.JDBCType;
 import java.util.List;
-import java.util.logging.Level;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.RDFNode;
@@ -45,8 +44,6 @@ import schemacrawler.semantic.annotations.SemanticAnnotation;
 import schemacrawler.test.utility.crawl.LightColumn;
 import schemacrawler.test.utility.crawl.LightForeignKey;
 import schemacrawler.test.utility.crawl.LightTable;
-import us.fatehi.test.utility.extensions.CaptureLogs;
-import us.fatehi.test.utility.extensions.CapturedLogs;
 
 @EnabledOnJava21
 public class ForeignKeyContributorTest {
@@ -72,9 +69,12 @@ public class ForeignKeyContributorTest {
     final Resource linesNode = model.createResource(BASE + "PUBLIC/ORDER_LINES");
     contributor.contribute(lines, linesNode);
 
-    final String link = BASE + "PUBLIC/ORDER_LINES#ref-ORDER_ID;LINE_NO";
+    final String link = "urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/ORDER_LINES/FK_LINES_ORDERS";
     assertThat(model.listObjectsOfProperty(linesNode, SHACLM.property).toList().size(), is(1));
     final Resource node = model.getResource(link);
+    assertThat(
+        node.getProperty(SHACLM.path).getResource().getURI(),
+        is(BASE + "PUBLIC/ORDER_LINES#ref-ORDER_ID;LINE_NO"));
     final List<RDFNode> pairs =
         model.listObjectsOfProperty(node, sc(KeyAnnotation.keyColumn)).toList();
     assertThat(pairs.size(), is(2));
@@ -112,9 +112,8 @@ public class ForeignKeyContributorTest {
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     contributor.contribute(books, tableNode);
 
-    final Resource identifier =
-        model.getResource("urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_BOOKS_AUTHORS");
-    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    final Resource identifier = link("FK_BOOKS_AUTHORS");
+    final Resource node = link("FK_BOOKS_AUTHORS");
     assertThat(node.hasProperty(sc(ObjectAnnotation.identifier), identifier), is(true));
     assertThat(node.hasProperty(SKOS.exactMatch), is(false));
   }
@@ -131,10 +130,7 @@ public class ForeignKeyContributorTest {
     contributor.contribute(books, tableNode);
 
     assertThat(
-        model
-            .getResource(BOOKS + "#ref-AUTHOR_ID")
-            .hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI),
-        is(true));
+        link("FK_BOOKS_AUTHORS").hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI), is(true));
   }
 
   @Test
@@ -145,7 +141,7 @@ public class ForeignKeyContributorTest {
     foreignKey(books, "FK_BOOKS_EXCLUDED", excluded, authorId, id);
     contributor.contribute(books, tableNode);
 
-    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    final Resource node = link("FK_BOOKS_EXCLUDED");
     assertThat(node.hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI), is(true));
     assertThat(
         node.getProperty(SHACLM.class_).getResource().getURI(), is(BASE + "PUBLIC/EXCLUDED"));
@@ -163,10 +159,7 @@ public class ForeignKeyContributorTest {
     contributor.contribute(books, tableNode);
 
     assertThat(
-        model
-            .getResource(BOOKS + "#ref-AUTHOR_ID")
-            .hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI),
-        is(true));
+        link("FK_BOOKS_AUTHORS").hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI), is(true));
   }
 
   @Test
@@ -177,9 +170,7 @@ public class ForeignKeyContributorTest {
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     contributor.contribute(books, tableNode);
 
-    assertThat(
-        model.getResource(BOOKS + "#ref-AUTHOR_ID").hasProperty(SHACLM.nodeKind, SHACLM.IRI),
-        is(true));
+    assertThat(link("FK_BOOKS_AUTHORS").hasProperty(SHACLM.nodeKind, SHACLM.IRI), is(true));
   }
 
   @Test
@@ -189,9 +180,7 @@ public class ForeignKeyContributorTest {
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     contributor.contribute(books, tableNode);
 
-    assertThat(
-        model.getResource(BOOKS + "#ref-AUTHOR_ID").hasProperty(SHACLM.nodeKind, SHACLM.BlankNode),
-        is(true));
+    assertThat(link("FK_BOOKS_AUTHORS").hasProperty(SHACLM.nodeKind, SHACLM.BlankNode), is(true));
   }
 
   @Test
@@ -205,27 +194,7 @@ public class ForeignKeyContributorTest {
     contributor.contribute(books, tableNode);
 
     assertThat(
-        model
-            .getResource(BOOKS + "#ref-AUTHOR_ID")
-            .hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI),
-        is(true));
-  }
-
-  @Test
-  @CaptureLogs
-  public void namelessForeignKeyKeepsItsIriWithAnonymousPairs(final CapturedLogs logs) {
-    final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
-    final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
-    foreignKey(books, null, authors, authorId, id);
-    contributor.contribute(books, tableNode);
-
-    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
-    assertThat(node.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
-    assertThat(node.hasProperty(SHACLM.name), is(false));
-    assertThat(node.hasProperty(sc(ObjectAnnotation.identifier)), is(false));
-    final RDFNode pair = node.getProperty(sc(KeyAnnotation.keyColumn)).getObject();
-    assertThat(pair.isAnon(), is(true));
-    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
+        link("FK_BOOKS_AUTHORS").hasProperty(SHACLM.nodeKind, SHACLM.BlankNodeOrIRI), is(true));
   }
 
   @Test
@@ -235,7 +204,7 @@ public class ForeignKeyContributorTest {
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     contributor.contribute(books, tableNode);
 
-    assertThat(model.getResource(BOOKS + "#ref-AUTHOR_ID").hasProperty(SHACLM.minCount), is(false));
+    assertThat(link("FK_BOOKS_AUTHORS").hasProperty(SHACLM.minCount), is(false));
   }
 
   @Test
@@ -245,7 +214,7 @@ public class ForeignKeyContributorTest {
     foreignKey(books, null, authors, authorId, id);
     contributor.contribute(books, tableNode);
 
-    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    final Resource node = onlyLink();
     assertThat(
         node.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
         is(FacetIRIs.iri(ConceptualObjectType.foreign_key)));
@@ -269,7 +238,7 @@ public class ForeignKeyContributorTest {
 
     assertThat(
         model
-            .getResource(BASE + "PUBLIC/ORDER_LINES#ref-ORDER_ID;LINE_NO")
+            .getResource("urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/ORDER_LINES/FK")
             .hasProperty(SHACLM.minCount),
         is(false));
   }
@@ -284,48 +253,8 @@ public class ForeignKeyContributorTest {
     contributor.contribute(books, tableNode);
 
     assertThat(
-        model
-            .getResource(BOOKS + "#ref-AUTHOR_ID")
-            .getProperty(SHACLM.class_)
-            .getResource()
-            .getURI(),
+        link("FK_BOOKS_PEOPLE").getProperty(SHACLM.class_).getResource().getURI(),
         is(BASE + "OTHER/PEOPLE"));
-  }
-
-  @Test
-  @CaptureLogs
-  public void sameColumnsToDifferentTablesShareOneLinkWithoutAClass(final CapturedLogs logs) {
-    final LightTable editors = table("PUBLIC", "EDITORS");
-    final LightColumn personId = column(books, "PERSON_ID", JDBCType.INTEGER, false);
-    final LightColumn authorKey = column(authors, "ID", JDBCType.INTEGER, false);
-    final LightColumn editorKey = column(editors, "ID", JDBCType.INTEGER, false);
-    foreignKey(books, "FK_A", authors, personId, authorKey);
-    foreignKey(books, "FK_B", editors, personId, editorKey);
-    contributor.contribute(books, tableNode);
-
-    assertThat(model.listObjectsOfProperty(tableNode, SHACLM.property).toList().size(), is(1));
-    final Resource node = model.getResource(BOOKS + "#ref-PERSON_ID");
-    assertThat(node.hasProperty(SHACLM.class_), is(false));
-    assertThat(node.listProperties(SHACLM.name).toList().size(), is(2));
-    assertThat(node.listProperties(sc(ObjectAnnotation.identifier)).toList().size(), is(2));
-    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
-  }
-
-  @Test
-  public void sameColumnsToTheSameTableKeepTheClass() {
-    final LightColumn personId = column(books, "PERSON_ID", JDBCType.INTEGER, false);
-    final LightColumn authorKey = column(authors, "ID", JDBCType.INTEGER, false);
-    foreignKey(books, "FK_A", authors, personId, authorKey);
-    foreignKey(books, "FK_B", authors, personId, authorKey);
-    contributor.contribute(books, tableNode);
-
-    assertThat(
-        model
-            .getResource(BOOKS + "#ref-PERSON_ID")
-            .getProperty(SHACLM.class_)
-            .getResource()
-            .getURI(),
-        is(AUTHORS));
   }
 
   @BeforeEach
@@ -350,10 +279,11 @@ public class ForeignKeyContributorTest {
     fk.setDeferrability(ForeignKeyDeferrability.keyNotDeferrable);
     contributor.contribute(books, tableNode);
 
-    final Resource node = model.getResource(BOOKS + "#ref-AUTHOR_ID");
+    final Resource node = link("FK_BOOKS_AUTHORS");
     assertThat(tableNode.hasProperty(SHACLM.property, node), is(true));
     assertThat(node.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
-    assertThat(node.hasProperty(SHACLM.path, node), is(true));
+    assertThat(
+        node.hasProperty(SHACLM.path, model.getResource(BOOKS + "#ref-AUTHOR_ID")), is(true));
     assertThat(node.getProperty(SHACLM.name).getString(), is("FK_BOOKS_AUTHORS"));
     assertThat(node.getProperty(RDFS.label).getString(), is("FK_BOOKS_AUTHORS"));
     assertThat(node.getProperty(SHACLM.class_).getResource().getURI(), is(AUTHORS));
@@ -378,11 +308,19 @@ public class ForeignKeyContributorTest {
 
     assertThat(
         model.contains(
-            model.getResource(BOOKS + "#ref-AUTHOR_ID"),
+            link("A%2F1"),
             sc(KeyAnnotation.keyColumn),
             model.getResource(
                 "urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/BOOKS/A%2F1/AUTHOR_ID")),
         is(true));
+  }
+
+  private Resource link(final String foreignKey) {
+    return model.getResource("urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/" + foreignKey);
+  }
+
+  private Resource onlyLink() {
+    return tableNode.getProperty(SHACLM.property).getResource();
   }
 
   private Property sc(final SemanticAnnotation term) {

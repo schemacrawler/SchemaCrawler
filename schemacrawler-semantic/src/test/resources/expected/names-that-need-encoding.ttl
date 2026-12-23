@@ -1,0 +1,44 @@
+PREFIX sc: <https://www.schemacrawler.com/ns/model#>
+PREFIX scc: <https://www.schemacrawler.com/ns/concept#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+<https://example.org/db/SALES/Order%20Details>
+        a                 rdfs:Class;
+        a                 sh:NodeShape;
+        sh:name           "Order Details";
+        sc:tableType      "table";
+        sc:schema         "SALES";
+        sc:name           "Order Details";
+        sc:fullName       "SALES.Order Details";
+        sc:identifier     <urn:dbcatalog:v1:_:table:_/SALES/Order%20Details>;
+        sc:objectType     scc:table;
+        dcterms:isPartOf  <https://example.org/db/SALES/>;
+        sh:property       <urn:dbcatalog:v1:_:column:_/SALES/Order%20Details/Prix%2FUnit%C3%A9> .
+
+<urn:dbcatalog:v1:_:column:_/SALES/Order%20Details/Prix%2FUnit%C3%A9>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/SALES/Order%20Details#Prix%2FUnité>;
+        sh:nodeKind          sh:Literal;
+        sh:name              "Prix/Unité";
+        sh:order             1;
+        sh:maxCount          1;
+        sh:minCount          1;
+        sh:datatype          xsd:decimal;
+        sc:schema            "SALES";
+        sc:parent            <https://example.org/db/SALES/Order%20Details>;
+        dcterms:isPartOf     <https://example.org/db/SALES/Order%20Details>;
+        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:_/SALES/Order%20Details>;
+        sc:name              "Prix/Unité";
+        sc:fullName          "SALES.Order Details.Prix/Unité";
+        sc:identifier        <urn:dbcatalog:v1:_:column:_/SALES/Order%20Details/Prix%2FUnit%C3%A9>;
+        sc:objectType        scc:column;
+        sc:dataType          "DECIMAL";
+        sc:nullable          false;
+        sc:autoIncremented   false;
+        sc:isSignificant     false .

@@ -9,20 +9,21 @@
 package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
-import static org.junit.jupiter.api.Assertions.fail;
 import static schemacrawler.semantic.SemanticTestUtility.graph;
+import static schemacrawler.semantic.test.utility.extensions.RdfHasContent.hasSameGraphAs;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 import static schemacrawler.test.utility.crawl.LightCatalogUtility.lightCatalog;
 import static us.fatehi.test.utility.TestUtility.deleteIfPossible;
-import static us.fatehi.test.utility.TestUtility.moveTestOutputToExpected;
+import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
+import static us.fatehi.test.utility.extensions.FileHasContent.outputOf;
 
 import java.io.InputStream;
 import java.io.StringWriter;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -62,7 +63,6 @@ import us.fatehi.test.utility.TestOutputStream;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
-import us.fatehi.utility.ioresource.ClasspathInputResource;
 
 @EnabledOnJava21
 @WithTestDatabase
@@ -77,7 +77,7 @@ public class SemanticModelBuilderTest {
     final Resource bookAuthorsShape = model.getResource(bookAuthors);
     assertThat(bookAuthorsShape.hasProperty(RDF.type, SHACLM.NodeShape), is(true));
     for (final String column : new String[] {"BOOKID", "AUTHORID"}) {
-      final Resource link = model.getResource(bookAuthors + "#ref-" + column);
+      final Resource link = linkShape(model, bookAuthors + "#ref-" + column);
       assertThat(bookAuthorsShape.hasProperty(SHACLM.property, link), is(true));
       assertThat(link.hasProperty(RDF.type, SHACLM.PropertyShape), is(true));
       assertThat(link.hasProperty(SHACLM.nodeKind, nodeKind), is(true));
@@ -87,11 +87,11 @@ public class SemanticModelBuilderTest {
       assertThat(hiddenTable.hasProperty(SHACLM.name), is(false));
       assertThat(model.contains(hiddenTable, null, (RDFNode) null), is(false));
     }
-    final Resource bookLink = model.getResource(bookAuthors + "#ref-BOOKID");
+    final Resource bookLink = linkShape(model, bookAuthors + "#ref-BOOKID");
     assertThat(
         bookLink.getProperty(SHACLM.class_).getResource().getURI(),
         is(BASE + "PUBLIC/BOOKS/BOOKS"));
-    final Resource authorLink = model.getResource(bookAuthors + "#ref-AUTHORID");
+    final Resource authorLink = linkShape(model, bookAuthors + "#ref-AUTHORID");
     assertThat(
         authorLink.getProperty(SHACLM.class_).getResource().getURI(),
         is(BASE + "PUBLIC/BOOKS/AUTHORS"));
@@ -101,6 +101,10 @@ public class SemanticModelBuilderTest {
       final DatabaseConnectionSource connectionSource, final SchemaCrawlerOptions options) {
     final Connection connection = connectionSource.get();
     return getCatalog(connection, options);
+  }
+
+  private static Resource linkShape(final Model model, final String path) {
+    return model.listSubjectsWithProperty(SHACLM.path, model.getResource(path)).next();
   }
 
   private static String ntriples(final Model model) {
@@ -195,11 +199,37 @@ public class SemanticModelBuilderTest {
     final Node catalogNode = NodeFactory.createURI(BASE);
     final Node books = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/");
     final Node authors = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS");
-    final Node authorId = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS#ID");
+    final Node authorId =
+        NodeFactory.createURI("urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ID");
     assertThat(subjects.get(0), is(conceptScheme));
     assertThat(subjects.indexOf(books) > subjects.indexOf(catalogNode), is(true));
     assertThat(subjects.indexOf(authors) > subjects.indexOf(books), is(true));
     assertThat(subjects.indexOf(authorId) > subjects.indexOf(authors), is(true));
+  }
+
+  @Test
+  public void predicatesAreNeverSubjectsAndPropertiesAreShapes(
+      final DatabaseConnectionSource connectionSource) {
+    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+    final Model model = graph(BASE, catalog);
+
+    // Column and foreign key Direct Mapping IRIs are the only IRIs under the base IRI
+    // that have a fragment
+    assertThat(
+        model.listSubjects().toList().stream()
+            .filter(Resource::isURIResource)
+            .map(Resource::getURI)
+            .filter(uri -> uri.startsWith(BASE) && uri.contains("#"))
+            .toList(),
+        is(empty()));
+    final List<RDFNode> properties = model.listObjectsOfProperty(SHACLM.property).toList();
+    assertThat(properties, is(not(empty())));
+    for (final RDFNode property : properties) {
+      assertThat(
+          property.toString(),
+          property.asResource().hasProperty(RDF.type, SHACLM.PropertyShape),
+          is(true));
+    }
   }
 
   @Test
@@ -263,44 +293,27 @@ public class SemanticModelBuilderTest {
 
     // Test 1: Read back the generated Turtle and verify that the model is
     // unchanged.
+    final TestOutputStream roundTrip = new TestOutputStream();
+    try (roundTrip) {
+      RDFDataMgr.write(roundTrip, generatedModel, RDFFormat.TURTLE_BLOCKS);
+    }
+    try (final InputStream in = Files.newInputStream(roundTrip.getFilePath())) {
+      final Model actualModel = ModelFactory.createDefaultModel();
+      RDFDataMgr.read(actualModel, in, Lang.TURTLE);
+      assertThat(
+          "Generated Turtle round-trip", generatedModel.isIsomorphicWith(actualModel), is(true));
+    } finally {
+      deleteIfPossible(roundTrip.getFilePath());
+    }
+
+    // Test 2: Compare the output of the rdf command, which has the SchemaCrawler header, with the
+    // reviewed model.
     final TestOutputStream out = new TestOutputStream();
     try (out) {
-      RDFDataMgr.write(out, generatedModel, RDFFormat.TURTLE_BLOCKS);
+      out.write(
+          new RdfWriter(new SemanticOptions(BASE, null)).write(catalog, RdfOutputFormat.turtle));
     }
-
-    try {
-      try (final InputStream in = Files.newInputStream(out.getFilePath())) {
-        final Model actualModel = ModelFactory.createDefaultModel();
-        RDFDataMgr.read(actualModel, in, Lang.TURTLE);
-        assertThat(
-            "Generated Turtle round-trip", generatedModel.isIsomorphicWith(actualModel), is(true));
-      }
-
-      // Test 2: Compare the reviewed model and regenerate output under target on
-      // mismatch.
-      final String expectedResultsResource = "expected/books-database.ttl";
-      final Model expectedModel = ModelFactory.createDefaultModel();
-      boolean matches = false;
-      try (final InputStream in =
-          new ClasspathInputResource(expectedResultsResource).openNewInputStream()) {
-        RDFDataMgr.read(expectedModel, in, Lang.TURTLE);
-        matches = generatedModel.isIsomorphicWith(expectedModel);
-      } catch (final Exception e) {
-        // Ignore
-      } finally {
-        if (!matches) {
-          // Regenerate the file as the rdf command writes it, with the SchemaCrawler
-          // header
-          final byte[] regenerated =
-              new RdfWriter(new SemanticOptions(BASE, null)).write(catalog, RdfOutputFormat.turtle);
-          Files.write(out.getFilePath(), regenerated);
-          final Path testOutputTargetFilePath =
-              moveTestOutputToExpected(out.getFilePath(), expectedResultsResource);
-          fail("Expected results in " + testOutputTargetFilePath);
-        }
-      }
-    } finally {
-      deleteIfPossible(out.getFilePath());
-    }
+    final String expectedResource = "expected/books-database.ttl";
+    assertThat(outputOf(out.getFilePath()), hasSameGraphAs(classpathResource(expectedResource)));
   }
 }

@@ -1,0 +1,85 @@
+PREFIX sc: <https://www.schemacrawler.com/ns/model#>
+PREFIX scc: <https://www.schemacrawler.com/ns/concept#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+<https://example.org/db/PUBLIC/ORDER_LINES>
+        sh:property  <urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/ORDER_LINES/FK_A>;
+        sh:property  <urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/ORDER_LINES/FK_B> .
+
+<urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/ORDER_LINES/FK_A>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/ORDER_LINES#ref-ORDER_ID;LINE_NO>;
+        sh:maxCount          1;
+        sh:nodeKind          sh:BlankNode;
+        sh:minCount          1;
+        sh:class             <https://example.org/db/PUBLIC/ORDERS>;
+        sh:codeIdentifier    "FK_A";
+        sc:schema            "PUBLIC";
+        sc:parent            <https://example.org/db/PUBLIC/ORDER_LINES>;
+        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:_/PUBLIC/ORDER_LINES>;
+        sc:name              "FK_A";
+        sc:fullName          "PUBLIC.ORDER_LINES.FK_A";
+        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/ORDER_LINES/FK_A>;
+        sc:objectType        scc:foreign_key;
+        sh:name              "FK_A";
+        rdfs:label           "FK_A";
+        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/FK_A/ORDER_ID>;
+        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/FK_A/LINE_NO> .
+
+<urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/FK_A/ORDER_ID>
+        sh:name        "ORDER_ID";
+        rdfs:label     "ORDER_ID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/ORDER_LINES#ORDER_ID>;
+        sc:references  <https://example.org/db/PUBLIC/ORDERS#ID> .
+
+<urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/FK_A/LINE_NO>
+        sh:name        "LINE_NO";
+        rdfs:label     "LINE_NO";
+        sc:objectType  scc:key_column;
+        sc:ordinal     2;
+        sc:column      <https://example.org/db/PUBLIC/ORDER_LINES#LINE_NO>;
+        sc:references  <https://example.org/db/PUBLIC/ORDERS#LINE> .
+
+<urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/ORDER_LINES/FK_B>
+        a                    sh:PropertyShape;
+        sh:path              <https://example.org/db/PUBLIC/ORDER_LINES#ref-LINE_NO;ORDER_ID>;
+        sh:maxCount          1;
+        sh:nodeKind          sh:BlankNode;
+        sh:minCount          1;
+        sh:class             <https://example.org/db/PUBLIC/ORDERS>;
+        sh:codeIdentifier    "FK_B";
+        sc:schema            "PUBLIC";
+        sc:parent            <https://example.org/db/PUBLIC/ORDER_LINES>;
+        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:_/PUBLIC/ORDER_LINES>;
+        sc:name              "FK_B";
+        sc:fullName          "PUBLIC.ORDER_LINES.FK_B";
+        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/ORDER_LINES/FK_B>;
+        sc:objectType        scc:foreign_key;
+        sh:name              "FK_B";
+        rdfs:label           "FK_B";
+        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/FK_B/LINE_NO>;
+        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/FK_B/ORDER_ID> .
+
+<urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/FK_B/LINE_NO>
+        sh:name        "LINE_NO";
+        rdfs:label     "LINE_NO";
+        sc:objectType  scc:key_column;
+        sc:ordinal     1;
+        sc:column      <https://example.org/db/PUBLIC/ORDER_LINES#LINE_NO>;
+        sc:references  <https://example.org/db/PUBLIC/ORDERS#LINE> .
+
+<urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/FK_B/ORDER_ID>
+        sh:name        "ORDER_ID";
+        rdfs:label     "ORDER_ID";
+        sc:objectType  scc:key_column;
+        sc:ordinal     2;
+        sc:column      <https://example.org/db/PUBLIC/ORDER_LINES#ORDER_ID>;
+        sc:references  <https://example.org/db/PUBLIC/ORDERS#ID> .
