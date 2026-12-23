@@ -15,3 +15,6 @@ trim_trailing_whitespace = false
 
 [*.sh]
 end_of_line = lf
+
+[*.java]
+max_line_length = 100

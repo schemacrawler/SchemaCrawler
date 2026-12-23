@@ -10,13 +10,16 @@ package schemacrawler.semantic.generate;
 
 import static java.util.Objects.requireNonNull;
 
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.vocabulary.RDF;
 import schemacrawler.schema.Column;
+import schemacrawler.schema.ColumnDataType;
 import schemacrawler.schema.Table;
 import schemacrawler.semantic.annotations.ColumnAnnotation;
 import schemacrawler.semantic.datatype.ColumnTypes;
@@ -64,6 +67,7 @@ final class ColumnContributor implements TableDetailsContributor {
       node.addLiteral(SHACLM.maxCount, nodeWriter.integer(1));
       addRequired(node, column);
       addDatatype(node, column);
+      addEnumValues(node, column);
       nodeWriter.addString(node, SHACLM.description, column.getRemarks());
       nodeWriter.addString(node, SHACLM.defaultValue, column.getDefaultValue());
       nodeWriter.addAnnotations(node, column);
@@ -83,6 +87,17 @@ final class ColumnContributor implements TableDetailsContributor {
     final int size = column.getSize();
     if (XsdType.isCharacterType(type) && size > 0 && size < Integer.MAX_VALUE) {
       node.addLiteral(SHACLM.maxLength, nodeWriter.integer(size));
+    }
+  }
+
+  private void addEnumValues(final Resource node, final Column column) {
+    final ColumnDataType dataType = column.getColumnDataType();
+    if (dataType.isEnumerated()) {
+      final List<RDFNode> enumValues =
+          dataType.getEnumValues().stream()
+              .map(value -> (RDFNode) model.createLiteral(value))
+              .toList();
+      node.addProperty(SHACLM.in, model.createList(enumValues.iterator()));
     }
   }
 

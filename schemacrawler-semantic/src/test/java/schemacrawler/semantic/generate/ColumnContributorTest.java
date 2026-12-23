@@ -9,6 +9,7 @@
 package schemacrawler.semantic.generate;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.nullValue;
 import static org.mockito.Mockito.mock;
@@ -86,6 +87,19 @@ public class ColumnContributorTest {
     assertThat(node("NOTES").hasProperty(SHACLM.maxLength), is(false));
     assertThat(node("CODE").hasProperty(SHACLM.maxLength), is(false));
     assertThat(node("PRICE").hasProperty(SHACLM.maxLength), is(false));
+    assertThat(node("TITLE").hasProperty(SHACLM.in), is(false));
+  }
+
+  @Test
+  public void enumeratedColumnHasAllowedValues() {
+    table.addEnumeratedColumn("MOOD");
+    contributor.contribute(table, tableNode);
+
+    assertThat(
+        model.getList(node("MOOD").getProperty(SHACLM.in).getResource()).asJavaList().stream()
+            .map(value -> value.asLiteral().getString())
+            .toList(),
+        contains("VALUE1", "VALUE2"));
   }
 
   @Test

@@ -12,7 +12,6 @@ import static java.nio.file.Files.lines;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.matchesPattern;
 import static org.hamcrest.collection.IsEmptyCollection.empty;
 import static org.hamcrest.collection.IsEmptyCollection.emptyCollectionOf;
@@ -86,8 +85,40 @@ public class PostgreSQLEnumColumnTest extends BaseAdditionalDatabaseTest {
     assertThat(currentMoodColumn, notNullValue());
     assertThat(currentMoodColumn.getColumnDataType().isEnumerated(), is(true));
     assertThat(
-        currentMoodColumn.getColumnDataType().getEnumValues(),
-        containsInAnyOrder("sad", "ok", "happy"));
+        currentMoodColumn.getColumnDataType().getEnumValues(), is(List.of("sad", "ok", "happy")));
+  }
+
+  @Test
+  public void sameTypeNamesInDifferentSchemasKeepTheirOwnOrderedValues() throws Exception {
+    final String typeSchema = "enum_outside_search_path";
+    try (final Connection connection = getConnection();
+        final Statement stmt = connection.createStatement(); ) {
+      stmt.execute("CREATE SCHEMA " + typeSchema);
+      stmt.execute("CREATE TYPE " + typeSchema + ".mood AS ENUM ('low', 'high')");
+      stmt.execute("ALTER TYPE " + typeSchema + ".mood ADD VALUE 'medium' BEFORE 'high'");
+      stmt.execute(
+          "CREATE TABLE " + typeSchema + ".other_person (current_mood " + typeSchema + ".mood)");
+    }
+
+    try {
+      final Catalog catalog =
+          getCatalog(getConnectionSource(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+      final Schema publicSchema = catalog.lookupSchema("public").orElseThrow();
+      final Schema otherSchema = catalog.lookupSchema(typeSchema).orElseThrow();
+      final Table publicTable = catalog.lookupTable(publicSchema, "person").orElseThrow();
+      final Table otherTable = catalog.lookupTable(otherSchema, "other_person").orElseThrow();
+      final Column publicMood = publicTable.lookupColumn("current_mood").orElseThrow();
+      final Column otherMood = otherTable.lookupColumn("current_mood").orElseThrow();
+
+      assertThat(publicMood.getColumnDataType().getEnumValues(), is(List.of("sad", "ok", "happy")));
+      assertThat(
+          otherMood.getColumnDataType().getEnumValues(), is(List.of("low", "medium", "high")));
+    } finally {
+      try (final Connection connection = getConnection();
+          final Statement stmt = connection.createStatement(); ) {
+        stmt.execute("DROP SCHEMA IF EXISTS " + typeSchema + " CASCADE");
+      }
+    }
   }
 
   @Test

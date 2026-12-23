@@ -50,6 +50,22 @@ public class MySQLEnumDataTypeHelperTest {
   }
 
   @Test
+  public void testEnumValuesWithPunctuation() throws Exception {
+    final Column column = spy(new LightTable("table").addColumn("column"));
+    when(column.getAttribute("COLUMN_TYPE")).thenReturn("enum('a,b','it''s','x(1)','')");
+    final MySQLEnumDataTypeHelper helper = new MySQLEnumDataTypeHelper();
+
+    final EnumDataTypeInfo enumDataTypeInfo =
+        helper.getEnumDataTypeInfo(
+            column,
+            LightColumnDataTypeUtility.columnDataType("VARCHAR"),
+            TestObjectUtility.mockConnection());
+
+    assertThat(enumDataTypeInfo.getType(), is(enumerated_column));
+    assertThat(enumDataTypeInfo.getEnumValues(), is(List.of("a,b", "it's", "x(1)", "")));
+  }
+
+  @Test
   public void testBadEnumDataType() throws Exception {
     final Column column = spy(new LightTable("table").addColumn("column"));
     final ColumnDataType columnDataType = LightColumnDataTypeUtility.enumColumnDataType();
@@ -65,7 +81,8 @@ public class MySQLEnumDataTypeHelperTest {
           "enum(abc)",
           "enum('abc)",
           "enum(  )",
-          "enum(')"
+          "enum(')",
+          "enum('valid', invalid)"
         }) {
       when(column.getAttribute("COLUMN_TYPE")).thenReturn(badValue);
 

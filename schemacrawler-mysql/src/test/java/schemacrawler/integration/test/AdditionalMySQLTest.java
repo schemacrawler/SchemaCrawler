@@ -10,6 +10,7 @@ package schemacrawler.integration.test;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
@@ -23,8 +24,13 @@ import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource
 import static us.fatehi.test.utility.extensions.FileHasContent.hasSameContentAs;
 import static us.fatehi.test.utility.extensions.FileHasContent.outputOf;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,6 +50,7 @@ import schemacrawler.schemacrawler.LimitOptionsBuilder;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.schemacrawler.SchemaRetrievalOptions;
 import schemacrawler.schemacrawler.SchemaRetrievalOptionsBuilder;
+import schemacrawler.semantic.command.RdfOutputFormat;
 import schemacrawler.test.utility.BaseAdditionalDatabaseTest;
 import schemacrawler.test.utility.DisableLogging;
 import schemacrawler.tools.command.text.schema.options.SchemaTextOptions;
@@ -111,6 +118,60 @@ public class AdditionalMySQLTest extends BaseAdditionalDatabaseTest {
     assertThat(sizeColumn, notNullValue());
     final List<String> enumValues = sizeColumn.getColumnDataType().getEnumValues();
     assertThat(enumValues, containsInAnyOrder("small", "medium", "large"));
+  }
+
+  @Test
+  public void rdfCommandWritesEnumValues() throws Exception {
+    try (final Connection connection = getConnection();
+        final Statement stmt = connection.createStatement(); ) {
+      stmt.execute("CREATE TABLE enum_values (mood ENUM('sad', 'ok', 'happy'))");
+    }
+
+    final SchemaCrawlerExecutable executable = new SchemaCrawlerExecutable("rdf");
+    executable.setSchemaCrawlerOptions(schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+    final Path outputFile =
+        executableExecution(getConnectionSource(), executable, RdfOutputFormat.turtle);
+    final String output = Files.readString(outputFile);
+
+    assertThat(output, containsString("sh:in"));
+    assertThat(output, containsString("\"sad\""));
+    assertThat(output, containsString("\"ok\""));
+    assertThat(output, containsString("\"happy\""));
+  }
+
+  @Test
+  public void enumValuesWithBackslashMatchStoredValues() throws Exception {
+    final String backslashValue = "back\\slash";
+    try (final Connection connection = getConnection();
+        final Statement stmt = connection.createStatement(); ) {
+      stmt.execute("CREATE TABLE enum_backslash (mood ENUM('plain', 'back\\\\slash'))");
+      try (final PreparedStatement insert =
+          connection.prepareStatement("INSERT INTO enum_backslash VALUES (?)")) {
+        insert.setString(1, "plain");
+        insert.executeUpdate();
+        insert.setString(1, backslashValue);
+        insert.executeUpdate();
+      }
+    }
+
+    final Catalog catalog =
+        SchemaCrawlerUtility.getCatalog(
+            getConnectionSource(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+    final Schema schema = catalog.lookupSchema("test").orElseThrow();
+    final Table table = catalog.lookupTable(schema, "enum_backslash").orElseThrow();
+    final List<String> enumValues =
+        table.lookupColumn("mood").orElseThrow().getColumnDataType().getEnumValues();
+    final List<String> storedValues = new ArrayList<>();
+    try (final Connection connection = getConnection();
+        final Statement stmt = connection.createStatement();
+        final ResultSet results =
+            stmt.executeQuery("SELECT mood FROM enum_backslash ORDER BY mood")) {
+      while (results.next()) {
+        storedValues.add(results.getString(1));
+      }
+    }
+
+    assertThat(enumValues, is(storedValues));
   }
 
   @BeforeEach

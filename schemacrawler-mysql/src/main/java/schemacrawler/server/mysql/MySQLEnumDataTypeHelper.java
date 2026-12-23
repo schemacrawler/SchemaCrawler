@@ -10,7 +10,6 @@ package schemacrawler.server.mysql;
 
 import static java.util.Objects.requireNonNull;
 import static java.util.regex.Pattern.CASE_INSENSITIVE;
-import static us.fatehi.utility.CollectionsUtility.splitList;
 import static us.fatehi.utility.Utility.isBlank;
 
 import java.sql.Connection;
@@ -26,30 +25,80 @@ import schemacrawler.schema.ColumnDataType;
 
 public class MySQLEnumDataTypeHelper implements EnumDataTypeHelper {
 
-  private static Pattern enumPattern = Pattern.compile("enum.*\\((.*)\\)", CASE_INSENSITIVE);
+  private static final Pattern ENUM_PATTERN =
+      Pattern.compile("^enum\\s*\\((.*)\\)$", CASE_INSENSITIVE | Pattern.DOTALL);
+
+  private static char unescape(final char escaped) {
+    return switch (escaped) {
+      case '0' -> '\0';
+      case 'b' -> '\b';
+      case 'n' -> '\n';
+      case 'r' -> '\r';
+      case 't' -> '\t';
+      case 'Z' -> 0x1A;
+      default -> escaped;
+    };
+  }
 
   private static List<String> getEnumValues(final Column column) {
     requireNonNull(column, "No column provided");
-    final ArrayList<String> enumValues = new ArrayList<>();
 
     final String columnTypeString = column.getAttribute("COLUMN_TYPE");
     if (isBlank(columnTypeString)) {
-      return enumValues;
+      return List.of();
     }
-    final Matcher matcher = enumPattern.matcher(columnTypeString);
+    final Matcher matcher = ENUM_PATTERN.matcher(columnTypeString.trim());
     if (!matcher.matches()) {
-      return enumValues;
+      return List.of();
     }
-    final String group = matcher.group(1);
-    if (!isBlank(group)) {
-      final String[] enumValuesQuoted = splitList(group);
-      for (final String enumValueQuoted : enumValuesQuoted) {
-        if (!isBlank(enumValueQuoted)
-            && enumValueQuoted.length() >= 2
-            && enumValueQuoted.startsWith("'")
-            && enumValueQuoted.endsWith("'")) {
-          final String enumValue = enumValueQuoted.substring(1, enumValueQuoted.length() - 1);
-          enumValues.add(enumValue);
+    final String valueList = matcher.group(1);
+    if (isBlank(valueList)) {
+      return List.of();
+    }
+
+    final List<String> enumValues = new ArrayList<>();
+    int position = 0;
+    while (position < valueList.length()) {
+      while (position < valueList.length() && Character.isWhitespace(valueList.charAt(position))) {
+        position++;
+      }
+      if (position == valueList.length() || valueList.charAt(position) != '\'') {
+        return List.of();
+      }
+      position++;
+
+      final StringBuilder enumValue = new StringBuilder();
+      boolean closed = false;
+      while (position < valueList.length()) {
+        final char current = valueList.charAt(position++);
+        if (current == '\\') {
+          if (position == valueList.length()) {
+            return List.of();
+          }
+          enumValue.append(unescape(valueList.charAt(position++)));
+        } else if (current == '\'') {
+          if (position < valueList.length() && valueList.charAt(position) == '\'') {
+            enumValue.append('\'');
+            position++;
+          } else {
+            closed = true;
+            break;
+          }
+        } else {
+          enumValue.append(current);
+        }
+      }
+      if (!closed) {
+        return List.of();
+      }
+      enumValues.add(enumValue.toString());
+
+      while (position < valueList.length() && Character.isWhitespace(valueList.charAt(position))) {
+        position++;
+      }
+      if (position < valueList.length()) {
+        if (valueList.charAt(position++) != ',' || position == valueList.length()) {
+          return List.of();
         }
       }
     }

@@ -10,6 +10,7 @@ package schemacrawler.semantic.render;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.anyOf;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
@@ -30,6 +31,8 @@ import org.apache.jena.query.Dataset;
 import org.apache.jena.query.DatasetFactory;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFList;
+import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
@@ -140,6 +143,42 @@ public class RdfRendererTest {
     final Model parsed = ModelFactory.createDefaultModel();
     RDFDataMgr.read(parsed, new ByteArrayInputStream(out.toByteArray()), langOf(format));
     assertThat(format.name(), parsed.isIsomorphicWith(model), is(true));
+  }
+
+  @ParameterizedTest
+  @EnumSource(
+      value = RdfOutputFormat.class,
+      names = {"turtle", "ntriples", "nquads", "trig"})
+  public void enumeratedValuesRoundTripInOrderAndOutputIsReproducible(
+      final RdfOutputFormat format) {
+    final Model model = validModel();
+    final Resource property = model.getResource(EX + "PUBLIC/BÜCHER#TITEL");
+    property.addProperty(
+        SHACLM.in,
+        model.createList(
+            new RDFNode[] {
+              model.createLiteral("sad"), model.createLiteral("ok"), model.createLiteral("happy")
+            }));
+
+    final ByteArrayOutputStream firstOutput = new ByteArrayOutputStream();
+    final ByteArrayOutputStream secondOutput = new ByteArrayOutputStream();
+    renderer.render(model, format, firstOutput);
+    renderer.render(model, format, secondOutput);
+
+    assertThat(
+        firstOutput.toString(StandardCharsets.UTF_8),
+        is(secondOutput.toString(StandardCharsets.UTF_8)));
+    final Model parsed = ModelFactory.createDefaultModel();
+    RDFDataMgr.read(parsed, new ByteArrayInputStream(firstOutput.toByteArray()), langOf(format));
+    final RDFList values =
+        parsed
+            .getResource(EX + "PUBLIC/BÜCHER#TITEL")
+            .getProperty(SHACLM.in)
+            .getObject()
+            .as(RDFList.class);
+    assertThat(
+        values.asJavaList().stream().map(value -> value.asLiteral().getString()).toList(),
+        contains("sad", "ok", "happy"));
   }
 
   /**

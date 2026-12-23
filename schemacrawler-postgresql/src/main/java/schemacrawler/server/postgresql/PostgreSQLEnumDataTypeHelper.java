@@ -6,22 +6,19 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-
 package schemacrawler.server.postgresql;
 
+import static java.util.Objects.requireNonNull;
 import static us.fatehi.utility.database.DatabaseUtility.checkConnection;
-import static us.fatehi.utility.database.DatabaseUtility.readResultsVector;
+
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import static java.util.Objects.requireNonNull;
 import schemacrawler.plugin.EnumDataTypeHelper;
 import schemacrawler.plugin.EnumDataTypeInfo;
 import schemacrawler.plugin.EnumDataTypeInfo.EnumDataTypeTypes;
@@ -36,26 +33,27 @@ public class PostgreSQLEnumDataTypeHelper implements EnumDataTypeHelper {
       Logger.getLogger(PostgreSQLEnumDataTypeHelper.class.getName());
 
   private static List<String> getEnumValues(
-      final ColumnDataType columnDataType, final Connection connection) {
-    requireNonNull(columnDataType, "No column provided");
+      final Column column, final ColumnDataType columnDataType, final Connection connection) {
+    requireNonNull(column, "No column provided");
+    requireNonNull(columnDataType, "No column data type provided");
     final Query query =
         QueryUtility.getQueryFromResource(
             "Get enum values for column data type", "/postgresql.information_schema/PG_ENUM.sql");
-    try (final Statement statement = connection.createStatement(); ) {
-      final ResultSet resultSet =
-          QueryUtility.executeAgainstColumnDataType(query, statement, columnDataType);
-      final List<String> enumValues = readResultsVector(resultSet, 4);
+    final List<String> enumValues = new ArrayList<>();
+    try (final PreparedStatement statement = connection.prepareStatement(query.query()); ) {
+      statement.setString(1, column.getParent().getSchema().getName());
+      statement.setString(2, column.getParent().getName());
+      statement.setString(3, column.getName());
+      statement.setString(4, columnDataType.getName());
+      final ResultSet resultSet = statement.executeQuery();
+      while (resultSet.next()) {
+        enumValues.add(resultSet.getString(4));
+      }
       return enumValues;
     } catch (final SQLException e) {
       LOGGER.log(Level.WARNING, e, new StringFormat("Error executing <%s>", query));
     }
-    return new ArrayList<>();
-  }
-
-  private final Set<ColumnDataType> visitedDataTypes;
-
-  public PostgreSQLEnumDataTypeHelper() {
-    visitedDataTypes = ConcurrentHashMap.newKeySet();
+    return List.of();
   }
 
   @Override
@@ -64,29 +62,18 @@ public class PostgreSQLEnumDataTypeHelper implements EnumDataTypeHelper {
 
     requireNonNull(columnDataType, "No column data type provided");
 
-    if (visitedDataTypes.contains(columnDataType)) {
-      final EnumDataTypeTypes enumType;
-      if (columnDataType.isEnumerated()) {
-        enumType = EnumDataTypeTypes.enumerated_data_type;
-      } else {
-        enumType = EnumDataTypeTypes.not_enumerated;
-      }
-      return new EnumDataTypeInfo(enumType, columnDataType.getEnumValues());
-    }
-
     try {
       checkConnection(connection);
     } catch (final SQLException e) {
       LOGGER.log(Level.WARNING, "Could not obtain enumerated column values", e);
     }
-    final List<String> enumValues = getEnumValues(columnDataType, connection);
-    visitedDataTypes.add(columnDataType);
+    final List<String> enumValues = getEnumValues(column, columnDataType, connection);
 
     final EnumDataTypeTypes enumType;
     if (enumValues.isEmpty()) {
       enumType = EnumDataTypeTypes.not_enumerated;
     } else {
-      enumType = EnumDataTypeTypes.enumerated_data_type;
+      enumType = EnumDataTypeTypes.enumerated_column;
     }
     return new EnumDataTypeInfo(enumType, enumValues);
   }

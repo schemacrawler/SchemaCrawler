@@ -16,17 +16,21 @@ import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 
 import java.io.StringReader;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.TreeMap;
 import org.apache.jena.graph.Graph;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
 import org.apache.jena.shacl.ShaclValidator;
 import org.apache.jena.shacl.Shapes;
 import org.apache.jena.shacl.ValidationReport;
 import org.apache.jena.shacl.validation.ReportEntry;
+import org.apache.jena.shacl.vocabulary.SHACLM;
 import org.apache.jena.sparql.path.P_Link;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -84,7 +88,20 @@ public class ShaclValidationTest {
         graph(
             BASE,
             getCatalog(connectionSource.get(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel));
+    addAllowedValues(model, SALES_SCHEMA + "REGIONS#CITY", "Boston", "Paris", "Cambridge");
+    addAllowedValues(model, SALES_SCHEMA + "SALES#SALESDATAID", "1", "2");
     shapes = Shapes.parse(model);
+  }
+
+  private static void addAllowedValues(
+      final Model model, final String propertyPath, final String... values) {
+    final Resource propertyShape =
+        model.listResourcesWithProperty(SHACLM.path, model.createResource(propertyPath)).next();
+    final RDFNode[] literals =
+        Arrays.stream(values)
+            .map(value -> (RDFNode) model.createLiteral(value))
+            .toArray(RDFNode[]::new);
+    propertyShape.addProperty(SHACLM.in, model.createList(literals));
   }
 
   /** Checks the column shape and predicate that the only violation of the data names. */
@@ -118,6 +135,13 @@ public class ShaclValidationTest {
   @Test
   public void conformingDataHasNoViolations() {
     assertThat(violations(CONFORMING), is(Map.of()));
+  }
+
+  @Test
+  public void enumValueViolation() {
+    final String data = CONFORMING.replace("\"Boston\"", "\"London\"");
+    assertThat(violations(data), is(Map.of("InConstraintComponent", 1)));
+    assertSalesColumnViolation(data, "REGIONS/CITY");
   }
 
   @Test
@@ -165,7 +189,7 @@ public class ShaclValidationTest {
   }
 
   @Test
-  public void nullGivesNoTripleAndNoViolationWhenTheColumnIsNullable() {
+  public void missingNullableEnumValueIsAllowed() {
     // The sale has no SALESDATAID, BOOKID and COUPON_ID triples, since those are
     // NULL
     assertThat(CONFORMING.contains("SALESDATAID"), is(false));
