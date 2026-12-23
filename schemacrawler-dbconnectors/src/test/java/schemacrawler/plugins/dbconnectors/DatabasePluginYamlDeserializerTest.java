@@ -8,8 +8,9 @@
 
 package schemacrawler.plugins.dbconnectors;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.nullValue;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -48,7 +49,7 @@ class DatabasePluginYamlDeserializerTest {
     final DatabaseConnectorDefinition definition =
         deserializer.parse(new FileInputResource(yamlFile));
 
-    assertNull(definition.databaseServerType().server());
+    assertThat(definition.databaseServerType().server(), is(nullValue()));
   }
 
   @Test
@@ -71,7 +72,7 @@ class DatabasePluginYamlDeserializerTest {
     final DatabaseConnectorDefinition definition =
         deserializer.parse(new FileInputResource(yamlFile));
 
-    assertNull(definition.databaseServerType().server());
+    assertThat(definition.databaseServerType().server(), is(nullValue()));
   }
 
   @Test
@@ -105,20 +106,20 @@ class DatabasePluginYamlDeserializerTest {
     final DatabaseConnectorDefinition definition =
         deserializer.parse(new FileInputResource(yamlFile));
 
-    assertEquals("unit-test", definition.databaseServerType().server());
-    assertEquals("Unit Test DB", definition.databaseServerType().name());
-    assertEquals("jdbc:unit://${host}:${port}/${database}", definition.urlTemplate());
+    assertThat(definition.databaseServerType().server(), is("unit-test"));
+    assertThat(definition.databaseServerType().name(), is("Unit Test DB"));
+    assertThat(definition.urlTemplate(), is("jdbc:unit://${host}:${port}/${database}"));
 
-    assertEquals("1234", definition.standardOptions().port().stringDefault());
+    assertThat(definition.standardOptions().port().stringDefault(), is("1234"));
 
     final AdditionalOptionDefinition additionalOption = definition.additionalOptions().get(0);
-    assertEquals("setting", additionalOption.name());
-    assertEquals(CommandlineOptionType.STRING, additionalOption.type());
-    assertEquals("value", additionalOption.defaultValue());
-    assertEquals("value", additionalOption.stringDefault());
+    assertThat(additionalOption.name(), is("setting"));
+    assertThat(additionalOption.type(), is(CommandlineOptionType.STRING));
+    assertThat(additionalOption.defaultValue(), is("value"));
+    assertThat(additionalOption.stringDefault(), is("value"));
 
-    assertNull(definition.schemaRetrieval().supportsCatalogs());
-    assertEquals(Boolean.TRUE, definition.schemaRetrieval().supportsSchemas());
+    assertThat(definition.schemaRetrieval().supportsCatalogs(), is(nullValue()));
+    assertThat(definition.schemaRetrieval().supportsSchemas(), is(Boolean.TRUE));
   }
 
   private Path yamlFile(final Path tempDirectory, final String yaml) throws IOException {

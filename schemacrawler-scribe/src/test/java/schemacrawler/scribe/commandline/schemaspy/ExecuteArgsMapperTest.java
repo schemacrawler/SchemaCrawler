@@ -11,10 +11,10 @@ package schemacrawler.scribe.commandline.schemaspy;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 import java.lang.reflect.Field;
 import java.util.List;
@@ -82,7 +82,9 @@ public class ExecuteArgsMapperTest {
     try {
       final Field field = target.getClass().getDeclaredField(fieldName);
       field.setAccessible(true);
-      return assertInstanceOf(fieldType, field.get(target));
+      final Object fieldValue = field.get(target);
+      assertThat(fieldValue, is(instanceOf(fieldType)));
+      return fieldType.cast(fieldValue);
     } catch (final ReflectiveOperationException e) {
       throw new RuntimeException("Could not read field <" + fieldName + ">", e);
     }

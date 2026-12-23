@@ -12,9 +12,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -89,7 +87,7 @@ public class SchemaSpyMainTest {
     final int result = schemaSpyMain.execute("-t", "pgsql");
 
     assertThat(result, is(0));
-    assertArrayEquals(new String[] {"-t", "pgsql"}, suppliedArgs.get());
+    assertThat(suppliedArgs.get(), is(new String[] {"-t", "pgsql"}));
   }
 
   @Test
@@ -117,7 +115,7 @@ public class SchemaSpyMainTest {
                 "off");
 
     assertThat(result, is(0));
-    assertTrue(Files.exists(outputFile));
+    assertThat(Files.exists(outputFile), is(true));
     try (ZipFile zipFile = new ZipFile(outputFile.toFile())) {
       assertThat(zipFile.getEntry("index.md") != null, is(true));
     }
@@ -162,22 +160,23 @@ public class SchemaSpyMainTest {
     try {
       System.setProperty("user.dir", tempDir.toString());
       final String[] effectiveArgs = PropertiesResolver.resolveEffectiveArgs("-o", "out.zip");
-      assertArrayEquals(
-          new String[] {
-            "-t",
-            "pgsql",
-            "-db",
-            "books",
-            "-host",
-            "db.example",
-            "-u",
-            "scott",
-            "-p",
-            "tiger",
-            "-o",
-            "out.zip"
-          },
-          effectiveArgs);
+      assertThat(
+          effectiveArgs,
+          is(
+              new String[] {
+                "-t",
+                "pgsql",
+                "-db",
+                "books",
+                "-host",
+                "db.example",
+                "-u",
+                "scott",
+                "-p",
+                "tiger",
+                "-o",
+                "out.zip"
+              }));
     } finally {
       System.setProperty("user.dir", previousUserDir);
     }
@@ -198,20 +197,21 @@ public class SchemaSpyMainTest {
         PropertiesResolver.resolveEffectiveArgs(
             "-configFile", propertiesFile.toString(), "-o", "out.zip");
 
-    assertArrayEquals(
-        new String[] {
-          "-t",
-          "pgsql",
-          "-db",
-          "books",
-          "-u",
-          "scott",
-          "-configFile",
-          propertiesFile.toString(),
-          "-o",
-          "out.zip"
-        },
-        effectiveArgs);
+    assertThat(
+        effectiveArgs,
+        is(
+            new String[] {
+              "-t",
+              "pgsql",
+              "-db",
+              "books",
+              "-u",
+              "scott",
+              "-configFile",
+              propertiesFile.toString(),
+              "-o",
+              "out.zip"
+            }));
   }
 
   @Test
@@ -229,7 +229,7 @@ public class SchemaSpyMainTest {
       System.setProperty("user.dir", tempDir.toString());
       final String[] effectiveArgs =
           PropertiesResolver.resolveEffectiveArgs("-db", "booksFromCli", "-u", "userFromCli");
-      assertArrayEquals(new String[] {"-db", "booksFromCli", "-u", "userFromCli"}, effectiveArgs);
+      assertThat(effectiveArgs, is(new String[] {"-db", "booksFromCli", "-u", "userFromCli"}));
     } finally {
       System.setProperty("user.dir", previousUserDir);
     }
@@ -250,11 +250,12 @@ public class SchemaSpyMainTest {
     try {
       System.setProperty("user.dir", tempDir.toString());
       final String[] effectiveArgs = PropertiesResolver.resolveEffectiveArgs("-o", "out.zip");
-      assertArrayEquals(
-          new String[] {
-            "-t", "pgsql", "-db", "books", "-host", "db.example", "-u", "scott", "-o", "out.zip"
-          },
-          effectiveArgs);
+      assertThat(
+          effectiveArgs,
+          is(
+              new String[] {
+                "-t", "pgsql", "-db", "books", "-host", "db.example", "-u", "scott", "-o", "out.zip"
+              }));
     } finally {
       System.setProperty("user.dir", previousUserDir);
     }
@@ -266,7 +267,7 @@ public class SchemaSpyMainTest {
     try {
       System.setProperty("user.dir", tempDir.toString());
       final String[] effectiveArgs = PropertiesResolver.resolveEffectiveArgs("-t", "pgsql");
-      assertArrayEquals(new String[] {"-t", "pgsql"}, effectiveArgs);
+      assertThat(effectiveArgs, is(new String[] {"-t", "pgsql"}));
     } finally {
       System.setProperty("user.dir", previousUserDir);
     }

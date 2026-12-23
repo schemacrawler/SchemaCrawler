@@ -3,7 +3,7 @@ package schemacrawler.test;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.hamcrest.Matchers.nullValue;
 
 import org.jgrapht.Graph;
 import org.jgrapht.graph.DirectedPseudograph;
@@ -25,7 +25,7 @@ class SchemaEdgeTest {
     assertThat(first, is(not(second)));
     assertThat(first.getEdgeType(), is(EdgeType.FOREIGN_KEY));
     assertThat(first.getReferenceKey(), is(key));
-    assertNull(new SchemaEdge(EdgeType.VIEW_DEPENDENCY, null).getReferenceKey());
+    assertThat(new SchemaEdge(EdgeType.VIEW_DEPENDENCY, null).getReferenceKey(), is(nullValue()));
 
     final DatabaseObjectVertexId source =
         new DatabaseObjectVertexId(new NamedObjectKey("ORDERS"), SimpleDatabaseObjectType.table);
