@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
 import schemacrawler.importance.model.VertexUtility;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.NamedObjectKey;
 import schemacrawler.schema.Procedure;
 import schemacrawler.schema.Synonym;
@@ -15,7 +16,6 @@ import schemacrawler.schema.View;
 import schemacrawler.schemacrawler.SchemaReference;
 import schemacrawler.test.utility.crawl.LightProcedure;
 import schemacrawler.test.utility.crawl.LightSynonym;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 
 class VertexIdFactoryTest {
 
@@ -28,9 +28,8 @@ class VertexIdFactoryTest {
     final Procedure procedure = new LightProcedure(schema, "REFRESH_ORDERS");
     final Synonym synonym = new LightSynonym(schema, "CUSTOMERS_ALIAS");
 
-    assertThat(VertexUtility.createVertexId(view).type(), is(SimpleDatabaseObjectType.view));
-    assertThat(
-        VertexUtility.createVertexId(procedure).type(), is(SimpleDatabaseObjectType.procedure));
-    assertThat(VertexUtility.createVertexId(synonym).type(), is(SimpleDatabaseObjectType.synonym));
+    assertThat(VertexUtility.createVertexId(view).type(), is(ConceptualObjectType.view));
+    assertThat(VertexUtility.createVertexId(procedure).type(), is(ConceptualObjectType.procedure));
+    assertThat(VertexUtility.createVertexId(synonym).type(), is(ConceptualObjectType.synonym));
   }
 }

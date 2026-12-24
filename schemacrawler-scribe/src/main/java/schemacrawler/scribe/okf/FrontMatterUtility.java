@@ -9,6 +9,7 @@ package schemacrawler.scribe.okf;
 
 import java.net.URI;
 import java.time.Instant;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.TypedObject;
 import schemacrawler.scribe.okf.frontmatter.DatabaseObjectDescription;
@@ -16,7 +17,6 @@ import schemacrawler.scribe.okf.frontmatter.okf.Actor;
 import schemacrawler.scribe.okf.frontmatter.okf.Generated;
 import schemacrawler.scribe.okf.frontmatter.okf.SchemaCrawlerActor;
 import schemacrawler.scribe.okf.frontmatter.okf.Verified;
-import schemacrawler.utility.MetaDataUtility;
 import schemacrawler.utility.identity.ObjectId;
 import schemacrawler.utility.identity.ObjectIds;
 import us.fatehi.utility.UtilityMarker;
@@ -28,7 +28,7 @@ public class FrontMatterUtility {
     if (databaseObject == null) {
       return new DatabaseObjectDescription();
     }
-    final String simpleTypeName = MetaDataUtility.getSimpleTypeName(databaseObject).toString();
+    final ConceptualObjectType objectType = ConceptualObjectType.of(databaseObject).orElse(null);
     final String schemaName = databaseObject.getSchema().getFullName();
     final String name = databaseObject.getName();
     final String fullName = databaseObject.getFullName();
@@ -39,8 +39,9 @@ public class FrontMatterUtility {
       intro = databaseObject.getRemarks();
       description = intro;
     } else {
-      intro = "Description of %s %s".formatted(simpleTypeName, fullName);
-      description = "Description of " + simpleTypeName;
+      final String typeName = DatabaseObjectDescription.typeName(objectType);
+      intro = "Description of %s %s".formatted(typeName, fullName);
+      description = "Description of " + typeName;
     }
 
     final String completeType;
@@ -53,7 +54,7 @@ public class FrontMatterUtility {
     final URI resource = ObjectIds.of(databaseObject).map(ObjectId::toUri).orElse(null);
 
     return new DatabaseObjectDescription(
-        simpleTypeName, completeType, schemaName, name, fullName, description, intro, resource);
+        objectType, completeType, schemaName, name, fullName, description, intro, resource);
   }
 
   /**

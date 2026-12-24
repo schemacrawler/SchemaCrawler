@@ -28,6 +28,8 @@ import schemacrawler.loader.ermodel.summary.ERModelStats;
 import schemacrawler.loader.ermodel.summary.ERModelStatsUtility;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
+import schemacrawler.schema.ConceptualObjectType;
+import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.ForeignKey;
 import schemacrawler.schema.Routine;
 import schemacrawler.schema.SimpleTableType;
@@ -335,6 +337,16 @@ public final class ScribeSupport extends AbstractTextSupport {
   }
 
   /**
+   * Gets the object type of a database object.
+   *
+   * @param databaseObject Database object
+   * @return Object type, or null when the object is of no known kind
+   */
+  public ConceptualObjectType objectType(final DatabaseObject databaseObject) {
+    return ConceptualObjectType.of(databaseObject).orElse(null);
+  }
+
+  /**
    * Gets table attributes for template rendering.
    *
    * @param table Table
@@ -364,14 +376,19 @@ public final class ScribeSupport extends AbstractTextSupport {
    * Gets other tables, views, or routines that reference or use a table.
    *
    * @param table Table
-   * @return Union of referencing tables and views that use the table
+   * @return Union of referencing tables, views that use the table, and routines that use the table
    */
-  public Collection<Table> usedByObjects(final Table table) {
+  public Collection<DatabaseObject> usedByObjects(final Table table) {
     if (table == null) {
       return List.of();
     }
-    final Set<Table> used = new LinkedHashSet<>(referencingTables(table));
+    final Set<DatabaseObject> used = new LinkedHashSet<>(referencingTables(table));
     used.addAll(usedByViews(table));
+    for (final DatabaseObject usingObject : table.getUsedByObjects()) {
+      if (usingObject instanceof Routine) {
+        used.add(usingObject);
+      }
+    }
     return List.copyOf(used);
   }
 

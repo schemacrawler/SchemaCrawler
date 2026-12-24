@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
 import schemacrawler.importance.model.EdgeType;
 import schemacrawler.importance.model.SchemaEdge;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.NamedObjectKey;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 
 class SchemaEdgeTest {
 
@@ -28,9 +28,9 @@ class SchemaEdgeTest {
     assertThat(new SchemaEdge(EdgeType.VIEW_DEPENDENCY, null).getReferenceKey(), is(nullValue()));
 
     final DatabaseObjectVertexId source =
-        new DatabaseObjectVertexId(new NamedObjectKey("ORDERS"), SimpleDatabaseObjectType.table);
+        new DatabaseObjectVertexId(new NamedObjectKey("ORDERS"), ConceptualObjectType.table);
     final DatabaseObjectVertexId target =
-        new DatabaseObjectVertexId(new NamedObjectKey("CUSTOMERS"), SimpleDatabaseObjectType.table);
+        new DatabaseObjectVertexId(new NamedObjectKey("CUSTOMERS"), ConceptualObjectType.table);
     final Graph<DatabaseObjectVertexId, SchemaEdge> graph =
         new DirectedPseudograph<>(SchemaEdge.class);
     graph.addVertex(source);

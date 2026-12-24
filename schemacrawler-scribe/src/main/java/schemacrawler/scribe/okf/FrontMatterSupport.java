@@ -51,7 +51,7 @@ public final class FrontMatterSupport extends AbstractExecutionState {
     final DatabaseObjectDescription objectDescription = objectDescription(routine);
 
     final List<String> tags = new ArrayList<>();
-    addTag(tags, objectDescription.simpleTypeName());
+    addTag(tags, objectDescription.typeName());
 
     final Generated generated = generated();
     final OkfFrontMatter okfFrontMatter =
@@ -70,7 +70,7 @@ public final class FrontMatterSupport extends AbstractExecutionState {
     final DatabaseObjectDescription objectDescription = objectDescription(table);
 
     final List<String> tags = new ArrayList<>();
-    addTag(tags, objectDescription.simpleTypeName());
+    addTag(tags, objectDescription.typeName());
     final TableTraits tableAttributes = TableImportanceUtility.tableTraitsfrom(table);
     tags.addAll(frontMatterYamlUtility.toTags(tableAttributes));
 

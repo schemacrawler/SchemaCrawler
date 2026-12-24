@@ -31,13 +31,13 @@ import schemacrawler.importance.options.ImportanceOptionsBuilder;
 import schemacrawler.importance.report.ImportanceReportEntry;
 import schemacrawler.importance.report.ImportanceReportGenerator;
 import schemacrawler.inclusionrule.RegularExpressionRule;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.NamedObjectKey;
 import schemacrawler.schema.Table;
 import schemacrawler.test.utility.LightImportanceModel;
 import schemacrawler.test.utility.crawl.LightTable;
 import schemacrawler.tools.utility.TableCounts;
 import schemacrawler.tools.utility.TableTraits;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 
 class ReportServiceTest {
 
@@ -64,7 +64,7 @@ class ReportServiceTest {
   }
 
   private static DatabaseObjectVertexId node(final String name) {
-    return new DatabaseObjectVertexId(new NamedObjectKey(name), SimpleDatabaseObjectType.table);
+    return new DatabaseObjectVertexId(new NamedObjectKey(name), ConceptualObjectType.table);
   }
 
   private static ImportanceOptions options(final String pattern, final int maxImportantTables) {

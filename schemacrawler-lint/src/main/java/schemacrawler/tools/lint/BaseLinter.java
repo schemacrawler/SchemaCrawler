@@ -21,6 +21,7 @@ import schemacrawler.filter.NamedObjectFilters;
 import schemacrawler.inclusionrule.IncludeAll;
 import schemacrawler.inclusionrule.InclusionRule;
 import schemacrawler.schema.Column;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.CrawlInfo;
 import schemacrawler.schema.Table;
 import schemacrawler.tools.lint.config.LinterConfig;
@@ -77,21 +78,21 @@ public abstract class BaseLinter extends AbstractLinter {
   }
 
   protected final void addCatalogLint(final String message) {
-    addLint(LintObjectType.catalog, getCatalog(), message, null);
+    addLint(ConceptualObjectType.catalog, getCatalog(), message, null);
   }
 
   protected final <V extends Serializable> void addCatalogLint(
       final String message, final V value) {
-    addLint(LintObjectType.catalog, getCatalog(), message, value);
+    addLint(ConceptualObjectType.catalog, getCatalog(), message, value);
   }
 
   protected final void addTableLint(final Table table, final String message) {
-    addLint(LintObjectType.table, table, message, null);
+    addLint(ConceptualObjectType.table, table, message, null);
   }
 
   protected final <V extends Serializable> void addTableLint(
       final Table table, final String message, final V value) {
-    addLint(LintObjectType.table, table, message, value);
+    addLint(ConceptualObjectType.table, table, message, value);
   }
 
   protected void end(final Connection connection) {

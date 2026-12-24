@@ -35,12 +35,12 @@ import schemacrawler.importance.report.ImportanceReportEntry;
 import schemacrawler.importance.report.ImportanceReportGenerator;
 import schemacrawler.importance.report.JsonUtility;
 import schemacrawler.inclusionrule.RegularExpressionRule;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.Table;
 import schemacrawler.test.utility.LightImportanceModel;
 import schemacrawler.test.utility.crawl.LightTable;
 import schemacrawler.tools.utility.TableCounts;
 import schemacrawler.tools.utility.TableTraits;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 import schemacrawler.vocabulary.TermUsage;
 import schemacrawler.vocabulary.TestVocabularies;
 import schemacrawler.vocabulary.Vocabulary;
@@ -82,7 +82,7 @@ class ImportanceReportTermsTest {
   }
 
   private static DatabaseObjectVertexId node(final Table table) {
-    return new DatabaseObjectVertexId(table.key(), SimpleDatabaseObjectType.table);
+    return new DatabaseObjectVertexId(table.key(), ConceptualObjectType.table);
   }
 
   private static Table table(final String name, final int importanceScore) {

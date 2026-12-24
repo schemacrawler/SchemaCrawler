@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.NamedObjectKey;
 import schemacrawler.schema.Table;
 import us.fatehi.utility.Multimap;
@@ -52,7 +53,7 @@ public final class Lints implements Options, Iterable<Lint<? extends Serializabl
   public List<Lint<?>> getCatalogLints() {
     final List<Lint<? extends Serializable>> catalogLints =
         allLints.stream()
-            .filter(lint -> lint.getObjectType() == LintObjectType.catalog)
+            .filter(lint -> lint.getObjectType() == ConceptualObjectType.catalog)
             .collect(Collectors.toList());
 
     final List<Lint<?>> lints = new ArrayList<>(catalogLints);

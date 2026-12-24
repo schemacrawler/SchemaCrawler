@@ -10,18 +10,24 @@ package schemacrawler.importance.model.implementation;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.is;
+import static org.mockito.Mockito.mock;
 
 import org.jgrapht.Graph;
 import org.junit.jupiter.api.Test;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
 import schemacrawler.importance.model.EdgeType;
 import schemacrawler.importance.model.SchemaEdge;
+import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.NamedObjectKey;
 import schemacrawler.schema.Procedure;
+import schemacrawler.schema.Synonym;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.SchemaReference;
 import schemacrawler.test.utility.crawl.LightProcedure;
+import schemacrawler.test.utility.crawl.LightSynonym;
 import schemacrawler.test.utility.crawl.LightTable;
 
 class SchemaGraphAssemblyTest {
@@ -49,6 +55,20 @@ class SchemaGraphAssemblyTest {
 
     assertThat(tableSubgraph.vertexSet(), hasSize(2));
     assertThat(tableSubgraph.edgeSet(), containsInAnyOrder(foreignKey, impliedAssociation));
+  }
+
+  @Test
+  void edgeToObjectWithNoTypeIsNotAdded() {
+    final Synonym synonym = new LightSynonym(new SchemaReference(null, "PUBLIC"), "ALIAS");
+
+    final SchemaGraphAssembly assembly = new SchemaGraphAssembly();
+    assembly.addNode(synonym);
+
+    assertThat(
+        assembly.addEdge(
+            synonym, mock(DatabaseObject.class), new SchemaEdge(EdgeType.SYNONYM_RESOLUTION, null)),
+        is(false));
+    assertThat(assembly.catalogGraph().edgeSet(), is(empty()));
   }
 
   @Test

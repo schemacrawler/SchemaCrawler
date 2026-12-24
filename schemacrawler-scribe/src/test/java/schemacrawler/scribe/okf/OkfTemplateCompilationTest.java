@@ -14,6 +14,7 @@ import static org.hamcrest.Matchers.is;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,6 +22,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
+import schemacrawler.schema.ConceptualObjectType;
+import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Routine;
 import schemacrawler.schema.Schema;
 import schemacrawler.schemacrawler.SchemaReference;
@@ -37,7 +40,6 @@ import schemacrawler.test.utility.crawl.LightTrigger;
 import schemacrawler.tools.lint.LintSeverity;
 import schemacrawler.tools.lint.Lints;
 import schemacrawler.tools.state.ExecutionState;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 
 public class OkfTemplateCompilationTest {
 
@@ -69,7 +71,7 @@ public class OkfTemplateCompilationTest {
     final Routine routine = new LightProcedure(schema, "find_book");
     final CrossReferenceEntry crossReferenceEntry =
         new CrossReferenceEntry(
-            table, SimpleDatabaseObjectType.table, routine, SimpleDatabaseObjectType.procedure);
+            table, ConceptualObjectType.table, routine, ConceptualObjectType.procedure);
 
     final String resourcePath = "reports/cross-references.md";
     final Map<String, Object> model = baseModel(support, resourcePath);
@@ -160,6 +162,36 @@ public class OkfTemplateCompilationTest {
     assertThat(content, containsString("book_id"));
     assertThat(content, containsString("## Metadata"));
     assertThat(Files.exists(tempDir.resolve(resourcePath)), is(true));
+  }
+
+  @Test
+  public void linksReferencingRoutineOnTableConceptPage(@TempDir final Path tempDir)
+      throws Exception {
+    final Schema schema = new SchemaReference("PUBLIC", "BOOKS");
+    final Routine routine = new LightProcedure(schema, "find_book");
+    final LightTable table =
+        new LightTable(schema, "books") {
+          @Override
+          public Collection<DatabaseObject> getUsedByObjects() {
+            return List.of(routine);
+          }
+        };
+
+    final ScribeSupport support = newScribeSupport(LightCatalogUtility.lightCatalog(table));
+    final FrontMatterSupport frontMatter = new FrontMatterSupport();
+    support.transferState(frontMatter);
+
+    final String resourcePath = "tables/books.md";
+    final Map<String, Object> model = baseModel(support, resourcePath);
+    model.put("table", table);
+    model.put("frontMatter", frontMatter);
+
+    new TemplateRenderer(new BundleDirectoryOutput(tempDir, true))
+        .writeTemplate("table-concept.ftl", model, resourcePath);
+
+    final String content = Files.readString(tempDir.resolve(resourcePath));
+    assertThat(content, containsString(support.messages().labelReferencedBy()));
+    assertThat(content, containsString("(../routines/find_book"));
   }
 
   @Test
