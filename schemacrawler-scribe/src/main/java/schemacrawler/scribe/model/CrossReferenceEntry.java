@@ -8,12 +8,15 @@
 
 package schemacrawler.scribe.model;
 
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 
-/** One object-to-object "used by" cross-reference row for template rendering. */
+/**
+ * One object-to-object "used by" cross-reference row for template rendering. A type is null when
+ * the object is of no known kind.
+ */
 public record CrossReferenceEntry(
     DatabaseObject databaseObject,
-    SimpleDatabaseObjectType databaseObjectType,
+    ConceptualObjectType databaseObjectType,
     DatabaseObject usedByDatabaseObject,
-    SimpleDatabaseObjectType usedByDatabaseObjectType) {}
+    ConceptualObjectType usedByDatabaseObjectType) {}

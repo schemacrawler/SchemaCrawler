@@ -11,14 +11,14 @@ import schemacrawler.importance.model.DatabaseObjectVertexId;
 import schemacrawler.importance.model.EdgeType;
 import schemacrawler.importance.model.SchemaEdge;
 import schemacrawler.importance.model.TableImportanceMetrics;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.NamedObjectKey;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 
 class GraphMetricsCalculatorTest {
 
   private static DatabaseObjectVertexId node(final String name) {
     return new DatabaseObjectVertexId(
-        new NamedObjectKey("PUBLIC", name), SimpleDatabaseObjectType.table);
+        new NamedObjectKey("PUBLIC", name), ConceptualObjectType.table);
   }
 
   @Test

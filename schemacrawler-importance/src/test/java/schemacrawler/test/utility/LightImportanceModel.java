@@ -18,9 +18,9 @@ import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.importance.model.SchemaEdge;
 import schemacrawler.importance.model.TableCluster;
 import schemacrawler.importance.model.TableImportance;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Table;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 import schemacrawler.vocabulary.TestVocabularies;
 import schemacrawler.vocabulary.Vocabulary;
 
@@ -90,7 +90,7 @@ public final class LightImportanceModel implements ImportanceModel {
 
   @Override
   public Optional<Table> lookupTableByVertexId(final DatabaseObjectVertexId tableVertexId) {
-    if (tableVertexId == null || tableVertexId.type() != SimpleDatabaseObjectType.table) {
+    if (tableVertexId == null || tableVertexId.type() != ConceptualObjectType.table) {
       return Optional.empty();
     }
     return lookupByVertexId(tableVertexId).filter(Table.class::isInstance).map(Table.class::cast);

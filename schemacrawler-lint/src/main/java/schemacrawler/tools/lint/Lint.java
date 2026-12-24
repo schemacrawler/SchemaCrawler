@@ -16,13 +16,14 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.NamedObject;
 import schemacrawler.schema.NamedObjectKey;
 import us.fatehi.utility.string.SimpleToStringFunction;
 
 public final class Lint<V extends Serializable> implements Serializable {
 
-  @Serial private static final long serialVersionUID = -8627082144974643415L;
+  @Serial private static final long serialVersionUID = -8627082144974643414L;
 
   private final String lintId;
   private final String linterId;
@@ -30,14 +31,14 @@ public final class Lint<V extends Serializable> implements Serializable {
   private final String message;
   private final NamedObjectKey objectKey;
   private final String objectName;
-  private final LintObjectType objectType;
+  private final ConceptualObjectType objectType;
   private final LintSeverity severity;
   private final V value;
 
   <N extends NamedObject> Lint(
       final String linterId,
       final String linterInstanceId,
-      final LintObjectType objectType,
+      final ConceptualObjectType objectType,
       final N namedObject,
       final LintSeverity severity,
       final String message,
@@ -109,7 +110,7 @@ public final class Lint<V extends Serializable> implements Serializable {
     return objectName;
   }
 
-  public LintObjectType getObjectType() {
+  public ConceptualObjectType getObjectType() {
     return objectType;
   }
 

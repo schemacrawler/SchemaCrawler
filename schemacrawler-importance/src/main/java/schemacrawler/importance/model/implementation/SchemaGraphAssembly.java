@@ -19,6 +19,7 @@ import org.jgrapht.graph.DirectedPseudograph;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
 import schemacrawler.importance.model.SchemaEdge;
 import schemacrawler.importance.model.VertexUtility;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Table;
 
@@ -38,7 +39,7 @@ final class SchemaGraphAssembly {
   }
 
   boolean addEdge(final DatabaseObject source, final DatabaseObject target, final SchemaEdge edge) {
-    if (source == null || target == null) {
+    if (!hasObjectType(source) || !hasObjectType(target)) {
       return false;
     }
     final DatabaseObjectVertexId sourceVertexId = VertexUtility.createVertexId(source);
@@ -79,5 +80,9 @@ final class SchemaGraphAssembly {
 
   Set<DatabaseObjectVertexId> tableVertexIds() {
     return tablesByVertexId.keySet();
+  }
+
+  private static boolean hasObjectType(final DatabaseObject databaseObject) {
+    return ConceptualObjectType.of(databaseObject).isPresent();
   }
 }

@@ -48,8 +48,7 @@ public record OkfFrontMatter(
       final Verified verified,
       final LifecycleStatus status) {
     this(
-        requireNonNull(objectDescription, "No database object description provided")
-            .simpleTypeName(),
+        requireNonNull(objectDescription, "No database object description provided").typeName(),
         objectDescription.fullName(),
         objectDescription.description(),
         objectDescription.resource(),

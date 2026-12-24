@@ -24,6 +24,7 @@ import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.Routine;
 import schemacrawler.schema.Schema;
 import schemacrawler.schemacrawler.SchemaReference;
@@ -36,7 +37,6 @@ import schemacrawler.test.utility.crawl.LightCatalogUtility;
 import schemacrawler.test.utility.crawl.LightProcedure;
 import schemacrawler.test.utility.crawl.LightTable;
 import schemacrawler.tools.lint.Lints;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 
 public class OkfLinkEncodingTest {
 
@@ -64,10 +64,7 @@ public class OkfLinkEncodingTest {
         "crossReferenceEntries",
         List.of(
             new CrossReferenceEntry(
-                table,
-                SimpleDatabaseObjectType.table,
-                routine,
-                SimpleDatabaseObjectType.procedure)));
+                table, ConceptualObjectType.table, routine, ConceptualObjectType.procedure)));
 
     new TemplateRenderer(new BundleDirectoryOutput(tempDir, true))
         .writeTemplate("cross-references.ftl", model, resourcePath);

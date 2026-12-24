@@ -8,25 +8,27 @@ ${frontMatter.reportFrontMatter("Cross-references", "Cross-references between da
 <#if crossReferenceEntries?has_content>
 <@common.markdownTableHeader headers=[msg.headerName(), msg.headerType(), msg.labelReferencedBy(), msg.headerType()] />
 <#list crossReferenceEntries as entry>
+<#assign databaseObjectType = (entry.databaseObjectType!"unknown")?string>
+<#assign usedByType = (entry.usedByDatabaseObjectType!"unknown")?string>
 <#assign databaseObjectRef>
-<#if entry.databaseObjectType?string == "table" || entry.databaseObjectType?string == "view">
+<#if databaseObjectType == "table" || databaseObjectType == "view">
 <@common.tableLink table=entry.databaseObject/>
-<#elseif entry.databaseObjectType?string == "procedure" || entry.databaseObjectType?string == "function">
+<#elseif databaseObjectType == "procedure" || databaseObjectType == "function" || databaseObjectType == "routine">
 <@common.routineLink routine=entry.databaseObject/>
 <#else>
-${entry.databaseObjectName}
+${entry.databaseObject.fullName}
 </#if>
 </#assign>
 <#assign usedByRef>
-<#if entry.usedByDatabaseObjectType?string == "table" || entry.usedByDatabaseObjectType?string == "view">
+<#if usedByType == "table" || usedByType == "view">
 <@common.tableLink table=entry.usedByDatabaseObject/>
-<#elseif entry.usedByDatabaseObjectType?string == "procedure" || entry.usedByDatabaseObjectType?string == "function">
+<#elseif usedByType == "procedure" || usedByType == "function" || usedByType == "routine">
 <@common.routineLink routine=entry.usedByDatabaseObject/>
 <#else>
-${entry.usedByDatabaseObjectName}
+${entry.usedByDatabaseObject.fullName}
 </#if>
 </#assign>
-<@common.markdownTableRow values=[databaseObjectRef, entry.databaseObjectType, usedByRef, entry.usedByDatabaseObjectType] />
+<@common.markdownTableRow values=[databaseObjectRef, databaseObjectType, usedByRef, usedByType] />
 </#list>
 <#else>
 _${msg.valueNa()}_

@@ -28,6 +28,7 @@ import schemacrawler.importance.model.SchemaEdge;
 import schemacrawler.importance.model.TableImportance;
 import schemacrawler.importance.model.VertexUtility;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.ForeignKey;
 import schemacrawler.schema.NamedObjectKey;
 import schemacrawler.schema.Procedure;
@@ -40,7 +41,6 @@ import schemacrawler.schemacrawler.SchemaReference;
 import schemacrawler.test.utility.crawl.LightForeignKey;
 import schemacrawler.test.utility.crawl.LightProcedure;
 import schemacrawler.test.utility.crawl.LightTable;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 import schemacrawler.vocabulary.TestVocabularies;
 import schemacrawler.vocabulary.Vocabulary;
 import schemacrawler.vocabulary.VocabularyTerm;
@@ -191,7 +191,7 @@ class ImportanceModelBuilderTest {
         () ->
             catalogGraph.addVertex(
                 new DatabaseObjectVertexId(
-                    new NamedObjectKey("OTHER"), SimpleDatabaseObjectType.table)));
+                    new NamedObjectKey("OTHER"), ConceptualObjectType.table)));
     assertThrows(UnsupportedOperationException.class, importanceModel.getTableVertexIds()::clear);
     assertThrows(UnsupportedOperationException.class, importanceModel.getTableClusters()::clear);
   }

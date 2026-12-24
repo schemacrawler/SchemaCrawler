@@ -8,9 +8,10 @@
 package schemacrawler.scribe.okf.frontmatter;
 
 import java.net.URI;
+import schemacrawler.schema.ConceptualObjectType;
 
 public record DatabaseObjectDescription(
-    String simpleTypeName,
+    ConceptualObjectType objectType,
     String completeType,
     String schemaName,
     String name,
@@ -21,5 +22,14 @@ public record DatabaseObjectDescription(
 
   public DatabaseObjectDescription() {
     this(null, null, null, null, null, null, null, null);
+  }
+
+  /** Type text for output. */
+  public static String typeName(final ConceptualObjectType objectType) {
+    return objectType == null ? "unknown" : objectType.name();
+  }
+
+  public String typeName() {
+    return typeName(objectType);
   }
 }

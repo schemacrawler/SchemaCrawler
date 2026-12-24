@@ -11,11 +11,11 @@ package schemacrawler.importance.model;
 import static java.util.Objects.requireNonNull;
 
 import java.io.Serializable;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.NamedObjectKey;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 
 /** Identifies a schema graph vertex by its database key and object type. */
-public record DatabaseObjectVertexId(NamedObjectKey key, SimpleDatabaseObjectType type)
+public record DatabaseObjectVertexId(NamedObjectKey key, ConceptualObjectType type)
     implements Serializable {
 
   public DatabaseObjectVertexId {

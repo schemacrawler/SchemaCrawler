@@ -23,6 +23,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.ConceptualObjectType;
+import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.schemacrawler.SchemaCrawlerOptionsBuilder;
 import schemacrawler.test.utility.WithTestDatabase;
@@ -63,7 +65,7 @@ public class LintCoverageTest {
         new Lint<Serializable>(
             linter1.getLinterId(),
             linter1.getLinterInstanceId(),
-            LintObjectType.table,
+            ConceptualObjectType.table,
             catalog,
             LintSeverity.high,
             linter1.getSummary(),
@@ -72,7 +74,7 @@ public class LintCoverageTest {
         new Lint<Serializable>(
             linter1.getLinterId(),
             linter1.getLinterInstanceId(),
-            LintObjectType.table,
+            ConceptualObjectType.table,
             catalog,
             LintSeverity.medium,
             linter1.getSummary(),
@@ -96,13 +98,47 @@ public class LintCoverageTest {
         new Lint<Serializable>(
             linter1.getLinterId(),
             linter1.getLinterInstanceId(),
-            LintObjectType.table,
+            ConceptualObjectType.table,
             catalog,
             null,
             linter1.getSummary(),
             catalog);
 
     assertThat(lint1.getSeverity(), is(LintSeverity.critical));
+  }
+
+  @Test
+  public void lintOnViewIsATableLint() {
+
+    final LintCollector collector = new LintCollector();
+    final BaseLinter linter = (BaseLinter) new LinterProviderTableEmpty().newLinter(collector);
+    final Table view =
+        catalog.getTables().stream()
+            .filter(table -> table.getTableType().isView())
+            .findFirst()
+            .orElseThrow();
+
+    linter.addTableLint(view, "view lint");
+
+    assertThat(
+        collector.getLints().iterator().next().getObjectType(), is(ConceptualObjectType.table));
+  }
+
+  @Test
+  @SuppressWarnings("removal")
+  public void deprecatedAddLint() {
+
+    final LintCollector collector = new LintCollector();
+    final BaseLinter linter = (BaseLinter) new LinterProviderTableEmpty().newLinter(collector);
+    final Table table = catalog.getTables().iterator().next();
+
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> linter.addLint(LintObjectType.unknown, table, "unknown lint", null));
+    linter.addLint(LintObjectType.table, table, "table lint", null);
+
+    assertThat(
+        collector.getLints().iterator().next().getObjectType(), is(ConceptualObjectType.table));
   }
 
   @Test
@@ -118,7 +154,7 @@ public class LintCoverageTest {
             new Lint<Serializable>(
                 linter1.getLinterId(),
                 linter1.getLinterInstanceId(),
-                LintObjectType.table,
+                ConceptualObjectType.table,
                 catalog,
                 LintSeverity.high,
                 null,

@@ -6,8 +6,8 @@ import static org.hamcrest.Matchers.not;
 
 import org.junit.jupiter.api.Test;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.NamedObjectKey;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 
 class DatabaseObjectVertexIdTest {
 
@@ -15,13 +15,12 @@ class DatabaseObjectVertexIdTest {
   void distinguishesTypesWithTheSameKey() {
     final NamedObjectKey key = new NamedObjectKey("PUBLIC", "ORDERS");
     final DatabaseObjectVertexId table =
-        new DatabaseObjectVertexId(key, SimpleDatabaseObjectType.table);
-    final DatabaseObjectVertexId view =
-        new DatabaseObjectVertexId(key, SimpleDatabaseObjectType.view);
+        new DatabaseObjectVertexId(key, ConceptualObjectType.table);
+    final DatabaseObjectVertexId view = new DatabaseObjectVertexId(key, ConceptualObjectType.view);
 
     assertThat(table, is(not(view)));
     final DatabaseObjectVertexId equivalent =
-        new DatabaseObjectVertexId(key, SimpleDatabaseObjectType.table);
+        new DatabaseObjectVertexId(key, ConceptualObjectType.table);
     assertThat(table, is(equivalent));
     assertThat(table.hashCode(), is(equivalent.hashCode()));
   }

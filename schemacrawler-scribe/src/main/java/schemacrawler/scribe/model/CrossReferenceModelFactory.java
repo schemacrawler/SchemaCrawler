@@ -9,12 +9,12 @@
 package schemacrawler.scribe.model;
 
 import static java.util.Objects.requireNonNull;
-import static schemacrawler.utility.MetaDataUtility.getSimpleTypeName;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.ReferencingObject;
 import schemacrawler.schema.Routine;
@@ -46,9 +46,9 @@ public final class CrossReferenceModelFactory {
       final DatabaseObject sourceObject, final DatabaseObject usedByObject) {
     return new CrossReferenceEntry(
         sourceObject,
-        getSimpleTypeName(sourceObject),
+        ConceptualObjectType.of(sourceObject).orElse(null),
         usedByObject,
-        getSimpleTypeName(usedByObject));
+        ConceptualObjectType.of(usedByObject).orElse(null));
   }
 
   /**

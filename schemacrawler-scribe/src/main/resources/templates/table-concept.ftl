@@ -256,10 +256,10 @@ ${definitionText}
 <#if usedByObjects?has_content>
 ### ${msg.labelReferencedBy()}
 <#list usedByObjects as usedByObject>
-<#assign type = support.simpleTypeName(usedByObject)>
+<#assign type = (support.objectType(usedByObject)!"unknown")?string>
 <#if type == "table" || type == "view">
 - <@common.tableLink table=usedByObject/>
-<#elseif type == "routine" || type == "function">
+<#elseif type == "procedure" || type == "function" || type == "routine">
 - <@common.routineLink routine=usedByObject/>
 <#else>
 - ${usedByObject.fullName}

@@ -19,10 +19,10 @@ import schemacrawler.importance.model.EdgeType;
 import schemacrawler.importance.model.SchemaEdge;
 import schemacrawler.importance.path.PathFinder;
 import schemacrawler.importance.path.PathResult;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.NamedObjectKey;
 import schemacrawler.test.utility.LightImportanceModel;
 import schemacrawler.test.utility.crawl.LightTable;
-import schemacrawler.utility.MetaDataUtility.SimpleDatabaseObjectType;
 
 class PathFinderTest {
 
@@ -52,7 +52,7 @@ class PathFinderTest {
 
   private static DatabaseObjectVertexId table(final String name) {
     return new DatabaseObjectVertexId(
-        new NamedObjectKey("PUBLIC", name), SimpleDatabaseObjectType.table);
+        new NamedObjectKey("PUBLIC", name), ConceptualObjectType.table);
   }
 
   @Test
@@ -85,7 +85,7 @@ class PathFinderTest {
     final DatabaseObjectVertexId customers = table("CUSTOMERS");
     final DatabaseObjectVertexId procedure =
         new DatabaseObjectVertexId(
-            new NamedObjectKey("PUBLIC", "REFRESH_ORDERS"), SimpleDatabaseObjectType.procedure);
+            new NamedObjectKey("PUBLIC", "REFRESH_ORDERS"), ConceptualObjectType.procedure);
     final Graph<DatabaseObjectVertexId, SchemaEdge> graph =
         new DirectedPseudograph<>(SchemaEdge.class);
     graph.addVertex(orders);
@@ -153,7 +153,7 @@ class PathFinderTest {
     final DatabaseObjectVertexId customers = table("CUSTOMERS");
     final DatabaseObjectVertexId procedure =
         new DatabaseObjectVertexId(
-            new NamedObjectKey("PUBLIC", "REFRESH_ORDERS"), SimpleDatabaseObjectType.procedure);
+            new NamedObjectKey("PUBLIC", "REFRESH_ORDERS"), ConceptualObjectType.procedure);
     final PathFinder pathFinder = pathFinder(List.of(orders, customers));
 
     assertThat(pathFinder.findShortestPath(orders, customers).path(), empty());

@@ -15,6 +15,7 @@ import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import schemacrawler.schema.AttributedObject;
+import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.NamedObject;
 import schemacrawler.tools.command.AbstractCommand;
 import schemacrawler.tools.lint.config.LinterConfig;
@@ -110,7 +111,10 @@ public abstract class AbstractLinter extends AbstractCommand<LinterConfig> imple
   }
 
   protected final <N extends NamedObject & AttributedObject, V extends Serializable> void addLint(
-      final LintObjectType objectType, final N namedObject, final String message, final V value) {
+      final ConceptualObjectType objectType,
+      final N namedObject,
+      final String message,
+      final V value) {
     LOGGER.log(
         Level.FINE, new StringFormat("Found lint for %s: %s --> %s", namedObject, message, value));
     if (lintCollector != null) {
@@ -126,6 +130,22 @@ public abstract class AbstractLinter extends AbstractCommand<LinterConfig> imple
       lintCollector.addLint(namedObject, lint);
       lintCount = lintCount + 1;
     }
+  }
+
+  /**
+   * Adds a lint.
+   *
+   * @deprecated Use {@link #addLint(ConceptualObjectType, NamedObject, String, Serializable)}.
+   */
+  @Deprecated(since = "18.1.0", forRemoval = true)
+  @SuppressWarnings("removal")
+  protected final <N extends NamedObject & AttributedObject, V extends Serializable> void addLint(
+      final LintObjectType objectType, final N namedObject, final String message, final V value) {
+    requireNonNull(objectType, "Named object type not provided");
+    if (objectType == LintObjectType.unknown) {
+      throw new IllegalArgumentException("Named object type not known");
+    }
+    addLint(ConceptualObjectType.valueOf(objectType.name()), namedObject, message, value);
   }
 
   /**
