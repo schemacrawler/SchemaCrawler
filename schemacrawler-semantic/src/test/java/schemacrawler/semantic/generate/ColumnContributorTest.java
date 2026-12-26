@@ -61,12 +61,12 @@ public class ColumnContributorTest {
     column(table, "NOTE", JDBCType.VARCHAR, true);
     contributor.contribute(table, tableNode);
 
-    assertThat(bool(node("ID"), FacetIRIs.iri(ColumnAnnotation.nullable)), is(false));
-    assertThat(bool(node("ID"), FacetIRIs.iri(ColumnAnnotation.autoIncremented)), is(true));
-    assertThat(bool(node("ID"), FacetIRIs.iri(ColumnAnnotation.isSignificant)), is(true));
-    assertThat(bool(node("NOTE"), FacetIRIs.iri(ColumnAnnotation.nullable)), is(true));
-    assertThat(bool(node("NOTE"), FacetIRIs.iri(ColumnAnnotation.autoIncremented)), is(false));
-    assertThat(bool(node("NOTE"), FacetIRIs.iri(ColumnAnnotation.isSignificant)), is(false));
+    assertThat(bool(node("ID"), FacetIris.iri(ColumnAnnotation.nullable)), is(false));
+    assertThat(bool(node("ID"), FacetIris.iri(ColumnAnnotation.autoIncremented)), is(true));
+    assertThat(bool(node("ID"), FacetIris.iri(ColumnAnnotation.isSignificant)), is(true));
+    assertThat(bool(node("NOTE"), FacetIris.iri(ColumnAnnotation.nullable)), is(true));
+    assertThat(bool(node("NOTE"), FacetIris.iri(ColumnAnnotation.autoIncremented)), is(false));
+    assertThat(bool(node("NOTE"), FacetIris.iri(ColumnAnnotation.isSignificant)), is(false));
   }
 
   @Test
@@ -91,27 +91,14 @@ public class ColumnContributorTest {
   }
 
   @Test
-  public void enumeratedColumnHasAllowedValues() {
-    table.addEnumeratedColumn("MOOD");
-    contributor.contribute(table, tableNode);
-
-    assertThat(
-        model.getList(node("MOOD").getProperty(SHACLM.in).getResource()).asJavaList().stream()
-            .map(value -> value.asLiteral().getString())
-            .toList(),
-        contains("VALUE1", "VALUE2"));
-  }
-
-  @Test
   public void columnHasItsIdentifierAndNoExactMatch() {
     column(table, "TITLE", JDBCType.VARCHAR, false);
     contributor.contribute(table, tableNode);
 
     final Resource node = node("TITLE");
-    final Resource identifier =
-        model.getResource("urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/TITLE");
+    final Resource identifier = model.getResource("urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/TITLE");
     final Property identifierProperty =
-        model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier));
+        model.createProperty(FacetIris.iri(ObjectAnnotation.identifier));
     assertThat(node.hasProperty(identifierProperty, identifier), is(true));
     assertThat(node.hasProperty(SKOS.exactMatch), is(false));
   }
@@ -159,6 +146,18 @@ public class ColumnContributorTest {
         is(XSDDatatype.XSDstring));
     assertThat(node("NO_DEFAULT").hasProperty(SHACLM.defaultValue), is(false));
     assertThat(node("NO_DEFAULT").hasProperty(SHACLM.description), is(false));
+  }
+
+  @Test
+  public void enumeratedColumnHasAllowedValues() {
+    table.addEnumeratedColumn("MOOD");
+    contributor.contribute(table, tableNode);
+
+    assertThat(
+        model.getList(node("MOOD").getProperty(SHACLM.in).getResource()).asJavaList().stream()
+            .map(value -> value.asLiteral().getString())
+            .toList(),
+        contains("VALUE1", "VALUE2"));
   }
 
   @Test
@@ -219,17 +218,17 @@ public class ColumnContributorTest {
     final Resource node = node("PRICE");
     assertThat(node.getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "decimal"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ColumnAnnotation.dataType)))
+        node.getProperty(model.createProperty(FacetIris.iri(ColumnAnnotation.dataType)))
             .getString(),
         is("DECIMAL"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ColumnAnnotation.precision))).getInt(),
+        node.getProperty(model.createProperty(FacetIris.iri(ColumnAnnotation.precision))).getInt(),
         is(10));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ColumnAnnotation.scale))).getInt(),
+        node.getProperty(model.createProperty(FacetIris.iri(ColumnAnnotation.scale))).getInt(),
         is(2));
     assertThat(
-        node("RATIO").hasProperty(model.createProperty(FacetIRIs.iri(ColumnAnnotation.scale))),
+        node("RATIO").hasProperty(model.createProperty(FacetIris.iri(ColumnAnnotation.scale))),
         is(false));
     assertThat(
         node("RATIO").getProperty(SHACLM.datatype).getResource().getURI(), is(XSD + "double"));
@@ -242,12 +241,12 @@ public class ColumnContributorTest {
 
     final Resource node = node("ID");
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType)))
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.objectType)))
             .getResource()
             .getURI(),
-        is(FacetIRIs.iri(ConceptualObjectType.column)));
+        is(FacetIris.iri(ConceptualObjectType.column)));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.schema))).getString(),
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.schema))).getString(),
         is("PUBLIC"));
   }
 
@@ -258,17 +257,17 @@ public class ColumnContributorTest {
 
     final Resource node = node("ID");
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parent)))
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.parent)))
             .getResource()
             .getURI(),
         is(BOOKS));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parentIdentifier)))
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.parentIdentifier)))
             .getResource()
             .getURI(),
         is("urn:dbcatalog:v0:*:table:*/PUBLIC/BOOKS"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.name))).getString(),
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.name))).getString(),
         is("ID"));
   }
 
@@ -290,11 +289,11 @@ public class ColumnContributorTest {
     final Resource node = node("TITLE");
     assertThat(node.getProperty(SHACLM.description).getString(), is("The title"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.fullName)))
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.fullName)))
             .getString(),
         is("PUBLIC.BOOKS.TITLE"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
         is("urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/TITLE"));
@@ -306,7 +305,8 @@ public class ColumnContributorTest {
     final DirectMappingIris iris = new DirectMappingIris(BASE);
     contributor =
         new ColumnContributor(
-            new ShapeContext(mock(Catalog.class), model, iris, new IdentifierAdapter()));
+            new ShapeContext(
+                mock(Catalog.class), model, iris, new ShaclShapeIris(BASE), new IdentifierIris()));
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
   }

@@ -19,37 +19,26 @@ import schemacrawler.utility.identity.ObjectId;
 import schemacrawler.utility.identity.ObjectIds;
 
 /**
- * Adapts the identifiers of the Core identity package to Jena IRIs. The IRI is the identifier's own
+ * Gives the identifiers of the Core identity package as Jena IRIs. The IRI is the identifier's own
  * URI, unchanged; this class does no encoding of its own, so it cannot drift from Core.
  */
-final class IdentifierAdapter {
+final class IdentifierIris {
 
   private final String databaseScope;
 
-  /** Creates an adapter that gives identifiers the placeholder scope. */
-  IdentifierAdapter() {
+  /** Creates IRIs that give identifiers the placeholder scope. */
+  IdentifierIris() {
     this(ObjectId.SCOPE);
   }
 
   /**
-   * Creates an adapter.
+   * Creates the identifier IRIs.
    *
    * @param databaseScope Database scope of the identifiers
    * @throws IllegalArgumentException If the scope is not valid
    */
-  IdentifierAdapter(final String databaseScope) {
+  IdentifierIris(final String databaseScope) {
     this.databaseScope = ObjectId.requireScope(databaseScope);
-  }
-
-  /**
-   * Gets the IRI of an identifier, which is its URI.
-   *
-   * @param id Identifier, never null
-   * @return IRI
-   */
-  IRIx iri(final ObjectId id) {
-    requireNonNull(id, "No identifier provided");
-    return IRIx.create(id.toUri(databaseScope).toString());
   }
 
   /**
@@ -58,20 +47,9 @@ final class IdentifierAdapter {
    * @param databaseObject Database object
    * @return IRI, or empty if the object has no identifier, such as a key with no name
    */
-  Optional<IRIx> of(final DatabaseObject databaseObject) {
+  Optional<IRIx> ofDatabaseObject(final DatabaseObject databaseObject) {
     requireNonNull(databaseObject, "No database object provided");
     return ObjectIds.of(databaseObject).map(this::iri);
-  }
-
-  /**
-   * Gets the IRI of a schema.
-   *
-   * @param schema Schema
-   * @return IRI, or empty if the schema has no name
-   */
-  Optional<IRIx> of(final Schema schema) {
-    requireNonNull(schema, "No schema provided");
-    return ObjectIds.of(schema).map(this::iri);
   }
 
   /**
@@ -88,5 +66,27 @@ final class IdentifierAdapter {
         .map(KeyId.class::cast)
         .flatMap(keyId -> ObjectIds.keyColumn(keyId, columnName))
         .map(this::iri);
+  }
+
+  /**
+   * Gets the IRI of a schema.
+   *
+   * @param schema Schema
+   * @return IRI, or empty if the schema has no name
+   */
+  Optional<IRIx> ofSchema(final Schema schema) {
+    requireNonNull(schema, "No schema provided");
+    return ObjectIds.of(schema).map(this::iri);
+  }
+
+  /**
+   * Gets the IRI of an identifier, which is its URI.
+   *
+   * @param id Identifier, never null
+   * @return IRI
+   */
+  private IRIx iri(final ObjectId id) {
+    requireNonNull(id, "No identifier provided");
+    return IRIx.create(id.toUri(databaseScope).toString());
   }
 }

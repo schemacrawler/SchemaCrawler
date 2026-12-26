@@ -33,7 +33,7 @@ final class KeyColumnContributor {
   private final NodeWriter nodeWriter;
   private final Model model;
   private final DirectMappingIris iris;
-  private final IdentifierAdapter identifiers;
+  private final IdentifierIris identifiers;
 
   KeyColumnContributor(final ShapeContext context) {
     requireNonNull(context, "No context provided");

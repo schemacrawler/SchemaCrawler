@@ -40,8 +40,9 @@ final class ForeignKeyContributor implements TableDetailsContributor {
   private final NodeWriter nodeWriter;
   private final Model model;
   private final DirectMappingIris iris;
+  private final ShaclShapeIris shapeIris;
 
-  private final IdentifierAdapter identifiers;
+  private final IdentifierIris identifiers;
 
   private final KeyColumnContributor keyColumns;
 
@@ -50,6 +51,7 @@ final class ForeignKeyContributor implements TableDetailsContributor {
     nodeWriter = new NodeWriter(context);
     model = context.model();
     iris = context.iris();
+    shapeIris = context.shapeIris();
     identifiers = context.identifiers();
     this.keyColumns = requireNonNull(keyColumns, "No key column contributor provided");
   }
@@ -64,24 +66,25 @@ final class ForeignKeyContributor implements TableDetailsContributor {
   public void contribute(final Table table, final Resource tableNode) {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
-    final Map<String, List<ForeignKey>> byPredicate = new LinkedHashMap<>();
+    final Map<String, List<ForeignKey>> byShape = new LinkedHashMap<>();
     for (final ForeignKey foreignKey : table.getImportedForeignKeys()) {
-      byPredicate
-          .computeIfAbsent(iris.foreignKey(foreignKey).str(), key -> new ArrayList<>())
+      byShape
+          .computeIfAbsent(shapeIris.foreignKeyShape(foreignKey).str(), key -> new ArrayList<>())
           .add(foreignKey);
     }
-    for (final Map.Entry<String, List<ForeignKey>> entry : byPredicate.entrySet()) {
-      final Resource node = nodeWriter.resource(iris.linkShape(entry.getKey()));
+    for (final Map.Entry<String, List<ForeignKey>> entry : byShape.entrySet()) {
+      final Resource node = model.createResource(entry.getKey());
       tableNode.addProperty(SHACLM.property, node);
       node.addProperty(RDF.type, SHACLM.PropertyShape);
-      node.addProperty(SHACLM.path, model.createResource(entry.getKey()));
+      // The foreign keys of one shape have the same columns, so they have one path
+      node.addProperty(SHACLM.path, nodeWriter.resource(iris.foreignKey(entry.getValue().get(0))));
       addLink(table, node, entry.getValue());
     }
   }
 
   private void addForeignKey(final Table table, final Resource node, final ForeignKey foreignKey) {
     nodeWriter.addAnnotations(node, foreignKey);
-    if (identifiers.of(foreignKey).isEmpty()) {
+    if (identifiers.ofDatabaseObject(foreignKey).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
           "A foreign key on table <%s> has no name; its link property has no name or identifier"

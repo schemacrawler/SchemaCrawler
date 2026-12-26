@@ -46,7 +46,7 @@ final class NodeWriter {
 
   private final Model model;
   private final DirectMappingIris iris;
-  private final IdentifierAdapter identifiers;
+  private final IdentifierIris identifiers;
 
   /**
    * Creates a writer.
@@ -80,14 +80,14 @@ final class NodeWriter {
           }
         }
         identifiers
-            .of(parent)
+            .ofDatabaseObject(parent)
             .ifPresent(
                 iri -> node.addProperty(sc(ObjectAnnotation.parentIdentifier), resource(iri)));
       }
     }
     addExtracted(node, object, ObjectAnnotation.name, ObjectAnnotation.fullName);
     if (!isBlank(object.getName())) {
-      identifiers.of(object).ifPresent(iri -> addIdentifier(node, iri));
+      identifiers.ofDatabaseObject(object).ifPresent(iri -> addIdentifier(node, iri));
     }
     ConceptualObjectType.of(object).ifPresent(type -> addObjectType(node, type));
   }
@@ -137,7 +137,7 @@ final class NodeWriter {
   void addObjectType(final Resource node, final ConceptualObjectType type) {
     requireNonNull(node, "No node provided");
     requireNonNull(type, "No object type provided");
-    node.addProperty(sc(ObjectAnnotation.objectType), model.createResource(FacetIRIs.iri(type)));
+    node.addProperty(sc(ObjectAnnotation.objectType), model.createResource(FacetIris.iri(type)));
   }
 
   /** Adds a plain string literal, unless the value is blank. */
@@ -152,7 +152,10 @@ final class NodeWriter {
   /** Gets the node of an object by its SchemaCrawler identifier, or an anonymous node. */
   Resource identifiedOrAnonymous(final DatabaseObject object) {
     requireNonNull(object, "No database object provided");
-    return identifiers.of(object).map(this::resource).orElseGet(model::createResource);
+    return identifiers
+        .ofDatabaseObject(object)
+        .map(this::resource)
+        .orElseGet(model::createResource);
   }
 
   /** Creates an xsd:integer literal, which Jena does not create from a Java int. */
@@ -167,7 +170,7 @@ final class NodeWriter {
 
   Property sc(final SemanticAnnotation<?> term) {
     requireNonNull(term, "No annotation provided");
-    return model.createProperty(FacetIRIs.iri(term));
+    return model.createProperty(FacetIris.iri(term));
   }
 
   private void addValue(final Resource node, final Property property, final Object value) {

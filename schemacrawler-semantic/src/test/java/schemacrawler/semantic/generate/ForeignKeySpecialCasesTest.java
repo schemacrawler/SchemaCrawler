@@ -126,7 +126,11 @@ public class ForeignKeySpecialCasesTest {
     model = FacetModels.newModel();
     final ShapeContext context =
         new ShapeContext(
-            mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter());
+            mock(Catalog.class),
+            model,
+            new DirectMappingIris(BASE),
+            new ShaclShapeIris(BASE),
+            new IdentifierIris());
     contributor = new ForeignKeyContributor(context, new KeyColumnContributor(context));
     books = table("PUBLIC", "BOOKS");
     authors = table("PUBLIC", "AUTHORS");

@@ -32,7 +32,6 @@ import org.apache.jena.query.DatasetFactory;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.RDFList;
-import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
@@ -133,19 +132,6 @@ public class RdfRendererTest {
   }
 
   @ParameterizedTest
-  @EnumSource(RdfOutputFormat.class)
-  public void everyFormatRoundTrips(final RdfOutputFormat format) {
-    final Model model = validModel();
-    final ByteArrayOutputStream out = new ByteArrayOutputStream();
-    renderer.render(model, format, out);
-
-    assertThat(out.size() > 0, is(true));
-    final Model parsed = ModelFactory.createDefaultModel();
-    RDFDataMgr.read(parsed, new ByteArrayInputStream(out.toByteArray()), langOf(format));
-    assertThat(format.name(), parsed.isIsomorphicWith(model), is(true));
-  }
-
-  @ParameterizedTest
   @EnumSource(
       value = RdfOutputFormat.class,
       names = {"turtle", "ntriples", "nquads", "trig"})
@@ -156,9 +142,7 @@ public class RdfRendererTest {
     property.addProperty(
         SHACLM.in,
         model.createList(
-            new RDFNode[] {
-              model.createLiteral("sad"), model.createLiteral("ok"), model.createLiteral("happy")
-            }));
+            model.createLiteral("sad"), model.createLiteral("ok"), model.createLiteral("happy")));
 
     final ByteArrayOutputStream firstOutput = new ByteArrayOutputStream();
     final ByteArrayOutputStream secondOutput = new ByteArrayOutputStream();
@@ -179,6 +163,19 @@ public class RdfRendererTest {
     assertThat(
         values.asJavaList().stream().map(value -> value.asLiteral().getString()).toList(),
         contains("sad", "ok", "happy"));
+  }
+
+  @ParameterizedTest
+  @EnumSource(RdfOutputFormat.class)
+  public void everyFormatRoundTrips(final RdfOutputFormat format) {
+    final Model model = validModel();
+    final ByteArrayOutputStream out = new ByteArrayOutputStream();
+    renderer.render(model, format, out);
+
+    assertThat(out.size() > 0, is(true));
+    final Model parsed = ModelFactory.createDefaultModel();
+    RDFDataMgr.read(parsed, new ByteArrayInputStream(out.toByteArray()), langOf(format));
+    assertThat(format.name(), parsed.isIsomorphicWith(model), is(true));
   }
 
   /**

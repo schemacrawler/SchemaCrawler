@@ -106,10 +106,10 @@ public class ConstraintContributorTest {
     final Resource trigger = model.getResource("urn:dbcatalog:v0:*:trigger:*/PUBLIC/BOOKS/TRG_X");
     assertThat(
         check.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
-        is(FacetIRIs.iri(ConceptualObjectType.check_constraint)));
+        is(FacetIris.iri(ConceptualObjectType.check_constraint)));
     assertThat(
         trigger.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
-        is(FacetIRIs.iri(ConceptualObjectType.trigger)));
+        is(FacetIris.iri(ConceptualObjectType.trigger)));
     assertThat(check.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
     assertThat(check.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
     assertThat(trigger.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
@@ -132,7 +132,11 @@ public class ConstraintContributorTest {
     contributor =
         new ConstraintContributor(
             new ShapeContext(
-                mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter()));
+                mock(Catalog.class),
+                model,
+                new DirectMappingIris(BASE),
+                new ShaclShapeIris(BASE),
+                new IdentifierIris()));
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
   }
@@ -168,6 +172,6 @@ public class ConstraintContributorTest {
   }
 
   private Property sc(final SemanticAnnotation term) {
-    return model.createProperty(FacetIRIs.iri(term));
+    return model.createProperty(FacetIris.iri(term));
   }
 }

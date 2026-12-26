@@ -37,9 +37,9 @@ public class ConceptSchemeBuilderTest {
     assertThat(first.listResourcesWithProperty(RDF.type, SKOS.Concept).toList(), hasSize(13));
     assertThat(
         first.contains(
-            first.createResource(FacetIRIs.CONCEPT_NAMESPACE), RDF.type, SKOS.ConceptScheme),
+            first.createResource(FacetIris.CONCEPT_NAMESPACE), RDF.type, SKOS.ConceptScheme),
         is(true));
-    assertThat(first.getNsPrefixURI(FacetIRIs.CONCEPT_PREFIX), is(FacetIRIs.CONCEPT_NAMESPACE));
+    assertThat(first.getNsPrefixURI(FacetIris.CONCEPT_PREFIX), is(FacetIris.CONCEPT_NAMESPACE));
 
     final Resource marker = first.createResource("urn:test:marker");
     final Resource markerType = first.createResource("urn:test:type");
@@ -55,7 +55,7 @@ public class ConceptSchemeBuilderTest {
       // Only a request for all triples is answered in insertion order
       final List<String> predicates =
           model.getGraph().find().toList().stream()
-              .filter(triple -> triple.getSubject().getURI().equals(FacetIRIs.iri(type)))
+              .filter(triple -> triple.getSubject().getURI().equals(FacetIris.iri(type)))
               .map(triple -> triple.getPredicate().getURI())
               .toList();
       final int definition = predicates.indexOf(SKOS.definition.getURI());
@@ -65,7 +65,7 @@ public class ConceptSchemeBuilderTest {
       assertThat(
           type.name(), predicates.lastIndexOf(SKOS.altLabel.getURI()) < definition, is(true));
       final String definitionText =
-          model.getResource(FacetIRIs.iri(type)).getProperty(SKOS.definition).getString();
+          model.getResource(FacetIris.iri(type)).getProperty(SKOS.definition).getString();
       assertThat(type.name(), definitionText, is(type.definition()));
     }
   }
@@ -75,7 +75,7 @@ public class ConceptSchemeBuilderTest {
     final Model model = new ConceptSchemeBuilder().build();
 
     for (final ConceptualObjectType type : ConceptSchemeBuilder.publishedTypes()) {
-      final Resource concept = model.getResource(FacetIRIs.iri(type));
+      final Resource concept = model.getResource(FacetIris.iri(type));
       final List<Statement> preferred = concept.listProperties(SKOS.prefLabel).toList();
       assertThat(type.name(), preferred, hasSize(1));
       assertThat(type.name(), preferred.get(0).getString(), is(type.preferredLabel()));
@@ -127,7 +127,7 @@ public class ConceptSchemeBuilderTest {
       assertThat(type.name(), ConceptSchemeBuilder.publishedTypes().contains(type), is(false));
       assertThat(
           type.name(),
-          model.containsResource(model.createResource(FacetIRIs.iri(type))),
+          model.containsResource(model.createResource(FacetIris.iri(type))),
           is(false));
     }
   }

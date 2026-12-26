@@ -23,6 +23,7 @@ import schemacrawler.schema.Table;
 public final class ShapesFacetBuilder implements ModelBuilder {
 
   private final DirectMappingIris iris;
+  private final ShaclShapeIris shapeIris;
   private final String databaseScope;
   private final Catalog catalog;
 
@@ -35,7 +36,9 @@ public final class ShapesFacetBuilder implements ModelBuilder {
    */
   public ShapesFacetBuilder(
       final String baseIri, final String databaseScope, final Catalog catalog) {
-    iris = new DirectMappingIris(requireNonNull(baseIri, "No base IRI provided"));
+    requireNonNull(baseIri, "No base IRI provided");
+    iris = new DirectMappingIris(baseIri);
+    shapeIris = new ShaclShapeIris(baseIri);
     this.databaseScope = requireNonNull(databaseScope, "No database scope provided");
     this.catalog = requireNonNull(catalog, "No catalog provided");
   }
@@ -49,7 +52,7 @@ public final class ShapesFacetBuilder implements ModelBuilder {
   public Model build() {
     final Model model = FacetModels.newModel();
     final ShapeContext context =
-        new ShapeContext(catalog, model, iris, new IdentifierAdapter(databaseScope));
+        new ShapeContext(catalog, model, iris, shapeIris, new IdentifierIris(databaseScope));
     new CatalogContributor(context).contribute();
     for (final Schema schema : CatalogSchemas.schemasWithTables(catalog)) {
       new SchemaContributor(context, schema).contribute();

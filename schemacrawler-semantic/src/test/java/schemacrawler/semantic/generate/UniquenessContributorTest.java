@@ -80,7 +80,7 @@ public class UniquenessContributorTest {
     assertThat(
         model
             .listObjectsOfProperty(
-                node, model.createProperty(FacetIRIs.iri(KeyAnnotation.keyColumn)))
+                node, model.createProperty(FacetIris.iri(KeyAnnotation.keyColumn)))
             .toList()
             .size(),
         is(2));
@@ -105,9 +105,8 @@ public class UniquenessContributorTest {
     primaryKey(table, "PK_BOOKS", id);
     contributor.contribute(table, tableNode);
 
-    final Resource node =
-        model.getResource(BOOKS + "#unique:ID");
-    final Property identifier = model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier));
+    final Resource node = model.getResource(BOOKS + "#unique:ID");
+    final Property identifier = model.createProperty(FacetIris.iri(ObjectAnnotation.identifier));
     assertThat(identifierOf(node), is("urn:dbcatalog:v0:*:primary_key:*/PUBLIC/BOOKS/PK_BOOKS"));
     assertThat(node.hasProperty(identifier, node), is(false));
     assertThat(node.hasProperty(SKOS.exactMatch), is(false));
@@ -115,7 +114,8 @@ public class UniquenessContributorTest {
 
   @Test
   @CaptureLogs
-  public void namelessWinningKeyHasNoIdentifierAndALaterKeyDoesNotReplaceIt(final CapturedLogs logs) {
+  public void namelessWinningKeyHasNoIdentifierAndALaterKeyDoesNotReplaceIt(
+      final CapturedLogs logs) {
     final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     index(table, null, true, isbn);
     index(table, "UQ_LATER", true, isbn);
@@ -125,7 +125,7 @@ public class UniquenessContributorTest {
     final Resource node = constraint(constraints().get(0));
     assertThat(node.getURI(), is(BOOKS + "#unique:ISBN"));
     assertThat(
-        node.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier))),
+        node.hasProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.identifier))),
         is(false));
     assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
   }
@@ -146,16 +146,16 @@ public class UniquenessContributorTest {
     index(table, "UQ_ISBN_IDX", true, isbn);
     contributor.contribute(table, tableNode);
 
-    final Property typeName = model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType));
-    final Property schema = model.createProperty(FacetIRIs.iri(ObjectAnnotation.schema));
+    final Property typeName = model.createProperty(FacetIris.iri(ObjectAnnotation.objectType));
+    final Property schema = model.createProperty(FacetIris.iri(ObjectAnnotation.schema));
     final Resource pk = model.getResource(BOOKS + "#unique:ID");
     final Resource idx = model.getResource(BOOKS + "#unique:ISBN");
     assertThat(
         pk.getProperty(typeName).getResource().getURI(),
-        is(FacetIRIs.iri(ConceptualObjectType.primary_key)));
+        is(FacetIris.iri(ConceptualObjectType.primary_key)));
     assertThat(
         idx.getProperty(typeName).getResource().getURI(),
-        is(FacetIRIs.iri(ConceptualObjectType.index)));
+        is(FacetIris.iri(ConceptualObjectType.index)));
     assertThat(pk.getProperty(schema).getString(), is("PUBLIC"));
     assertThat(idx.getProperty(schema).getString(), is("PUBLIC"));
   }
@@ -170,7 +170,9 @@ public class UniquenessContributorTest {
 
     assertThat(constraints().size(), is(1));
     assertThat(constraint(constraints().get(0)).getURI(), is(BOOKS + "#unique:ID"));
-    assertThat(identifierOf(constraint(constraints().get(0))), is("urn:dbcatalog:v0:*:primary_key:*/PUBLIC/BOOKS/PK_BOOKS"));
+    assertThat(
+        identifierOf(constraint(constraints().get(0))),
+        is("urn:dbcatalog:v0:*:primary_key:*/PUBLIC/BOOKS/PK_BOOKS"));
   }
 
   @BeforeEach
@@ -178,7 +180,8 @@ public class UniquenessContributorTest {
     model = model();
     final DirectMappingIris iris = new DirectMappingIris(BASE);
     final ShapeContext context =
-        new ShapeContext(mock(Catalog.class), model, iris, new IdentifierAdapter());
+        new ShapeContext(
+            mock(Catalog.class), model, iris, new ShaclShapeIris(BASE), new IdentifierIris());
     contributor = new UniquenessContributor(context, new KeyColumnContributor(context));
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BOOKS);
@@ -190,8 +193,7 @@ public class UniquenessContributorTest {
     primaryKey(table, "PK_BOOKS", id);
     contributor.contribute(table, tableNode);
 
-    final Resource node =
-        model.getResource(BOOKS + "#unique:ID");
+    final Resource node = model.getResource(BOOKS + "#unique:ID");
     assertThat(constraints(), is(List.of(node)));
     assertThat(node.hasProperty(RDF.type, SHACLM.SPARQLConstraint), is(true));
     assertThat(node.getProperty(SHACLM.name).getString(), is("PK_BOOKS"));
@@ -212,8 +214,9 @@ public class UniquenessContributorTest {
     contributor.contribute(table, tableNode);
 
     assertThat(
-        model.getResource(BOOKS + "#unique:ISBN")
-            .hasProperty(model.createProperty(FacetIRIs.iri(IndexAnnotation.indexType))),
+        model
+            .getResource(BOOKS + "#unique:ISBN")
+            .hasProperty(model.createProperty(FacetIris.iri(IndexAnnotation.indexType))),
         is(false));
   }
 
@@ -226,7 +229,9 @@ public class UniquenessContributorTest {
 
     assertThat(constraints().size(), is(1));
     assertThat(constraint(constraints().get(0)).getURI(), is(BOOKS + "#unique:ISBN"));
-    assertThat(identifierOf(constraint(constraints().get(0))), is("urn:dbcatalog:v0:*:unique_key:*/PUBLIC/BOOKS/UQ_ISBN"));
+    assertThat(
+        identifierOf(constraint(constraints().get(0))),
+        is("urn:dbcatalog:v0:*:unique_key:*/PUBLIC/BOOKS/UQ_ISBN"));
   }
 
   @Test
@@ -238,7 +243,9 @@ public class UniquenessContributorTest {
 
     assertThat(constraints().size(), is(1));
     assertThat(constraint(constraints().get(0)).getURI(), is(BOOKS + "#unique:ISBN"));
-    assertThat(identifierOf(constraint(constraints().get(0))), is("urn:dbcatalog:v0:*:unique_key:*/PUBLIC/BOOKS/UQ_BOOKS_ISBN"));
+    assertThat(
+        identifierOf(constraint(constraints().get(0))),
+        is("urn:dbcatalog:v0:*:unique_key:*/PUBLIC/BOOKS/UQ_BOOKS_ISBN"));
   }
 
   @Test
@@ -248,34 +255,38 @@ public class UniquenessContributorTest {
     contributor.contribute(table, tableNode);
 
     assertThat(constraint(constraints().get(0)).getURI(), is(BOOKS + "#unique:ISBN"));
-    assertThat(identifierOf(constraint(constraints().get(0))), is("urn:dbcatalog:v0:*:index:*/PUBLIC/BOOKS/UQ_BOOKS_ISBN_IDX"));
+    assertThat(
+        identifierOf(constraint(constraints().get(0))),
+        is("urn:dbcatalog:v0:*:index:*/PUBLIC/BOOKS/UQ_BOOKS_ISBN_IDX"));
     assertThat(
         model.contains(
             model.getResource(
                 "urn:dbcatalog:v0:*:index:key_column:*/PUBLIC/BOOKS/UQ_BOOKS_ISBN_IDX/ISBN"),
-            model.createProperty(FacetIRIs.iri(KeyAnnotation.column)),
+            model.createProperty(FacetIris.iri(KeyAnnotation.column)),
             model.getResource(BOOKS + "#ISBN")),
         is(true));
     assertThat(
-        model.getResource(BOOKS + "#unique:ISBN")
-            .getProperty(model.createProperty(FacetIRIs.iri(IndexAnnotation.indexType)))
+        model
+            .getResource(BOOKS + "#unique:ISBN")
+            .getProperty(model.createProperty(FacetIris.iri(IndexAnnotation.indexType)))
             .getString(),
         is("hashed"));
     assertThat(
-        model.getResource(BOOKS + "#unique:ISBN")
+        model
+            .getResource(BOOKS + "#unique:ISBN")
             .getProperty(DCTerms.isPartOf)
             .getResource()
             .getURI(),
         is(BOOKS));
   }
 
-  private String identifierOf(final Resource node) {
-    return node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
-        .getResource()
-        .getURI();
-  }
-
   private List<RDFNode> constraints() {
     return model.listObjectsOfProperty(tableNode, SHACLM.sparql).toList();
+  }
+
+  private String identifierOf(final Resource node) {
+    return node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.identifier)))
+        .getResource()
+        .getURI();
   }
 }

@@ -44,18 +44,18 @@ final class UniquenessContributor implements TableDetailsContributor {
   private record Key(DatabaseObject object, List<? extends Column> columns) {}
 
   private static final Logger LOGGER = Logger.getLogger(UniquenessContributor.class.getName());
+
   private final NodeWriter nodeWriter;
-
   private final DirectMappingIris iris;
-
-  private final IdentifierAdapter identifiers;
-
+  private final ShaclShapeIris shapeIris;
+  private final IdentifierIris identifiers;
   private final KeyColumnContributor keyColumns;
 
   UniquenessContributor(final ShapeContext context, final KeyColumnContributor keyColumns) {
     requireNonNull(context, "No context provided");
     nodeWriter = new NodeWriter(context);
     iris = context.iris();
+    shapeIris = context.shapeIris();
     identifiers = context.identifiers();
     this.keyColumns = requireNonNull(keyColumns, "No key column contributor provided");
   }
@@ -80,9 +80,9 @@ final class UniquenessContributor implements TableDetailsContributor {
   }
 
   private void addConstraint(final Table table, final Resource tableNode, final Key key) {
-    final Resource node = nodeWriter.resource(iris.uniquenessShape(table, key.columns()));
+    final Resource node = nodeWriter.resource(shapeIris.uniquenessShape(table, key.columns()));
     nodeWriter.addAnnotations(node, key.object());
-    if (identifiers.of(key.object()).isEmpty()) {
+    if (identifiers.ofDatabaseObject(key.object()).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
           "A key on table <%s> has no name, so its uniqueness constraint has no name or identifier"

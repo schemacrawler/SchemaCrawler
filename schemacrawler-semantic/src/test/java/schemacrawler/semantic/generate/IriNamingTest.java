@@ -34,8 +34,10 @@ public class IriNamingTest {
   private Model model;
   private ShapeContext context;
 
-  // Known limit, shared with the Direct Mapping: a column named "ref-X" has the same predicate as a
-  // foreign key on column X, so both have the same path and the same shape IRI. The one merged shape
+  // Known limit, shared with the Direct Mapping: a column named "ref-X" has the
+  // same predicate as a
+  // foreign key on column X, so both have the same path and the same shape IRI.
+  // The one merged shape
   // has the statements of both, and data with that predicate cannot conform.
   @Test
   public void columnNamedLikeALinkPredicateSharesItsPath() throws Exception {
@@ -70,6 +72,10 @@ public class IriNamingTest {
     model = FacetModels.newModel();
     context =
         new ShapeContext(
-            mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter());
+            mock(Catalog.class),
+            model,
+            new DirectMappingIris(BASE),
+            new ShaclShapeIris(BASE),
+            new IdentifierIris());
   }
 }

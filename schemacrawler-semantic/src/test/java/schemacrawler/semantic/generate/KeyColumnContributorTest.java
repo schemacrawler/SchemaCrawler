@@ -96,7 +96,11 @@ public class KeyColumnContributorTest {
     contributor =
         new KeyColumnContributor(
             new ShapeContext(
-                mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter()));
+                mock(Catalog.class),
+                model,
+                new DirectMappingIris(BASE),
+                new ShaclShapeIris(BASE),
+                new IdentifierIris()));
     table = table("PUBLIC", "ORDER_LINES");
   }
 
@@ -118,6 +122,6 @@ public class KeyColumnContributorTest {
   }
 
   private Property sc(final SemanticAnnotation term) {
-    return model.createProperty(FacetIRIs.iri(term));
+    return model.createProperty(FacetIris.iri(term));
   }
 }

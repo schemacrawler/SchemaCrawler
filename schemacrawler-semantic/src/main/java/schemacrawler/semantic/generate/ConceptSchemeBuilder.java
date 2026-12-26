@@ -80,15 +80,15 @@ public final class ConceptSchemeBuilder implements ModelBuilder {
   @Override
   public Model build() {
     final Model model = FacetModels.newModel();
-    final Resource scheme = model.createResource(FacetIRIs.CONCEPT_NAMESPACE);
+    final Resource scheme = model.createResource(FacetIris.CONCEPT_NAMESPACE);
     scheme.addProperty(RDF.type, SKOS.ConceptScheme);
     for (final ConceptualObjectType type : PUBLISHED) {
       if (type.broader().isEmpty()) {
-        scheme.addProperty(SKOS.hasTopConcept, model.createResource(FacetIRIs.iri(type)));
+        scheme.addProperty(SKOS.hasTopConcept, model.createResource(FacetIris.iri(type)));
       }
     }
     for (final ConceptualObjectType type : PUBLISHED) {
-      final Resource concept = model.createResource(FacetIRIs.iri(type));
+      final Resource concept = model.createResource(FacetIris.iri(type));
       concept.addProperty(RDF.type, SKOS.Concept);
       concept.addProperty(SKOS.inScheme, scheme);
       concept.addProperty(SKOS.prefLabel, type.preferredLabel(), LANGUAGE);
@@ -100,10 +100,10 @@ public final class ConceptSchemeBuilder implements ModelBuilder {
         concept.addProperty(SKOS.topConceptOf, scheme);
       } else {
         concept.addProperty(
-            SKOS.broader, model.createResource(FacetIRIs.iri(type.broader().get())));
+            SKOS.broader, model.createResource(FacetIris.iri(type.broader().get())));
       }
       for (final ConceptualObjectType related : type.related()) {
-        concept.addProperty(SKOS.related, model.createResource(FacetIRIs.iri(related)));
+        concept.addProperty(SKOS.related, model.createResource(FacetIris.iri(related)));
       }
     }
     return model;

@@ -200,8 +200,7 @@ public class SemanticModelBuilderTest {
     final Node catalogNode = NodeFactory.createURI(BASE);
     final Node books = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/");
     final Node authors = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS");
-    final Node authorId =
-        NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS#shape:ID");
+    final Node authorId = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS#shape:ID");
     assertThat(subjects.get(0), is(conceptScheme));
     assertThat(subjects.indexOf(books) > subjects.indexOf(catalogNode), is(true));
     assertThat(subjects.indexOf(authors) > subjects.indexOf(books), is(true));
@@ -214,7 +213,8 @@ public class SemanticModelBuilderTest {
     final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
     final Model model = graph(BASE, catalog);
 
-    // Column and foreign key Direct Mapping IRIs are predicates of the data, so only
+    // Column and foreign key Direct Mapping IRIs are predicates of the data, so
+    // only
     // shape IRIs may be subjects with a fragment
     assertThat(
         model.listSubjects().toList().stream()
@@ -252,33 +252,6 @@ public class SemanticModelBuilderTest {
   }
 
   @Test
-  public void shapesOfTwoBaseIrisCanBeMerged(final DatabaseConnectionSource connectionSource) {
-    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
-    final Model merged = ModelFactory.createDefaultModel();
-    for (final String base : List.of(BASE, "https://test.example.org/db/")) {
-      final byte[] shapes =
-          new RdfWriter(new SemanticOptions(base, null, "*"))
-              .write(catalog, RdfOutputFormat.turtle);
-      RDFDataMgr.read(merged, new ByteArrayInputStream(shapes), Lang.TURTLE);
-    }
-
-    final List<Resource> propertyShapes =
-        merged.listSubjectsWithProperty(RDF.type, SHACLM.PropertyShape).toList();
-    assertThat(propertyShapes, is(not(empty())));
-    for (final Resource shape : propertyShapes) {
-      assertThat(shape.toString(), shape.listProperties(SHACLM.path).toList().size(), is(1));
-    }
-    final List<Resource> constraints =
-        merged.listSubjectsWithProperty(RDF.type, SHACLM.SPARQLConstraint).toList();
-    assertThat(constraints, is(not(empty())));
-    for (final Resource constraint : constraints) {
-      assertThat(
-          constraint.toString(), constraint.listProperties(SHACLM.select).toList().size(), is(1));
-    }
-    assertThat(Shapes.parse(merged).numShapes() > 0, is(true));
-  }
-
-  @Test
   public void shapesFacetStartsWithTheCatalogNode() {
     final Model model =
         SemanticModelBuilder.builder(lightCatalog())
@@ -303,6 +276,33 @@ public class SemanticModelBuilderTest {
     assertThat(model.contains(null, SHACLM.class_), is(true));
     assertThat(model.contains(null, SHACLM.message), is(false));
     assertThat(model.contains(null, SHACLM.inversePath), is(false));
+  }
+
+  @Test
+  public void shapesOfTwoBaseIrisCanBeMerged(final DatabaseConnectionSource connectionSource) {
+    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+    final Model merged = ModelFactory.createDefaultModel();
+    for (final String base : List.of(BASE, "https://test.example.org/db/")) {
+      final byte[] shapes =
+          new RdfWriter(new SemanticOptions(base, null, "*"))
+              .write(catalog, RdfOutputFormat.turtle);
+      RDFDataMgr.read(merged, new ByteArrayInputStream(shapes), Lang.TURTLE);
+    }
+
+    final List<Resource> propertyShapes =
+        merged.listSubjectsWithProperty(RDF.type, SHACLM.PropertyShape).toList();
+    assertThat(propertyShapes, is(not(empty())));
+    for (final Resource shape : propertyShapes) {
+      assertThat(shape.toString(), shape.listProperties(SHACLM.path).toList().size(), is(1));
+    }
+    final List<Resource> constraints =
+        merged.listSubjectsWithProperty(RDF.type, SHACLM.SPARQLConstraint).toList();
+    assertThat(constraints, is(not(empty())));
+    for (final Resource constraint : constraints) {
+      assertThat(
+          constraint.toString(), constraint.listProperties(SHACLM.select).toList().size(), is(1));
+    }
+    assertThat(Shapes.parse(merged).numShapes() > 0, is(true));
   }
 
   @Test
