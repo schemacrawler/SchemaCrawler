@@ -13,7 +13,7 @@ package schemacrawler.tools.lint;
  *
  * @deprecated Use {@link schemacrawler.schema.ConceptualObjectType}.
  */
-@Deprecated(since = "18.1.0", forRemoval = true)
+@Deprecated(since = "18.1.1", forRemoval = true)
 public enum LintObjectType {
   unknown,
   catalog,
