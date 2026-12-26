@@ -131,7 +131,7 @@ public class TableContributorTest {
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
-        is("urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS"));
+        is("urn:dbcatalog:v0:*:table:*/PUBLIC/BOOKS"));
     assertThat(
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.fullName)))
             .getString(),

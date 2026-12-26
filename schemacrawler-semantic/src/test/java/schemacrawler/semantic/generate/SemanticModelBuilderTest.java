@@ -200,7 +200,7 @@ public class SemanticModelBuilderTest {
     final Node books = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/");
     final Node authors = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS");
     final Node authorId =
-        NodeFactory.createURI("urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ID");
+        NodeFactory.createURI("urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ID");
     assertThat(subjects.get(0), is(conceptScheme));
     assertThat(subjects.indexOf(books) > subjects.indexOf(catalogNode), is(true));
     assertThat(subjects.indexOf(authors) > subjects.indexOf(books), is(true));
@@ -313,7 +313,7 @@ public class SemanticModelBuilderTest {
     final TestOutputStream out = new TestOutputStream();
     try (out) {
       out.write(
-          new RdfWriter(new SemanticOptions(BASE, null, "_"))
+          new RdfWriter(new SemanticOptions(BASE, null, "*"))
               .write(catalog, RdfOutputFormat.turtle));
     }
     final String expectedResource = "expected/books-database.ttl";

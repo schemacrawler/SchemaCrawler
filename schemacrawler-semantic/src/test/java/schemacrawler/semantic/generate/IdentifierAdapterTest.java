@@ -60,7 +60,7 @@ public class IdentifierAdapterTest {
     final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
     assertThat(
         adapter.of(column(table, "TITLE")).get().str(),
-        is("urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/TITLE"));
+        is("urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/TITLE"));
   }
 
   @ParameterizedTest
@@ -78,7 +78,7 @@ public class IdentifierAdapterTest {
     final KeyColumnId keyColumnId = ObjectIds.keyColumn(keyId, "ISBN").get();
     assertThat(
         adapter.iri(keyColumnId).str(),
-        is("urn:dbcatalog:v1:_:primary_key:key_column:_/PUBLIC/BOOKS/PK_BOOKS/ISBN"));
+        is("urn:dbcatalog:v0:*:primary_key:key_column:*/PUBLIC/BOOKS/PK_BOOKS/ISBN"));
     assertThat(adapter.iri(keyColumnId).str(), is(keyColumnId.toUri().toString()));
   }
 
@@ -90,7 +90,7 @@ public class IdentifierAdapterTest {
     when(index.getParent()).thenReturn(table);
     assertThat(
         adapter.ofKeyColumn(index, "TITLE").get().str(),
-        is("urn:dbcatalog:v1:_:index:key_column:_/PUBLIC/BOOKS/IDX_TITLE/TITLE"));
+        is("urn:dbcatalog:v0:*:index:key_column:*/PUBLIC/BOOKS/IDX_TITLE/TITLE"));
     assertThat(adapter.ofKeyColumn(index, null).isPresent(), is(false));
     assertThat(adapter.ofKeyColumn(index, " ").isPresent(), is(false));
   }
@@ -114,15 +114,15 @@ public class IdentifierAdapterTest {
   public void schema() {
     assertThat(
         adapter.of(new SchemaReference(null, "PUBLIC")).get().str(),
-        is("urn:dbcatalog:v1:_:schema:_/PUBLIC"));
+        is("urn:dbcatalog:v0:*:schema:*/PUBLIC"));
   }
 
   @Test
   public void schemaWithoutName() {
-    assertThat(adapter.of(new SchemaReference()).get().str(), is("urn:dbcatalog:v1:_:schema:_/_"));
+    assertThat(adapter.of(new SchemaReference()).get().str(), is("urn:dbcatalog:v0:*:schema:*/*"));
     assertThat(
         adapter.of(new SchemaReference("shop", null)).get().str(),
-        is("urn:dbcatalog:v1:_:schema:shop/_"));
+        is("urn:dbcatalog:v0:*:schema:shop/*"));
   }
 
   @Test
@@ -131,7 +131,7 @@ public class IdentifierAdapterTest {
     assertIri(table(null, "BOOKS"));
     assertThat(
         adapter.of(table(new SchemaReference(null, "PUBLIC"), "BOOKS")).get().str(),
-        is("urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS"));
+        is("urn:dbcatalog:v0:*:table:*/PUBLIC/BOOKS"));
   }
 
   private void assertIri(final DatabaseObject object) {

@@ -109,7 +109,7 @@ public class ShaclValidationTest {
     final ReportEntry entry = validate(data).getEntries().iterator().next();
     assertThat(
         entry.source().getURI(),
-        is("urn:dbcatalog:v1:_:column:PUBLIC/PUBLISHER%20SALES/" + column));
+        is("urn:dbcatalog:v0:*:column:PUBLIC/PUBLISHER%20SALES/" + column));
     assertThat(
         ((P_Link) entry.resultPath()).getNode().getURI(),
         is(SALES_SCHEMA + column.replace("/", "#")));
@@ -167,7 +167,7 @@ public class ShaclValidationTest {
     final ReportEntry entry = validate(data).getEntries().iterator().next();
     assertThat(
         entry.source().getURI(),
-        startsWith("urn:dbcatalog:v1:_:foreign_key:PUBLIC/PUBLISHER%20SALES/SALES/"));
+        startsWith("urn:dbcatalog:v0:*:foreign_key:PUBLIC/PUBLISHER%20SALES/SALES/"));
     assertThat(
         ((P_Link) entry.resultPath()).getNode().getURI(),
         is(SALES_SCHEMA + "SALES#ref-POSTALCODE;COUNTRY"));

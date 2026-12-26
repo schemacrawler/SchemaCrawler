@@ -141,13 +141,13 @@ public class SemanticCommandLineTest {
                 connectionInfo, "rdf", args("--database-scope", "example.com/books"), "ntriples"),
             StandardCharsets.UTF_8);
 
-    assertThat(local, containsString("<urn:dbcatalog:v1:_:"));
-    assertThat(scoped, containsString("<urn:dbcatalog:v1:example.com/books:"));
-    assertThat(scoped, not(containsString("urn:dbcatalog:v1:_:")));
+    assertThat(local, containsString("<urn:dbcatalog:v0:*:"));
+    assertThat(scoped, containsString("<urn:dbcatalog:v0:example.com/books:"));
+    assertThat(scoped, not(containsString("urn:dbcatalog:v0:*:")));
 
     // Apart from the scope, the graphs are the same, so no other IRI has changed
     final Model expected =
-        readNTriples(local.replace("urn:dbcatalog:v1:_:", "urn:dbcatalog:v1:example.com/books:"));
+        readNTriples(local.replace("urn:dbcatalog:v0:*:", "urn:dbcatalog:v0:example.com/books:"));
     assertThat(readNTriples(scoped).isIsomorphicWith(expected), is(true));
   }
 

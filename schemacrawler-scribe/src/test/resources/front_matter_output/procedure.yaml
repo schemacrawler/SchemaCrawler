@@ -1,7 +1,7 @@
 type: procedure
 title: PUBLIC.BOOKS.find order
 description: Description of procedure
-resource: urn:dbcatalog:v1:_:procedure:PUBLIC/BOOKS/find%20order/find%20order_specific
+resource: urn:dbcatalog:v0:*:procedure:PUBLIC/BOOKS/find%20order/find%20order_specific
 tags:
   - procedure
 generated:

@@ -19,7 +19,7 @@ _:b0    a                    sh:PropertyShape;
         sh:class             <https://example.org/db/PUBLIC/AUTHORS>;
         sc:schema            "PUBLIC";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:*/PUBLIC/BOOKS>;
         sc:objectType        scc:foreign_key;
         sc:keyColumn         _:b1 .
 

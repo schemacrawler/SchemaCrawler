@@ -265,7 +265,7 @@ public class ColumnContributorTest {
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parentIdentifier)))
             .getResource()
             .getURI(),
-        is("urn:dbcatalog:v1:_:table:_/PUBLIC/BOOKS"));
+        is("urn:dbcatalog:v0:*:table:*/PUBLIC/BOOKS"));
     assertThat(
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.name))).getString(),
         is("ID"));
@@ -296,7 +296,7 @@ public class ColumnContributorTest {
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
-        is("urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/TITLE"));
+        is("urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/TITLE"));
   }
 
   @BeforeEach
@@ -328,6 +328,6 @@ public class ColumnContributorTest {
   }
 
   private Resource node(final String column) {
-    return model.getResource("urn:dbcatalog:v1:_:column:_/PUBLIC/BOOKS/" + column);
+    return model.getResource("urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/" + column);
   }
 }

@@ -61,10 +61,10 @@ public class SemanticOptionsBuilderTest {
 
   @Test
   public void databaseScopeDefaultsAndBlankGivesTheDefault() {
-    assertThat(SemanticOptionsBuilder.builder().toOptions().databaseScope(), is("_"));
+    assertThat(SemanticOptionsBuilder.builder().toOptions().databaseScope(), is("*"));
     final Config blank = ConfigUtility.fromMap(Map.of("database-scope", "   "));
     assertThat(
-        SemanticOptionsBuilder.builder().fromConfig(blank).toOptions().databaseScope(), is("_"));
+        SemanticOptionsBuilder.builder().fromConfig(blank).toOptions().databaseScope(), is("*"));
   }
 
   @Test
@@ -207,6 +207,7 @@ public class SemanticOptionsBuilderTest {
   @ParameterizedTest
   @ValueSource(
       strings = {
+        "_",
         "books",
         "Example.com/books",
         "example.com/my books",
@@ -239,13 +240,13 @@ public class SemanticOptionsBuilderTest {
         ConfigurationException.class, () -> SemanticOptionsBuilder.builder().withFacets(List.of()));
     assertThrows(
         IllegalArgumentException.class,
-        () -> new SemanticOptions("https://a.org/", List.of(), "_"));
+        () -> new SemanticOptions("https://a.org/", List.of(), "*"));
   }
 
   @Test
   public void nullFacetsMeanAllFacets() {
     assertThat(
-        new SemanticOptions("https://a.org/", null, "_").facets(),
+        new SemanticOptions("https://a.org/", null, "*").facets(),
         is(List.of(SemanticFacet.values())));
   }
 

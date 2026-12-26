@@ -59,7 +59,7 @@ public class SchemaAndCatalogContributorTest {
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
-        is("urn:dbcatalog:v1:_:schema:_/_"));
+        is("urn:dbcatalog:v0:*:schema:*/*"));
     assertThat(logs.contains(Level.WARNING, ""), is(false));
   }
 
@@ -115,7 +115,7 @@ public class SchemaAndCatalogContributorTest {
         node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
-        is("urn:dbcatalog:v1:_:schema:_/PUBLIC"));
+        is("urn:dbcatalog:v0:*:schema:*/PUBLIC"));
     assertThat(
         node.hasProperty(DCTerms.hasPart, model.getResource(BASE + "PUBLIC/BOOKS")), is(true));
     assertThat(

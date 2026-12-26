@@ -126,7 +126,7 @@ scc:trigger  a             skos:Concept;
         rdfs:label       "PUBLIC.BOOKS";
         dcterms:title    "PUBLIC.BOOKS";
         sc:fullName      "PUBLIC.BOOKS";
-        sc:identifier    <urn:dbcatalog:v1:_:schema:PUBLIC/BOOKS>;
+        sc:identifier    <urn:dbcatalog:v0:*:schema:PUBLIC/BOOKS>;
         sc:objectType    scc:schema;
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:hasPart  <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
@@ -151,21 +151,21 @@ scc:trigger  a             skos:Concept;
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "AUTHORS";
         sc:fullName        "PUBLIC.BOOKS.AUTHORS";
-        sc:identifier      <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:identifier      <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/FIRSTNAME>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/LASTNAME>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ADDRESS1>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ADDRESS2>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/CITY>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/STATE>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/POSTALCODE>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/COUNTRY>;
-        sh:sparql          <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS> .
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/FIRSTNAME>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/LASTNAME>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ADDRESS1>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ADDRESS2>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/CITY>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/STATE>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/POSTALCODE>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/COUNTRY>;
+        sh:sparql          <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID>;
         sh:nodeKind          sh:Literal;
@@ -178,17 +178,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:name              "ID";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.ID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/FIRSTNAME>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/FIRSTNAME>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#FIRSTNAME>;
         sh:nodeKind          sh:Literal;
@@ -202,17 +202,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:name              "FIRSTNAME";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.FIRSTNAME";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/FIRSTNAME>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/FIRSTNAME>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/LASTNAME>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/LASTNAME>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#LASTNAME>;
         sh:nodeKind          sh:Literal;
@@ -226,17 +226,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:name              "LASTNAME";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.LASTNAME";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/LASTNAME>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/LASTNAME>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ADDRESS1>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ADDRESS1>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ADDRESS1>;
         sh:nodeKind          sh:Literal;
@@ -249,17 +249,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:name              "ADDRESS1";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.ADDRESS1";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ADDRESS1>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ADDRESS1>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ADDRESS2>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ADDRESS2>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ADDRESS2>;
         sh:nodeKind          sh:Literal;
@@ -272,17 +272,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:name              "ADDRESS2";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.ADDRESS2";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/ADDRESS2>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ADDRESS2>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/CITY>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/CITY>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#CITY>;
         sh:nodeKind          sh:Literal;
@@ -295,17 +295,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:name              "CITY";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.CITY";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/CITY>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/CITY>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/STATE>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/STATE>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#STATE>;
         sh:nodeKind          sh:Literal;
@@ -318,17 +318,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:name              "STATE";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.STATE";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/STATE>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/STATE>;
         sc:objectType        scc:column;
         sc:dataType          "CHARACTER";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/POSTALCODE>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/POSTALCODE>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#POSTALCODE>;
         sh:nodeKind          sh:Literal;
@@ -341,17 +341,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:name              "POSTALCODE";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.POSTALCODE";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/POSTALCODE>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/POSTALCODE>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/COUNTRY>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/COUNTRY>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORS#COUNTRY>;
         sh:nodeKind          sh:Literal;
@@ -365,31 +365,31 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:name              "COUNTRY";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.COUNTRY";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORS/COUNTRY>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/COUNTRY>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS>
+<urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORS>;
         sc:name              "PK_AUTHORS";
         sc:fullName          "PUBLIC.BOOKS.AUTHORS.PK_AUTHORS";
-        sc:identifier        <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS>;
+        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS>;
         sc:objectType        scc:primary_key;
         sh:name              "PK_AUTHORS";
         rdfs:label           "PK_AUTHORS";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/AUTHORS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS/ID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS/ID> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS/ID>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS/ID>
         sh:name        "ID";
         rdfs:label     "ID";
         sc:objectType  scc:key_column;
@@ -406,21 +406,21 @@ scc:trigger  a             skos:Concept;
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "BOOKS";
         sc:fullName        "PUBLIC.BOOKS.BOOKS";
-        sc:identifier      <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:identifier      <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/ID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/TITLE>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/DESCRIPTION>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PUBLISHERID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PUBLICATIONDATE>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PRICE>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PREVIOUSEDITIONID>;
-        sh:property        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/BOOKS/FK_PREVIOUSEDITION>;
-        sh:sparql          <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/BOOKS/PK_BOOKS>;
-        sh:sparql          <urn:dbcatalog:v1:_:index:PUBLIC/BOOKS/BOOKS/U_PREVIOUSEDITION> .
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/ID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/TITLE>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/DESCRIPTION>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PUBLISHERID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PUBLICATIONDATE>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PRICE>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PREVIOUSEDITIONID>;
+        sh:property        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/BOOKS/FK_PREVIOUSEDITION>;
+        sh:sparql          <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/BOOKS/PK_BOOKS>;
+        sh:sparql          <urn:dbcatalog:v0:*:index:PUBLIC/BOOKS/BOOKS/U_PREVIOUSEDITION> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/ID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/ID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID>;
         sh:nodeKind          sh:Literal;
@@ -434,17 +434,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:name              "ID";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.ID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/ID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/ID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/TITLE>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/TITLE>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#TITLE>;
         sh:nodeKind          sh:Literal;
@@ -459,17 +459,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:name              "TITLE";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.TITLE";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/TITLE>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/TITLE>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/DESCRIPTION>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/DESCRIPTION>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#DESCRIPTION>;
         sh:nodeKind          sh:Literal;
@@ -483,17 +483,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:name              "DESCRIPTION";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.DESCRIPTION";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/DESCRIPTION>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/DESCRIPTION>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PUBLISHERID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PUBLISHERID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#PUBLISHERID>;
         sh:nodeKind          sh:Literal;
@@ -507,17 +507,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:name              "PUBLISHERID";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.PUBLISHERID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PUBLISHERID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PUBLISHERID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PUBLICATIONDATE>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PUBLICATIONDATE>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#PUBLICATIONDATE>;
         sh:nodeKind          sh:Literal;
@@ -530,17 +530,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:name              "PUBLICATIONDATE";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.PUBLICATIONDATE";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PUBLICATIONDATE>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PUBLICATIONDATE>;
         sc:objectType        scc:column;
         sc:dataType          "DATE";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PRICE>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PRICE>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#PRICE>;
         sh:nodeKind          sh:Literal;
@@ -553,10 +553,10 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:name              "PRICE";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.PRICE";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PRICE>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PRICE>;
         sc:objectType        scc:column;
         sc:dataType          "DOUBLE";
         sc:nullable          true;
@@ -564,7 +564,7 @@ scc:trigger  a             skos:Concept;
         sc:isSignificant     false;
         sc:precision         64 .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PREVIOUSEDITIONID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PREVIOUSEDITIONID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID>;
         sh:nodeKind          sh:Literal;
@@ -576,17 +576,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:name              "PREVIOUSEDITIONID";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.PREVIOUSEDITIONID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/PREVIOUSEDITIONID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/PREVIOUSEDITIONID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/BOOKS/FK_PREVIOUSEDITION>
+<urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/BOOKS/FK_PREVIOUSEDITION>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKS#ref-PREVIOUSEDITIONID>;
         sh:maxCount          1;
@@ -595,19 +595,19 @@ scc:trigger  a             skos:Concept;
         sh:codeIdentifier    "FK_PREVIOUSEDITION";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:name              "FK_PREVIOUSEDITION";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.FK_PREVIOUSEDITION";
-        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/BOOKS/FK_PREVIOUSEDITION>;
+        sc:identifier        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/BOOKS/FK_PREVIOUSEDITION>;
         sc:objectType        scc:foreign_key;
         sh:name              "FK_PREVIOUSEDITION";
         rdfs:label           "FK_PREVIOUSEDITION";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/BOOKS/FK_PREVIOUSEDITION/PREVIOUSEDITIONID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/BOOKS/FK_PREVIOUSEDITION/PREVIOUSEDITIONID> .
 
-<urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/BOOKS/FK_PREVIOUSEDITION/PREVIOUSEDITIONID>
+<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/BOOKS/FK_PREVIOUSEDITION/PREVIOUSEDITIONID>
         sh:name        "PREVIOUSEDITIONID";
         rdfs:label     "PREVIOUSEDITIONID";
         sc:objectType  scc:key_column;
@@ -615,44 +615,44 @@ scc:trigger  a             skos:Concept;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
 
-<urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/BOOKS/PK_BOOKS>
+<urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/BOOKS/PK_BOOKS>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:name              "PK_BOOKS";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.PK_BOOKS";
-        sc:identifier        <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/BOOKS/PK_BOOKS>;
+        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/BOOKS/PK_BOOKS>;
         sc:objectType        scc:primary_key;
         sh:name              "PK_BOOKS";
         rdfs:label           "PK_BOOKS";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/BOOKS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/BOOKS/PK_BOOKS/ID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/BOOKS/PK_BOOKS/ID> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/BOOKS/PK_BOOKS/ID>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/BOOKS/PK_BOOKS/ID>
         sh:name        "ID";
         rdfs:label     "ID";
         sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
 
-<urn:dbcatalog:v1:_:index:PUBLIC/BOOKS/BOOKS/U_PREVIOUSEDITION>
+<urn:dbcatalog:v0:*:index:PUBLIC/BOOKS/BOOKS/U_PREVIOUSEDITION>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKS>;
         sc:name              "U_PREVIOUSEDITION";
         sc:fullName          "PUBLIC.BOOKS.BOOKS.U_PREVIOUSEDITION";
-        sc:identifier        <urn:dbcatalog:v1:_:index:PUBLIC/BOOKS/BOOKS/U_PREVIOUSEDITION>;
+        sc:identifier        <urn:dbcatalog:v0:*:index:PUBLIC/BOOKS/BOOKS/U_PREVIOUSEDITION>;
         sc:objectType        scc:index;
         sh:name              "U_PREVIOUSEDITION";
         rdfs:label           "U_PREVIOUSEDITION";
         sc:indexType         "other";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/BOOKS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKS#PREVIOUSEDITIONID> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:index:key_column:PUBLIC/BOOKS/BOOKS/U_PREVIOUSEDITION/PREVIOUSEDITIONID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:index:key_column:PUBLIC/BOOKS/BOOKS/U_PREVIOUSEDITION/PREVIOUSEDITIONID> .
 
-<urn:dbcatalog:v1:_:index:key_column:PUBLIC/BOOKS/BOOKS/U_PREVIOUSEDITION/PREVIOUSEDITIONID>
+<urn:dbcatalog:v0:*:index:key_column:PUBLIC/BOOKS/BOOKS/U_PREVIOUSEDITION/PREVIOUSEDITIONID>
         sh:name        "PREVIOUSEDITIONID";
         rdfs:label     "PREVIOUSEDITIONID";
         sc:objectType  scc:key_column;
@@ -668,14 +668,14 @@ scc:trigger  a             skos:Concept;
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "Celebrities";
         sc:fullName        "PUBLIC.BOOKS.\"Celebrities\"";
-        sc:identifier      <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/Celebrities>;
+        sc:identifier      <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/Celebrities>;
         sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrities/Id>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrities/NAME>;
-        sh:sparql          <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/Celebrities/PK_Celebrities> .
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrities/Id>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrities/NAME>;
+        sh:sparql          <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/Celebrities/PK_Celebrities> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrities/Id>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrities/Id>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id>;
         sh:nodeKind          sh:Literal;
@@ -688,17 +688,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/Celebrities>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/Celebrities>;
         sc:name              "Id";
         sc:fullName          "PUBLIC.BOOKS.\"Celebrities\".\"Id\"";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrities/Id>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrities/Id>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrities/NAME>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrities/NAME>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/Celebrities#NAME>;
         sh:nodeKind          sh:Literal;
@@ -711,31 +711,31 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/Celebrities>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/Celebrities>;
         sc:name              "NAME";
         sc:fullName          "PUBLIC.BOOKS.\"Celebrities\".NAME";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrities/NAME>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrities/NAME>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/Celebrities/PK_Celebrities>
+<urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/Celebrities/PK_Celebrities>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrities>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/Celebrities>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/Celebrities>;
         sc:name              "PK_Celebrities";
         sc:fullName          "PUBLIC.BOOKS.\"Celebrities\".\"PK_Celebrities\"";
-        sc:identifier        <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/Celebrities/PK_Celebrities>;
+        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/Celebrities/PK_Celebrities>;
         sc:objectType        scc:primary_key;
         sh:name              "PK_Celebrities";
         rdfs:label           "PK_Celebrities";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/Celebrities> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/Celebrities/PK_Celebrities/Id> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/Celebrities/PK_Celebrities/Id> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/Celebrities/PK_Celebrities/Id>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/Celebrities/PK_Celebrities/Id>
         sh:name        "Id";
         rdfs:label     "Id";
         sc:objectType  scc:key_column;
@@ -751,16 +751,16 @@ scc:trigger  a             skos:Concept;
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "COUPONS";
         sc:fullName        "PUBLIC.BOOKS.COUPONS";
-        sc:identifier      <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/COUPONS>;
+        sc:identifier      <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/COUPONS>;
         sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/ID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/DATA>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/COUPONS>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/BOOKS>;
-        sh:sparql          <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/COUPONS/PK_COUPONS> .
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/ID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/DATA>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/COUPONS>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/BOOKS>;
+        sh:sparql          <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/COUPONS/PK_COUPONS> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/ID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/ID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID>;
         sh:nodeKind          sh:Literal;
@@ -773,17 +773,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/COUPONS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/COUPONS>;
         sc:name              "ID";
         sc:fullName          "PUBLIC.BOOKS.COUPONS.ID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/ID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/ID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/DATA>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/DATA>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/COUPONS#DATA>;
         sh:nodeKind          sh:Literal;
@@ -795,17 +795,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/COUPONS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/COUPONS>;
         sc:name              "DATA";
         sc:fullName          "PUBLIC.BOOKS.COUPONS.DATA";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/DATA>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/DATA>;
         sc:objectType        scc:column;
         sc:dataType          "CLOB";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/COUPONS>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/COUPONS>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/COUPONS#COUPONS>;
         sh:nodeKind          sh:Literal;
@@ -818,17 +818,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/COUPONS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/COUPONS>;
         sc:name              "COUPONS";
         sc:fullName          "PUBLIC.BOOKS.COUPONS.COUPONS";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/COUPONS>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/COUPONS>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER ARRAY";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/BOOKS>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/BOOKS>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/COUPONS#BOOKS>;
         sh:nodeKind          sh:Literal;
@@ -840,31 +840,31 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/COUPONS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/COUPONS>;
         sc:name              "BOOKS";
         sc:fullName          "PUBLIC.BOOKS.COUPONS.BOOKS";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/COUPONS/BOOKS>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/COUPONS/BOOKS>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR(20) ARRAY[10]";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/COUPONS/PK_COUPONS>
+<urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/COUPONS/PK_COUPONS>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/COUPONS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/COUPONS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/COUPONS>;
         sc:name              "PK_COUPONS";
         sc:fullName          "PUBLIC.BOOKS.COUPONS.PK_COUPONS";
-        sc:identifier        <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/COUPONS/PK_COUPONS>;
+        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/COUPONS/PK_COUPONS>;
         sc:objectType        scc:primary_key;
         sh:name              "PK_COUPONS";
         rdfs:label           "PK_COUPONS";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/COUPONS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/COUPONS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/COUPONS/PK_COUPONS/ID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/COUPONS/PK_COUPONS/ID> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/COUPONS/PK_COUPONS/ID>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/COUPONS/PK_COUPONS/ID>
         sh:name        "ID";
         rdfs:label     "ID";
         sc:objectType  scc:key_column;
@@ -880,16 +880,16 @@ scc:trigger  a             skos:Concept;
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "CUSTOMERS";
         sc:fullName        "PUBLIC.BOOKS.CUSTOMERS";
-        sc:identifier      <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERS>;
+        sc:identifier      <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERS>;
         sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/ID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/FIRSTNAME>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/LASTNAME>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/AGE>;
-        sh:sparql          <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/CUSTOMERS/PK_CUSTOMERS> .
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/ID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/FIRSTNAME>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/LASTNAME>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/AGE>;
+        sh:sparql          <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/CUSTOMERS/PK_CUSTOMERS> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/ID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/ID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID>;
         sh:nodeKind          sh:Literal;
@@ -902,17 +902,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERS>;
         sc:name              "ID";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERS.ID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/ID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/ID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/FIRSTNAME>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/FIRSTNAME>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#FIRSTNAME>;
         sh:nodeKind          sh:Literal;
@@ -925,17 +925,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERS>;
         sc:name              "FIRSTNAME";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERS.FIRSTNAME";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/FIRSTNAME>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/FIRSTNAME>;
         sc:objectType        scc:column;
         sc:dataType          "NAME_TYPE";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/LASTNAME>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/LASTNAME>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#LASTNAME>;
         sh:nodeKind          sh:Literal;
@@ -948,17 +948,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERS>;
         sc:name              "LASTNAME";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERS.LASTNAME";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/LASTNAME>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/LASTNAME>;
         sc:objectType        scc:column;
         sc:dataType          "NAME_TYPE";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/AGE>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/AGE>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#AGE>;
         sh:nodeKind          sh:Literal;
@@ -970,31 +970,31 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERS>;
         sc:name              "AGE";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERS.AGE";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERS/AGE>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERS/AGE>;
         sc:objectType        scc:column;
         sc:dataType          "AGE_TYPE";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/CUSTOMERS/PK_CUSTOMERS>
+<urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/CUSTOMERS/PK_CUSTOMERS>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERS>;
         sc:name              "PK_CUSTOMERS";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERS.PK_CUSTOMERS";
-        sc:identifier        <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/CUSTOMERS/PK_CUSTOMERS>;
+        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/CUSTOMERS/PK_CUSTOMERS>;
         sc:objectType        scc:primary_key;
         sh:name              "PK_CUSTOMERS";
         rdfs:label           "PK_CUSTOMERS";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERS/PK_CUSTOMERS/ID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERS/PK_CUSTOMERS/ID> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERS/PK_CUSTOMERS/ID>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERS/PK_CUSTOMERS/ID>
         sh:name        "ID";
         rdfs:label     "ID";
         sc:objectType  scc:key_column;
@@ -1011,14 +1011,14 @@ scc:trigger  a             skos:Concept;
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "PUBLISHERS";
         sc:fullName        "PUBLIC.BOOKS.PUBLISHERS";
-        sc:identifier      <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/PUBLISHERS>;
+        sc:identifier      <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/PUBLISHERS>;
         sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/PUBLISHERS/ID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/PUBLISHERS/PUBLISHER>;
-        sh:sparql          <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133> .
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/PUBLISHERS/ID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/PUBLISHERS/PUBLISHER>;
+        sh:sparql          <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/PUBLISHERS/ID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/PUBLISHERS/ID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID>;
         sh:nodeKind          sh:Literal;
@@ -1032,17 +1032,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/PUBLISHERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/PUBLISHERS>;
         sc:name              "ID";
         sc:fullName          "PUBLIC.BOOKS.PUBLISHERS.ID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/PUBLISHERS/ID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/PUBLISHERS/ID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   true;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/PUBLISHERS/PUBLISHER>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/PUBLISHERS/PUBLISHER>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#PUBLISHER>;
         sh:nodeKind          sh:Literal;
@@ -1056,31 +1056,31 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/PUBLISHERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/PUBLISHERS>;
         sc:name              "PUBLISHER";
         sc:fullName          "PUBLIC.BOOKS.PUBLISHERS.PUBLISHER";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/PUBLISHERS/PUBLISHER>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/PUBLISHERS/PUBLISHER>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133>
+<urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/PUBLISHERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/PUBLISHERS>;
         sc:name              "SYS_PK_10133";
         sc:fullName          "PUBLIC.BOOKS.PUBLISHERS.SYS_PK_10133";
-        sc:identifier        <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133>;
+        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133>;
         sc:objectType        scc:primary_key;
         sh:name              "SYS_PK_10133";
         rdfs:label           "SYS_PK_10133";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133/ID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133/ID> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133/ID>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133/ID>
         sh:name        "ID";
         rdfs:label     "ID";
         sc:objectType  scc:key_column;
@@ -1097,17 +1097,17 @@ scc:trigger  a             skos:Concept;
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "BOOKAUTHORS";
         sc:fullName        "PUBLIC.BOOKS.BOOKAUTHORS";
-        sc:identifier      <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKAUTHORS>;
+        sc:identifier      <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKAUTHORS/BOOKID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKAUTHORS/AUTHORID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKAUTHORS/SOMEDATA>;
-        sh:property        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127>;
-        sh:property        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/Z_FK_AUTHOR>;
-        sh:sparql          <urn:dbcatalog:v1:_:index:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS> .
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKAUTHORS/BOOKID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKAUTHORS/AUTHORID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKAUTHORS/SOMEDATA>;
+        sh:property        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127>;
+        sh:property        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/Z_FK_AUTHOR>;
+        sh:sparql          <urn:dbcatalog:v0:*:index:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKAUTHORS/BOOKID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKAUTHORS/BOOKID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID>;
         sh:nodeKind          sh:Literal;
@@ -1120,17 +1120,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKAUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:name              "BOOKID";
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.BOOKID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKAUTHORS/BOOKID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKAUTHORS/BOOKID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKAUTHORS/AUTHORID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKAUTHORS/AUTHORID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID>;
         sh:nodeKind          sh:Literal;
@@ -1143,17 +1143,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKAUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:name              "AUTHORID";
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.AUTHORID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKAUTHORS/AUTHORID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKAUTHORS/AUTHORID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKAUTHORS/SOMEDATA>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKAUTHORS/SOMEDATA>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#SOMEDATA>;
         sh:nodeKind          sh:Literal;
@@ -1166,17 +1166,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKAUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:name              "SOMEDATA";
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.SOMEDATA";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKAUTHORS/SOMEDATA>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKAUTHORS/SOMEDATA>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127>
+<urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-BOOKID>;
         sh:maxCount          1;
@@ -1186,19 +1186,19 @@ scc:trigger  a             skos:Concept;
         sh:codeIdentifier    "SYS_FK_10127";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKAUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:name              "SYS_FK_10127";
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.SYS_FK_10127";
-        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127>;
+        sc:identifier        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127>;
         sc:objectType        scc:foreign_key;
         sh:name              "SYS_FK_10127";
         rdfs:label           "SYS_FK_10127";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127/BOOKID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127/BOOKID> .
 
-<urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127/BOOKID>
+<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127/BOOKID>
         sh:name        "BOOKID";
         rdfs:label     "BOOKID";
         sc:objectType  scc:key_column;
@@ -1206,7 +1206,7 @@ scc:trigger  a             skos:Concept;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
 
-<urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/Z_FK_AUTHOR>
+<urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/Z_FK_AUTHOR>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#ref-AUTHORID>;
         sh:maxCount          1;
@@ -1216,19 +1216,19 @@ scc:trigger  a             skos:Concept;
         sh:codeIdentifier    "Z_FK_AUTHOR";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKAUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:name              "Z_FK_AUTHOR";
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.Z_FK_AUTHOR";
-        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/Z_FK_AUTHOR>;
+        sc:identifier        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/Z_FK_AUTHOR>;
         sc:objectType        scc:foreign_key;
         sh:name              "Z_FK_AUTHOR";
         rdfs:label           "Z_FK_AUTHOR";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/BOOKAUTHORS/Z_FK_AUTHOR/AUTHORID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/BOOKAUTHORS/Z_FK_AUTHOR/AUTHORID> .
 
-<urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/BOOKAUTHORS/Z_FK_AUTHOR/AUTHORID>
+<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/BOOKAUTHORS/Z_FK_AUTHOR/AUTHORID>
         sh:name        "AUTHORID";
         rdfs:label     "AUTHORID";
         sc:objectType  scc:key_column;
@@ -1236,31 +1236,31 @@ scc:trigger  a             skos:Concept;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/AUTHORS#ID> .
 
-<urn:dbcatalog:v1:_:index:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS>
+<urn:dbcatalog:v0:*:index:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/BOOKAUTHORS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:name              "UIDX_BOOKAUTHORS";
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.UIDX_BOOKAUTHORS";
-        sc:identifier        <urn:dbcatalog:v1:_:index:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS>;
+        sc:identifier        <urn:dbcatalog:v0:*:index:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS>;
         sc:objectType        scc:index;
         sh:name              "UIDX_BOOKAUTHORS";
         rdfs:label           "UIDX_BOOKAUTHORS";
         sc:indexType         "other";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID> ?v1 .\n  $this <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID> ?v1 .\n  ?other <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#AUTHORID> ?v2 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:index:key_column:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS/BOOKID>;
-        sc:keyColumn         <urn:dbcatalog:v1:_:index:key_column:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS/AUTHORID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:index:key_column:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS/BOOKID>;
+        sc:keyColumn         <urn:dbcatalog:v0:*:index:key_column:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS/AUTHORID> .
 
-<urn:dbcatalog:v1:_:index:key_column:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS/BOOKID>
+<urn:dbcatalog:v0:*:index:key_column:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS/BOOKID>
         sh:name        "BOOKID";
         rdfs:label     "BOOKID";
         sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#BOOKID> .
 
-<urn:dbcatalog:v1:_:index:key_column:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS/AUTHORID>
+<urn:dbcatalog:v0:*:index:key_column:PUBLIC/BOOKS/BOOKAUTHORS/UIDX_BOOKAUTHORS/AUTHORID>
         sh:name        "AUTHORID";
         rdfs:label     "AUTHORID";
         sc:objectType  scc:key_column;
@@ -1275,15 +1275,15 @@ scc:trigger  a             skos:Concept;
         sc:schema         "PUBLIC.BOOKS";
         sc:name           "Celebrity Updates";
         sc:fullName       "PUBLIC.BOOKS.\"Celebrity Updates\"";
-        sc:identifier     <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/Celebrity%20Updates>;
+        sc:identifier     <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/Celebrity%20Updates>;
         sc:objectType     scc:table;
         dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property       <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrity%20Updates/Celebrity%20Id>;
-        sh:property       <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrity%20Updates/UPDATE>;
-        sh:property       <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137>;
-        sh:sparql         <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/Celebrity%20Updates/PK%20Celebrity%20Updates> .
+        sh:property       <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrity%20Updates/Celebrity%20Id>;
+        sh:property       <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrity%20Updates/UPDATE>;
+        sh:property       <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137>;
+        sh:sparql         <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/Celebrity%20Updates/PK%20Celebrity%20Updates> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrity%20Updates/Celebrity%20Id>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrity%20Updates/Celebrity%20Id>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id>;
         sh:nodeKind          sh:Literal;
@@ -1295,17 +1295,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/Celebrity%20Updates>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/Celebrity%20Updates>;
         sc:name              "Celebrity Id";
         sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".\"Celebrity Id\"";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrity%20Updates/Celebrity%20Id>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrity%20Updates/Celebrity%20Id>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrity%20Updates/UPDATE>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrity%20Updates/UPDATE>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#UPDATE>;
         sh:nodeKind          sh:Literal;
@@ -1318,17 +1318,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/Celebrity%20Updates>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/Celebrity%20Updates>;
         sc:name              "UPDATE";
         sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".\"UPDATE\"";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/Celebrity%20Updates/UPDATE>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/Celebrity%20Updates/UPDATE>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137>
+<urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#ref-Celebrity%20Id>;
         sh:maxCount          1;
@@ -1338,19 +1338,19 @@ scc:trigger  a             skos:Concept;
         sh:codeIdentifier    "SYS_FK_10137";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/Celebrity%20Updates>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/Celebrity%20Updates>;
         sc:name              "SYS_FK_10137";
         sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".SYS_FK_10137";
-        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137>;
+        sc:identifier        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137>;
         sc:objectType        scc:foreign_key;
         sh:name              "SYS_FK_10137";
         rdfs:label           "SYS_FK_10137";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137/Celebrity%20Id> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137/Celebrity%20Id> .
 
-<urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137/Celebrity%20Id>
+<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137/Celebrity%20Id>
         sh:name        "Celebrity Id";
         rdfs:label     "Celebrity Id";
         sc:objectType  scc:key_column;
@@ -1358,21 +1358,21 @@ scc:trigger  a             skos:Concept;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/Celebrities#Id> .
 
-<urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/Celebrity%20Updates/PK%20Celebrity%20Updates>
+<urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/Celebrity%20Updates/PK%20Celebrity%20Updates>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/Celebrity%20Updates>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/Celebrity%20Updates>;
         sc:name              "PK Celebrity Updates";
         sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".\"PK Celebrity Updates\"";
-        sc:identifier        <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/Celebrity%20Updates/PK%20Celebrity%20Updates>;
+        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/Celebrity%20Updates/PK%20Celebrity%20Updates>;
         sc:objectType        scc:primary_key;
         sh:name              "PK Celebrity Updates";
         rdfs:label           "PK Celebrity Updates";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/Celebrity%20Updates#Celebrity%20Id> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/Celebrity%20Updates/PK%20Celebrity%20Updates/Celebrity%20Id> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/Celebrity%20Updates/PK%20Celebrity%20Updates/Celebrity%20Id> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/Celebrity%20Updates/PK%20Celebrity%20Updates/Celebrity%20Id>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/Celebrity%20Updates/PK%20Celebrity%20Updates/Celebrity%20Id>
         sh:name        "Celebrity Id";
         rdfs:label     "Celebrity Id";
         sc:objectType  scc:key_column;
@@ -1388,18 +1388,18 @@ scc:trigger  a             skos:Concept;
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "CHAPTERS";
         sc:fullName        "PUBLIC.BOOKS.CHAPTERS";
-        sc:identifier      <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CHAPTERS>;
+        sc:identifier      <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CHAPTERS>;
         sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/BOOKID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/CHAPTERNUMBER>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/TITLE>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/CITEDCHAPTERNUMBER>;
-        sh:property        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_BOOK>;
-        sh:property        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED>;
-        sh:sparql          <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS> .
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/BOOKID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/CHAPTERNUMBER>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/TITLE>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/CITEDCHAPTERNUMBER>;
+        sh:property        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_BOOK>;
+        sh:property        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED>;
+        sh:sparql          <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/BOOKID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/BOOKID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
         sh:nodeKind          sh:Literal;
@@ -1412,17 +1412,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CHAPTERS>;
         sc:name              "BOOKID";
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.BOOKID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/BOOKID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/BOOKID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/CHAPTERNUMBER>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/CHAPTERNUMBER>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER>;
         sh:nodeKind          sh:Literal;
@@ -1435,17 +1435,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CHAPTERS>;
         sc:name              "CHAPTERNUMBER";
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.CHAPTERNUMBER";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/CHAPTERNUMBER>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/CHAPTERNUMBER>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/TITLE>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/TITLE>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#TITLE>;
         sh:nodeKind          sh:Literal;
@@ -1458,17 +1458,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CHAPTERS>;
         sc:name              "TITLE";
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.TITLE";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/TITLE>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/TITLE>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/CITEDCHAPTERNUMBER>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/CITEDCHAPTERNUMBER>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CITEDCHAPTERNUMBER>;
         sh:nodeKind          sh:Literal;
@@ -1480,17 +1480,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CHAPTERS>;
         sc:name              "CITEDCHAPTERNUMBER";
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.CITEDCHAPTERNUMBER";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CHAPTERS/CITEDCHAPTERNUMBER>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CHAPTERS/CITEDCHAPTERNUMBER>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_BOOK>
+<urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_BOOK>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID>;
         sh:maxCount          1;
@@ -1500,19 +1500,19 @@ scc:trigger  a             skos:Concept;
         sh:codeIdentifier    "FK_CHAPTERS_BOOK";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CHAPTERS>;
         sc:name              "FK_CHAPTERS_BOOK";
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.FK_CHAPTERS_BOOK";
-        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_BOOK>;
+        sc:identifier        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_BOOK>;
         sc:objectType        scc:foreign_key;
         sh:name              "FK_CHAPTERS_BOOK";
         rdfs:label           "FK_CHAPTERS_BOOK";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_BOOK/BOOKID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_BOOK/BOOKID> .
 
-<urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_BOOK/BOOKID>
+<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_BOOK/BOOKID>
         sh:name        "BOOKID";
         rdfs:label     "BOOKID";
         sc:objectType  scc:key_column;
@@ -1520,7 +1520,7 @@ scc:trigger  a             skos:Concept;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/BOOKS#ID> .
 
-<urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED>
+<urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#ref-BOOKID;CITEDCHAPTERNUMBER>;
         sh:maxCount          1;
@@ -1529,20 +1529,20 @@ scc:trigger  a             skos:Concept;
         sh:codeIdentifier    "FK_CHAPTERS_CITED";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CHAPTERS>;
         sc:name              "FK_CHAPTERS_CITED";
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.FK_CHAPTERS_CITED";
-        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED>;
+        sc:identifier        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED>;
         sc:objectType        scc:foreign_key;
         sh:name              "FK_CHAPTERS_CITED";
         rdfs:label           "FK_CHAPTERS_CITED";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED/BOOKID>;
-        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED/CITEDCHAPTERNUMBER> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED/BOOKID>;
+        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED/CITEDCHAPTERNUMBER> .
 
-<urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED/BOOKID>
+<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED/BOOKID>
         sh:name        "BOOKID";
         rdfs:label     "BOOKID";
         sc:objectType  scc:key_column;
@@ -1550,7 +1550,7 @@ scc:trigger  a             skos:Concept;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> .
 
-<urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED/CITEDCHAPTERNUMBER>
+<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/CHAPTERS/FK_CHAPTERS_CITED/CITEDCHAPTERNUMBER>
         sh:name        "CITEDCHAPTERNUMBER";
         rdfs:label     "CITEDCHAPTERNUMBER";
         sc:objectType  scc:key_column;
@@ -1558,29 +1558,29 @@ scc:trigger  a             skos:Concept;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CITEDCHAPTERNUMBER>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> .
 
-<urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS>
+<urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CHAPTERS>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CHAPTERS>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CHAPTERS>;
         sc:name              "PK_CHAPTERS";
         sc:fullName          "PUBLIC.BOOKS.CHAPTERS.PK_CHAPTERS";
-        sc:identifier        <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS>;
+        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS>;
         sc:objectType        scc:primary_key;
         sh:name              "PK_CHAPTERS";
         rdfs:label           "PK_CHAPTERS";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> ?v1 .\n  $this <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/CHAPTERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> ?v1 .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#CHAPTERNUMBER> ?v2 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS/BOOKID>;
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS/CHAPTERNUMBER> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS/BOOKID>;
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS/CHAPTERNUMBER> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS/BOOKID>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS/BOOKID>
         sh:name        "BOOKID";
         rdfs:label     "BOOKID";
         sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/CHAPTERS#BOOKID> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS/CHAPTERNUMBER>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/CHAPTERS/PK_CHAPTERS/CHAPTERNUMBER>
         sh:name        "CHAPTERNUMBER";
         rdfs:label     "CHAPTERNUMBER";
         sc:objectType  scc:key_column;
@@ -1596,16 +1596,16 @@ scc:trigger  a             skos:Concept;
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "CUSTOMERDATA";
         sc:fullName        "PUBLIC.BOOKS.CUSTOMERDATA";
-        sc:identifier      <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERDATA>;
+        sc:identifier      <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERDATA>;
         sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERDATA/CUSTOMERID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERDATA/DATAID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERDATA/DATA>;
-        sh:property        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/CUSTOMERDATA/FK_CUSTOMER>;
-        sh:sparql          <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA> .
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERDATA/CUSTOMERID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERDATA/DATAID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERDATA/DATA>;
+        sh:property        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/CUSTOMERDATA/FK_CUSTOMER>;
+        sh:sparql          <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERDATA/CUSTOMERID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERDATA/CUSTOMERID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID>;
         sh:nodeKind          sh:Literal;
@@ -1618,17 +1618,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERDATA>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERDATA>;
         sc:name              "CUSTOMERID";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERDATA.CUSTOMERID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERDATA/CUSTOMERID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERDATA/CUSTOMERID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERDATA/DATAID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERDATA/DATAID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID>;
         sh:nodeKind          sh:Literal;
@@ -1641,17 +1641,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERDATA>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERDATA>;
         sc:name              "DATAID";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERDATA.DATAID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERDATA/DATAID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERDATA/DATAID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERDATA/DATA>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERDATA/DATA>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATA>;
         sh:nodeKind          sh:Literal;
@@ -1664,17 +1664,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERDATA>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERDATA>;
         sc:name              "DATA";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERDATA.DATA";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/CUSTOMERDATA/DATA>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/CUSTOMERDATA/DATA>;
         sc:objectType        scc:column;
         sc:dataType          "VALID_STRING";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/CUSTOMERDATA/FK_CUSTOMER>
+<urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/CUSTOMERDATA/FK_CUSTOMER>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#ref-CUSTOMERID>;
         sh:maxCount          1;
@@ -1684,19 +1684,19 @@ scc:trigger  a             skos:Concept;
         sh:codeIdentifier    "FK_CUSTOMER";
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERDATA>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERDATA>;
         sc:name              "FK_CUSTOMER";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERDATA.FK_CUSTOMER";
-        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/CUSTOMERDATA/FK_CUSTOMER>;
+        sc:identifier        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/CUSTOMERDATA/FK_CUSTOMER>;
         sc:objectType        scc:foreign_key;
         sh:name              "FK_CUSTOMER";
         rdfs:label           "FK_CUSTOMER";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/FK_CUSTOMER/CUSTOMERID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/FK_CUSTOMER/CUSTOMERID> .
 
-<urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/FK_CUSTOMER/CUSTOMERID>
+<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/FK_CUSTOMER/CUSTOMERID>
         sh:name        "CUSTOMERID";
         rdfs:label     "CUSTOMERID";
         sc:objectType  scc:key_column;
@@ -1704,29 +1704,29 @@ scc:trigger  a             skos:Concept;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/CUSTOMERS#ID> .
 
-<urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA>
+<urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/CUSTOMERDATA>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/CUSTOMERDATA>;
         sc:name              "PK_CUSTOMERDATA";
         sc:fullName          "PUBLIC.BOOKS.CUSTOMERDATA.PK_CUSTOMERDATA";
-        sc:identifier        <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA>;
+        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA>;
         sc:objectType        scc:primary_key;
         sh:name              "PK_CUSTOMERDATA";
         rdfs:label           "PK_CUSTOMERDATA";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID> ?v1 .\n  $this <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID> ?v2 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID> ?v1 .\n  ?other <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#DATAID> ?v2 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA/CUSTOMERID>;
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA/DATAID> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA/CUSTOMERID>;
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA/DATAID> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA/CUSTOMERID>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA/CUSTOMERID>
         sh:name        "CUSTOMERID";
         rdfs:label     "CUSTOMERID";
         sc:objectType  scc:key_column;
         sc:ordinal     1;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/CUSTOMERDATA#CUSTOMERID> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA/DATAID>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/CUSTOMERDATA/PK_CUSTOMERDATA/DATAID>
         sh:name        "DATAID";
         rdfs:label     "DATAID";
         sc:objectType  scc:key_column;
@@ -1741,17 +1741,17 @@ scc:trigger  a             skos:Concept;
         sc:schema         "PUBLIC.BOOKS";
         sc:name           "ΒΙΒΛΊΑ";
         sc:fullName       "PUBLIC.BOOKS.ΒΙΒΛΊΑ";
-        sc:identifier     <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
+        sc:identifier     <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
         sc:objectType     scc:table;
         dcterms:isPartOf  <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property       <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%9C%CE%9F%CE%9D%CE%91%CE%94%CE%99%CE%9A%CE%8C%CE%A3>;
-        sh:property       <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A4%CE%8A%CE%A4%CE%9B%CE%9F%CE%A3>;
-        sh:property       <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A0%CE%95%CE%A1%CE%99%CE%93%CE%A1%CE%91%CE%A6%CE%89>;
-        sh:property       <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%95%CE%9A%CE%94%CE%8C%CE%A4%CE%97%CE%A3>;
-        sh:property       <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/FK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91_PUBLISHERS>;
-        sh:sparql         <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/PK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91> .
+        sh:property       <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%9C%CE%9F%CE%9D%CE%91%CE%94%CE%99%CE%9A%CE%8C%CE%A3>;
+        sh:property       <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A4%CE%8A%CE%A4%CE%9B%CE%9F%CE%A3>;
+        sh:property       <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A0%CE%95%CE%A1%CE%99%CE%93%CE%A1%CE%91%CE%A6%CE%89>;
+        sh:property       <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%95%CE%9A%CE%94%CE%8C%CE%A4%CE%97%CE%A3>;
+        sh:property       <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/FK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91_PUBLISHERS>;
+        sh:sparql         <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/PK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%9C%CE%9F%CE%9D%CE%91%CE%94%CE%99%CE%9A%CE%8C%CE%A3>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%9C%CE%9F%CE%9D%CE%91%CE%94%CE%99%CE%9A%CE%8C%CE%A3>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ>;
         sh:nodeKind          sh:Literal;
@@ -1763,17 +1763,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
         sc:name              "ΜΟΝΑΔΙΚΌΣ";
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΜΟΝΑΔΙΚΌΣ";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%9C%CE%9F%CE%9D%CE%91%CE%94%CE%99%CE%9A%CE%8C%CE%A3>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%9C%CE%9F%CE%9D%CE%91%CE%94%CE%99%CE%9A%CE%8C%CE%A3>;
         sc:objectType        scc:column;
         sc:dataType          "SMALLINT";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A4%CE%8A%CE%A4%CE%9B%CE%9F%CE%A3>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A4%CE%8A%CE%A4%CE%9B%CE%9F%CE%A3>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΤΊΤΛΟΣ>;
         sh:nodeKind          sh:Literal;
@@ -1786,17 +1786,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
         sc:name              "ΤΊΤΛΟΣ";
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΤΊΤΛΟΣ";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A4%CE%8A%CE%A4%CE%9B%CE%9F%CE%A3>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A4%CE%8A%CE%A4%CE%9B%CE%9F%CE%A3>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A0%CE%95%CE%A1%CE%99%CE%93%CE%A1%CE%91%CE%A6%CE%89>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A0%CE%95%CE%A1%CE%99%CE%93%CE%A1%CE%91%CE%A6%CE%89>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΠΕΡΙΓΡΑΦΉ>;
         sh:nodeKind          sh:Literal;
@@ -1808,17 +1808,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
         sc:name              "ΠΕΡΙΓΡΑΦΉ";
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΠΕΡΙΓΡΑΦΉ";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A0%CE%95%CE%A1%CE%99%CE%93%CE%A1%CE%91%CE%A6%CE%89>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%A0%CE%95%CE%A1%CE%99%CE%93%CE%A1%CE%91%CE%A6%CE%89>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%95%CE%9A%CE%94%CE%8C%CE%A4%CE%97%CE%A3>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%95%CE%9A%CE%94%CE%8C%CE%A4%CE%97%CE%A3>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΕΚΔΌΤΗΣ>;
         sh:nodeKind          sh:Literal;
@@ -1830,17 +1830,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
         sc:name              "ΕΚΔΌΤΗΣ";
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.ΕΚΔΌΤΗΣ";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%95%CE%9A%CE%94%CE%8C%CE%A4%CE%97%CE%A3>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%95%CE%9A%CE%94%CE%8C%CE%A4%CE%97%CE%A3>;
         sc:objectType        scc:column;
         sc:dataType          "SMALLINT";
         sc:nullable          false;
         sc:autoIncremented   false;
         sc:isSignificant     true .
 
-<urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/FK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91_PUBLISHERS>
+<urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/FK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91_PUBLISHERS>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ref-ΕΚΔΌΤΗΣ>;
         sh:maxCount          1;
@@ -1849,19 +1849,19 @@ scc:trigger  a             skos:Concept;
         sh:class             <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS>;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
         sc:name              "FK_ΒΙΒΛΊΑ_PUBLISHERS";
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.FK_ΒΙΒΛΊΑ_PUBLISHERS";
-        sc:identifier        <urn:dbcatalog:v1:_:foreign_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/FK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91_PUBLISHERS>;
+        sc:identifier        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/FK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91_PUBLISHERS>;
         sc:objectType        scc:foreign_key;
         sh:name              "FK_ΒΙΒΛΊΑ_PUBLISHERS";
         rdfs:label           "FK_ΒΙΒΛΊΑ_PUBLISHERS";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/FK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91_PUBLISHERS/%CE%95%CE%9A%CE%94%CE%8C%CE%A4%CE%97%CE%A3> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/FK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91_PUBLISHERS/%CE%95%CE%9A%CE%94%CE%8C%CE%A4%CE%97%CE%A3> .
 
-<urn:dbcatalog:v1:_:foreign_key:key_column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/FK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91_PUBLISHERS/%CE%95%CE%9A%CE%94%CE%8C%CE%A4%CE%97%CE%A3>
+<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/FK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91_PUBLISHERS/%CE%95%CE%9A%CE%94%CE%8C%CE%A4%CE%97%CE%A3>
         sh:name        "ΕΚΔΌΤΗΣ";
         rdfs:label     "ΕΚΔΌΤΗΣ";
         sc:objectType  scc:key_column;
@@ -1869,21 +1869,21 @@ scc:trigger  a             skos:Concept;
         sc:column      <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΕΚΔΌΤΗΣ>;
         sc:references  <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> .
 
-<urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/PK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>
+<urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/PK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
         sc:name              "PK_ΒΙΒΛΊΑ";
         sc:fullName          "PUBLIC.BOOKS.ΒΙΒΛΊΑ.PK_ΒΙΒΛΊΑ";
-        sc:identifier        <urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/PK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
+        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/PK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91>;
         sc:objectType        scc:primary_key;
         sh:name              "PK_ΒΙΒΛΊΑ";
         rdfs:label           "PK_ΒΙΒΛΊΑ";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/ΒΙΒΛΊΑ#ΜΟΝΑΔΙΚΌΣ> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/PK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%9C%CE%9F%CE%9D%CE%91%CE%94%CE%99%CE%9A%CE%8C%CE%A3> .
+        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/PK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%9C%CE%9F%CE%9D%CE%91%CE%94%CE%99%CE%9A%CE%8C%CE%A3> .
 
-<urn:dbcatalog:v1:_:primary_key:key_column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/PK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%9C%CE%9F%CE%9D%CE%91%CE%94%CE%99%CE%9A%CE%8C%CE%A3>
+<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/PK_%CE%92%CE%99%CE%92%CE%9B%CE%8A%CE%91/%CE%9C%CE%9F%CE%9D%CE%91%CE%94%CE%99%CE%9A%CE%8C%CE%A3>
         sh:name        "ΜΟΝΑΔΙΚΌΣ";
         rdfs:label     "ΜΟΝΑΔΙΚΌΣ";
         sc:objectType  scc:key_column;
@@ -1899,14 +1899,14 @@ scc:trigger  a             skos:Concept;
         sc:schema          "PUBLIC.BOOKS";
         sc:name            "AUTHORSLIST";
         sc:fullName        "PUBLIC.BOOKS.AUTHORSLIST";
-        sc:identifier      <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORSLIST>;
+        sc:identifier      <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORSLIST>;
         sc:objectType      scc:view;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/BOOKS/>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORSLIST/ID>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORSLIST/FIRSTNAME>;
-        sh:property        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORSLIST/LASTNAME> .
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORSLIST/ID>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORSLIST/FIRSTNAME>;
+        sh:property        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORSLIST/LASTNAME> .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORSLIST/ID>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORSLIST/ID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#ID>;
         sh:nodeKind          sh:Literal;
@@ -1918,17 +1918,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORSLIST>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORSLIST>;
         sc:name              "ID";
         sc:fullName          "PUBLIC.BOOKS.AUTHORSLIST.ID";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORSLIST/ID>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORSLIST/ID>;
         sc:objectType        scc:column;
         sc:dataType          "INTEGER";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORSLIST/FIRSTNAME>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORSLIST/FIRSTNAME>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#FIRSTNAME>;
         sh:nodeKind          sh:Literal;
@@ -1941,17 +1941,17 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORSLIST>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORSLIST>;
         sc:name              "FIRSTNAME";
         sc:fullName          "PUBLIC.BOOKS.AUTHORSLIST.FIRSTNAME";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORSLIST/FIRSTNAME>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORSLIST/FIRSTNAME>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORSLIST/LASTNAME>
+<urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORSLIST/LASTNAME>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST#LASTNAME>;
         sh:nodeKind          sh:Literal;
@@ -1964,10 +1964,10 @@ scc:trigger  a             skos:Concept;
         sc:schema            "PUBLIC.BOOKS";
         sc:parent            <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST>;
         dcterms:isPartOf     <https://example.org/db/PUBLIC/BOOKS/AUTHORSLIST>;
-        sc:parentIdentifier  <urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/AUTHORSLIST>;
+        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/AUTHORSLIST>;
         sc:name              "LASTNAME";
         sc:fullName          "PUBLIC.BOOKS.AUTHORSLIST.LASTNAME";
-        sc:identifier        <urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/AUTHORSLIST/LASTNAME>;
+        sc:identifier        <urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORSLIST/LASTNAME>;
         sc:objectType        scc:column;
         sc:dataType          "VARCHAR";
         sc:nullable          true;
