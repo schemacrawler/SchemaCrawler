@@ -33,7 +33,7 @@ import schemacrawler.test.utility.crawl.LightTable;
 public class NodeWriterTest {
 
   private Model model;
-  private IdentifierAdapter identifiers;
+  private IdentifierIris identifiers;
   private DirectMappingIris iris;
   private NodeWriter nodeWriter;
   private Resource node;
@@ -45,9 +45,9 @@ public class NodeWriterTest {
     nodeWriter.addAnnotations(node, table);
 
     assertThat(
-        node.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.name))), is(true));
+        node.hasProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.name))), is(true));
     assertThat(
-        node.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType))),
+        node.hasProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.objectType))),
         is(true));
   }
 
@@ -67,12 +67,12 @@ public class NodeWriterTest {
   @Test
   public void addIdentifierAddsNoExactMatch() {
     final LightTable table = table("PUBLIC", "BOOKS");
-    final var identifier = identifiers.of(table).orElseThrow();
+    final var identifier = identifiers.ofDatabaseObject(table).orElseThrow();
 
     nodeWriter.addIdentifier(node, identifier);
 
     assertThat(
-        node.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier))),
+        node.hasProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.identifier))),
         is(true));
     assertThat(node.hasProperty(SKOS.exactMatch), is(false));
   }
@@ -93,10 +93,10 @@ public class NodeWriterTest {
     nodeWriter.addObjectType(node, ConceptualObjectType.table);
 
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType)))
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.objectType)))
             .getResource()
             .getURI(),
-        is(FacetIRIs.iri(ConceptualObjectType.table)));
+        is(FacetIris.iri(ConceptualObjectType.table)));
   }
 
   @Test
@@ -145,8 +145,10 @@ public class NodeWriterTest {
   public void setUp() {
     model = model();
     iris = new DirectMappingIris(BASE);
-    identifiers = new IdentifierAdapter();
-    nodeWriter = new NodeWriter(new ShapeContext(lightCatalog(), model, iris, identifiers));
+    identifiers = new IdentifierIris();
+    nodeWriter =
+        new NodeWriter(
+            new ShapeContext(lightCatalog(), model, iris, new ShaclShapeIris(BASE), identifiers));
     node = model.createResource(BASE + "node");
   }
 }

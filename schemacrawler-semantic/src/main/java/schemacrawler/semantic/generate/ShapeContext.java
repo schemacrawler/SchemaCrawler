@@ -20,15 +20,21 @@ import schemacrawler.schema.Catalog;
  * @param catalog Catalog, or catalog projection, that is described
  * @param model Model to add triples to
  * @param iris Direct Mapping IRIs
+ * @param shapeIris SHACL shape IRIs
  * @param identifiers SchemaCrawler identifiers
  */
 record ShapeContext(
-    Catalog catalog, Model model, DirectMappingIris iris, IdentifierAdapter identifiers) {
+    Catalog catalog,
+    Model model,
+    DirectMappingIris iris,
+    ShaclShapeIris shapeIris,
+    IdentifierIris identifiers) {
 
   ShapeContext {
     requireNonNull(catalog, "No catalog provided");
     requireNonNull(model, "No model provided");
     requireNonNull(iris, "No Direct Mapping IRIs provided");
-    requireNonNull(identifiers, "No identifier adapter provided");
+    requireNonNull(shapeIris, "No shape IRIs provided");
+    requireNonNull(identifiers, "No identifier IRIs provided");
   }
 }

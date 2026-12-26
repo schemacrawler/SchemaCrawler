@@ -19,9 +19,9 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:identifier     <urn:dbcatalog:v0:*:table:*/SALES/Order%20Details>;
         sc:objectType     scc:table;
         dcterms:isPartOf  <https://example.org/db/SALES/>;
-        sh:property       <urn:dbcatalog:v0:*:column:*/SALES/Order%20Details/Prix%2FUnit%C3%A9> .
+        sh:property       <https://example.org/db/SALES/Order%20Details#shape:Prix%2FUnité> .
 
-<urn:dbcatalog:v0:*:column:*/SALES/Order%20Details/Prix%2FUnit%C3%A9>
+<https://example.org/db/SALES/Order%20Details#shape:Prix%2FUnité>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/SALES/Order%20Details#Prix%2FUnité>;
         sh:nodeKind          sh:Literal;

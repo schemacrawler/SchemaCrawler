@@ -10,7 +10,6 @@ package schemacrawler.semantic.command;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.hamcrest.Matchers.startsWith;
 import static schemacrawler.semantic.SemanticTestUtility.graph;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
@@ -107,9 +106,7 @@ public class ShaclValidationTest {
   /** Checks the column shape and predicate that the only violation of the data names. */
   private static void assertSalesColumnViolation(final String data, final String column) {
     final ReportEntry entry = validate(data).getEntries().iterator().next();
-    assertThat(
-        entry.source().getURI(),
-        is("urn:dbcatalog:v0:*:column:PUBLIC/PUBLISHER%20SALES/" + column));
+    assertThat(entry.source().getURI(), is(SALES_SCHEMA + column.replace("/", "#shape:")));
     assertThat(
         ((P_Link) entry.resultPath()).getNode().getURI(),
         is(SALES_SCHEMA + column.replace("/", "#")));
@@ -138,13 +135,6 @@ public class ShaclValidationTest {
   }
 
   @Test
-  public void enumValueViolation() {
-    final String data = CONFORMING.replace("\"Boston\"", "\"London\"");
-    assertThat(violations(data), is(Map.of("InConstraintComponent", 1)));
-    assertSalesColumnViolation(data, "REGIONS/CITY");
-  }
-
-  @Test
   public void datatypeViolation() {
     final String data =
         CONFORMING.replace(
@@ -152,6 +142,13 @@ public class ShaclValidationTest {
             "\"12.5\"^^<http://www.w3.org/2001/XMLSchema#string>");
     assertThat(violations(data), is(Map.of("DatatypeConstraintComponent", 1)));
     assertSalesColumnViolation(data, "SALES/TOTALAMOUNT");
+  }
+
+  @Test
+  public void enumValueViolation() {
+    final String data = CONFORMING.replace("\"Boston\"", "\"London\"");
+    assertThat(violations(data), is(Map.of("InConstraintComponent", 1)));
+    assertSalesColumnViolation(data, "REGIONS/CITY");
   }
 
   @Test
@@ -165,9 +162,7 @@ public class ShaclValidationTest {
     assertThat(data.equals(CONFORMING), is(false));
     assertThat(violations(data), is(Map.of("ClassConstraintComponent", 1)));
     final ReportEntry entry = validate(data).getEntries().iterator().next();
-    assertThat(
-        entry.source().getURI(),
-        startsWith("urn:dbcatalog:v0:*:foreign_key:PUBLIC/PUBLISHER%20SALES/SALES/"));
+    assertThat(entry.source().getURI(), is(SALES_SCHEMA + "SALES#shape:ref-POSTALCODE;COUNTRY"));
     assertThat(
         ((P_Link) entry.resultPath()).getNode().getURI(),
         is(SALES_SCHEMA + "SALES#ref-POSTALCODE;COUNTRY"));
@@ -181,19 +176,19 @@ public class ShaclValidationTest {
   }
 
   @Test
-  public void notNullViolation() {
-    final String data = CONFORMING.replaceAll("(?m)^.*SALES#POSTALCODE> \"02134\" ;\n", "");
-    assertThat(data.equals(CONFORMING), is(false));
-    assertThat(violations(data), is(Map.of("MinCountConstraintComponent", 1)));
-    assertSalesColumnViolation(data, "SALES/POSTALCODE");
-  }
-
-  @Test
   public void missingNullableEnumValueIsAllowed() {
     // The sale has no SALESDATAID, BOOKID and COUPON_ID triples, since those are
     // NULL
     assertThat(CONFORMING.contains("SALESDATAID"), is(false));
     assertThat(violations(CONFORMING), is(Map.of()));
+  }
+
+  @Test
+  public void notNullViolation() {
+    final String data = CONFORMING.replaceAll("(?m)^.*SALES#POSTALCODE> \"02134\" ;\n", "");
+    assertThat(data.equals(CONFORMING), is(false));
+    assertThat(violations(data), is(Map.of("MinCountConstraintComponent", 1)));
+    assertSalesColumnViolation(data, "SALES/POSTALCODE");
   }
 
   @Test

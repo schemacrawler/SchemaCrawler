@@ -34,8 +34,8 @@ public final class FacetModels {
           Map.entry("dcat", DCAT.NS),
           Map.entry("owl", OWL2.NS),
           Map.entry("skos", SKOS.getURI()),
-          Map.entry(FacetIRIs.MODEL_PREFIX, FacetIRIs.MODEL_NAMESPACE),
-          Map.entry(FacetIRIs.CONCEPT_PREFIX, FacetIRIs.CONCEPT_NAMESPACE));
+          Map.entry(FacetIris.MODEL_PREFIX, FacetIris.MODEL_NAMESPACE),
+          Map.entry(FacetIris.CONCEPT_PREFIX, FacetIris.CONCEPT_NAMESPACE));
 
   /**
    * Adds the triples and the prefixes of one model to another, in the order of the triples of the

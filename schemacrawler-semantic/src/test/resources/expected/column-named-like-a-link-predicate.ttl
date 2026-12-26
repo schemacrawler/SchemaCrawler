@@ -20,11 +20,10 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:identifier      <urn:dbcatalog:v0:*:table:*/PUBLIC/BOOKS>;
         sc:objectType      scc:table;
         dcterms:isPartOf   <https://example.org/db/PUBLIC/>;
-        sh:property        <urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/AUTHOR_ID>;
-        sh:property        <urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/ref-AUTHOR_ID>;
-        sh:property        <urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/FK_BOOKS_AUTHORS> .
+        sh:property        <https://example.org/db/PUBLIC/BOOKS#shape:AUTHOR_ID>;
+        sh:property        <https://example.org/db/PUBLIC/BOOKS#shape:ref-AUTHOR_ID> .
 
-<urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/AUTHOR_ID>
+<https://example.org/db/PUBLIC/BOOKS#shape:AUTHOR_ID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS#AUTHOR_ID>;
         sh:nodeKind          sh:Literal;
@@ -47,7 +46,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:autoIncremented   false;
         sc:isSignificant     false .
 
-<urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/ref-AUTHOR_ID>
+<https://example.org/db/PUBLIC/BOOKS#shape:ref-AUTHOR_ID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS#ref-AUTHOR_ID>;
         sh:nodeKind          sh:Literal;
@@ -66,19 +65,11 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:dataType          "VARCHAR";
         sc:nullable          true;
         sc:autoIncremented   false;
-        sc:isSignificant     false .
-
-<urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/FK_BOOKS_AUTHORS>
-        a                    sh:PropertyShape;
-        sh:path              <https://example.org/db/PUBLIC/BOOKS#ref-AUTHOR_ID>;
-        sh:maxCount          1;
+        sc:isSignificant     false;
         sh:nodeKind          sh:BlankNode;
         sh:minCount          1;
         sh:class             <https://example.org/db/PUBLIC/AUTHORS>;
         sh:codeIdentifier    "FK_BOOKS_AUTHORS";
-        sc:schema            "PUBLIC";
-        sc:parent            <https://example.org/db/PUBLIC/BOOKS>;
-        sc:parentIdentifier  <urn:dbcatalog:v0:*:table:*/PUBLIC/BOOKS>;
         sc:name              "FK_BOOKS_AUTHORS";
         sc:fullName          "PUBLIC.BOOKS.FK_BOOKS_AUTHORS";
         sc:identifier        <urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/FK_BOOKS_AUTHORS>;

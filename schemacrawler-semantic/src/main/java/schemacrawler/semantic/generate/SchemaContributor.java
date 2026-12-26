@@ -29,7 +29,7 @@ final class SchemaContributor implements ResourceContributor {
   private final NodeWriter nodeWriter;
   private final Catalog catalog;
   private final DirectMappingIris iris;
-  private final IdentifierAdapter identifiers;
+  private final IdentifierIris identifiers;
 
   private final Schema schema;
 
@@ -55,7 +55,7 @@ final class SchemaContributor implements ResourceContributor {
     nodeWriter.addString(node, RDFS.label, schema.getFullName());
     nodeWriter.addString(node, DCTerms.title, schema.getFullName());
     nodeWriter.addString(node, nodeWriter.sc(ObjectAnnotation.fullName), schema.getFullName());
-    identifiers.of(schema).ifPresent(iri -> nodeWriter.addIdentifier(node, iri));
+    identifiers.ofSchema(schema).ifPresent(iri -> nodeWriter.addIdentifier(node, iri));
     nodeWriter.addObjectType(node, ConceptualObjectType.schema);
 
     final Collection<Table> tables = catalog.getTables(schema);

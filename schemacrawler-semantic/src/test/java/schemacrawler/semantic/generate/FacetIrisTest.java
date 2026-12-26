@@ -29,7 +29,7 @@ import schemacrawler.semantic.annotations.SemanticAnnotation;
 import schemacrawler.semantic.annotations.TableAnnotation;
 import schemacrawler.semantic.annotations.TriggerAnnotation;
 
-public class FacetIRIsTest {
+public class FacetIrisTest {
 
   private static List<SemanticAnnotation<?>> allAnnotations() {
     return Stream.<SemanticAnnotation<?>[]>of(
@@ -49,23 +49,23 @@ public class FacetIRIsTest {
   @Test
   public void annotationIriIsTheNamespaceAndLocalName() {
     assertThat(
-        FacetIRIs.iri(ColumnAnnotation.autoIncremented),
+        FacetIris.iri(ColumnAnnotation.autoIncremented),
         is("https://www.schemacrawler.com/ns/model#autoIncremented"));
     assertThat(
-        FacetIRIs.iri(CatalogAnnotation.productName),
-        is(FacetIRIs.MODEL_NAMESPACE + "productName"));
+        FacetIris.iri(CatalogAnnotation.productName),
+        is(FacetIris.MODEL_NAMESPACE + "productName"));
     assertThat(
-        FacetIRIs.iri(CatalogAnnotation.productVersion),
-        is(FacetIRIs.MODEL_NAMESPACE + "productVersion"));
+        FacetIris.iri(CatalogAnnotation.productVersion),
+        is(FacetIris.MODEL_NAMESPACE + "productVersion"));
   }
 
   @Test
   public void conceptIriIsTheNamespaceAndTypeName() {
     assertThat(
-        FacetIRIs.iri(ConceptualObjectType.primary_key),
+        FacetIris.iri(ConceptualObjectType.primary_key),
         is("https://www.schemacrawler.com/ns/concept#primary_key"));
     for (final ConceptualObjectType type : ConceptualObjectType.values()) {
-      assertThat(type.name(), FacetIRIs.iri(type), is(FacetIRIs.CONCEPT_NAMESPACE + type.name()));
+      assertThat(type.name(), FacetIris.iri(type), is(FacetIris.CONCEPT_NAMESPACE + type.name()));
     }
   }
 
@@ -73,17 +73,17 @@ public class FacetIRIsTest {
   public void everyAnnotationIsInTheModelNamespaceAndUnique() {
     final Set<String> iris = new HashSet<>();
     for (final SemanticAnnotation<?> term : allAnnotations()) {
-      assertThat(FacetIRIs.iri(term), startsWith(FacetIRIs.MODEL_NAMESPACE));
-      assertThat(term.name(), iris.add(FacetIRIs.iri(term)), is(true));
+      assertThat(FacetIris.iri(term), startsWith(FacetIris.MODEL_NAMESPACE));
+      assertThat(term.name(), iris.add(FacetIris.iri(term)), is(true));
     }
     assertThat(iris.size(), is(29));
   }
 
   @Test
   public void namespacesAndPrefixes() {
-    assertThat(FacetIRIs.MODEL_NAMESPACE, is("https://www.schemacrawler.com/ns/model#"));
-    assertThat(FacetIRIs.MODEL_PREFIX, is("sc"));
-    assertThat(FacetIRIs.CONCEPT_NAMESPACE, is("https://www.schemacrawler.com/ns/concept#"));
-    assertThat(FacetIRIs.CONCEPT_PREFIX, is("scc"));
+    assertThat(FacetIris.MODEL_NAMESPACE, is("https://www.schemacrawler.com/ns/model#"));
+    assertThat(FacetIris.MODEL_PREFIX, is("sc"));
+    assertThat(FacetIris.CONCEPT_NAMESPACE, is("https://www.schemacrawler.com/ns/concept#"));
+    assertThat(FacetIris.CONCEPT_PREFIX, is("scc"));
   }
 }

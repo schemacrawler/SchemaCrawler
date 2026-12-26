@@ -69,7 +69,7 @@ public class ForeignKeyContributorTest {
     final Resource linesNode = model.createResource(BASE + "PUBLIC/ORDER_LINES");
     contributor.contribute(lines, linesNode);
 
-    final String link = "urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/ORDER_LINES/FK_LINES_ORDERS";
+    final String link = BASE + "PUBLIC/ORDER_LINES#shape:ref-ORDER_ID;LINE_NO";
     assertThat(model.listObjectsOfProperty(linesNode, SHACLM.property).toList().size(), is(1));
     final Resource node = model.getResource(link);
     assertThat(
@@ -112,7 +112,8 @@ public class ForeignKeyContributorTest {
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     contributor.contribute(books, tableNode);
 
-    final Resource identifier = link("FK_BOOKS_AUTHORS");
+    final Resource identifier =
+        model.getResource("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/FK_BOOKS_AUTHORS");
     final Resource node = link("FK_BOOKS_AUTHORS");
     assertThat(node.hasProperty(sc(ObjectAnnotation.identifier), identifier), is(true));
     assertThat(node.hasProperty(SKOS.exactMatch), is(false));
@@ -217,7 +218,7 @@ public class ForeignKeyContributorTest {
     final Resource node = onlyLink();
     assertThat(
         node.getProperty(sc(ObjectAnnotation.objectType)).getResource().getURI(),
-        is(FacetIRIs.iri(ConceptualObjectType.foreign_key)));
+        is(FacetIris.iri(ConceptualObjectType.foreign_key)));
     assertThat(node.getProperty(sc(ObjectAnnotation.schema)).getString(), is("PUBLIC"));
     assertThat(node.getProperty(sc(ObjectAnnotation.parent)).getResource().getURI(), is(BOOKS));
     // No name, so no name, full name or identifier
@@ -238,7 +239,7 @@ public class ForeignKeyContributorTest {
 
     assertThat(
         model
-            .getResource("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/ORDER_LINES/FK")
+            .getResource(BASE + "PUBLIC/ORDER_LINES#shape:ref-ORDER_ID;LINE_NO")
             .hasProperty(SHACLM.minCount),
         is(false));
   }
@@ -262,7 +263,8 @@ public class ForeignKeyContributorTest {
     model = model();
     final DirectMappingIris iris = new DirectMappingIris(BASE);
     final ShapeContext context =
-        new ShapeContext(mock(Catalog.class), model, iris, new IdentifierAdapter());
+        new ShapeContext(
+            mock(Catalog.class), model, iris, new ShaclShapeIris(BASE), new IdentifierIris());
     contributor = new ForeignKeyContributor(context, new KeyColumnContributor(context));
     books = table("PUBLIC", "BOOKS");
     authors = table("PUBLIC", "AUTHORS");
@@ -316,7 +318,9 @@ public class ForeignKeyContributorTest {
   }
 
   private Resource link(final String foreignKey) {
-    return model.getResource("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/" + foreignKey);
+    final Resource identifier =
+        model.getResource("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/" + foreignKey);
+    return model.listSubjectsWithProperty(sc(ObjectAnnotation.identifier), identifier).next();
   }
 
   private Resource onlyLink() {
@@ -324,6 +328,6 @@ public class ForeignKeyContributorTest {
   }
 
   private Property sc(final SemanticAnnotation term) {
-    return model.createProperty(FacetIRIs.iri(term));
+    return model.createProperty(FacetIris.iri(term));
   }
 }

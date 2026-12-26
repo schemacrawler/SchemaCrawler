@@ -13,13 +13,13 @@ import static org.hamcrest.Matchers.is;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import java.sql.JDBCType;
 import java.util.Optional;
 import org.apache.jena.irix.IRIx;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import schemacrawler.schema.Column;
-import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Index;
 import schemacrawler.schema.Schema;
@@ -27,14 +27,13 @@ import schemacrawler.schema.Table;
 import schemacrawler.schema.TableType;
 import schemacrawler.schemacrawler.SchemaReference;
 import schemacrawler.semantic.EnabledOnJava21;
-import schemacrawler.utility.identity.ConstraintId;
-import schemacrawler.utility.identity.KeyColumnId;
+import schemacrawler.test.utility.crawl.LightColumn;
+import schemacrawler.test.utility.crawl.LightPrimaryKey;
+import schemacrawler.test.utility.crawl.LightTable;
 import schemacrawler.utility.identity.ObjectIds;
-import schemacrawler.utility.identity.SchemaId;
-import schemacrawler.utility.identity.TableId;
 
 @EnabledOnJava21
-public class IdentifierAdapterTest {
+public class IdentifierIrisTest {
 
   private static Column column(final Table table, final String name) {
     final Schema schema = table.getSchema();
@@ -53,13 +52,13 @@ public class IdentifierAdapterTest {
     return table;
   }
 
-  private final IdentifierAdapter adapter = new IdentifierAdapter();
+  private final IdentifierIris adapter = new IdentifierIris();
 
   @Test
   public void columnIri() {
     final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
     assertThat(
-        adapter.of(column(table, "TITLE")).get().str(),
+        adapter.ofDatabaseObject(column(table, "TITLE")).get().str(),
         is("urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/TITLE"));
   }
 
@@ -72,14 +71,12 @@ public class IdentifierAdapterTest {
 
   @Test
   public void keyColumnIri() {
-    final TableId tableId = new TableId(new SchemaId(null, "PUBLIC"), "BOOKS");
-    final ConstraintId keyId =
-        new ConstraintId(tableId, "PK_BOOKS", ConceptualObjectType.primary_key);
-    final KeyColumnId keyColumnId = ObjectIds.keyColumn(keyId, "ISBN").get();
+    final LightTable table = MockMetadata.table("PUBLIC", "BOOKS");
+    final LightColumn isbn = MockMetadata.column(table, "ISBN", JDBCType.VARCHAR, false);
+    final LightPrimaryKey primaryKey = MockMetadata.primaryKey(table, "PK_BOOKS", isbn);
     assertThat(
-        adapter.iri(keyColumnId).str(),
+        adapter.ofKeyColumn(primaryKey, "ISBN").get().str(),
         is("urn:dbcatalog:v0:*:primary_key:key_column:*/PUBLIC/BOOKS/PK_BOOKS/ISBN"));
-    assertThat(adapter.iri(keyColumnId).str(), is(keyColumnId.toUri().toString()));
   }
 
   @Test
@@ -101,27 +98,28 @@ public class IdentifierAdapterTest {
     final Index index = mock(Index.class);
     when(index.getName()).thenReturn("");
     when(index.getParent()).thenReturn(table);
-    assertThat(adapter.of(index).isPresent(), is(false));
+    assertThat(adapter.ofDatabaseObject(index).isPresent(), is(false));
   }
 
   @Test
   public void nothingForNamelessObjects() {
     final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
-    assertThat(adapter.of(column(table, " ")).isPresent(), is(false));
+    assertThat(adapter.ofDatabaseObject(column(table, " ")).isPresent(), is(false));
   }
 
   @Test
   public void schema() {
     assertThat(
-        adapter.of(new SchemaReference(null, "PUBLIC")).get().str(),
+        adapter.ofSchema(new SchemaReference(null, "PUBLIC")).get().str(),
         is("urn:dbcatalog:v0:*:schema:*/PUBLIC"));
   }
 
   @Test
   public void schemaWithoutName() {
-    assertThat(adapter.of(new SchemaReference()).get().str(), is("urn:dbcatalog:v0:*:schema:*/*"));
     assertThat(
-        adapter.of(new SchemaReference("shop", null)).get().str(),
+        adapter.ofSchema(new SchemaReference()).get().str(), is("urn:dbcatalog:v0:*:schema:*/*"));
+    assertThat(
+        adapter.ofSchema(new SchemaReference("shop", null)).get().str(),
         is("urn:dbcatalog:v0:*:schema:shop/*"));
   }
 
@@ -130,13 +128,13 @@ public class IdentifierAdapterTest {
     assertIri(table(new SchemaReference(null, "PUBLIC"), "BOOKS"));
     assertIri(table(null, "BOOKS"));
     assertThat(
-        adapter.of(table(new SchemaReference(null, "PUBLIC"), "BOOKS")).get().str(),
+        adapter.ofDatabaseObject(table(new SchemaReference(null, "PUBLIC"), "BOOKS")).get().str(),
         is("urn:dbcatalog:v0:*:table:*/PUBLIC/BOOKS"));
   }
 
   private void assertIri(final DatabaseObject object) {
     final String expected = ObjectIds.of(object).get().toUri().toString();
-    final Optional<IRIx> iri = adapter.of(object);
+    final Optional<IRIx> iri = adapter.ofDatabaseObject(object);
     assertThat(iri.isPresent(), is(true));
     assertThat(iri.get().str(), is(expected));
   }

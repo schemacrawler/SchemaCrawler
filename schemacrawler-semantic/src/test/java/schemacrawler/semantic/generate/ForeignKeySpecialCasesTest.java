@@ -53,7 +53,7 @@ public class ForeignKeySpecialCasesTest {
   // has such a key.
   @Test
   @CaptureLogs
-  public void namelessForeignKeyHasAnAnonymousShapeAndPairs(final CapturedLogs logs)
+  public void namelessForeignKeyHasAPathShapeWithoutAnIdentifier(final CapturedLogs logs)
       throws Exception {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);
@@ -126,7 +126,11 @@ public class ForeignKeySpecialCasesTest {
     model = FacetModels.newModel();
     final ShapeContext context =
         new ShapeContext(
-            mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter());
+            mock(Catalog.class),
+            model,
+            new DirectMappingIris(BASE),
+            new ShaclShapeIris(BASE),
+            new IdentifierIris());
     contributor = new ForeignKeyContributor(context, new KeyColumnContributor(context));
     books = table("PUBLIC", "BOOKS");
     authors = table("PUBLIC", "AUTHORS");

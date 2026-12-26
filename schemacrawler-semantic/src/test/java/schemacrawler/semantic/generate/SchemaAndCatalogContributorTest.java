@@ -56,7 +56,7 @@ public class SchemaAndCatalogContributorTest {
     assertThat(node.hasProperty(RDFS.label), is(false));
     assertThat(node.hasProperty(DCTerms.title), is(false));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
         is("urn:dbcatalog:v0:*:schema:*/*"));
@@ -81,11 +81,11 @@ public class SchemaAndCatalogContributorTest {
     assertThat(
         model.contains(model.getResource(BASE + "PUBLIC/"), null, (RDFNode) null), is(false));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(CatalogAnnotation.productName)))
+        node.getProperty(model.createProperty(FacetIris.iri(CatalogAnnotation.productName)))
             .getString(),
         is("Test Database"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(CatalogAnnotation.productVersion)))
+        node.getProperty(model.createProperty(FacetIris.iri(CatalogAnnotation.productVersion)))
             .getString(),
         is(Version.version().getProductVersion()));
   }
@@ -112,7 +112,7 @@ public class SchemaAndCatalogContributorTest {
     assertThat(node.getProperty(RDFS.label).getString(), is("PUBLIC"));
     assertThat(node.getProperty(DCTerms.title).getString(), is("PUBLIC"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
         is("urn:dbcatalog:v0:*:schema:*/PUBLIC"));
@@ -140,6 +140,11 @@ public class SchemaAndCatalogContributorTest {
   }
 
   private ShapeContext contextFor(final Catalog catalog) {
-    return new ShapeContext(catalog, model, new DirectMappingIris(BASE), new IdentifierAdapter());
+    return new ShapeContext(
+        catalog,
+        model,
+        new DirectMappingIris(BASE),
+        new ShaclShapeIris(BASE),
+        new IdentifierIris());
   }
 }

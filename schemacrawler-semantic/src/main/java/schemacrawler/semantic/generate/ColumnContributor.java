@@ -32,16 +32,18 @@ import schemacrawler.semantic.datatype.XsdType;
 final class ColumnContributor implements TableDetailsContributor {
 
   private static final Logger LOGGER = Logger.getLogger(ColumnContributor.class.getName());
+
   private final NodeWriter nodeWriter;
   private final Model model;
-
   private final DirectMappingIris iris;
+  private final ShaclShapeIris shapeIris;
 
   ColumnContributor(final ShapeContext context) {
     requireNonNull(context, "No context provided");
     nodeWriter = new NodeWriter(context);
     model = context.model();
     iris = context.iris();
+    shapeIris = context.shapeIris();
   }
 
   /**
@@ -55,7 +57,7 @@ final class ColumnContributor implements TableDetailsContributor {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     for (final Column column : table.getColumns()) {
-      final Resource node = nodeWriter.identifiedOrAnonymous(column);
+      final Resource node = nodeWriter.resource(shapeIris.columnShape(column));
       tableNode.addProperty(SHACLM.property, node);
 
       node.addProperty(RDF.type, SHACLM.PropertyShape);

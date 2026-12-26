@@ -36,13 +36,14 @@ public class ArgumentChecksTest {
 
   private Model model;
   private DirectMappingIris iris;
-  private IdentifierAdapter identifiers;
+  private IdentifierIris identifiers;
   private LightTable table;
   private Resource tableNode;
 
   @Test
   public void builderMethodsRejectMissingArguments() {
-    final ShapeContext context = new ShapeContext(mock(Catalog.class), model, iris, identifiers);
+    final ShapeContext context =
+        new ShapeContext(mock(Catalog.class), model, iris, new ShaclShapeIris(BASE), identifiers);
     final KeyColumnContributor keyColumns = new KeyColumnContributor(context);
     final ColumnContributor columns = new ColumnContributor(context);
     final ConstraintContributor constraints = new ConstraintContributor(context);
@@ -68,17 +69,24 @@ public class ArgumentChecksTest {
 
   @Test
   public void constructorsRejectMissingCollaborators() {
-    final ShapeContext context = new ShapeContext(mock(Catalog.class), model, iris, identifiers);
+    final ShapeContext context =
+        new ShapeContext(mock(Catalog.class), model, iris, new ShaclShapeIris(BASE), identifiers);
     assertThrows(
         NullPointerException.class,
-        () -> new ShapeContext(mock(Catalog.class), null, iris, identifiers));
+        () ->
+            new ShapeContext(
+                mock(Catalog.class), null, iris, new ShaclShapeIris(BASE), identifiers));
     assertThrows(
         NullPointerException.class,
-        () -> new ShapeContext(mock(Catalog.class), model, null, identifiers));
+        () ->
+            new ShapeContext(
+                mock(Catalog.class), model, null, new ShaclShapeIris(BASE), identifiers));
     assertThrows(
-        NullPointerException.class, () -> new ShapeContext(mock(Catalog.class), model, iris, null));
+        NullPointerException.class,
+        () -> new ShapeContext(mock(Catalog.class), model, iris, new ShaclShapeIris(BASE), null));
     assertThrows(
-        NullPointerException.class, () -> new ShapeContext(null, model, iris, identifiers));
+        NullPointerException.class,
+        () -> new ShapeContext(null, model, iris, new ShaclShapeIris(BASE), identifiers));
     assertThrows(NullPointerException.class, () -> new ColumnContributor(null));
     assertThrows(NullPointerException.class, () -> new ForeignKeyContributor(context, null));
     assertThrows(NullPointerException.class, () -> new UniquenessContributor(context, null));
@@ -89,20 +97,25 @@ public class ArgumentChecksTest {
 
   @Test
   public void identifiersAndIrisRejectMissingArguments() {
-    assertThrows(NullPointerException.class, () -> identifiers.of((DatabaseObject) null));
-    assertThrows(NullPointerException.class, () -> identifiers.of((Schema) null));
+    assertThrows(
+        NullPointerException.class, () -> identifiers.ofDatabaseObject((DatabaseObject) null));
+    assertThrows(NullPointerException.class, () -> identifiers.ofSchema((Schema) null));
     assertThrows(NullPointerException.class, () -> identifiers.ofKeyColumn(null, "ID"));
     assertThrows(NullPointerException.class, () -> iris.schema((Schema) null));
     assertThrows(NullPointerException.class, () -> iris.table((Table) null));
     assertThrows(NullPointerException.class, () -> iris.column((Column) null));
     assertThrows(NullPointerException.class, () -> iris.foreignKey((ForeignKey) null));
+    final ShaclShapeIris shapeIris = new ShaclShapeIris(BASE);
+    assertThrows(NullPointerException.class, () -> shapeIris.columnShape(null));
+    assertThrows(NullPointerException.class, () -> shapeIris.foreignKeyShape(null));
+    assertThrows(NullPointerException.class, () -> shapeIris.uniquenessShape(null, null));
   }
 
   @BeforeEach
   public void setUp() {
     model = model();
     iris = new DirectMappingIris(BASE);
-    identifiers = new IdentifierAdapter();
+    identifiers = new IdentifierIris();
     table = table("PUBLIC", "BOOKS");
     tableNode = model.createResource(BASE + "PUBLIC/BOOKS");
   }

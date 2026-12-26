@@ -28,9 +28,9 @@ import schemacrawler.semantic.annotations.TriggerAnnotation;
 final class ConstraintContributor implements TableDetailsContributor {
 
   private static final Logger LOGGER = Logger.getLogger(ConstraintContributor.class.getName());
-  private final NodeWriter nodeWriter;
 
-  private final IdentifierAdapter identifiers;
+  private final NodeWriter nodeWriter;
+  private final IdentifierIris identifiers;
 
   ConstraintContributor(final ShapeContext context) {
     requireNonNull(context, "No context provided");
@@ -60,7 +60,7 @@ final class ConstraintContributor implements TableDetailsContributor {
 
   private void addCheckConstraint(
       final Table table, final Resource tableNode, final TableConstraint constraint) {
-    if (identifiers.of(constraint).isEmpty()) {
+    if (identifiers.ofDatabaseObject(constraint).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
           "A CHECK constraint on table <%s> has no name, so it is not written"
@@ -75,7 +75,7 @@ final class ConstraintContributor implements TableDetailsContributor {
   }
 
   private void addTrigger(final Table table, final Resource tableNode, final Trigger trigger) {
-    if (identifiers.of(trigger).isEmpty()) {
+    if (identifiers.ofDatabaseObject(trigger).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
           "A trigger on table <%s> has no name, so it is not written"

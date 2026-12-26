@@ -32,8 +32,8 @@ public class FacetModelsTest {
     assertThat(prefixes.get("owl"), is("http://www.w3.org/2002/07/owl#"));
     assertThat(prefixes.get("skos"), is("http://www.w3.org/2004/02/skos/core#"));
     assertThat(prefixes.get("rdfs"), is("http://www.w3.org/2000/01/rdf-schema#"));
-    assertThat(prefixes.get(FacetIRIs.MODEL_PREFIX), is(FacetIRIs.MODEL_NAMESPACE));
-    assertThat(prefixes.get(FacetIRIs.CONCEPT_PREFIX), is(FacetIRIs.CONCEPT_NAMESPACE));
+    assertThat(prefixes.get(FacetIris.MODEL_PREFIX), is(FacetIris.MODEL_NAMESPACE));
+    assertThat(prefixes.get(FacetIris.CONCEPT_PREFIX), is(FacetIris.CONCEPT_NAMESPACE));
   }
 
   @Test

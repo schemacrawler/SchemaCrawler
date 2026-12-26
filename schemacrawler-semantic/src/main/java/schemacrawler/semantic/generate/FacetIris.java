@@ -19,7 +19,7 @@ import us.fatehi.utility.UtilityMarker;
  * vocabulary types hold no IRI, so the generator makes the IRIs.
  */
 @UtilityMarker
-public final class FacetIRIs {
+public final class FacetIris {
 
   /** Namespace of the object type concepts, which is also the IRI of the concept scheme. */
   public static final String CONCEPT_NAMESPACE = "https://www.schemacrawler.com/ns/concept#";
@@ -55,7 +55,7 @@ public final class FacetIRIs {
     return MODEL_NAMESPACE + term.name();
   }
 
-  private FacetIRIs() {
+  private FacetIris() {
     // Prevent instantiation
   }
 }

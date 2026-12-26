@@ -57,25 +57,25 @@ public class TableContributorTest {
     new TableContributor(context, table("PUBLIC", "BOOKS")).contribute();
     new TableContributor(context, view).contribute();
 
-    final Property typeName = model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType));
-    final Property schema = model.createProperty(FacetIRIs.iri(ObjectAnnotation.schema));
+    final Property typeName = model.createProperty(FacetIris.iri(ObjectAnnotation.objectType));
+    final Property schema = model.createProperty(FacetIris.iri(ObjectAnnotation.schema));
     final Resource books = model.getResource(BASE + "PUBLIC/BOOKS");
     assertThat(
         books.getProperty(typeName).getResource().getURI(),
-        is(FacetIRIs.iri(ConceptualObjectType.table)));
+        is(FacetIris.iri(ConceptualObjectType.table)));
     assertThat(books.getProperty(schema).getString(), is("PUBLIC"));
     // A table is not a dependent object
     assertThat(
-        books.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parent))), is(false));
+        books.hasProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.parent))), is(false));
     assertThat(
-        books.hasProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.parentIdentifier))),
+        books.hasProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.parentIdentifier))),
         is(false));
     assertThat(
-        books.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.name))).getString(),
+        books.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.name))).getString(),
         is("BOOKS"));
     assertThat(
         model.getResource(BASE + "PUBLIC/BOOK_TITLES").getProperty(typeName).getResource().getURI(),
-        is(FacetIRIs.iri(ConceptualObjectType.view)));
+        is(FacetIris.iri(ConceptualObjectType.view)));
   }
 
   @BeforeEach
@@ -83,7 +83,11 @@ public class TableContributorTest {
     model = model();
     context =
         new ShapeContext(
-            mock(Catalog.class), model, new DirectMappingIris(BASE), new IdentifierAdapter());
+            mock(Catalog.class),
+            model,
+            new DirectMappingIris(BASE),
+            new ShaclShapeIris(BASE),
+            new IdentifierIris());
   }
 
   @Test
@@ -100,13 +104,13 @@ public class TableContributorTest {
     assertThat(
         model
             .getResource(BASE + "PUBLIC/BOOK_TITLES")
-            .getProperty(model.createProperty(FacetIRIs.iri(TableAnnotation.tableType)))
+            .getProperty(model.createProperty(FacetIris.iri(TableAnnotation.tableType)))
             .getString(),
         is("view"));
     assertThat(
         model
             .getResource(BASE + "PUBLIC/AUTHORS")
-            .getProperty(model.createProperty(FacetIRIs.iri(TableAnnotation.tableType)))
+            .getProperty(model.createProperty(FacetIris.iri(TableAnnotation.tableType)))
             .getString(),
         is("table"));
   }
@@ -124,16 +128,16 @@ public class TableContributorTest {
     assertThat(node.getProperty(SHACLM.name).getString(), is("BOOKS"));
     assertThat(node.getProperty(SHACLM.description).getString(), is("Books in the catalog"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(TableAnnotation.tableType)))
+        node.getProperty(model.createProperty(FacetIris.iri(TableAnnotation.tableType)))
             .getString(),
         is("table"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier)))
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.identifier)))
             .getResource()
             .getURI(),
         is("urn:dbcatalog:v0:*:table:*/PUBLIC/BOOKS"));
     assertThat(
-        node.getProperty(model.createProperty(FacetIRIs.iri(ObjectAnnotation.fullName)))
+        node.getProperty(model.createProperty(FacetIris.iri(ObjectAnnotation.fullName)))
             .getString(),
         is("PUBLIC.BOOKS"));
     assertThat(node.getProperty(DCTerms.isPartOf).getResource().getURI(), is(BASE + "PUBLIC/"));

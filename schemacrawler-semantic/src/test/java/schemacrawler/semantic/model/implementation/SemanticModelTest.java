@@ -153,11 +153,10 @@ public class SemanticModelTest {
         SemanticModelBuilder.builder(projection).build().getGraph(SemanticFacet.shapes);
 
     final String table = BASE + "PUBLIC/BOOKS/AUTHORS";
-    final String columns = "urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/";
     int checked = 0;
     for (final Resource subject : narrow.listSubjects().toList()) {
       final String uri = subject.getURI();
-      if (uri == null || !(uri.startsWith(table) || uri.startsWith(columns))) {
+      if (uri == null || !uri.startsWith(table)) {
         continue;
       }
       checked++;
