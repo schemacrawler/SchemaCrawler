@@ -92,6 +92,17 @@ final class DirectMappingIris {
   }
 
   /**
+   * Gets the IRI of the property shape of a column. It is not the column's own IRI, which is the
+   * path of the shape and a predicate of the data.
+   *
+   * @param column Column, never null
+   * @return IRI
+   */
+  IRIx columnShape(final Column column) {
+    return linkShape(column(column).str());
+  }
+
+  /**
    * Gets the IRI of a foreign key, the Direct Mapping reference property. It is made of the names
    * of the referencing columns in key sequence order, and does not depend on the name of the
    * foreign key.
@@ -110,6 +121,20 @@ final class DirectMappingIris {
             .map(reference -> new ColumnId(table, reference.getForeignKeyColumn().getName()))
             .toList();
     return link(table, columns);
+  }
+
+  /**
+   * Gets the IRI of the property shape that has a column or link IRI as its path. A name is always
+   * percent-encoded, so no column or link IRI can have a fragment that starts with {@code shape:}.
+   *
+   * @param path Column or link IRI, never null
+   * @return IRI
+   */
+  IRIx linkShape(final String path) {
+    requireNonNull(path, "No path provided");
+    // The base IRI may have a fragment marker of its own, so split at the last one
+    final int fragment = path.lastIndexOf('#') + 1;
+    return iri(path.substring(0, fragment) + "shape:" + path.substring(fragment));
   }
 
   /**
@@ -132,6 +157,23 @@ final class DirectMappingIris {
   IRIx table(final Table table) {
     requireNonNull(table, "No table provided");
     return table(identifier(table, TableId.class));
+  }
+
+  /**
+   * Gets the IRI of the uniqueness constraint of a set of columns of a table.
+   *
+   * @param table Table, never null
+   * @param columns Columns of the key, in order
+   * @return IRI
+   */
+  IRIx uniquenessShape(final Table table, final List<? extends Column> columns) {
+    requireNonNull(table, "No table provided");
+    requireNonNull(columns, "No columns provided");
+    final String names =
+        columns.stream()
+            .map(column -> encoder.apply(column.getName()))
+            .collect(Collectors.joining(";"));
+    return iri(table(table).str() + "#unique:" + names);
   }
 
   /**

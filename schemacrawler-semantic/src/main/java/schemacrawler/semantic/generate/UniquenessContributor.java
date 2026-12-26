@@ -80,12 +80,12 @@ final class UniquenessContributor implements TableDetailsContributor {
   }
 
   private void addConstraint(final Table table, final Resource tableNode, final Key key) {
-    final Resource node = nodeWriter.identifiedOrAnonymous(key.object());
+    final Resource node = nodeWriter.resource(iris.uniquenessShape(table, key.columns()));
     nodeWriter.addAnnotations(node, key.object());
     if (identifiers.of(key.object()).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
-          "A key on table <%s> has no name, so its uniqueness constraint is anonymous"
+          "A key on table <%s> has no name, so its uniqueness constraint has no name or identifier"
               .formatted(table.getFullName()));
     } else {
       nodeWriter.addNameAndLabel(node, key.object().getName());

@@ -77,6 +77,27 @@ public class DirectMappingIrisTest {
   }
 
   @Test
+  public void shapeIris() {
+    final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
+    final String books = BASE + "PUBLIC/BOOKS";
+    assertThat(iris.columnShape(column(table, "TITLE")).str(), is(books + "#shape:TITLE"));
+    assertThat(
+        iris.columnShape(column(table, "ref-AUTHOR_ID")).str(),
+        is(books + "#shape:ref-AUTHOR_ID"));
+    assertThat(
+        iris.linkShape(books + "#ref-ORDER_ID;LINE_NO").str(),
+        is(books + "#shape:ref-ORDER_ID;LINE_NO"));
+    assertThat(
+        iris.uniquenessShape(table, List.of(column(table, "ORDER_ID"), column(table, "LINE_NO")))
+            .str(),
+        is(books + "#unique:ORDER_ID;LINE_NO"));
+    assertThat(iris.columnShape(column(table, "a:b;c")).str(), is(books + "#shape:a%3Ab%3Bc"));
+    assertThat(
+        iris.uniquenessShape(table, List.of(column(table, "a:b;c"))).str(),
+        is(books + "#unique:a%3Ab%3Bc"));
+  }
+
+  @Test
   public void columnIri() {
     final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
     assertThat(iris.column(column(table, "TITLE")).str(), is(BASE + "PUBLIC/BOOKS#TITLE"));

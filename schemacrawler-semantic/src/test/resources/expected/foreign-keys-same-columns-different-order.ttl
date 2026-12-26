@@ -9,10 +9,10 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 
 <https://example.org/db/PUBLIC/ORDER_LINES>
-        sh:property  <urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/ORDER_LINES/FK_A>;
-        sh:property  <urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/ORDER_LINES/FK_B> .
+        sh:property  <https://example.org/db/PUBLIC/ORDER_LINES#shape:ref-ORDER_ID;LINE_NO>;
+        sh:property  <https://example.org/db/PUBLIC/ORDER_LINES#shape:ref-LINE_NO;ORDER_ID> .
 
-<urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/ORDER_LINES/FK_A>
+<https://example.org/db/PUBLIC/ORDER_LINES#shape:ref-ORDER_ID;LINE_NO>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/ORDER_LINES#ref-ORDER_ID;LINE_NO>;
         sh:maxCount          1;
@@ -48,7 +48,7 @@ PREFIX dcat: <http://www.w3.org/ns/dcat#>
         sc:column      <https://example.org/db/PUBLIC/ORDER_LINES#LINE_NO>;
         sc:references  <https://example.org/db/PUBLIC/ORDERS#LINE> .
 
-<urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/ORDER_LINES/FK_B>
+<https://example.org/db/PUBLIC/ORDER_LINES#shape:ref-LINE_NO;ORDER_ID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/ORDER_LINES#ref-LINE_NO;ORDER_ID>;
         sh:maxCount          1;

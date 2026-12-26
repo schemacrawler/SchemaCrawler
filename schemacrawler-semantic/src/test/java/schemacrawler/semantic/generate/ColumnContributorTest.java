@@ -108,7 +108,8 @@ public class ColumnContributorTest {
     contributor.contribute(table, tableNode);
 
     final Resource node = node("TITLE");
-    final Resource identifier = node;
+    final Resource identifier =
+        model.getResource("urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/TITLE");
     final Property identifierProperty =
         model.createProperty(FacetIRIs.iri(ObjectAnnotation.identifier));
     assertThat(node.hasProperty(identifierProperty, identifier), is(true));
@@ -165,7 +166,7 @@ public class ColumnContributorTest {
     column(table, "TÍTULO", JDBCType.VARCHAR, false);
     contributor.contribute(table, tableNode);
 
-    final Resource node = node("T%C3%8DTULO");
+    final Resource node = node("TÍTULO");
     assertThat(node.hasProperty(SHACLM.path, model.getResource(BOOKS + "#TÍTULO")), is(true));
     assertThat(tableNode.hasProperty(SHACLM.property, node), is(true));
   }
@@ -328,6 +329,6 @@ public class ColumnContributorTest {
   }
 
   private Resource node(final String column) {
-    return model.getResource("urn:dbcatalog:v0:*:column:*/PUBLIC/BOOKS/" + column);
+    return model.getResource(BOOKS + "#shape:" + column);
   }
 }

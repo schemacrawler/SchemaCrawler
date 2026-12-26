@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -72,7 +71,7 @@ final class ForeignKeyContributor implements TableDetailsContributor {
           .add(foreignKey);
     }
     for (final Map.Entry<String, List<ForeignKey>> entry : byPredicate.entrySet()) {
-      final Resource node = linkNode(entry.getValue());
+      final Resource node = nodeWriter.resource(iris.linkShape(entry.getKey()));
       tableNode.addProperty(SHACLM.property, node);
       node.addProperty(RDF.type, SHACLM.PropertyShape);
       node.addProperty(SHACLM.path, model.createResource(entry.getKey()));
@@ -126,15 +125,6 @@ final class ForeignKeyContributor implements TableDetailsContributor {
   private boolean isRequired(final ForeignKey foreignKey) {
     return foreignKey.getColumnReferences().stream()
         .noneMatch(reference -> reference.getForeignKeyColumn().isNullable());
-  }
-
-  private Resource linkNode(final List<ForeignKey> foreignKeys) {
-    return foreignKeys.stream()
-        .map(identifiers::of)
-        .flatMap(Optional::stream)
-        .findFirst()
-        .map(nodeWriter::resource)
-        .orElseGet(model::createResource);
   }
 
   /**

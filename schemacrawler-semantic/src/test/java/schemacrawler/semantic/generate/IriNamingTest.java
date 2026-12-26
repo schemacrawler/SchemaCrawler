@@ -34,13 +34,9 @@ public class IriNamingTest {
   private Model model;
   private ShapeContext context;
 
-  // Known limit, shared with the Direct Mapping: a column named "ref-X" has the
-  // same predicate as a
-  // foreign key on column X. The two shapes have their own IRIs but the same
-  // sh:path, and one
-  // requires a literal and the other does not allow one, so data with that
-  // predicate cannot
-  // conform.
+  // Known limit, shared with the Direct Mapping: a column named "ref-X" has the same predicate as a
+  // foreign key on column X, so both have the same path and the same shape IRI. The one merged shape
+  // has the statements of both, and data with that predicate cannot conform.
   @Test
   public void columnNamedLikeALinkPredicateSharesItsPath() throws Exception {
     final LightTable books = table("PUBLIC", "BOOKS");

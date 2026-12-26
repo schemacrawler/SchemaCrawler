@@ -69,7 +69,7 @@ public class ForeignKeyContributorTest {
     final Resource linesNode = model.createResource(BASE + "PUBLIC/ORDER_LINES");
     contributor.contribute(lines, linesNode);
 
-    final String link = "urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/ORDER_LINES/FK_LINES_ORDERS";
+    final String link = BASE + "PUBLIC/ORDER_LINES#shape:ref-ORDER_ID;LINE_NO";
     assertThat(model.listObjectsOfProperty(linesNode, SHACLM.property).toList().size(), is(1));
     final Resource node = model.getResource(link);
     assertThat(
@@ -112,7 +112,8 @@ public class ForeignKeyContributorTest {
     foreignKey(books, "FK_BOOKS_AUTHORS", authors, authorId, id);
     contributor.contribute(books, tableNode);
 
-    final Resource identifier = link("FK_BOOKS_AUTHORS");
+    final Resource identifier =
+        model.getResource("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/FK_BOOKS_AUTHORS");
     final Resource node = link("FK_BOOKS_AUTHORS");
     assertThat(node.hasProperty(sc(ObjectAnnotation.identifier), identifier), is(true));
     assertThat(node.hasProperty(SKOS.exactMatch), is(false));
@@ -238,7 +239,7 @@ public class ForeignKeyContributorTest {
 
     assertThat(
         model
-            .getResource("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/ORDER_LINES/FK")
+            .getResource(BASE + "PUBLIC/ORDER_LINES#shape:ref-ORDER_ID;LINE_NO")
             .hasProperty(SHACLM.minCount),
         is(false));
   }
@@ -316,7 +317,11 @@ public class ForeignKeyContributorTest {
   }
 
   private Resource link(final String foreignKey) {
-    return model.getResource("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/" + foreignKey);
+    final Resource identifier =
+        model.getResource("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/" + foreignKey);
+    return model
+        .listSubjectsWithProperty(sc(ObjectAnnotation.identifier), identifier)
+        .next();
   }
 
   private Resource onlyLink() {

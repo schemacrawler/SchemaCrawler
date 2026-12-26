@@ -55,7 +55,7 @@ final class ColumnContributor implements TableDetailsContributor {
     requireNonNull(table, "No table provided");
     requireNonNull(tableNode, "No table node provided");
     for (final Column column : table.getColumns()) {
-      final Resource node = nodeWriter.identifiedOrAnonymous(column);
+      final Resource node = nodeWriter.resource(iris.columnShape(column));
       tableNode.addProperty(SHACLM.property, node);
 
       node.addProperty(RDF.type, SHACLM.PropertyShape);

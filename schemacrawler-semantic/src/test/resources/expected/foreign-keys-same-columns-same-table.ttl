@@ -9,9 +9,9 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 
 <https://example.org/db/PUBLIC/BOOKS>
-        sh:property  <urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/FK_A> .
+        sh:property  <https://example.org/db/PUBLIC/BOOKS#shape:ref-PERSON_ID> .
 
-<urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/FK_A>
+<https://example.org/db/PUBLIC/BOOKS#shape:ref-PERSON_ID>
         a                    sh:PropertyShape;
         sh:path              <https://example.org/db/PUBLIC/BOOKS#ref-PERSON_ID>;
         sh:maxCount          1;

@@ -53,7 +53,7 @@ public class ForeignKeySpecialCasesTest {
   // has such a key.
   @Test
   @CaptureLogs
-  public void namelessForeignKeyHasAnAnonymousShapeAndPairs(final CapturedLogs logs)
+  public void namelessForeignKeyHasAPathShapeWithoutAnIdentifier(final CapturedLogs logs)
       throws Exception {
     final LightColumn authorId = column(books, "AUTHOR_ID", JDBCType.INTEGER, false);
     final LightColumn id = column(authors, "ID", JDBCType.INTEGER, false);

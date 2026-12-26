@@ -10,7 +10,6 @@ package schemacrawler.semantic.command;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.hamcrest.Matchers.startsWith;
 import static schemacrawler.semantic.SemanticTestUtility.graph;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
@@ -109,7 +108,7 @@ public class ShaclValidationTest {
     final ReportEntry entry = validate(data).getEntries().iterator().next();
     assertThat(
         entry.source().getURI(),
-        is("urn:dbcatalog:v0:*:column:PUBLIC/PUBLISHER%20SALES/" + column));
+        is(SALES_SCHEMA + column.replace("/", "#shape:")));
     assertThat(
         ((P_Link) entry.resultPath()).getNode().getURI(),
         is(SALES_SCHEMA + column.replace("/", "#")));
@@ -167,7 +166,7 @@ public class ShaclValidationTest {
     final ReportEntry entry = validate(data).getEntries().iterator().next();
     assertThat(
         entry.source().getURI(),
-        startsWith("urn:dbcatalog:v0:*:foreign_key:PUBLIC/PUBLISHER%20SALES/SALES/"));
+        is(SALES_SCHEMA + "SALES#shape:ref-POSTALCODE;COUNTRY"));
     assertThat(
         ((P_Link) entry.resultPath()).getNode().getURI(),
         is(SALES_SCHEMA + "SALES#ref-POSTALCODE;COUNTRY"));

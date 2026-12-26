@@ -21,6 +21,7 @@ import static us.fatehi.test.utility.TestUtility.deleteIfPossible;
 import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
 import static us.fatehi.test.utility.extensions.FileHasContent.outputOf;
 
+import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.io.StringWriter;
 import java.nio.file.Files;
@@ -200,7 +201,7 @@ public class SemanticModelBuilderTest {
     final Node books = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/");
     final Node authors = NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS");
     final Node authorId =
-        NodeFactory.createURI("urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/AUTHORS/ID");
+        NodeFactory.createURI(BASE + "PUBLIC/BOOKS/AUTHORS#shape:ID");
     assertThat(subjects.get(0), is(conceptScheme));
     assertThat(subjects.indexOf(books) > subjects.indexOf(catalogNode), is(true));
     assertThat(subjects.indexOf(authors) > subjects.indexOf(books), is(true));
@@ -213,14 +214,14 @@ public class SemanticModelBuilderTest {
     final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
     final Model model = graph(BASE, catalog);
 
-    // Column and foreign key Direct Mapping IRIs are the only IRIs under the base
-    // IRI
-    // that have a fragment
+    // Column and foreign key Direct Mapping IRIs are predicates of the data, so only
+    // shape IRIs may be subjects with a fragment
     assertThat(
         model.listSubjects().toList().stream()
             .filter(Resource::isURIResource)
             .map(Resource::getURI)
             .filter(uri -> uri.startsWith(BASE) && uri.contains("#"))
+            .filter(uri -> !uri.contains("#shape:") && !uri.contains("#unique:"))
             .toList(),
         is(empty()));
     final List<RDFNode> properties = model.listObjectsOfProperty(SHACLM.property).toList();
@@ -248,6 +249,33 @@ public class SemanticModelBuilderTest {
     assertThat(shapes, is(1L));
     final Resource authors = model.getResource(BASE + "PUBLIC/BOOKS/AUTHORS");
     assertThat(authors.hasProperty(RDF.type, SHACLM.NodeShape), is(true));
+  }
+
+  @Test
+  public void shapesOfTwoBaseIrisCanBeMerged(final DatabaseConnectionSource connectionSource) {
+    final Catalog catalog = crawl(connectionSource, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+    final Model merged = ModelFactory.createDefaultModel();
+    for (final String base : List.of(BASE, "https://test.example.org/db/")) {
+      final byte[] shapes =
+          new RdfWriter(new SemanticOptions(base, null, "*"))
+              .write(catalog, RdfOutputFormat.turtle);
+      RDFDataMgr.read(merged, new ByteArrayInputStream(shapes), Lang.TURTLE);
+    }
+
+    final List<Resource> propertyShapes =
+        merged.listSubjectsWithProperty(RDF.type, SHACLM.PropertyShape).toList();
+    assertThat(propertyShapes, is(not(empty())));
+    for (final Resource shape : propertyShapes) {
+      assertThat(shape.toString(), shape.listProperties(SHACLM.path).toList().size(), is(1));
+    }
+    final List<Resource> constraints =
+        merged.listSubjectsWithProperty(RDF.type, SHACLM.SPARQLConstraint).toList();
+    assertThat(constraints, is(not(empty())));
+    for (final Resource constraint : constraints) {
+      assertThat(
+          constraint.toString(), constraint.listProperties(SHACLM.select).toList().size(), is(1));
+    }
+    assertThat(Shapes.parse(merged).numShapes() > 0, is(true));
   }
 
   @Test
