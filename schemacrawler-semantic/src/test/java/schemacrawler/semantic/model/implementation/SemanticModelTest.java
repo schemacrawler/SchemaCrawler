@@ -26,6 +26,10 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import org.apache.jena.graph.Triple;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
@@ -168,6 +172,47 @@ public class SemanticModelTest {
     }
     assertThat(checked > 1, is(true));
     assertThat(narrow.contains(narrow.getResource(table), RDF.type, SHACLM.NodeShape), is(true));
+  }
+
+  @Test
+  public void aLocalDatabaseScopeIsAWarningAndTheModelIsStillBuilt() {
+    final List<LogRecord> warnings = new ArrayList<>();
+    final Handler handler =
+        new Handler() {
+          @Override
+          public void publish(final LogRecord record) {
+            if (record.getLevel() == Level.WARNING) {
+              warnings.add(record);
+            }
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    final Logger logger = Logger.getLogger(SemanticModelBuilder.class.getName());
+    final Level level = logger.getLevel();
+    logger.setLevel(Level.WARNING);
+    logger.addHandler(handler);
+    try {
+      SemanticModelBuilder.builder(lightCatalog()).withDatabaseScope("example.com/books").build();
+      SemanticModelBuilder.builder(lightCatalog())
+          .withFacets(List.of(SemanticFacet.concepts))
+          .build();
+      assertThat(warnings.size(), is(0));
+
+      // The default scope, and then the same scope given explicitly
+      final SemanticModel model = SemanticModelBuilder.builder(lightCatalog()).build();
+      SemanticModelBuilder.builder(lightCatalog()).withDatabaseScope("*").build();
+      assertThat(warnings.size(), is(2));
+      assertThat(warnings.get(0).getMessage(), containsString("--database-scope"));
+      assertThat(model.getGraph().isEmpty(), is(false));
+    } finally {
+      logger.removeHandler(handler);
+      logger.setLevel(level);
+    }
   }
 
   @Test

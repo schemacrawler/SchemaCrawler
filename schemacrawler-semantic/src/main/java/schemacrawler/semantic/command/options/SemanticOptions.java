@@ -22,7 +22,7 @@ import schemacrawler.tools.command.CommandOptions;
  *     a slash
  * @param facets Facets to write, in order and without duplicates, at least one, or null for all of
  *     them; an immutable copy is kept
- * @param databaseScope Scope of the {@code urn:dbcatalog} identifier IRIs, {@code _} if not known
+ * @param databaseScope Scope of the {@code urn:dbcatalog} identifier IRIs, {@code *} if not known
  */
 public record SemanticOptions(String baseIri, List<SemanticFacet> facets, String databaseScope)
     implements CommandOptions {
