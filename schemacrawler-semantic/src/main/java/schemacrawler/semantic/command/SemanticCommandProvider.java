@@ -65,8 +65,8 @@ public final class SemanticCommandProvider extends AbstractSchemaCrawlerCommandP
         String.class,
         """
         Scope of the urn:dbcatalog identifiers, which says which database they belong to: \
-        domain/name, such as example.com/books, or a lower-case UUID; the default is _, \
-        which keeps them local\
+        domain/name, such as example.com/books, or a lower-case UUID; the default is *, \
+        which keeps them local and gives a warning\
         """);
     return pluginCommand;
   }

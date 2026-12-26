@@ -15,6 +15,8 @@ import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.apache.jena.rdf.model.Model;
 import schemacrawler.schema.Catalog;
 import schemacrawler.semantic.command.options.SemanticOptionsBuilder;
@@ -31,6 +33,8 @@ import us.fatehi.utility.Builder;
  * schema that has no table in the catalog is left out.
  */
 public final class SemanticModelBuilder implements Builder<SemanticModel> {
+
+  private static final Logger LOGGER = Logger.getLogger(SemanticModelBuilder.class.getName());
 
   /**
    * Creates a builder, with the default base IRI and database scope, and all facets.
@@ -54,9 +58,19 @@ public final class SemanticModelBuilder implements Builder<SemanticModel> {
     facets = List.of(SemanticFacet.values());
   }
 
-  /** Builds only the requested facets, so the others are not computed. */
+  /**
+   * Builds only the requested facets, so the others are not computed. Logs a warning when
+   * identifiers are written with the local database scope.
+   */
   @Override
   public SemanticModel build() {
+    // Only the shapes facet has urn:dbcatalog identifiers
+    if (ObjectId.SCOPE.equals(databaseScope) && facets.contains(SemanticFacet.shapes)) {
+      LOGGER.log(
+          Level.WARNING,
+          "The urn:dbcatalog identifiers have the local database scope <*>, so they do not say"
+              + " which database they belong to; set a database scope with --database-scope");
+    }
     final Map<SemanticFacet, Model> graphs = new LinkedHashMap<>();
     for (final SemanticFacet facet : facets) {
       graphs.put(facet, buildFacet(facet));
