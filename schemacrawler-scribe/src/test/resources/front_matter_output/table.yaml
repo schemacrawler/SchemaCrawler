@@ -1,7 +1,7 @@
 type: table
 title: PUBLIC.BOOKS.order details
 description: Description of table
-resource: urn:dbcatalog:v1:_:table:PUBLIC/BOOKS/order%20details
+resource: urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/order%20details
 tags:
   - table
   - no_primary_key

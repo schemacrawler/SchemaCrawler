@@ -51,7 +51,7 @@ public class KeyColumnContributorTest {
     final LightColumn lineNo = column(table, "LINE_NO", JDBCType.INTEGER, false);
     final PrimaryKey key = primaryKey(table, "PK_LINES", orderId, lineNo);
     final Resource keyNode =
-        model.createResource("urn:dbcatalog:v1:_:primary_key:_/PUBLIC/ORDER_LINES/PK_LINES");
+        model.createResource("urn:dbcatalog:v0:*:primary_key:*/PUBLIC/ORDER_LINES/PK_LINES");
     contributor.keyColumns(keyNode, key, List.of(orderId, lineNo));
 
     final List<RDFNode> nodes =
@@ -59,10 +59,10 @@ public class KeyColumnContributorTest {
     assertThat(nodes.size(), is(2));
     final Resource first =
         model.getResource(
-            "urn:dbcatalog:v1:_:primary_key:key_column:_/PUBLIC/ORDER_LINES/PK_LINES/ORDER_ID");
+            "urn:dbcatalog:v0:*:primary_key:key_column:*/PUBLIC/ORDER_LINES/PK_LINES/ORDER_ID");
     final Resource second =
         model.getResource(
-            "urn:dbcatalog:v1:_:primary_key:key_column:_/PUBLIC/ORDER_LINES/PK_LINES/LINE_NO");
+            "urn:dbcatalog:v0:*:primary_key:key_column:*/PUBLIC/ORDER_LINES/PK_LINES/LINE_NO");
     assertThat(nodes.contains(first), is(true));
     assertThat(nodes.contains(second), is(true));
     assertThat(first.getProperty(sc(KeyAnnotation.ordinal)).getInt(), is(1));
@@ -105,7 +105,7 @@ public class KeyColumnContributorTest {
     final LightColumn isbn = column(table, "ISBN", JDBCType.VARCHAR, true);
     final Index index = index(table, "UQ_IDX", true, isbn);
     final Resource keyNode =
-        model.createResource("urn:dbcatalog:v1:_:index:_/PUBLIC/ORDER_LINES/UQ_IDX");
+        model.createResource("urn:dbcatalog:v0:*:index:*/PUBLIC/ORDER_LINES/UQ_IDX");
     contributor.keyColumns(keyNode, index, List.of(isbn));
 
     assertThat(
@@ -113,7 +113,7 @@ public class KeyColumnContributorTest {
             keyNode,
             sc(KeyAnnotation.keyColumn),
             model.getResource(
-                "urn:dbcatalog:v1:_:index:key_column:_/PUBLIC/ORDER_LINES/UQ_IDX/ISBN")),
+                "urn:dbcatalog:v0:*:index:key_column:*/PUBLIC/ORDER_LINES/UQ_IDX/ISBN")),
         is(true));
   }
 

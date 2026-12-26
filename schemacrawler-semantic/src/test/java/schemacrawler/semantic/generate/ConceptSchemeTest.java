@@ -97,7 +97,7 @@ public class ConceptSchemeTest {
         is("BOOKS"));
     assertThat(
         model
-            .getResource("urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/TITLE")
+            .getResource("urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/TITLE")
             .getProperty(codeIdentifier)
             .getString(),
         is("TITLE"));
@@ -155,7 +155,7 @@ public class ConceptSchemeTest {
 
     for (final String iri :
         List.of(
-            BASE + "PUBLIC/BOOKS/BOOKS", "urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/TITLE")) {
+            BASE + "PUBLIC/BOOKS/BOOKS", "urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/TITLE")) {
       final Resource node = model.getResource(iri);
       assertThat(iri, node.hasProperty(SKOS.prefLabel), is(false));
       assertThat(iri, node.hasProperty(SKOS.altLabel), is(false));
@@ -303,10 +303,10 @@ public class ConceptSchemeTest {
         type(model, BASE + "PUBLIC/BOOKS/AUTHORSLIST"),
         is(FacetIRIs.iri(ConceptualObjectType.view)));
     assertThat(
-        type(model, "urn:dbcatalog:v1:_:column:PUBLIC/BOOKS/BOOKS/TITLE"),
+        type(model, "urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/TITLE"),
         is(FacetIRIs.iri(ConceptualObjectType.column)));
     assertThat(
-        type(model, "urn:dbcatalog:v1:_:primary_key:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS"),
+        type(model, "urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/AUTHORS/PK_AUTHORS"),
         is(FacetIRIs.iri(ConceptualObjectType.primary_key)));
     // The one object type is not repeated as a broader concept
     final Property objectType = model.createProperty(FacetIRIs.iri(ObjectAnnotation.objectType));

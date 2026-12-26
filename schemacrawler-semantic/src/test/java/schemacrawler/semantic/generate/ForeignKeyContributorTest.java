@@ -69,7 +69,7 @@ public class ForeignKeyContributorTest {
     final Resource linesNode = model.createResource(BASE + "PUBLIC/ORDER_LINES");
     contributor.contribute(lines, linesNode);
 
-    final String link = "urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/ORDER_LINES/FK_LINES_ORDERS";
+    final String link = "urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/ORDER_LINES/FK_LINES_ORDERS";
     assertThat(model.listObjectsOfProperty(linesNode, SHACLM.property).toList().size(), is(1));
     final Resource node = model.getResource(link);
     assertThat(
@@ -81,11 +81,11 @@ public class ForeignKeyContributorTest {
 
     final Resource pair1 =
         model.getResource(
-            "urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/FK_LINES_ORDERS/"
+            "urn:dbcatalog:v0:*:foreign_key:key_column:*/PUBLIC/ORDER_LINES/FK_LINES_ORDERS/"
                 + "ORDER_ID");
     final Resource pair2 =
         model.getResource(
-            "urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/ORDER_LINES/"
+            "urn:dbcatalog:v0:*:foreign_key:key_column:*/PUBLIC/ORDER_LINES/"
                 + "FK_LINES_ORDERS/LINE_NO");
     assertThat(pairs.contains(pair1), is(true));
     assertThat(pairs.contains(pair2), is(true));
@@ -238,7 +238,7 @@ public class ForeignKeyContributorTest {
 
     assertThat(
         model
-            .getResource("urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/ORDER_LINES/FK")
+            .getResource("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/ORDER_LINES/FK")
             .hasProperty(SHACLM.minCount),
         is(false));
   }
@@ -292,7 +292,7 @@ public class ForeignKeyContributorTest {
     assertThat(node.hasProperty(SHACLM.message), is(false));
     assertThat(
         node.getProperty(sc(ObjectAnnotation.identifier)).getResource().getURI(),
-        is("urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/FK_BOOKS_AUTHORS"));
+        is("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/FK_BOOKS_AUTHORS"));
     assertThat(node.getProperty(sc(ForeignKeyAnnotation.deleteRule)).getString(), is("cascade"));
     assertThat(node.hasProperty(sc(ForeignKeyAnnotation.updateRule)), is(false));
     assertThat(
@@ -311,12 +311,12 @@ public class ForeignKeyContributorTest {
             link("A%2F1"),
             sc(KeyAnnotation.keyColumn),
             model.getResource(
-                "urn:dbcatalog:v1:_:foreign_key:key_column:_/PUBLIC/BOOKS/A%2F1/AUTHOR_ID")),
+                "urn:dbcatalog:v0:*:foreign_key:key_column:*/PUBLIC/BOOKS/A%2F1/AUTHOR_ID")),
         is(true));
   }
 
   private Resource link(final String foreignKey) {
-    return model.getResource("urn:dbcatalog:v1:_:foreign_key:_/PUBLIC/BOOKS/" + foreignKey);
+    return model.getResource("urn:dbcatalog:v0:*:foreign_key:*/PUBLIC/BOOKS/" + foreignKey);
   }
 
   private Resource onlyLink() {
