@@ -30,6 +30,7 @@ graphify-out/
 **/target*
 tree*.txt
 **/gpl*.*
+!/schemacrawler-distrib/src/assembly/LICENSES/*.txt
 **/DeserializeJavaSerFile.java
 **/*.ser
 **/.nondex/
