@@ -87,7 +87,7 @@ final class ForeignKeyContributor implements TableDetailsContributor {
     if (identifiers.ofDatabaseObject(foreignKey).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
-          "A foreign key on table <%s> has no name; its link property has no name or identifier"
+          "A foreign key on table <%s> has no stable identifier for its link property"
               .formatted(table.getFullName()));
     } else {
       nodeWriter.addNameAndLabel(node, foreignKey.getName());

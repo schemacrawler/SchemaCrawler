@@ -96,6 +96,16 @@ public class ConstraintContributorTest {
   }
 
   @Test
+  @CaptureLogs
+  public void systemGeneratedCheckConstraintIsNotWritten(final CapturedLogs logs) {
+    tableConstraint(table, "SYS_C008753", TableConstraintType.check, "PRICE > 0");
+    contributor.contribute(table, tableNode);
+
+    assertThat(model.isEmpty(), is(true));
+    assertThat(logs.contains(Level.WARNING, "PUBLIC.BOOKS"), is(true));
+  }
+
+  @Test
   public void objectTypeAndSchema() {
     tableConstraint(table, "CK_X", TableConstraintType.check, "PRICE > 0");
     trigger(table, "TRG_X");
