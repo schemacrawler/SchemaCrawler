@@ -41,6 +41,11 @@ public final class DiagramFunctionExecutor
   }
 
   @Override
+  public boolean usesConnection() {
+    return false;
+  }
+
+  @Override
   protected SchemaCrawlerOptions createSchemaCrawlerOptions() {
     final FilterOptionsBuilder filterOptionsBuilder = FilterOptionsBuilder.builder();
     if (commandOptions.includeChildTables()) {
