@@ -38,7 +38,16 @@ lints:
         - ""
     object-type: catalog
     severity: low
-  - lint-id: 2c08db66-8c9d-459a-b985-0641598856af
+  - lint-id: 73be25ce-9107-44df-8b13-afc953f636a5
+    linter-id: schemacrawler.tools.linter.LinterTableEmpty
+    linter-instance-id: 96c32796-ba6a-4fea-b95a-54428ba29ffb
+    message: "empty table: check failed, row counts are not loaded"
+    object-key:
+      key:
+        - ""
+    object-type: catalog
+    severity: low
+  - lint-id: 3782a05d-f455-4cd9-9c1f-fbe7f0f55e85
     linter-id: schemacrawler.tools.linter.LinterTableWithNoPrimaryKey
     linter-instance-id: ff4c78e0-3577-4926-911e-cdb566ccd833
     message: no primary key
@@ -123,19 +132,7 @@ lints:
     object-name: PUBLIC.FOR_LINT."Global Counts"
     object-type: table
     severity: medium
-  - lint-id: 5e6c4433-c9ca-497b-ae15-ebd1354b5563
-    linter-id: schemacrawler.tools.linter.LinterTableEmpty
-    linter-instance-id: 14a02ba1-ca5e-4d44-888a-347aa28c1f0c
-    message: empty table
-    object-key:
-      key:
-        - PUBLIC
-        - FOR_LINT
-        - Global Counts
-    object-name: PUBLIC.FOR_LINT."Global Counts"
-    object-type: table
-    severity: low
-  - lint-id: 9402e471-53e6-4074-a738-70269ce5f6ba
+  - lint-id: 5e92ddc6-de08-4245-a544-17f1bbdf396b
     linter-id: schemacrawler.tools.linter.LinterTableWithNoRemarks
     linter-instance-id: 28b1fb2d-809e-4134-8d8c-61d5a6f3e5d1
     message: should have remarks
@@ -160,19 +157,7 @@ lints:
     object-type: table
     severity: low
     value: Global Count
-  - lint-id: 11f56905-4ec7-423a-8458-a923b5d10108
-    linter-id: schemacrawler.tools.linter.LinterTableEmpty
-    linter-instance-id: 14a02ba1-ca5e-4d44-888a-347aa28c1f0c
-    message: empty table
-    object-key:
-      key:
-        - PUBLIC
-        - FOR_LINT
-        - EXTRA_PK
-    object-name: PUBLIC.FOR_LINT.EXTRA_PK
-    object-type: table
-    severity: low
-  - lint-id: 5a5f3f24-e9e2-433d-ae4c-e374f33914d9
+  - lint-id: dd866065-5cc7-40c4-8530-dbf145bff6f0
     linter-id: schemacrawler.tools.linter.LinterTableWithNoRemarks
     linter-instance-id: 28b1fb2d-809e-4134-8d8c-61d5a6f3e5d1
     message: should have remarks
@@ -210,19 +195,7 @@ lints:
     object-type: table
     severity: medium
     value: UPDATE
-  - lint-id: ab5dd69c-b620-4b2c-9d88-2c7c38e660fe
-    linter-id: schemacrawler.tools.linter.LinterTableEmpty
-    linter-instance-id: 14a02ba1-ca5e-4d44-888a-347aa28c1f0c
-    message: empty table
-    object-key:
-      key:
-        - PUBLIC
-        - FOR_LINT
-        - PUBLICATIONS
-    object-name: PUBLIC.FOR_LINT.PUBLICATIONS
-    object-type: table
-    severity: low
-  - lint-id: 3dd769be-2cf1-4a45-8724-ad915d198590
+  - lint-id: 389ffbfd-d668-4828-9f9c-c52928027672
     linter-id: schemacrawler.tools.linter.LinterTableWithNoRemarks
     linter-instance-id: 28b1fb2d-809e-4134-8d8c-61d5a6f3e5d1
     message: should have remarks
@@ -272,19 +245,7 @@ lints:
     object-name: PUBLIC.FOR_LINT.PUBLICATIONWRITERS
     object-type: table
     severity: high
-  - lint-id: 502789fe-f1a9-422b-980e-6bab972c2ece
-    linter-id: schemacrawler.tools.linter.LinterTableEmpty
-    linter-instance-id: 14a02ba1-ca5e-4d44-888a-347aa28c1f0c
-    message: empty table
-    object-key:
-      key:
-        - PUBLIC
-        - FOR_LINT
-        - PUBLICATIONWRITERS
-    object-name: PUBLIC.FOR_LINT.PUBLICATIONWRITERS
-    object-type: table
-    severity: low
-  - lint-id: be983b92-7aac-44bb-8bb5-c600b90dfa2b
+  - lint-id: aaf36a20-9159-411b-b5d7-324fb9e6289f
     linter-id: schemacrawler.tools.linter.LinterTableWithNoRemarks
     linter-instance-id: 28b1fb2d-809e-4134-8d8c-61d5a6f3e5d1
     message: should have remarks
@@ -348,19 +309,7 @@ lints:
     object-type: table
     severity: high
     value: PUBLIC.FOR_LINT.SELFREFERENCE.PK_SELFREFERENCE
-  - lint-id: 1bf6faf2-ac67-4dc1-9b74-300d58c0c8f1
-    linter-id: schemacrawler.tools.linter.LinterTableEmpty
-    linter-instance-id: 14a02ba1-ca5e-4d44-888a-347aa28c1f0c
-    message: empty table
-    object-key:
-      key:
-        - PUBLIC
-        - FOR_LINT
-        - SELFREFERENCE
-    object-name: PUBLIC.FOR_LINT.SELFREFERENCE
-    object-type: table
-    severity: low
-  - lint-id: 09e3b2cb-f81c-4851-b7b5-b3f4244e672c
+  - lint-id: 0c075314-2066-4edc-9c3d-ded8a088bc0d
     linter-id: schemacrawler.tools.linter.LinterTableWithNoRemarks
     linter-instance-id: 28b1fb2d-809e-4134-8d8c-61d5a6f3e5d1
     message: should have remarks
@@ -567,19 +516,7 @@ lints:
     object-type: table
     severity: medium
     value: "PUBLIC.FOR_LINT.WRITERS.PHONE1, PUBLIC.FOR_LINT.WRITERS.PHONE2"
-  - lint-id: d086803e-f291-496a-abdc-d03b7d562595
-    linter-id: schemacrawler.tools.linter.LinterTableEmpty
-    linter-instance-id: 14a02ba1-ca5e-4d44-888a-347aa28c1f0c
-    message: empty table
-    object-key:
-      key:
-        - PUBLIC
-        - FOR_LINT
-        - WRITERS
-    object-name: PUBLIC.FOR_LINT.WRITERS
-    object-type: table
-    severity: low
-  - lint-id: 3c247025-2e88-438b-9c64-fda5d2e29e55
+  - lint-id: aa8f8219-71a2-4002-87fa-ad7f8b6f9c68
     linter-id: schemacrawler.tools.linter.LinterTableWithNoRemarks
     linter-instance-id: 28b1fb2d-809e-4134-8d8c-61d5a6f3e5d1
     message: should have remarks

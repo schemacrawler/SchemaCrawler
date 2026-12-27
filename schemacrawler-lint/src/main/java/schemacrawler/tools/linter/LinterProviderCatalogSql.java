@@ -60,7 +60,8 @@ class LinterCatalogSql extends BaseLinter {
 
   @Override
   public boolean usesConnection() {
-    return true;
+    // Without a configured statement, this linter does nothing
+    return !isBlank(sql);
   }
 
   @Override

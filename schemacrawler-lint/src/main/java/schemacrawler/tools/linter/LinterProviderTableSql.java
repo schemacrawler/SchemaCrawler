@@ -18,9 +18,9 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import schemacrawler.schema.Table;
 import schemacrawler.schema.Identifiers;
 import schemacrawler.schema.IdentifiersBuilder;
+import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.Query;
 import schemacrawler.tools.lint.BaseLinter;
 import schemacrawler.tools.lint.BaseLinterProvider;
@@ -77,7 +77,8 @@ class LinterTableSql extends BaseLinter {
 
   @Override
   public boolean usesConnection() {
-    return true;
+    // Without a configured statement, this linter does nothing
+    return !isBlank(sql);
   }
 
   @Override

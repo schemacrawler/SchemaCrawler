@@ -15,6 +15,7 @@ import static org.hamcrest.Matchers.hasProperty;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
+import static schemacrawler.utility.TableRowCountsUtility.TABLE_ROW_COUNT_KEY;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -331,9 +332,7 @@ public class LintersTest {
 
     final LightTable table = spy(new LightTable(new SchemaReference(), "TEST_TABLE"));
 
-    final Connection connection =
-        TestObjectUtility.mockConnection(
-            new Results(new String[] {"COUNT"}, new Object[][] {{0L}}));
+    table.setAttribute(TABLE_ROW_COUNT_KEY, 0L);
 
     ((BaseLinter) linter).lint(table, connection);
 

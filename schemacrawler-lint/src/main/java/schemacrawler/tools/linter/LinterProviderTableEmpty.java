@@ -9,26 +9,20 @@
 package schemacrawler.tools.linter;
 
 import static java.util.Objects.requireNonNull;
-import static schemacrawler.schemacrawler.QueryUtility.executeForLong;
+import static schemacrawler.utility.TableRowCountsUtility.getRowCount;
+import static schemacrawler.utility.TableRowCountsUtility.hasRowCount;
 
 import java.io.Serial;
 import java.sql.Connection;
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import schemacrawler.filter.NamedObjectFilters;
-import schemacrawler.schema.Identifiers;
-import schemacrawler.schema.IdentifiersBuilder;
 import schemacrawler.schema.SimpleTableType;
 import schemacrawler.schema.Table;
-import schemacrawler.schemacrawler.Query;
 import schemacrawler.tools.lint.BaseLinter;
 import schemacrawler.tools.lint.BaseLinterProvider;
 import schemacrawler.tools.lint.LintCollector;
 import schemacrawler.tools.lint.LintSeverity;
 import schemacrawler.tools.lint.Linter;
 import us.fatehi.utility.property.PropertyName;
-import us.fatehi.utility.string.StringFormat;
 
 public class LinterProviderTableEmpty extends BaseLinterProvider {
 
@@ -46,7 +40,7 @@ public class LinterProviderTableEmpty extends BaseLinterProvider {
 
 class LinterTableEmpty extends BaseLinter {
 
-  private static final Logger LOGGER = Logger.getLogger(LinterTableEmpty.class.getName());
+  private boolean isMissingRowCounts;
 
   public LinterTableEmpty(final PropertyName propertyName, final LintCollector lintCollector) {
     super(propertyName, lintCollector);
@@ -60,25 +54,25 @@ class LinterTableEmpty extends BaseLinter {
   }
 
   @Override
-  public boolean usesConnection() {
-    return true;
+  protected void start(final Connection connection) {
+    isMissingRowCounts = false;
   }
 
   @Override
   protected void lint(final Table table, final Connection connection) {
     requireNonNull(table, "No table provided");
-    requireNonNull(connection, "No connection provided");
 
-    final Query query = new Query("Count", "SELECT COUNT(*) FROM ${table}");
-    try {
-      final Identifiers identifiers =
-          IdentifiersBuilder.builder().fromConnection(connection).toOptions();
-      final long count = executeForLong(query, connection, table, identifiers);
-      if (count == 0) {
-        addTableLint(table, getSummary());
-      }
-    } catch (final SQLException e) {
-      LOGGER.log(Level.WARNING, e, new StringFormat("Could not get count for table, ", table));
+    if (!hasRowCount(table)) {
+      isMissingRowCounts = true;
+    } else if (getRowCount(table) == 0) {
+      addTableLint(table, getSummary());
+    }
+  }
+
+  @Override
+  protected void end(final Connection connection) {
+    if (isMissingRowCounts) {
+      addFailureLint("check failed, row counts are not loaded");
     }
   }
 }

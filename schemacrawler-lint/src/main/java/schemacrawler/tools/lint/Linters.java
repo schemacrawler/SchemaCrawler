@@ -11,6 +11,8 @@ package schemacrawler.tools.lint;
 import static java.util.Objects.requireNonNull;
 import static schemacrawler.tools.lint.LintUtility.LINTER_COMPARATOR;
 
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -19,6 +21,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import schemacrawler.tools.lint.config.LinterConfig;
 import schemacrawler.tools.lint.config.LinterConfigs;
+import schemacrawler.tools.offline.jdbc.OfflineConnection;
 import schemacrawler.tools.state.AbstractExecutionState;
 import us.fatehi.utility.string.StringFormat;
 
@@ -158,7 +161,23 @@ public final class Linters extends AbstractExecutionState {
     return linters.size();
   }
 
+  private boolean hasUsableConnection() {
+    if (!hasConnectionSource()) {
+      return false;
+    }
+    try (final Connection connection = getConnectionSource().get(); ) {
+      // An offline snapshot has a stand-in connection, which cannot run queries
+      return !(connection instanceof OfflineConnection
+          || connection.unwrap(Connection.class) instanceof OfflineConnection);
+    } catch (final SQLException e) {
+      LOGGER.log(Level.FINE, "Could not check for an offline connection", e);
+      return true;
+    }
+  }
+
   private void runLinters() {
+
+    final boolean hasUsableConnection = hasUsableConnection();
 
     linters.parallelStream()
         .forEach(
@@ -169,6 +188,12 @@ public final class Linters extends AbstractExecutionState {
               try {
                 linter.initialize();
                 transferState(linter);
+                if (linter.usesConnection()
+                    && !hasUsableConnection
+                    && linter instanceof final AbstractLinter abstractLinter) {
+                  abstractLinter.addFailureLint("check failed, it needs a database connection");
+                  return;
+                }
                 linter.execute();
               } catch (final Exception e) {
                 LOGGER.log(

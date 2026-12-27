@@ -133,6 +133,26 @@ public abstract class AbstractLinter extends AbstractCommand<LinterConfig> imple
   }
 
   /**
+   * Reports that this linter could not check the database. The report has the failure as a catalog
+   * lint, but it is not counted, so it cannot exceed the linter's threshold.
+   *
+   * @param message Why the check failed
+   */
+  protected final void addFailureLint(final String message) {
+    LOGGER.log(Level.WARNING, new StringFormat("Linter <%s> failed: %s", getLinterId(), message));
+    lintCollector.addLint(
+        getCatalog(),
+        new Lint<>(
+            getLinterId(),
+            getLinterInstanceId(),
+            ConceptualObjectType.catalog,
+            getCatalog(),
+            getSeverity(),
+            "%s: %s".formatted(getSummary(), message),
+            null));
+  }
+
+  /**
    * Adds a lint.
    *
    * @deprecated Use {@link #addLint(ConceptualObjectType, NamedObject, String, Serializable)}.
