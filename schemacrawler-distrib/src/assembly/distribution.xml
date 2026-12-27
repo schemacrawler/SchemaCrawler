@@ -58,6 +58,16 @@
     </copy>
 
     <copy
+      file="${SchemaCrawler.home}/LICENSE.md"
+      todir="${schemacrawler.expanded-distribution}" />
+    <copy
+      file="${distribution.assembly}/THIRD-PARTY.md"
+      todir="${schemacrawler.expanded-distribution}" />
+    <copy todir="${schemacrawler.expanded-distribution}/LICENSES">
+      <fileset dir="${SchemaCrawler.home}/schemacrawler-distrib/src/assembly/LICENSES" />
+    </copy>
+
+    <copy
       file="${SchemaCrawler.home}/schemacrawler-docs/config/schemacrawler.config.properties"
       todir="${schemacrawler.expanded-distribution}/config" />
     <copy
