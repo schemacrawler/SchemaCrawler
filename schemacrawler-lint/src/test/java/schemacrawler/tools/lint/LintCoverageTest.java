@@ -55,23 +55,6 @@ public class LintCoverageTest {
   }
 
   @Test
-  @SuppressWarnings("removal")
-  public void deprecatedAddLint() {
-
-    final LintCollector collector = new LintCollector();
-    final BaseLinter linter = (BaseLinter) new LinterProviderTableEmpty().newLinter(collector);
-    final Table table = catalog.getTables().iterator().next();
-
-    assertThrows(
-        IllegalArgumentException.class,
-        () -> linter.addLint(LintObjectType.unknown, table, "unknown lint", null));
-    linter.addLint(LintObjectType.table, table, "table lint", null);
-
-    assertThat(
-        collector.getLints().iterator().next().getObjectType(), is(ConceptualObjectType.table));
-  }
-
-  @Test
   public void lintComparator() {
 
     final LintCollector collector = new LintCollector();

@@ -153,22 +153,6 @@ public abstract class AbstractLinter extends AbstractCommand<LinterConfig> imple
   }
 
   /**
-   * Adds a lint.
-   *
-   * @deprecated Use {@link #addLint(ConceptualObjectType, NamedObject, String, Serializable)}.
-   */
-  @Deprecated(since = "18.1.1", forRemoval = true)
-  @SuppressWarnings("removal")
-  protected final <N extends NamedObject & AttributedObject, V extends Serializable> void addLint(
-      final LintObjectType objectType, final N namedObject, final String message, final V value) {
-    requireNonNull(objectType, "Named object type not provided");
-    if (objectType == LintObjectType.unknown) {
-      throw new IllegalArgumentException("Named object type not known");
-    }
-    addLint(ConceptualObjectType.valueOf(objectType.name()), namedObject, message, value);
-  }
-
-  /**
    * Allows subclasses to configure themselves with custom parameters. Can be overridden.
    *
    * @param config Custom configuration
