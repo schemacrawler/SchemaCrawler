@@ -6,7 +6,6 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-
 package schemacrawler.tools.lint.formatter;
 
 import schemacrawler.schema.ColumnDataType;
@@ -51,12 +50,12 @@ public interface LintTraversalHandler extends SchemaTraversalHandler {
   }
 
   @Override
-  default void handleInfo(DatabaseInfo databaseInfo) {
+  default void handleInfo(final DatabaseInfo databaseInfo) {
     // No-op
   }
 
   @Override
-  default void handleInfo(JdbcDriverInfo jdbcDriverInfo) {
+  default void handleInfo(final JdbcDriverInfo jdbcDriverInfo) {
     // No-op
   }
 

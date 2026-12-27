@@ -54,8 +54,10 @@ class LinterTableEmpty extends BaseLinter {
   }
 
   @Override
-  protected void start(final Connection connection) {
-    isMissingRowCounts = false;
+  protected void end(final Connection connection) {
+    if (isMissingRowCounts) {
+      addFailureLint("check failed, row counts are not loaded");
+    }
   }
 
   @Override
@@ -70,9 +72,7 @@ class LinterTableEmpty extends BaseLinter {
   }
 
   @Override
-  protected void end(final Connection connection) {
-    if (isMissingRowCounts) {
-      addFailureLint("check failed, row counts are not loaded");
-    }
+  protected void start(final Connection connection) {
+    isMissingRowCounts = false;
   }
 }

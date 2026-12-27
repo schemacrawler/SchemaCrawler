@@ -44,15 +44,21 @@ public class LintCommandProvider extends AbstractSchemaCrawlerCommandProvider {
         .addOption(
             "lint-dispatch",
             LintDispatch.class,
-            "Specifies how to fail if a linter threshold is exceeded%n"
-                + "Optional, defaults to none%n"
-                + "Corresponds to the configuration file setting: schemacrawler.lint.lintdispatch")
+            """
+            Specifies how to fail if a linter threshold is exceeded%n
+            Optional, defaults to none%n
+            Corresponds to the configuration file setting: schemacrawler.lint.lintdispatch
+            """
+                .replaceAll("\\R", ""))
         .addOption(
             "run-all-linters",
             boolean.class,
-            "Whether to run all linters, including running the ones that are not explicitly"
-                + " configured with their default settings%nOptional, defaults to true%nCorresponds"
-                + " to the configuration file setting: schemacrawler.lint.runalllinters");
+            """
+            Whether to run all linters, including running the ones that are not explicitly
+             configured with their default settings%nOptional, defaults to true%nCorresponds
+             to the configuration file setting: schemacrawler.lint.runalllinters
+            """
+                .replaceAll("\\R", ""));
     return pluginCommand;
   }
 

@@ -78,24 +78,20 @@ public class LintCommand extends AbstractSchemaCrawlerCommand<LintOptions> {
     final LintReportOutputFormat outputFormat =
         LintReportOutputFormat.fromFormat(outputOptions.getOutputFormatValue());
 
-    final LintReportGenerator lintReportGenerator;
-    switch (outputFormat) {
-      case json:
-        lintReportGenerator = new LintReportJsonGenerator(outputOptions);
-        break;
-      case yaml:
-        lintReportGenerator = new LintReportYamlGenerator(outputOptions);
-        break;
-      default:
-        final LintReportTextFormatter textFormatter =
-            new LintReportTextFormatter(
-                commandOptions, outputOptions, identifiers, getTableVisibilityPredicate());
-        final LintReportTextGenerator textGenerator = new LintReportTextGenerator();
-        transferState(textGenerator);
-        textGenerator.setHandler(textFormatter);
-        lintReportGenerator = textGenerator;
-    }
-
+    final LintReportGenerator lintReportGenerator =
+        switch (outputFormat) {
+          case json -> new LintReportJsonGenerator(outputOptions);
+          case yaml -> new LintReportYamlGenerator(outputOptions);
+          default -> {
+            final LintReportTextFormatter textFormatter =
+                new LintReportTextFormatter(
+                    commandOptions, outputOptions, identifiers, getTableVisibilityPredicate());
+            final LintReportTextGenerator textGenerator = new LintReportTextGenerator();
+            transferState(textGenerator);
+            textGenerator.setHandler(textFormatter);
+            yield textGenerator;
+          }
+        };
     return lintReportGenerator;
   }
 }

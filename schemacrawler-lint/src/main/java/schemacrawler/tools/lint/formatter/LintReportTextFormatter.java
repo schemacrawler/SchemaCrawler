@@ -114,7 +114,7 @@ public final class LintReportTextFormatter extends BaseTabularFormatter<LintOpti
       final List<Lint<?>> lintsById = new ArrayList<>(multiMap.get(severity));
       for (final Lint<?> lint : lintsById) {
         final Object lintValue = lint.getValue();
-        if (lintValue instanceof Boolean booleanValue) {
+        if (lintValue instanceof final Boolean booleanValue) {
           if (booleanValue) {
             formattingHelper.writeRow("", lint.getMessage(), "");
           }

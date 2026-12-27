@@ -15,7 +15,10 @@ package schemacrawler.tools.lint;
  */
 @Deprecated(since = "18.1.1", forRemoval = true)
 public enum LintObjectType {
+  @Deprecated(since = "18.1.1", forRemoval = true)
   unknown,
+  @Deprecated(since = "18.1.1", forRemoval = true)
   catalog,
+  @Deprecated(since = "18.1.1", forRemoval = true)
   table;
 }

@@ -6,14 +6,12 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-
 package schemacrawler.tools.command.lint.options;
 
 import static us.fatehi.utility.Utility.isBlank;
 
 import java.util.List;
 import java.util.logging.Level;
-
 import java.util.logging.Logger;
 import schemacrawler.tools.options.OutputFormat;
 import schemacrawler.tools.options.OutputFormatState;
@@ -39,9 +37,8 @@ public enum LintReportOutputFormat implements OutputFormat {
     if (outputFormat == null) {
       LOGGER.log(Level.CONFIG, new StringFormat("Unknown format <%s>, using default", format));
       return text;
-    } else {
-      return outputFormat;
     }
+    return outputFormat;
   }
 
   /**

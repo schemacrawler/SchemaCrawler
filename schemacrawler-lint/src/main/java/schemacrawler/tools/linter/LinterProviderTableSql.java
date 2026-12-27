@@ -65,6 +65,12 @@ class LinterTableSql extends BaseLinter {
   }
 
   @Override
+  public boolean usesConnection() {
+    // Without a configured statement, this linter does nothing
+    return !isBlank(sql);
+  }
+
+  @Override
   protected void configure(final Config config) {
     requireNonNull(config, "No configuration provided");
 
@@ -73,12 +79,6 @@ class LinterTableSql extends BaseLinter {
 
     sql = config.getStringValue("sql", "");
     requireNotBlank(sql, "No SQL provided");
-  }
-
-  @Override
-  public boolean usesConnection() {
-    // Without a configured statement, this linter does nothing
-    return !isBlank(sql);
   }
 
   @Override

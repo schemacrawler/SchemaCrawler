@@ -33,7 +33,6 @@ import schemacrawler.schema.IndexColumn;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.SchemaReference;
 import schemacrawler.test.utility.crawl.LightCatalogUtility;
-import schemacrawler.test.utility.crawl.LightColumn;
 import schemacrawler.test.utility.crawl.LightForeignKey;
 import schemacrawler.test.utility.crawl.LightPrimaryKey;
 import schemacrawler.test.utility.crawl.LightTable;
@@ -507,7 +506,7 @@ public class LintersTest {
     linter.configure(linterConfig);
 
     final LightTable table = new LightTable(new SchemaReference(), "TEST_TABLE");
-    final LightColumn column = table.addColumn("COL11");
+    table.addColumn("COL11");
     final Column[] columns = {table.addColumn("PK11"), table.addColumn("PK2")};
     final LightPrimaryKey pk = new LightPrimaryKey(columns);
     table.setPrimaryKey(pk);

@@ -20,15 +20,15 @@ import us.fatehi.utility.property.PropertyName;
 public class LinterRegistryTest {
 
   @Test
+  public void name() throws Exception {
+    final LinterRegistry catalogLoaderRegistry = LinterRegistry.getRegistry();
+    assertThat(catalogLoaderRegistry.getName(), is("Linters"));
+  }
+
+  @Test
   public void registeredPlugins() throws Exception {
     final Collection<PropertyName> supportedLinters =
         LinterRegistry.getRegistry().getRegisteredPlugins();
     assertThat(supportedLinters, hasSize(23));
-  }
-
-  @Test
-  public void name() throws Exception {
-    final LinterRegistry catalogLoaderRegistry = LinterRegistry.getRegistry();
-    assertThat(catalogLoaderRegistry.getName(), is("Linters"));
   }
 }

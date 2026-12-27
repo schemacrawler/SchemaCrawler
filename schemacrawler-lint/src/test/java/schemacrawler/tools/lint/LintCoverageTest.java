@@ -55,6 +55,23 @@ public class LintCoverageTest {
   }
 
   @Test
+  @SuppressWarnings("removal")
+  public void deprecatedAddLint() {
+
+    final LintCollector collector = new LintCollector();
+    final BaseLinter linter = (BaseLinter) new LinterProviderTableEmpty().newLinter(collector);
+    final Table table = catalog.getTables().iterator().next();
+
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> linter.addLint(LintObjectType.unknown, table, "unknown lint", null));
+    linter.addLint(LintObjectType.table, table, "table lint", null);
+
+    assertThat(
+        collector.getLints().iterator().next().getObjectType(), is(ConceptualObjectType.table));
+  }
+
+  @Test
   public void lintComparator() {
 
     final LintCollector collector = new LintCollector();
@@ -85,6 +102,26 @@ public class LintCoverageTest {
     assertThat(LINT_COMPARATOR.compare(null, lint1), is(-1));
     assertThat(LINT_COMPARATOR.compare(lint1, lint1), is(0));
     assertThat(LINT_COMPARATOR.compare(lint1, lint2), is(lessThan(0)));
+  }
+
+  @Test
+  public void lintConstructorNullMessage() {
+
+    final LintCollector collector = new LintCollector();
+    final Linter linter1 = new LinterProviderTableEmpty().newLinter(collector);
+    new LinterProviderCatalogSql().newLinter(collector);
+
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            new Lint<Serializable>(
+                linter1.getLinterId(),
+                linter1.getLinterInstanceId(),
+                ConceptualObjectType.table,
+                catalog,
+                LintSeverity.high,
+                null,
+                catalog));
   }
 
   @Test
@@ -122,42 +159,5 @@ public class LintCoverageTest {
 
     assertThat(
         collector.getLints().iterator().next().getObjectType(), is(ConceptualObjectType.table));
-  }
-
-  @Test
-  @SuppressWarnings("removal")
-  public void deprecatedAddLint() {
-
-    final LintCollector collector = new LintCollector();
-    final BaseLinter linter = (BaseLinter) new LinterProviderTableEmpty().newLinter(collector);
-    final Table table = catalog.getTables().iterator().next();
-
-    assertThrows(
-        IllegalArgumentException.class,
-        () -> linter.addLint(LintObjectType.unknown, table, "unknown lint", null));
-    linter.addLint(LintObjectType.table, table, "table lint", null);
-
-    assertThat(
-        collector.getLints().iterator().next().getObjectType(), is(ConceptualObjectType.table));
-  }
-
-  @Test
-  public void lintConstructorNullMessage() {
-
-    final LintCollector collector = new LintCollector();
-    final Linter linter1 = new LinterProviderTableEmpty().newLinter(collector);
-    new LinterProviderCatalogSql().newLinter(collector);
-
-    assertThrows(
-        IllegalArgumentException.class,
-        () ->
-            new Lint<Serializable>(
-                linter1.getLinterId(),
-                linter1.getLinterInstanceId(),
-                ConceptualObjectType.table,
-                catalog,
-                LintSeverity.high,
-                null,
-                catalog));
   }
 }

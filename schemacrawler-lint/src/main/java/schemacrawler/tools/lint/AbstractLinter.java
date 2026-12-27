@@ -110,6 +110,26 @@ public abstract class AbstractLinter extends AbstractCommand<LinterConfig> imple
     return "%s [%s] - %s".formatted(getLinterInstanceId(), getSeverity(), getSummary());
   }
 
+  /**
+   * Reports that this linter could not check the database. The report has the failure as a catalog
+   * lint, but it is not counted, so it cannot exceed the linter's threshold.
+   *
+   * @param message Why the check failed
+   */
+  protected final void addFailureLint(final String message) {
+    LOGGER.log(Level.WARNING, new StringFormat("Linter <%s> failed: %s", getLinterId(), message));
+    lintCollector.addLint(
+        getCatalog(),
+        new Lint<>(
+            getLinterId(),
+            getLinterInstanceId(),
+            ConceptualObjectType.catalog,
+            getCatalog(),
+            getSeverity(),
+            "%s: %s".formatted(getSummary(), message),
+            null));
+  }
+
   protected final <N extends NamedObject & AttributedObject, V extends Serializable> void addLint(
       final ConceptualObjectType objectType,
       final N namedObject,
@@ -130,26 +150,6 @@ public abstract class AbstractLinter extends AbstractCommand<LinterConfig> imple
       lintCollector.addLint(namedObject, lint);
       lintCount = lintCount + 1;
     }
-  }
-
-  /**
-   * Reports that this linter could not check the database. The report has the failure as a catalog
-   * lint, but it is not counted, so it cannot exceed the linter's threshold.
-   *
-   * @param message Why the check failed
-   */
-  protected final void addFailureLint(final String message) {
-    LOGGER.log(Level.WARNING, new StringFormat("Linter <%s> failed: %s", getLinterId(), message));
-    lintCollector.addLint(
-        getCatalog(),
-        new Lint<>(
-            getLinterId(),
-            getLinterInstanceId(),
-            ConceptualObjectType.catalog,
-            getCatalog(),
-            getSeverity(),
-            "%s: %s".formatted(getSummary(), message),
-            null));
   }
 
   /**

@@ -82,7 +82,7 @@ public class OfflineLintTest {
     final Catalog catalog = loadCatalog(connection);
     Table emptyTable = null;
     for (final Table table : catalog.getTables()) {
-      final boolean isAuthors = table.getName().equalsIgnoreCase("AUTHORS");
+      final boolean isAuthors = "AUTHORS".equalsIgnoreCase(table.getName());
       table.setAttribute(TABLE_ROW_COUNT_KEY, isAuthors ? 0L : 1L);
       if (isAuthors) {
         emptyTable = table;
@@ -95,12 +95,8 @@ public class OfflineLintTest {
     assertThat(messagesFrom(linters, TABLE_EMPTY), contains("empty table"));
     assertThat(
         linters.getLints().getLints(emptyTable).stream()
-            .anyMatch(lint -> lint.getLinterId().equals(TABLE_EMPTY)),
+            .anyMatch(lint -> TABLE_EMPTY.equals(lint.getLinterId())),
         is(true));
-  }
-
-  private Catalog loadCatalog(final Connection connection) throws Exception {
-    return getCatalog(connection, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
   }
 
   private void lintOffline(final Linters linters, final Catalog catalog) throws Exception {
@@ -115,6 +111,10 @@ public class OfflineLintTest {
     linters.setCatalog(catalog);
     linters.setConnectionSource(connectionSource);
     linters.lint();
+  }
+
+  private Catalog loadCatalog(final Connection connection) throws Exception {
+    return getCatalog(connection, schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
   }
 
   private List<String> messages(final Linters linters) {

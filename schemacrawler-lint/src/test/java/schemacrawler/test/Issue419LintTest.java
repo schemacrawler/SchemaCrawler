@@ -71,7 +71,9 @@ public class Issue419LintTest {
     assertThat(lintReport.size(), is(1));
     assertThat(
         lintReport.stream().map(Lint::toString).collect(toList()),
-        containsInAnyOrder("[PUBLIC.\"PUBLISHER SALES\".REGIONS] primary key not first" /*,
-            "[PUBLIC.FOR_LINT.EXTRA_PK] primary key not first" */));
+        containsInAnyOrder("[PUBLIC.\"PUBLISHER SALES\".REGIONS] primary key not first" /*
+																								 * ,
+																								 * "[PUBLIC.FOR_LINT.EXTRA_PK] primary key not first"
+																								 */));
   }
 }
