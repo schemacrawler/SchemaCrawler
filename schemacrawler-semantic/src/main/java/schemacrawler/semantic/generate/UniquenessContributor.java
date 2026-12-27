@@ -85,7 +85,7 @@ final class UniquenessContributor implements TableDetailsContributor {
     if (identifiers.ofDatabaseObject(key.object()).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
-          "A key on table <%s> has no name, so its uniqueness constraint has no name or identifier"
+          "A key on table <%s> has no stable identifier for its uniqueness constraint"
               .formatted(table.getFullName()));
     } else {
       nodeWriter.addNameAndLabel(node, key.object().getName());

@@ -63,7 +63,7 @@ final class ConstraintContributor implements TableDetailsContributor {
     if (identifiers.ofDatabaseObject(constraint).isEmpty()) {
       LOGGER.log(
           Level.WARNING,
-          "A CHECK constraint on table <%s> has no name, so it is not written"
+          "A CHECK constraint on table <%s> has no stable identifier, so it is not written"
               .formatted(table.getFullName()));
       return;
     }

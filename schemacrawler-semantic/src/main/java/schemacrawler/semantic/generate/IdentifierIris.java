@@ -45,7 +45,8 @@ final class IdentifierIris {
    * Gets the IRI of a table, view, column, constraint, index or trigger.
    *
    * @param databaseObject Database object
-   * @return IRI, or empty if the object has no identifier, such as a key with no name
+   * @return IRI, or empty if the object has no stable identifier, such as a key with no name or a
+   *     system-generated name
    */
   Optional<IRIx> ofDatabaseObject(final DatabaseObject databaseObject) {
     requireNonNull(databaseObject, "No database object provided");

@@ -1072,16 +1072,12 @@ scc:trigger  a             skos:Concept;
         sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/PUBLISHERS>;
         sc:name              "SYS_PK_10133";
         sc:fullName          "PUBLIC.BOOKS.PUBLISHERS.SYS_PK_10133";
-        sc:identifier        <urn:dbcatalog:v0:*:primary_key:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133>;
         sc:objectType        scc:primary_key;
-        sh:name              "SYS_PK_10133";
-        rdfs:label           "SYS_PK_10133";
         a                    sh:SPARQLConstraint;
         sh:select            "SELECT $this WHERE {\n  $this <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> ?v1 .\n  ?other a <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS> .\n  ?other <https://example.org/db/PUBLIC/BOOKS/PUBLISHERS#ID> ?v1 .\n  FILTER ( ?other != $this )\n}";
-        sc:keyColumn         <urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133/ID> .
+        sc:keyColumn         _:b0 .
 
-<urn:dbcatalog:v0:*:primary_key:key_column:PUBLIC/BOOKS/PUBLISHERS/SYS_PK_10133/ID>
-        sh:name        "ID";
+_:b0    sh:name        "ID";
         rdfs:label     "ID";
         sc:objectType  scc:key_column;
         sc:ordinal     1;
@@ -1189,17 +1185,13 @@ scc:trigger  a             skos:Concept;
         sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/BOOKAUTHORS>;
         sc:name              "SYS_FK_10127";
         sc:fullName          "PUBLIC.BOOKS.BOOKAUTHORS.SYS_FK_10127";
-        sc:identifier        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127>;
         sc:objectType        scc:foreign_key;
-        sh:name              "SYS_FK_10127";
-        rdfs:label           "SYS_FK_10127";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127/BOOKID> .
+        sc:keyColumn         _:b1 .
 
-<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/BOOKAUTHORS/SYS_FK_10127/BOOKID>
-        sh:name        "BOOKID";
+_:b1    sh:name        "BOOKID";
         rdfs:label     "BOOKID";
         sc:objectType  scc:key_column;
         sc:ordinal     1;
@@ -1341,17 +1333,13 @@ scc:trigger  a             skos:Concept;
         sc:parentIdentifier  <urn:dbcatalog:v0:*:table:PUBLIC/BOOKS/Celebrity%20Updates>;
         sc:name              "SYS_FK_10137";
         sc:fullName          "PUBLIC.BOOKS.\"Celebrity Updates\".SYS_FK_10137";
-        sc:identifier        <urn:dbcatalog:v0:*:foreign_key:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137>;
         sc:objectType        scc:foreign_key;
-        sh:name              "SYS_FK_10137";
-        rdfs:label           "SYS_FK_10137";
         sc:updateRule        "no action";
         sc:deleteRule        "no action";
         sc:deferrability     "not deferrable";
-        sc:keyColumn         <urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137/Celebrity%20Id> .
+        sc:keyColumn         _:b2 .
 
-<urn:dbcatalog:v0:*:foreign_key:key_column:PUBLIC/BOOKS/Celebrity%20Updates/SYS_FK_10137/Celebrity%20Id>
-        sh:name        "Celebrity Id";
+_:b2    sh:name        "Celebrity Id";
         rdfs:label     "Celebrity Id";
         sc:objectType  scc:key_column;
         sc:ordinal     1;

@@ -63,7 +63,7 @@ public class IdentifierIrisTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"plain", "a/b", "a b", "café", "注文", "ab", "1", "A%B"})
+  @ValueSource(strings = {"plain", "a/b", "a b", "café", "注文", "ab", "1A", "A%B"})
   public void columnNamesMatchCoreUris(final String name) {
     final Table table = table(new SchemaReference(null, "PUBLIC"), "BOOKS");
     assertIri(column(table, name));

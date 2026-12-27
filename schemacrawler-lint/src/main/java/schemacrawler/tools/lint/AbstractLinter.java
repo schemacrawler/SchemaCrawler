@@ -137,7 +137,7 @@ public abstract class AbstractLinter extends AbstractCommand<LinterConfig> imple
    *
    * @deprecated Use {@link #addLint(ConceptualObjectType, NamedObject, String, Serializable)}.
    */
-  @Deprecated(since = "18.1.0", forRemoval = true)
+  @Deprecated(since = "18.1.1", forRemoval = true)
   @SuppressWarnings("removal")
   protected final <N extends NamedObject & AttributedObject, V extends Serializable> void addLint(
       final LintObjectType objectType, final N namedObject, final String message, final V value) {
