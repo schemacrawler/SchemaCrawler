@@ -1,0 +1,1 @@
+{"triggers":[{"name":"TRG_AUTHORS","action_statement":"UPDATE BOOKS.PUBLISHERS SET PUBLISHER='Jacob'WHERE PUBLISHER='John'","action_orientation":"row","condition_timing":"after","action_order":0,"event_manipulation_type":["delete"],"schema":"PUBLIC.BOOKS","table":"AUTHORS"}]}
