@@ -79,7 +79,7 @@ jobs:
     - id: install-gitsign
       name: Install gitsign for commit signing
       # See https://github.com/chainguard-dev/actions/blob/main/setup-gitsign/action.yml
-      uses: chainguard-dev/actions/setup-gitsign@6c11b2df20bd863e112f1e122e2b2e07248e8464
+      uses: chainguard-dev/actions/setup-gitsign@eb10cf748eddaeeef43f501a721d60a34ab90e1a
     - id: move-tag
       name: Move early-access-release tag
       env:
