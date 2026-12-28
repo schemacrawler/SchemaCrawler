@@ -32,6 +32,7 @@ The libraries and database drivers distributed with SchemaCrawler, each under it
 | jackson-databind | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0.txt) |
 | jackson-dataformat-yaml | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0.txt) |
 | jakarta.json | [Eclipse Public License 2.0](https://projects.eclipse.org/license/epl-2.0) or [GNU General Public License, version 2 with the GNU Classpath Exception](https://projects.eclipse.org/license/secondary-gpl-2.0-cp) |
+| jakarta.validation-api | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0.txt) |
 | jaybird | [GNU Lesser General Public License](https://www.gnu.org/copyleft/lesser.html), [Modified BSD (3-clause) License](https://opensource.org/licenses/BSD-3-Clause) |
 | jcc | [International Program License Agreement (IPLA)](https://www.ibm.com/support/customer/csol/terms/?ref=L-HJHH-A2W6TH-01-06-2026-zz-en) |
 | jcl-over-slf4j | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0.txt) |

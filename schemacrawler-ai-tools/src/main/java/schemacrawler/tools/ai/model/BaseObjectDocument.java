@@ -1,9 +1,9 @@
 /*
- * SchemaCrawler AI
+ * SchemaCrawler
  * http://www.schemacrawler.com
  * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
- * SPDX-License-Identifier: BUSL-1.1
+ * SPDX-License-Identifier: EPL-2.0
  */
 
 package schemacrawler.tools.ai.model;
@@ -56,14 +56,17 @@ public class BaseObjectDocument implements Document {
 
     name = namedObject.getName();
 
-    type =
-        switch (namedObject) {
-          case final TypedObject<?> typedObject -> typedObject.getType().toString().toLowerCase();
-          case final Synonym synonym -> "synonym";
-          case final Sequence sequence -> "sequence";
-          case final Schema schema -> "schema";
-          default -> null;
-        };
+    if (namedObject instanceof final TypedObject<?> typedObject) {
+      type = typedObject.getType().toString().toLowerCase();
+    } else if (namedObject instanceof Synonym) {
+      type = "synonym";
+    } else if (namedObject instanceof Sequence) {
+      type = "sequence";
+    } else if (namedObject instanceof Schema) {
+      type = "schema";
+    } else {
+      type = null;
+    }
   }
 
   public String getFullName() {

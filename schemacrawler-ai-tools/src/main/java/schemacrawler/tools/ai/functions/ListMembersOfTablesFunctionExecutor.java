@@ -1,9 +1,9 @@
 /*
- * SchemaCrawler AI
+ * SchemaCrawler
  * http://www.schemacrawler.com
  * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
- * SPDX-License-Identifier: BUSL-1.1
+ * SPDX-License-Identifier: EPL-2.0
  */
 
 package schemacrawler.tools.ai.functions;
@@ -131,14 +131,18 @@ public final class ListMembersOfTablesFunctionExecutor
     final ERModel erModel = getSelectedERModel();
     final CompactCatalogBuilder catalogBuilder =
         CompactCatalogBuilder.builder(getSelectedCatalog(), erModel);
-    final Document document =
-        switch (dependantObject) {
-          case final Column column -> catalogBuilder.buildColumnDocument(column);
-          case final Index index -> catalogBuilder.buildIndexDocument(index);
-          case final ForeignKey foreignKey -> catalogBuilder.buildForeignKeyDocument(foreignKey);
-          case final Trigger trigger -> catalogBuilder.buildTriggerDocument(trigger);
-          default -> null;
-        };
+    final Document document;
+    if (dependantObject instanceof final Column column) {
+      document = catalogBuilder.buildColumnDocument(column);
+    } else if (dependantObject instanceof final Index index) {
+      document = catalogBuilder.buildIndexDocument(index);
+    } else if (dependantObject instanceof final ForeignKey foreignKey) {
+      document = catalogBuilder.buildForeignKeyDocument(foreignKey);
+    } else if (dependantObject instanceof final Trigger trigger) {
+      document = catalogBuilder.buildTriggerDocument(trigger);
+    } else {
+      document = null;
+    }
     if (document == null) {
       return mapper.createObjectNode();
     }

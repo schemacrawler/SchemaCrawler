@@ -1,9 +1,9 @@
 /*
- * SchemaCrawler AI
+ * SchemaCrawler
  * http://www.schemacrawler.com
  * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
- * SPDX-License-Identifier: BUSL-1.1
+ * SPDX-License-Identifier: EPL-2.0
  */
 
 package schemacrawler.tools.ai.function.test;
@@ -69,8 +69,11 @@ public class DetectClustersFunctionTest extends AbstractFunctionTest {
         importanceModel.getTableClusters().stream()
             .filter(tableCluster -> tableCluster.memberVertexIds().size() > 1)
             .findFirst()
-            .orElse(importanceModel.getTableClusters().getFirst());
-    final DatabaseObjectVertexId matchingMember = expectedTableCluster.memberVertexIds().getLast();
+            .orElse(importanceModel.getTableClusters().get(0));
+    final DatabaseObjectVertexId matchingMember =
+        expectedTableCluster
+            .memberVertexIds()
+            .get(expectedTableCluster.memberVertexIds().size() - 1);
     final String matchingFullName =
         importanceModel.lookupByVertexId(matchingMember).orElseThrow().getFullName();
 

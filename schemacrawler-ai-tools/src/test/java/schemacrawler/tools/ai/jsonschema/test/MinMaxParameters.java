@@ -1,8 +1,9 @@
 /*
- * MCP JSON Schema
- * Copyright (c) 2025-2026, Sualeh Fatehi <sualeh@hotmail.com>.
+ * SchemaCrawler
+ * http://www.schemacrawler.com
+ * Copyright (c) 2000-2027, Sualeh Fatehi <sualeh@hotmail.com>.
  * All rights reserved.
- * SPDX-License-Identifier: CC-BY-NC-4.0
+ * SPDX-License-Identifier: EPL-2.0
  */
 
 package schemacrawler.tools.ai.jsonschema.test;
