@@ -84,7 +84,7 @@ public final class ScribeCommand extends AbstractSchemaCrawlerCommand<ScribeOpti
   /** {@inheritDoc} */
   @Override
   public boolean usesConnection() {
-    return getCommandOptions() != null && getCommandOptions().isIncludeLint();
+    return false;
   }
 
   private ScribeRenderer lookupRenderer(final String outputFormat) {
