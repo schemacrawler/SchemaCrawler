@@ -97,11 +97,10 @@ public final class LinterConfig implements CommandOptions, Comparable<LinterConf
     if (this == obj) {
       return true;
     }
-    if ((obj == null) || !(obj instanceof LinterConfig)) {
+    if (obj == null || !(obj instanceof final LinterConfig other)) {
       return false;
     }
-    final LinterConfig other = (LinterConfig) obj;
-    if (!Objects.equals(linterId, other.linterId) || (severity != other.severity)) {
+    if (!Objects.equals(linterId, other.linterId) || severity != other.severity) {
       return false;
     }
     return true;

@@ -36,6 +36,7 @@ import schemacrawler.test.utility.LinterProviderForTest;
 import schemacrawler.test.utility.WithTestDatabase;
 import schemacrawler.tools.linter.LinterProviderCatalogSql;
 import schemacrawler.tools.linter.LinterProviderTableEmpty;
+import schemacrawler.tools.options.Config;
 import schemacrawler.tools.options.ConfigUtility;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 
@@ -50,12 +51,12 @@ public class LinterTest {
     final SchemaCrawlerOptions schemaCrawlerOptions =
         SchemaCrawlerOptionsBuilder.newSchemaCrawlerOptions();
 
+    // The empty table linter needs row counts
+    final Config config = ConfigUtility.newConfig();
+    config.put("load-row-counts", true);
+
     catalog =
-        getCatalog(
-            connectionSource,
-            schemaRetrievalOptionsDefault,
-            schemaCrawlerOptions,
-            ConfigUtility.newConfig());
+        getCatalog(connectionSource, schemaRetrievalOptionsDefault, schemaCrawlerOptions, config);
     assertThat(catalog, notNullValue());
     assertThat(catalog.getSchemas().size(), is(6));
   }

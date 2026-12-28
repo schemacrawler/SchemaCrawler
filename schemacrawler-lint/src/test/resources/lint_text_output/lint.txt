@@ -20,6 +20,7 @@ Database                                                      [database]
                                                              [lint, low]
 	Test lint for database	HSQL Database Engine
 	Test lint for the whole catalog, without a value	
+	empty table: check failed, row counts are not loaded	
 
 
 
@@ -32,7 +33,6 @@ PUBLIC.FOR_LINT.EXTRA_PK                                         [table]
 ------------------------------------------------------------------------
 
                                                              [lint, low]
-	empty table	
 	should have remarks	WRITERID, PUBLICATIONID, ID
 	primary key not first	
 
@@ -51,7 +51,6 @@ PUBLIC.FOR_LINT."Global Counts"                                  [table]
 	spaces in name, or reserved word	Global Count
 	single column	
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	Global Count
 
@@ -63,7 +62,6 @@ PUBLIC.FOR_LINT.PUBLICATIONS                                     [table]
                                                           [lint, medium]
 	spaces in name, or reserved word	UPDATE
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	ID, DESCRIPTION, WRITERID, PUBLICATIONDATE, PRICE, UPDATE, PRESS_RELEASE
 	too many binary objects	PUBLIC.FOR_LINT.PUBLICATIONS."UPDATE", PUBLIC.FOR_LINT.PUBLICATIONS.PRESS_RELEASE
@@ -76,7 +74,6 @@ PUBLIC.FOR_LINT.PUBLICATIONWRITERS                               [table]
                                                             [lint, high]
 	primary key should not be a surrogate	
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	PUBLICATIONID, WRITERID
 
@@ -91,7 +88,6 @@ PUBLIC.FOR_LINT.SELFREFERENCE                                    [table]
 	redundant index	PUBLIC.FOR_LINT.SELFREFERENCE.FK_SELFREFERENCE
 	redundant index	PUBLIC.FOR_LINT.SELFREFERENCE.PK_SELFREFERENCE
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	ID, TITLE
 
@@ -117,7 +113,6 @@ PUBLIC.FOR_LINT.WRITERS                                          [table]
 	incrementing columns don't have the same data-type	PUBLIC.FOR_LINT.WRITERS.FAX, PUBLIC.FOR_LINT.WRITERS.FAX3
 	incrementing columns don't have the same data-type	PUBLIC.FOR_LINT.WRITERS.PHONE1, PUBLIC.FOR_LINT.WRITERS.PHONE2
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	ID, FIRSTNAME, LASTNAME, ADDRESS1, ADDRESS2, CITY, STATE, POSTALCODE, COUNTRY, PHONE1, PHONE2, EMAIL1, EMAIL2, FAX, FAX3, HOMEEMAIL11, HOMEEMAIL12, PUBLICATION_ID
 

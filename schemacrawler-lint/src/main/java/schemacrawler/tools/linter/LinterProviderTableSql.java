@@ -18,9 +18,9 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import schemacrawler.schema.Table;
 import schemacrawler.schema.Identifiers;
 import schemacrawler.schema.IdentifiersBuilder;
+import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.Query;
 import schemacrawler.tools.lint.BaseLinter;
 import schemacrawler.tools.lint.BaseLinterProvider;
@@ -65,6 +65,12 @@ class LinterTableSql extends BaseLinter {
   }
 
   @Override
+  public boolean usesConnection() {
+    // Without a configured statement, this linter does nothing
+    return !isBlank(sql);
+  }
+
+  @Override
   protected void configure(final Config config) {
     requireNonNull(config, "No configuration provided");
 
@@ -73,11 +79,6 @@ class LinterTableSql extends BaseLinter {
 
     sql = config.getStringValue("sql", "");
     requireNotBlank(sql, "No SQL provided");
-  }
-
-  @Override
-  public boolean usesConnection() {
-    return true;
   }
 
   @Override

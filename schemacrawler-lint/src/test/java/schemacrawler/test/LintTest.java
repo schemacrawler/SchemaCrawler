@@ -53,6 +53,11 @@ public class LintTest {
 
   private static final Config config = ConfigUtility.newConfig();
 
+  static {
+    // The empty table linter needs row counts
+    config.put("load-row-counts", true);
+  }
+
   @Test
   public void lints(final DatabaseConnectionSource connectionSource) throws Exception {
     final LimitOptionsBuilder limitOptionsBuilder =

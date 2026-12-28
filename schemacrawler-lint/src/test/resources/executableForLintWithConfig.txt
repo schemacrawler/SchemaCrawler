@@ -17,6 +17,7 @@ Database                                                      [database]
                                                              [lint, low]
 	Test lint for database	HSQL Database Engine
 	Test lint for the whole catalog, without a value	
+	empty table: check failed, row counts are not loaded	
 
 
 
@@ -91,7 +92,6 @@ PUBLIC.BOOKS.CUSTOMERDATA                                        [table]
 ------------------------------------------------------------------------
 
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	CUSTOMERID, DATAID, DATA
 
@@ -101,7 +101,6 @@ PUBLIC.BOOKS.CUSTOMERS                                           [table]
 ------------------------------------------------------------------------
 
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	ID, FIRSTNAME, LASTNAME, AGE
 
@@ -111,7 +110,6 @@ PUBLIC.BOOKS.ΒΙΒΛΊΑ                                              [table]
 ------------------------------------------------------------------------
 
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	ΜΟΝΑΔΙΚΌΣ, ΤΊΤΛΟΣ, ΠΕΡΙΓΡΑΦΉ, ΕΚΔΌΤΗΣ
 
@@ -140,7 +138,6 @@ PUBLIC.FOR_LINT."Global Counts"                                  [table]
                                                           [lint, medium]
 	single column	
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	Global Count
 
@@ -150,7 +147,6 @@ PUBLIC.FOR_LINT.PUBLICATIONS                                     [table]
 ------------------------------------------------------------------------
 
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	ID, DESCRIPTION, WRITERID, PUBLICATIONDATE, PRICE, UPDATE, PRESS_RELEASE
 
@@ -160,7 +156,6 @@ PUBLIC.FOR_LINT.PUBLICATIONWRITERS                               [table]
 ------------------------------------------------------------------------
 
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	PUBLICATIONID, WRITERID
 
@@ -172,7 +167,6 @@ PUBLIC.FOR_LINT.SELFREFERENCE                                    [table]
                                                         [lint, critical]
 	foreign key self-references primary key	PUBLIC.FOR_LINT.SELFREFERENCE.FK_SELFREFERENCE
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	ID, TITLE
 
@@ -182,7 +176,6 @@ PUBLIC.FOR_LINT.WRITERS                                          [table]
 ------------------------------------------------------------------------
 
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	ID, FIRSTNAME, LASTNAME, ADDRESS1, ADDRESS2, CITY, STATE, POSTALCODE, COUNTRY, PHONE1, PHONE2, EMAIL1, EMAIL2, FAX, FAX3, HOMEEMAIL11, HOMEEMAIL12, PUBLICATION_ID
 
@@ -210,7 +203,6 @@ PUBLIC."PUBLISHER SALES".SALESDATA                               [table]
 ------------------------------------------------------------------------
 
                                                              [lint, low]
-	empty table	
 	should have remarks	
 	should have remarks	SALESDATAID, YEARLYAMOUNT
 

@@ -50,14 +50,14 @@ class LinterTableWithIncrementingColumns extends BaseLinter {
 
   private record IncrementingColumn(int columnIncrement, Column column) {
 
-    public IncrementingColumn(String columnIncrement, Column column) {
+    public IncrementingColumn(final String columnIncrement, final Column column) {
       this(parse(columnIncrement), column);
     }
 
-    private static int parse(String value) {
+    private static int parse(final String value) {
       try {
         return Integer.parseInt(value);
-      } catch (NumberFormatException e) {
+      } catch (final NumberFormatException e) {
         return -1;
       }
     }
@@ -141,7 +141,8 @@ class LinterTableWithIncrementingColumns extends BaseLinter {
       }
     }
 
-    // Remove columns that have a count of 1 (removing from the map iterator removes from the map)
+    // Remove columns that have a count of 1 (removing from the map iterator removes
+    // from the map)
     for (final Iterator<Entry<String, Integer>> columnCounts =
             incrementingColumnsMap.entrySet().iterator();
         columnCounts.hasNext(); ) {

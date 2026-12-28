@@ -92,7 +92,8 @@ deletes and inserts.
 
 
 Linter: schemacrawler.tools.linter.LinterTableEmpty
-Checks for empty tables with no data.
+Checks for empty tables with no data. Needs row counts, which are loaded with
+--load-row-counts.
 
 
 Linter: schemacrawler.tools.linter.LinterTableSql

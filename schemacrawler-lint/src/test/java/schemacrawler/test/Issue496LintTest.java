@@ -19,6 +19,7 @@ import static schemacrawler.tools.lint.config.LinterConfigUtility.readLinterConf
 import static schemacrawler.tools.utility.SchemaCrawlerUtility.getCatalog;
 
 import org.junit.jupiter.api.Test;
+import schemacrawler.inclusionrule.InclusionRule;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
@@ -46,7 +47,7 @@ public class Issue496LintTest {
 
     final LimitOptionsBuilder limitOptionsBuilder =
         LimitOptionsBuilder.builder()
-            .includeTables(table -> "PUBLIC.FOR_LINT.WRITERS".equals(table));
+            .includeTables((InclusionRule) "PUBLIC.FOR_LINT.WRITERS"::equals);
     final SchemaCrawlerOptions schemaCrawlerOptions =
         SchemaCrawlerOptionsBuilder.newSchemaCrawlerOptions()
             .withLimitOptions(limitOptionsBuilder.toOptions());

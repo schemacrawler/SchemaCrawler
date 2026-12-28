@@ -42,11 +42,11 @@ public class LinterProviderColumnTypes extends BaseLinterProvider {
 
 class LinterColumnTypes extends BaseLinter {
 
+  private Multimap<String, ColumnDataType> columnTypes;
+
   LinterColumnTypes(final PropertyName linterName, final LintCollector lintCollector) {
     super(linterName, lintCollector);
   }
-
-  private Multimap<String, ColumnDataType> columnTypes;
 
   @Override
   public String getSummary() {

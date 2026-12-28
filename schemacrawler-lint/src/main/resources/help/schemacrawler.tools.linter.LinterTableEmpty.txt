@@ -1,1 +1,1 @@
-Checks for empty tables with no data.
+Checks for empty tables with no data. Needs row counts, which are loaded with --load-row-counts.

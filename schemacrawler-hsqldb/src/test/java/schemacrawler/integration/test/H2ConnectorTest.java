@@ -21,7 +21,7 @@ import us.fatehi.utility.datasource.DatabaseConnectionSources;
 public class H2ConnectorTest {
 
   @Test
-  public void shouldResolveConnectorForMariaDbJdbcUrl() throws SQLException {
+  public void shouldResolveConnectorForH2() throws SQLException {
 
     // Check that HyperSQL connector is on the classpath
     final boolean hasConnector =

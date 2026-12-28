@@ -15,6 +15,7 @@ import static org.hamcrest.Matchers.hasProperty;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
+import static schemacrawler.utility.TableRowCountsUtility.TABLE_ROW_COUNT_KEY;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -32,7 +33,6 @@ import schemacrawler.schema.IndexColumn;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.SchemaReference;
 import schemacrawler.test.utility.crawl.LightCatalogUtility;
-import schemacrawler.test.utility.crawl.LightColumn;
 import schemacrawler.test.utility.crawl.LightForeignKey;
 import schemacrawler.test.utility.crawl.LightPrimaryKey;
 import schemacrawler.test.utility.crawl.LightTable;
@@ -331,9 +331,7 @@ public class LintersTest {
 
     final LightTable table = spy(new LightTable(new SchemaReference(), "TEST_TABLE"));
 
-    final Connection connection =
-        TestObjectUtility.mockConnection(
-            new Results(new String[] {"COUNT"}, new Object[][] {{0L}}));
+    table.setAttribute(TABLE_ROW_COUNT_KEY, 0L);
 
     ((BaseLinter) linter).lint(table, connection);
 
@@ -508,7 +506,7 @@ public class LintersTest {
     linter.configure(linterConfig);
 
     final LightTable table = new LightTable(new SchemaReference(), "TEST_TABLE");
-    final LightColumn column = table.addColumn("COL11");
+    table.addColumn("COL11");
     final Column[] columns = {table.addColumn("PK11"), table.addColumn("PK2")};
     final LightPrimaryKey pk = new LightPrimaryKey(columns);
     table.setPrimaryKey(pk);

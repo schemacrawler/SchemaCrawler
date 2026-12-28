@@ -6,14 +6,14 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-
 package schemacrawler.tools.lint;
+
+import static java.util.Objects.requireNonNull;
 
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.concurrent.CopyOnWriteArraySet;
-import static java.util.Objects.requireNonNull;
 import schemacrawler.schema.NamedObject;
 
 /** Thread-safe class that can collect lints from all linters. */

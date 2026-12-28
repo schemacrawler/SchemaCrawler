@@ -20,6 +20,7 @@ import java.util.logging.Logger;
 import schemacrawler.tools.lint.config.LinterConfig;
 import schemacrawler.tools.lint.config.LinterConfigs;
 import schemacrawler.tools.state.AbstractExecutionState;
+import schemacrawler.tools.utility.DatabaseConnectorUtility;
 import us.fatehi.utility.string.StringFormat;
 
 public final class Linters extends AbstractExecutionState {
@@ -160,6 +161,9 @@ public final class Linters extends AbstractExecutionState {
 
   private void runLinters() {
 
+    // An offline snapshot has a stand-in connection, which cannot run queries
+    final boolean isOffline = DatabaseConnectorUtility.isOfflineConnection(getConnectionSource());
+
     linters.parallelStream()
         .forEach(
             linter -> {
@@ -169,6 +173,12 @@ public final class Linters extends AbstractExecutionState {
               try {
                 linter.initialize();
                 transferState(linter);
+                if (linter.usesConnection()
+                    && isOffline
+                    && linter instanceof final AbstractLinter abstractLinter) {
+                  abstractLinter.addFailureLint("check failed, it needs a database connection");
+                  return;
+                }
                 linter.execute();
               } catch (final Exception e) {
                 LOGGER.log(

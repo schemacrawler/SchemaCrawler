@@ -38,14 +38,14 @@ public class CommandProviderTest {
   }
 
   @Test
-  public void testLintCommandProviderPluginCommand(final TestContext testContext) {
-    final PluginCommand pluginCommand = new LintCommandProvider().getCommandLineCommand();
+  public void testLintCommandProviderHelpCommand(final TestContext testContext) {
+    final PluginCommand pluginCommand = new LintCommandProvider().getHelpCommand();
     PluginCommandTestUtility.testPluginCommand(testContext, pluginCommand);
   }
 
   @Test
-  public void testLintCommandProviderHelpCommand(final TestContext testContext) {
-    final PluginCommand pluginCommand = new LintCommandProvider().getHelpCommand();
+  public void testLintCommandProviderPluginCommand(final TestContext testContext) {
+    final PluginCommand pluginCommand = new LintCommandProvider().getCommandLineCommand();
     PluginCommandTestUtility.testPluginCommand(testContext, pluginCommand);
   }
 }

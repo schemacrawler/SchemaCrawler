@@ -63,6 +63,6 @@ public final class TemplateCommand
 
   @Override
   public boolean usesConnection() {
-    return true;
+    return false;
   }
 }

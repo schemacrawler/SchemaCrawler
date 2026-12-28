@@ -43,7 +43,17 @@
     "object-type" : "catalog",
     "severity" : "low"
   }, {
-    "lint-id" : "a1dbab27-9975-419b-82bd-ebbb0ea4b95b",
+    "lint-id" : "2babd413-1fb9-4c78-93de-eb6b7d137e37",
+    "linter-id" : "schemacrawler.tools.linter.LinterTableEmpty",
+    "linter-instance-id" : "dc8f5317-6e6d-4a18-a73e-f98141d9aea1",
+    "message" : "empty table: check failed, row counts are not loaded",
+    "object-key" : {
+      "key" : [ "" ]
+    },
+    "object-type" : "catalog",
+    "severity" : "low"
+  }, {
+    "lint-id" : "2c37db33-0d29-422f-b7d4-00e894aa1d1a",
     "linter-id" : "schemacrawler.tools.linter.LinterTableWithNoPrimaryKey",
     "linter-instance-id" : "898b788f-86db-4dd9-852e-b99ea3c9f1a6",
     "message" : "no primary key",
@@ -121,18 +131,7 @@
     "object-type" : "table",
     "severity" : "medium"
   }, {
-    "lint-id" : "ccb0b8dc-d34f-4bdb-a02d-1dc0fc748cab",
-    "linter-id" : "schemacrawler.tools.linter.LinterTableEmpty",
-    "linter-instance-id" : "19699af2-e974-4496-ad43-bd74da71edd9",
-    "message" : "empty table",
-    "object-key" : {
-      "key" : [ "PUBLIC", "FOR_LINT", "Global Counts" ]
-    },
-    "object-name" : "PUBLIC.FOR_LINT.\"Global Counts\"",
-    "object-type" : "table",
-    "severity" : "low"
-  }, {
-    "lint-id" : "82d6f247-452f-4efc-bddc-a1726e3351c3",
+    "lint-id" : "08343f00-2628-4a06-87bb-6e9a08c1bcfb",
     "linter-id" : "schemacrawler.tools.linter.LinterTableWithNoRemarks",
     "linter-instance-id" : "94dfa066-b56c-46b0-b040-a497284bd211",
     "message" : "should have remarks",
@@ -155,18 +154,7 @@
     "severity" : "low",
     "value" : "Global Count"
   }, {
-    "lint-id" : "0a1b5ad6-666a-49bf-a914-8e8ca59d05a5",
-    "linter-id" : "schemacrawler.tools.linter.LinterTableEmpty",
-    "linter-instance-id" : "19699af2-e974-4496-ad43-bd74da71edd9",
-    "message" : "empty table",
-    "object-key" : {
-      "key" : [ "PUBLIC", "FOR_LINT", "EXTRA_PK" ]
-    },
-    "object-name" : "PUBLIC.FOR_LINT.EXTRA_PK",
-    "object-type" : "table",
-    "severity" : "low"
-  }, {
-    "lint-id" : "9751d71c-a922-466e-9efe-7918c36fb456",
+    "lint-id" : "b73dea90-2935-4a59-ba4a-d5196fb4455d",
     "linter-id" : "schemacrawler.tools.linter.LinterTableWithNoRemarks",
     "linter-instance-id" : "94dfa066-b56c-46b0-b040-a497284bd211",
     "message" : "should have remarks",
@@ -201,18 +189,7 @@
     "severity" : "medium",
     "value" : "UPDATE"
   }, {
-    "lint-id" : "0a181b91-17ee-454f-a378-370538fb838e",
-    "linter-id" : "schemacrawler.tools.linter.LinterTableEmpty",
-    "linter-instance-id" : "19699af2-e974-4496-ad43-bd74da71edd9",
-    "message" : "empty table",
-    "object-key" : {
-      "key" : [ "PUBLIC", "FOR_LINT", "PUBLICATIONS" ]
-    },
-    "object-name" : "PUBLIC.FOR_LINT.PUBLICATIONS",
-    "object-type" : "table",
-    "severity" : "low"
-  }, {
-    "lint-id" : "ac78f52d-f5f3-428d-922d-86daf3dacc7f",
+    "lint-id" : "8e6d8e63-80e9-4793-a9c2-22a93baa7ab2",
     "linter-id" : "schemacrawler.tools.linter.LinterTableWithNoRemarks",
     "linter-instance-id" : "94dfa066-b56c-46b0-b040-a497284bd211",
     "message" : "should have remarks",
@@ -258,18 +235,7 @@
     "object-type" : "table",
     "severity" : "high"
   }, {
-    "lint-id" : "55fe4d25-63ea-4bc7-8f95-54e5e820e41d",
-    "linter-id" : "schemacrawler.tools.linter.LinterTableEmpty",
-    "linter-instance-id" : "19699af2-e974-4496-ad43-bd74da71edd9",
-    "message" : "empty table",
-    "object-key" : {
-      "key" : [ "PUBLIC", "FOR_LINT", "PUBLICATIONWRITERS" ]
-    },
-    "object-name" : "PUBLIC.FOR_LINT.PUBLICATIONWRITERS",
-    "object-type" : "table",
-    "severity" : "low"
-  }, {
-    "lint-id" : "03a24b99-adf3-4ca2-9575-0617c5b8e42d",
+    "lint-id" : "cc61b6dd-b0bb-4d22-a3f7-bea167d6d43c",
     "linter-id" : "schemacrawler.tools.linter.LinterTableWithNoRemarks",
     "linter-instance-id" : "94dfa066-b56c-46b0-b040-a497284bd211",
     "message" : "should have remarks",
@@ -328,18 +294,7 @@
     "severity" : "high",
     "value" : "PUBLIC.FOR_LINT.SELFREFERENCE.PK_SELFREFERENCE"
   }, {
-    "lint-id" : "28944774-2d8a-4e97-a0ed-8a5196900ab4",
-    "linter-id" : "schemacrawler.tools.linter.LinterTableEmpty",
-    "linter-instance-id" : "19699af2-e974-4496-ad43-bd74da71edd9",
-    "message" : "empty table",
-    "object-key" : {
-      "key" : [ "PUBLIC", "FOR_LINT", "SELFREFERENCE" ]
-    },
-    "object-name" : "PUBLIC.FOR_LINT.SELFREFERENCE",
-    "object-type" : "table",
-    "severity" : "low"
-  }, {
-    "lint-id" : "7c1141b7-f2f0-4cbb-930f-b665e4dcfbbb",
+    "lint-id" : "b34febdb-369c-44d7-99d8-b5ef739457ed",
     "linter-id" : "schemacrawler.tools.linter.LinterTableWithNoRemarks",
     "linter-instance-id" : "94dfa066-b56c-46b0-b040-a497284bd211",
     "message" : "should have remarks",
@@ -530,18 +485,7 @@
     "severity" : "medium",
     "value" : "PUBLIC.FOR_LINT.WRITERS.PHONE1, PUBLIC.FOR_LINT.WRITERS.PHONE2"
   }, {
-    "lint-id" : "e5420c35-e6b9-47c9-9dc0-46d03d05e208",
-    "linter-id" : "schemacrawler.tools.linter.LinterTableEmpty",
-    "linter-instance-id" : "19699af2-e974-4496-ad43-bd74da71edd9",
-    "message" : "empty table",
-    "object-key" : {
-      "key" : [ "PUBLIC", "FOR_LINT", "WRITERS" ]
-    },
-    "object-name" : "PUBLIC.FOR_LINT.WRITERS",
-    "object-type" : "table",
-    "severity" : "low"
-  }, {
-    "lint-id" : "bf6d6d47-d81d-4812-96ae-91d05e5e391e",
+    "lint-id" : "7fa6833d-1508-42de-871a-e0235e70a139",
     "linter-id" : "schemacrawler.tools.linter.LinterTableWithNoRemarks",
     "linter-instance-id" : "94dfa066-b56c-46b0-b040-a497284bd211",
     "message" : "should have remarks",
