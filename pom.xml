@@ -32,6 +32,7 @@
     <module>schemacrawler-commandline</module>
     <module>schemacrawler-lint</module>
     <module>schemacrawler-importance</module>
+    <module>schemacrawler-ai-tools</module>
     <!-- Database plugins -->
     <module>schemacrawler-dbconnectors</module>
     <module>schemacrawler-db2</module>
