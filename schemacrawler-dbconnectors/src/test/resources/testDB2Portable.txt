@@ -212,7 +212,7 @@ Indexes
 COUPONS                                                          [table]
 ------------------------------------------------------------------------
   ID                                INTEGER NOT NULL            
-  DATA                              CLOB                        
+  "DATA"                            CLOB                        
   COUPONS                           INTEGER                     
   BOOKS                             VARCHAR(20)                 
 
