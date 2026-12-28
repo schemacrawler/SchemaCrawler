@@ -148,7 +148,7 @@ BOOKID	CHAPTERNUMBER	TITLE	CITEDCHAPTERNUMBER
 
 BOOKS.COUPONS                                                           
 ------------------------------------------------------------------------
-ID	DATA	COUPONS	BOOKS
+ID	"DATA"	COUPONS	BOOKS
 1	<binary>	NULL	NULL
 2	<binary>	NULL	NULL
 3	<binary>	NULL	NULL
