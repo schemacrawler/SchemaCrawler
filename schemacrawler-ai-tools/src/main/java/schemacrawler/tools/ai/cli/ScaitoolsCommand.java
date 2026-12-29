@@ -41,12 +41,15 @@ import schemacrawler.tools.ai.tools.FunctionDefinition;
 import schemacrawler.tools.ai.tools.FunctionDefinitionRegistry;
 import schemacrawler.tools.ai.tools.FunctionParameters;
 import schemacrawler.tools.ai.tools.FunctionReturn;
+import schemacrawler.tools.offline.jdbc.OfflineConnectionUtility;
 import schemacrawler.tools.utility.SchemaCrawlerUtility;
 import schemacrawler.utility.SerializedCatalogUtility;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 import us.fatehi.utility.CollectionsUtility;
+import us.fatehi.utility.datasource.DatabaseConnectionSource;
+import us.fatehi.utility.datasource.DatabaseConnectionSources;
 import us.fatehi.utility.readconfig.ReadConfig;
 
 /** Lists the SchemaCrawler AI tools, or runs one of them on a snapshot. */
@@ -249,9 +252,16 @@ public final class ScaitoolsCommand implements Callable<Integer> {
     final ERModel erModel = SchemaCrawlerUtility.buildERModel(catalog);
     final ImportanceModel importanceModel = ImportanceModelBuilder.builder(catalog).build();
 
-    final FunctionReturn result =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel)
-            .execute(arguments, null);
+    final FunctionReturn result;
+    // Some tools, such as lint, need a connection source even for a snapshot. This one stands in
+    // for a connection, the same way the MCP server does, and cannot reach a database.
+    try (final DatabaseConnectionSource connectionSource =
+        DatabaseConnectionSources.fromConnection(
+            OfflineConnectionUtility.newOfflineConnection(Path.of(snapshotFile)))) {
+      result =
+          new FunctionCallback<>(definition, catalog, erModel, importanceModel)
+              .execute(arguments, connectionSource);
+    }
     if (result instanceof final ExceptionFunctionReturn failure) {
       throw failure.exception();
     }

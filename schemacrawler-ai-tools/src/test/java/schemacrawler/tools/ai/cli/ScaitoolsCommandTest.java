@@ -132,6 +132,16 @@ public class ScaitoolsCommandTest {
   }
 
   @Test
+  @DisplayName("Lint reports lints from a snapshot")
+  public void lint() {
+    final Run run = runOnSnapshot("lint");
+
+    assertThat(run.exitCode(), is(0));
+    assertThat(run.out(), containsString("linter-id"));
+  }
+
+
+  @Test
   @DisplayName("Diagram prints text")
   public void diagram() throws IOException {
     final Path argumentsFile = argumentsFile("{\"diagram_type\": \"MERMAID\"}");
