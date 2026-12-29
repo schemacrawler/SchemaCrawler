@@ -49,7 +49,8 @@ RUN \
 # Expose launchers on PATH so they work in non-interactive shells
 RUN \
     ln -s /opt/schemacrawler/bin/schemacrawler.sh /usr/local/bin/schemacrawler \
- && ln -s /opt/schemacrawler/bin/schemaspy.sh /usr/local/bin/schemaspy
+ && ln -s /opt/schemacrawler/bin/schemaspy.sh /usr/local/bin/schemaspy \
+ && ln -s /opt/schemacrawler/bin/scaitools.sh /usr/local/bin/scaitools
 
 # Change user
 USER schcrwlr

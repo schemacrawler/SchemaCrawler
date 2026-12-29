@@ -74,6 +74,13 @@
       <version>2.5</version>
       <scope>provided</scope>
     </dependency>
+    <!-- Only for the scaitools command line, in schemacrawler.tools.ai.cli -->
+    <dependency>
+      <groupId>info.picocli</groupId>
+      <artifactId>picocli</artifactId>
+      <version>4.7.7</version>
+      <scope>provided</scope>
+    </dependency>
 
     <!-- Test dependencies -->
     <dependency>
