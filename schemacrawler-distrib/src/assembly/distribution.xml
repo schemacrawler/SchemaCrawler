@@ -36,6 +36,8 @@
     <mkdir dir="${schemacrawler.expanded-distribution}/bin" />
     <copy todir="${schemacrawler.expanded-distribution}/bin">
       <fileset dir="${distribution.assembly}">
+        <include name="scaitools.cmd" />
+        <include name="scaitools.sh" />
         <include name="schemacrawler.cmd" />
         <include name="schemacrawler.sh" />
         <include name="schemaspy.cmd" />
