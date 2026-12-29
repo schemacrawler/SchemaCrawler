@@ -12,12 +12,15 @@ import static java.util.Objects.requireNonNull;
 import static java.util.Objects.requireNonNullElseGet;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import schemacrawler.ermodel.model.ERModel;
 import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schemacrawler.exceptions.InternalRuntimeException;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
@@ -62,17 +65,25 @@ public final class FunctionCallback<P extends FunctionParameters> {
    * Execute the function, given a read-only argument tree.
    *
    * @param argumentsNode JSON arguments; null is treated as an empty object.
+   * @param connectionSource Database connection source, which may be null unless the function
+   *     requires a connection.
    * @return Result of execution.
+   * @throws IllegalArgumentException If the arguments cannot be used, or if a required connection
+   *     is not provided.
    */
   public FunctionReturn execute(
       final JsonNode argumentsNode, final DatabaseConnectionSource connectionSource) {
 
-    requireNonNull(connectionSource, "No database connection provided");
     final JsonNode argumentsTree = requireNonNullElseGet(argumentsNode, mapper::createObjectNode);
 
     if (LOGGER.isLoggable(Level.FINER)) {
       LOGGER.log(
           Level.FINER, "Executing%n%s".formatted(toCallObject(argumentsTree).toPrettyString()));
+    }
+
+    if (connectionSource == null && functionDefinition.requiresConnection()) {
+      throw new IllegalArgumentException(
+          "<%s> needs a live database connection".formatted(getFunctionName().getName()));
     }
 
     try {
@@ -131,6 +142,26 @@ public final class FunctionCallback<P extends FunctionParameters> {
     return toCallObject(null).toPrettyString();
   }
 
+  private String argumentsErrorMessage(final Exception e) {
+    final String cause =
+        e instanceof final JacksonException jacksonException
+            ? jacksonException.getOriginalMessage()
+            : e.getMessage();
+
+    final List<String> argumentNames = new ArrayList<>();
+    final JsonNode definition = functionDefinition.toJson();
+    if (definition != null) {
+      argumentNames.addAll(definition.path("inputSchema").path("properties").propertyNames());
+    }
+    final String validArguments =
+        argumentNames.isEmpty()
+            ? "This function takes no arguments"
+            : "Valid arguments are " + String.join(", ", argumentNames);
+
+    return "Cannot use the arguments for <%s>: %s. %s"
+        .formatted(getFunctionName().getName(), cause, validArguments);
+  }
+
   private FunctionReturn executeFunction(
       final P arguments, final DatabaseConnectionSource connectionSource) throws Exception {
     requireNonNull(arguments, "No function arguments provided");
@@ -142,7 +173,7 @@ public final class FunctionCallback<P extends FunctionParameters> {
     functionExecutor.setCatalog(catalog);
     functionExecutor.setERModel(erModel);
     functionExecutor.setImportanceModel(importanceModel);
-    if (functionExecutor.usesConnection()) {
+    if (functionExecutor.usesConnection() && connectionSource != null) {
       functionExecutor.setConnectionSource(connectionSource);
     }
     functionReturn = functionExecutor.call();
@@ -156,6 +187,12 @@ public final class FunctionCallback<P extends FunctionParameters> {
       try {
         parameters = mapper.treeToValue(argumentsNode, parametersClass);
       } catch (final Exception e) {
+        // Defaults are used only when no arguments were given. Otherwise, running with
+        // defaults
+        // would give a believable answer to the wrong question.
+        if (!argumentsNode.isObject() || !argumentsNode.isEmpty()) {
+          throw new IllegalArgumentException(argumentsErrorMessage(e), e);
+        }
         LOGGER.log(Level.FINE, e, () -> parametersClass.getName());
       }
     }

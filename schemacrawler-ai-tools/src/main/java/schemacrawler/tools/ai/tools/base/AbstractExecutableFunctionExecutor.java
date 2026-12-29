@@ -86,7 +86,7 @@ public abstract class AbstractExecutableFunctionExecutor<P extends FunctionParam
     final SchemaCrawlerExecutable executable = new SchemaCrawlerExecutable(command);
     executable.setSchemaCrawlerOptions(options);
     executable.setCatalog(catalog);
-    if (usesConnection()) {
+    if (usesConnection() && hasConnectionSource()) {
       final DatabaseConnectionSource connectionSource = getConnectionSource();
       executable.setConnectionSource(connectionSource);
     }

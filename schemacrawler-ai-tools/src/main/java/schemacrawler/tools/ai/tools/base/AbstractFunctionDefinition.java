@@ -41,6 +41,11 @@ public abstract class AbstractFunctionDefinition<P extends FunctionParameters>
   }
 
   @Override
+  public boolean requiresConnection() {
+    return false;
+  }
+
+  @Override
   public JsonNode toJson() {
     if (definition == null) {
       definition = buildDefinition();

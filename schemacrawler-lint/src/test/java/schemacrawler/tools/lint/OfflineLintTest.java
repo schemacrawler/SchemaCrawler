@@ -99,6 +99,26 @@ public class OfflineLintTest {
         is(true));
   }
 
+  @Test
+  @DisplayName("Without any connection, SQL linters fail in the same way as on a snapshot")
+  public void sqlLintersWithoutConnection(final Connection connection) throws Exception {
+    final LinterConfigs linterConfigs = newLinterConfigs();
+    linterConfigs.add(sqlLinterConfig(TABLE_SQL));
+    linterConfigs.add(sqlLinterConfig(CATALOG_SQL));
+    final Linters linters = new Linters(linterConfigs, false);
+
+    linters.initialize(LinterRegistry.getRegistry());
+    linters.setCatalog(loadCatalog(connection));
+    linters.lint();
+
+    assertThat(
+        messages(linters),
+        containsInAnyOrder(
+            "test lint: check failed, it needs a database connection",
+            "test lint: check failed, it needs a database connection"));
+    assertThat(linters.exceedsThreshold(), is(false));
+  }
+
   private void lintOffline(final Linters linters, final Catalog catalog) throws Exception {
     // The stand-in connection needs a snapshot file that is not empty
     final Path snapshotFile = Files.createTempFile("sc_offline_lint", ".ser");

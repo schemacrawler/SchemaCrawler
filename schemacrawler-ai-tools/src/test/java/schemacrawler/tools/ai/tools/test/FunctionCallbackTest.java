@@ -199,13 +199,32 @@ public class FunctionCallbackTest {
   }
 
   @Test
-  public void testExecuteWithNullConnection() {
+  public void testExecuteWithNullConnection() throws Exception {
     final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
+    final FunctionExecutor<TestParameters> executor = mock(FunctionExecutor.class);
+    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
+    when(definition.getParametersClass()).thenReturn(TestParameters.class);
+    when(definition.newExecutor()).thenReturn(executor);
+    when(executor.usesConnection()).thenReturn(true);
+    when(executor.call()).thenReturn(new TextFunctionReturn("ok"));
+    final FunctionCallback<TestParameters> callback =
+        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
+
+    callback.execute(mapper.createObjectNode(), null);
+
+    verify(executor, times(0)).setConnectionSource(connectionSource);
+  }
+
+  @Test
+  public void testExecuteWithoutRequiredConnection() {
+    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
+    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
+    when(definition.requiresConnection()).thenReturn(true);
     final FunctionCallback<TestParameters> callback =
         new FunctionCallback<>(definition, catalog, erModel, importanceModel);
 
     assertThrows(
-        NullPointerException.class, () -> callback.execute(mapper.createObjectNode(), null));
+        IllegalArgumentException.class, () -> callback.execute(mapper.createObjectNode(), null));
   }
 
   @Test
@@ -226,18 +245,19 @@ public class FunctionCallbackTest {
 
     when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
     when(definition.getParametersClass()).thenReturn(TestParameters.class);
-    final TestParameters defaults = new TestParameters("default");
-    when(definition.newParameters()).thenReturn(defaults);
     when(definition.newExecutor()).thenReturn(executor);
-    when(executor.call()).thenReturn(new TextFunctionReturn("ok"));
 
     final FunctionCallback<TestParameters> callback =
         new FunctionCallback<>(definition, catalog, erModel, importanceModel);
 
-    final FunctionReturn result =
-        callback.execute(mapper.readTree("{\"param1\": {\"invalid\": true}}"), connectionSource);
-    assertThat(result, is(notNullValue()));
-    verify(executor).configure(defaults);
+    final IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                callback.execute(
+                    mapper.readTree("{\"param1\": {\"invalid\": true}}"), connectionSource));
+    assertThat(exception.getMessage(), containsString("test-function"));
+    verify(executor, times(0)).call();
   }
 
   @Test
@@ -277,15 +297,23 @@ public class FunctionCallbackTest {
                 {"camel_case":"value","count":"2","mode":"first",
                  "details":[{"nested":{"values":[1,null,true]},"empty":""}]}
                 """),
-            mapper.readTree("{\"count\":null}"),
-            mapper.readTree("{\"camelCase\":\"unsupported\"}"),
-            mapper.readTree("{\"unknown_field\":true}"),
-            mapper.readTree("{\"count\":{\"invalid\":true}}"));
+            mapper.readTree("{\"count\":null}"));
     for (final JsonNode arguments : inputs) {
       final JsonNode before = arguments.deepCopy();
       callback.execute(arguments, connectionSource);
       assertThat(arguments, is(before));
       assertThat(callback.toCallObject(arguments).get("arguments"), is(before));
+    }
+    for (final String unusable :
+        List.of(
+            "{\"camelCase\":\"unsupported\"}",
+            "{\"unknown_field\":true}",
+            "{\"count\":{\"invalid\":true}}",
+            "{\"mode\":\"no_such_mode\"}")) {
+      assertThrows(
+          IllegalArgumentException.class,
+          () -> callback.execute(mapper.readTree(unusable), connectionSource),
+          unusable);
     }
     final ArgumentCaptor<StructuredParameters> configured =
         ArgumentCaptor.forClass(StructuredParameters.class);
@@ -299,9 +327,6 @@ public class FunctionCallbackTest {
         mapper.valueToTree(valid.details().get(0).get("nested")),
         is(inputs.get(0).get("details").get(0).get("nested")));
     assertThat(configured.getAllValues().get(1), is(new StructuredParameters(null, 0, null, null)));
-    for (int index = 2; index < inputs.size(); index++) {
-      assertThat(configured.getAllValues().get(index), is(defaults));
-    }
   }
 
   @Test
