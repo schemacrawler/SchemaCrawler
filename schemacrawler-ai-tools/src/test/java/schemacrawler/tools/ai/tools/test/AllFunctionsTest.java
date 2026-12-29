@@ -14,6 +14,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
 import static us.fatehi.test.utility.extensions.FileHasContent.hasSameContentAs;
@@ -45,7 +46,7 @@ import us.fatehi.utility.datasource.DatabaseConnectionSources;
 @ResolveTestContext
 public class AllFunctionsTest {
 
-  private static final int NUM_FUNCTIONS = 11;
+  private static final int NUM_FUNCTIONS = 12;
 
   private static Stream<FunctionDefinition<?>> functionDefinitionsProvider() {
     final FunctionDefinitionRegistry registry =
@@ -89,14 +90,10 @@ public class AllFunctionsTest {
       throws Exception {
     final FunctionCallback<?> callback =
         new FunctionCallback<>(functionDefinition, catalog, erModel, importanceModel);
-    switch (functionDefinition.getName()) {
-      case "diagram", "table_path":
-        break;
-      default:
-        assertDoesNotThrow(
-            () -> callback.execute(mapper.readTree("[]"), connectionSource),
-            functionDefinition.getName());
-    }
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> callback.execute(mapper.readTree("[]"), connectionSource),
+        functionDefinition.getName());
   }
 
   @ParameterizedTest

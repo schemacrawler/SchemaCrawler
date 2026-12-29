@@ -31,6 +31,14 @@ public interface FunctionDefinition<P extends FunctionParameters> {
 
   P newParameters();
 
+  /**
+   * Whether the function cannot run without a database connection. A function that uses a
+   * connection, but does not require one, runs without it.
+   *
+   * @return True if a live database connection is needed
+   */
+  boolean requiresConnection();
+
   JsonNode toJson();
 
   boolean usesConnection();

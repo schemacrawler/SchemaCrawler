@@ -44,6 +44,11 @@ public final class TableSampleFunctionDefinition
   }
 
   @Override
+  public boolean requiresConnection() {
+    return true;
+  }
+
+  @Override
   public TableSampleFunctionExecutor newExecutor() {
     return new TableSampleFunctionExecutor(getFunctionName());
   }

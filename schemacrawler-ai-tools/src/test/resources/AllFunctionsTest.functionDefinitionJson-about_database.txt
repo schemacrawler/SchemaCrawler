@@ -1,0 +1,11 @@
+{
+  "name" : "about_database",
+  "title" : "Show database server information",
+  "description" : "Start here. Provides database environment and server configuration metadata,    including engine type and version, collation, encoding, parameters,    capabilities, and platform details. Also reports the database product and    server fingerprint. May also list the most used terms in object names, to    help build name patterns for `list` and `list_members_of_tables`.    Returns JSON data.",
+  "inputSchema" : {
+    "type" : "object",
+    "properties" : { },
+    "required" : [ ],
+    "additionalProperties" : false
+  }
+}
