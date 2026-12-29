@@ -140,7 +140,6 @@ public class ScaitoolsCommandTest {
     assertThat(run.out(), containsString("linter-id"));
   }
 
-
   @Test
   @DisplayName("Diagram prints text")
   public void diagram() throws IOException {
@@ -189,9 +188,21 @@ public class ScaitoolsCommandTest {
 
   @Test
   @DisplayName("A failing tool writes only to standard error")
-  public void failingTool() {
-    // Table path needs both table names
-    assertFailure(runOnSnapshot("table_path"), "table pattern");
+  public void failingTool() throws IOException {
+    final Path argumentsFile =
+        argumentsFile(
+            "{\"source_table_name\": \"NO_SUCH_TABLE\", \"target_table_name\": \"AUTHORS\"}");
+
+    assertFailure(
+        runOnSnapshot("table_path", "--tool-arguments", argumentsFile.toString()),
+        "No table matches");
+  }
+
+  @Test
+  @DisplayName("Required arguments cannot be left out")
+  public void missingArguments() {
+    assertFailure(runOnSnapshot("list_members_of_tables"), "member_type");
+    assertFailure(runOnSnapshot("table_path"), "source_table_name, target_table_name");
   }
 
   @Test

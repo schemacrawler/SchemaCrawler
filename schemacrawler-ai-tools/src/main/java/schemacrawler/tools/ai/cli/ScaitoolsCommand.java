@@ -17,6 +17,7 @@ import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
@@ -149,6 +150,22 @@ public final class ScaitoolsCommand implements Callable<Integer> {
         .toList();
   }
 
+  /** The server rejects a call without a required argument, so this does too. */
+  private void checkRequiredArguments(
+      final FunctionDefinition<?> definition, final JsonNode arguments) {
+    final List<String> missingNames = new ArrayList<>();
+    for (final JsonNode required : definition.toJson().path("inputSchema").path("required")) {
+      if (!arguments.hasNonNull(required.asString())) {
+        missingNames.add(required.asString());
+      }
+    }
+    if (!missingNames.isEmpty()) {
+      throw new ExecutionRuntimeException(
+          "Tool <%s> needs these arguments in the --tool-arguments file: %s"
+              .formatted(definition.getName(), String.join(", ", missingNames)));
+    }
+  }
+
   private Set<String> excludedTools() {
     return Set.of(CollectionsUtility.splitList(env.getStringValue(EXCLUDE_TOOLS, "")));
   }
@@ -248,6 +265,7 @@ public final class ScaitoolsCommand implements Callable<Integer> {
       throws Exception {
     // Read the arguments first, since loading the snapshot can take much longer
     final JsonNode arguments = readArguments();
+    checkRequiredArguments(definition, arguments);
     final Catalog catalog = loadCatalog();
     final ERModel erModel = SchemaCrawlerUtility.buildERModel(catalog);
     final ImportanceModel importanceModel = ImportanceModelBuilder.builder(catalog).build();
