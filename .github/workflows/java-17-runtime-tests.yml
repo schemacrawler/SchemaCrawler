@@ -151,10 +151,13 @@ jobs:
         # which looks for the "target" directory of the test classes, fails.
         # Calling the surefire goal directly skips the coverage agent that sets the argLine
         # property, which the parent POM refers to as @{argLine}, so define it here.
+        # The semantic module, which has the "rdf" command, is not tested, since it uses
+        # Apache Jena, which needs Java 21 or later.
         mvn \
           --no-transfer-progress \
           --batch-mode \
           -Djvm="$TEST_JAVA_HOME/bin/java" \
           -DargLine="-Dfile.encoding=UTF-8" \
+          --projects '!schemacrawler-semantic' \
           test-compile \
           surefire:test
