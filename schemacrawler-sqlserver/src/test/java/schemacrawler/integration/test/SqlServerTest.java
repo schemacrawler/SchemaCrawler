@@ -12,7 +12,6 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.jupiter.api.Assertions.fail;
 import static schemacrawler.test.ExecutableTestUtility.executableExecution;
@@ -26,11 +25,9 @@ import static us.fatehi.utility.database.DatabaseUtility.checkConnection;
 
 import java.sql.Connection;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 import org.apache.commons.lang3.SerializationUtils;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -45,7 +42,6 @@ import schemacrawler.crawl.SchemaCrawler;
 import schemacrawler.inclusionrule.RegularExpressionInclusionRule;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
-import schemacrawler.schema.DatabaseUser;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
 import schemacrawler.schemacrawler.LoadOptionsBuilder;
@@ -159,23 +155,6 @@ public class SqlServerTest extends BaseAdditionalDatabaseTest {
     assertThat(serverInfo.size(), equalTo(15));
 
     assertJavaSerializationRoundTrip(catalog);
-
-    final List<DatabaseUser> databaseUsers = (List<DatabaseUser>) catalog.getDatabaseUsers();
-    assertThat(databaseUsers, hasSize(1));
-    assertThat(
-        databaseUsers.stream().map(DatabaseUser::getName).collect(Collectors.toList()),
-        hasItems("OTHERUSER"));
-    assertThat(
-        databaseUsers.stream()
-            .map(databaseUser -> databaseUser.getAttributes().size())
-            .collect(Collectors.toList()),
-        hasItems(5));
-    assertThat(
-        databaseUsers.stream()
-            .map(databaseUser -> databaseUser.getAttributes().keySet())
-            .flatMap(Collection::stream)
-            .collect(Collectors.toSet()),
-        hasItems("CREATE_DATE", "TYPE", "MODIFY_DATE", "AUTHENTICATION_TYPE"));
   }
 
   @Test

@@ -12,7 +12,6 @@ import java.sql.Connection;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
 import us.fatehi.utility.database.SqlScript;
 import us.fatehi.utility.string.StringFormat;
 
@@ -25,7 +24,6 @@ public final class SqlServerConnectionInitializer implements Consumer<Connection
   public void accept(final Connection connection) {
     LOGGER.log(Level.FINE, new StringFormat("Initializing SQL Server connection <%s>", connection));
 
-    SqlScript.executeScriptFromResource("/initialize-all-database-users.sql", "@", connection);
     SqlScript.executeScriptFromResource("/initialize-all-schemas.sql", "@", connection);
 
     SqlScript.executeScriptFromResource("/initialize-all-sequences.sql", "@", connection);

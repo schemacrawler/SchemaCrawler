@@ -48,8 +48,6 @@ import us.fatehi.utility.datasource.DatabaseConnectionSource;
 @ResolveTestContext
 public class OracleTest extends BaseOracleWithConnectionTest {
 
-  private static final int NUM_DATABASE_USERS = 34;
-
   @Container private static final JdbcDatabaseContainer<?> dbContainer = newOracleContainer();
 
   @BeforeAll
@@ -104,7 +102,7 @@ public class OracleTest extends BaseOracleWithConnectionTest {
     final DatabaseConnectionSource connectionSource = getConnectionSource();
 
     final String expectedResource = "testOracleWithConnection.txt";
-    testOracleWithConnection(connectionSource, expectedResource, NUM_DATABASE_USERS, false);
+    testOracleWithConnection(connectionSource, expectedResource, false);
 
     testSelectQuery(connectionSource, "testOracleWithConnectionQuery.txt");
   }
