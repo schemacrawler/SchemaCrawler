@@ -6,6 +6,18 @@ The command-line tool, text and diagram output, linting, scripting and database 
 
 Run `mvn clean verify`. SchemaCrawler-Core must be built first or resolved from Maven Central.
 
+## Graphify
+
+Use Graphify first for every question about code: where it is, how it fits together, what depends on it and what a change affects. Run `graphify query "<question>"`, `graphify path "<A>" "<B>"`, `graphify explain "<concept>"` or `graphify affected "<symbol>"` before searching or reading source files. For another repository, add `--graph ../<repository>/graphify-out/graph.json`.
+
+Read source files to modify or debug code, or when the graph lacks the detail. If the graph is missing or stale, and after changing code, run `graphify update .`.
+
+## OpenSpec
+
+Specs and changes for all SchemaCrawler repositories live in the `schemacrawler-plans` store, in `../SchemaCrawler-Notes`. Never create specs or changes anywhere else.
+
+Use OpenSpec wherever possible: before writing code for a feature, behaviour change or non-trivial fix, check `openspec list --store schemacrawler-plans` and `openspec list --specs --store schemacrawler-plans`, then work through the `openspec-*` skills (explore, propose, apply, verify, sync, archive). Pass `--store schemacrawler-plans` to every `openspec` command that accepts it. Mechanical edits, such as typos and version bumps, need no change.
+
 ## Working Rules
 
 - State assumptions. If the request is unclear or has several readings, ask. Say so if there is a simpler approach.

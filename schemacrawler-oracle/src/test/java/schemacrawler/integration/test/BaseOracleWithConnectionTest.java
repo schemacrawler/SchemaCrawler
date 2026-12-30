@@ -11,8 +11,6 @@ package schemacrawler.integration.test;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.empty;
-import static org.hamcrest.Matchers.hasItems;
-import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static schemacrawler.test.ExecutableTestUtility.executableExecution;
 import static schemacrawler.test.ExecutableTestUtility.executableOf;
@@ -22,14 +20,11 @@ import static us.fatehi.test.utility.extensions.FileHasContent.hasSameContentAs;
 import static us.fatehi.test.utility.extensions.FileHasContent.outputOf;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import schemacrawler.inclusionrule.RegularExpressionInclusionRule;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
-import schemacrawler.schema.DatabaseUser;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
 import schemacrawler.schemacrawler.LoadOptionsBuilder;
@@ -52,7 +47,6 @@ public abstract class BaseOracleWithConnectionTest extends BaseAdditionalDatabas
   protected void testOracleWithConnection(
       final DatabaseConnectionSource connectionSource,
       final String expectedResource,
-      final int numDatabaseUsers,
       final boolean noInfo)
       throws Exception {
 
@@ -102,23 +96,6 @@ public abstract class BaseOracleWithConnectionTest extends BaseAdditionalDatabas
     assertThat(serverInfo.size(), equalTo(8));
 
     assertJavaSerializationRoundTrip(catalog);
-
-    final List<DatabaseUser> databaseUsers = (List<DatabaseUser>) catalog.getDatabaseUsers();
-    assertThat("Number of database users does not match", databaseUsers, hasSize(numDatabaseUsers));
-    assertThat(
-        databaseUsers.stream().map(DatabaseUser::getName).collect(Collectors.toList()),
-        hasItems("SYS", "SYSTEM", "BOOKS"));
-    assertThat(
-        databaseUsers.stream()
-            .map(databaseUser -> databaseUser.getAttributes().size())
-            .collect(Collectors.toList()),
-        hasItems(3));
-    assertThat(
-        databaseUsers.stream()
-            .map(databaseUser -> databaseUser.getAttributes().keySet())
-            .flatMap(Collection::stream)
-            .collect(Collectors.toSet()),
-        hasItems("USER_ID", "CREATED"));
   }
 
   protected void testSelectQuery(

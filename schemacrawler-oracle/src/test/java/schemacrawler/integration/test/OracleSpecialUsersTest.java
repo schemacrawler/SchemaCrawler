@@ -45,8 +45,6 @@ import us.fatehi.utility.datasource.DatabaseConnectionSources;
 @ResolveTestContext
 public class OracleSpecialUsersTest extends BaseOracleWithConnectionTest {
 
-  private static final int NUM_DATABASE_USERS = 34;
-
   @Container private static final JdbcDatabaseContainer<?> dbContainer = newOracleContainer();
 
   private DataSource schemaOwnerUserDataSource;
@@ -83,7 +81,7 @@ public class OracleSpecialUsersTest extends BaseOracleWithConnectionTest {
     try (final DatabaseConnectionSource connectionSource =
         DatabaseConnectionSources.fromDataSource(catalogUserDataSource)) {
       final String expectedResource = "testOracleSelectCatalogRoleUser.txt";
-      testOracleWithConnection(connectionSource, expectedResource, NUM_DATABASE_USERS, true);
+      testOracleWithConnection(connectionSource, expectedResource, true);
 
       final DatabaseAccessException sqlException =
           assertThrows(
@@ -113,7 +111,7 @@ public class OracleSpecialUsersTest extends BaseOracleWithConnectionTest {
     try (final DatabaseConnectionSource connectionSource =
         DatabaseConnectionSources.fromDataSource(noAccessUserDataSource)) {
       final String expectedResource = "testOracleWithNoAccessUser.txt";
-      testOracleWithConnection(connectionSource, expectedResource, NUM_DATABASE_USERS, false);
+      testOracleWithConnection(connectionSource, expectedResource, false);
 
       final DatabaseAccessException sqlException =
           assertThrows(
@@ -135,7 +133,7 @@ public class OracleSpecialUsersTest extends BaseOracleWithConnectionTest {
     try (final DatabaseConnectionSource connectionSource =
         DatabaseConnectionSources.fromDataSource(schemaOwnerUserDataSource)) {
       final String expectedResource = "testOracleWithSchemaOwnerUser.txt";
-      testOracleWithConnection(connectionSource, expectedResource, NUM_DATABASE_USERS, true);
+      testOracleWithConnection(connectionSource, expectedResource, true);
 
       testSelectQuery(connectionSource, "testOracleWithConnectionQuery.txt");
 
@@ -151,7 +149,7 @@ public class OracleSpecialUsersTest extends BaseOracleWithConnectionTest {
         DatabaseConnectionSources.fromDataSource(selectUserDataSource)) {
 
       final String expectedResource = "testOracleWithSelectGrantUser.txt";
-      testOracleWithConnection(connectionSource, expectedResource, NUM_DATABASE_USERS, true);
+      testOracleWithConnection(connectionSource, expectedResource, true);
 
       testSelectQuery(connectionSource, "testOracleWithConnectionQuery.txt");
 

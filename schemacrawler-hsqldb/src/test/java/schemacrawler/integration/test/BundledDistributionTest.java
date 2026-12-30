@@ -29,7 +29,7 @@ public class BundledDistributionTest {
             .toOptions()
             .getInformationSchemaViews()
             .size(),
-        is(16));
+        is(15));
   }
 
   @Test

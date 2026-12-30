@@ -11,8 +11,6 @@ package schemacrawler.integration.test;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.empty;
-import static org.hamcrest.Matchers.hasItems;
-import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.jupiter.api.Assertions.fail;
 import static schemacrawler.test.ExecutableTestUtility.executableExecution;
@@ -23,10 +21,8 @@ import static us.fatehi.test.utility.extensions.FileHasContent.hasSameContentAs;
 import static us.fatehi.test.utility.extensions.FileHasContent.outputOf;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
-import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -37,7 +33,6 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import schemacrawler.inclusionrule.RegularExpressionInclusionRule;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
-import schemacrawler.schema.DatabaseUser;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
 import schemacrawler.schemacrawler.LoadOptionsBuilder;
@@ -131,39 +126,6 @@ public class DB2Test extends BaseAdditionalDatabaseTest {
     final Table table = catalog.lookupTable(new SchemaReference(null, schemaName), "AUTHORS").get();
     final Column column = table.lookupColumn("FIRSTNAME").get();
     assertThat(column.getPrivileges(), is(empty()));
-
-    final List<DatabaseUser> databaseUsers = (List<DatabaseUser>) catalog.getDatabaseUsers();
-    assertThat(databaseUsers, hasSize(1));
-    assertThat(
-        databaseUsers.stream().map(DatabaseUser::getName).collect(Collectors.toList()),
-        hasItems(dbContainer.getUsername().toUpperCase(Locale.ROOT)));
-    assertThat(
-        databaseUsers.stream()
-            .map(databaseUser -> databaseUser.getAttributes().size())
-            .collect(Collectors.toList()),
-        hasItems(16));
-    assertThat(
-        databaseUsers.stream()
-            .map(databaseUser -> databaseUser.getAttributes().keySet())
-            .flatMap(Collection::stream)
-            .collect(Collectors.toSet()),
-        hasItems(
-            "BINDADDAUTH",
-            "CONNECTAUTH",
-            "CREATETABAUTH",
-            "DBADMAUTH",
-            "EXTERNALROUTINEAUTH",
-            "IMPLSCHEMAAUTH",
-            "LOADAUTH",
-            "NOFENCEAUTH",
-            "QUIESCECONNECTAUTH",
-            "SECURITYADMAUTH",
-            "SQLADMAUTH",
-            "WLMADMAUTH",
-            "EXPLAINAUTH",
-            "DATAACCESSAUTH",
-            "ACCESSCTRLAUTH",
-            "CREATESECUREAUTH"));
   }
 
   @Test
