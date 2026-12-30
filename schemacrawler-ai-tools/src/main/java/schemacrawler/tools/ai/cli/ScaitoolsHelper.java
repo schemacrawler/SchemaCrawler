@@ -10,6 +10,7 @@ package schemacrawler.tools.ai.cli;
 
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 import static us.fatehi.utility.IOUtility.isFileReadable;
+import static us.fatehi.utility.Utility.isBlank;
 import static us.fatehi.utility.ioresource.InputResourceUtility.openInputStream;
 import static us.fatehi.utility.ioresource.InputResourceUtility.openOutputWriter;
 
@@ -21,9 +22,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
-
-import static us.fatehi.utility.Utility.isBlank;
-
 import picocli.CommandLine;
 import picocli.CommandLine.Help;
 import picocli.CommandLine.ParseResult;
@@ -73,6 +71,7 @@ final class ScaitoolsHelper {
     // Collect errors instead of throwing them, so that help takes priority over all
     // of them
     commandLine.getCommandSpec().parser().collectErrors(true);
+    commandLine.setCaseInsensitiveEnumValuesAllowed(true);
     // Agents read the messages, so keep terminal color codes out of them
     commandLine.setColorScheme(Help.defaultColorScheme(Help.Ansi.OFF));
 

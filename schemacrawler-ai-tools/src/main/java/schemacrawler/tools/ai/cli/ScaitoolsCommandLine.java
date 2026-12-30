@@ -39,6 +39,7 @@ import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 import us.fatehi.utility.datasource.DatabaseConnectionSources;
+import us.fatehi.utility.logging.LoggingConfig;
 
 /** Lists the SchemaCrawler AI tools, or runs one of them on a snapshot. */
 public final class ScaitoolsCommandLine implements CommandLineExecutor {
@@ -134,6 +135,8 @@ public final class ScaitoolsCommandLine implements CommandLineExecutor {
       return;
     }
     final CommandLine commandLine = parsed.get();
+    // Configure once only, since turning logging off removes the log handlers
+    new LoggingConfig(options.logLevel.getLevel());
 
     final boolean listTools = options.action.listTools;
     if (listTools) {

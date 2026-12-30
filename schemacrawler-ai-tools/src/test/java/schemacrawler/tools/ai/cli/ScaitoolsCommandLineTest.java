@@ -37,6 +37,7 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.zip.GZIPOutputStream;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -278,8 +279,7 @@ public class ScaitoolsCommandLineTest {
   public void jsonResult() {
     final Run run;
     try {
-      new LoggingConfig(Level.ALL);
-      run = runOnSnapshot("list");
+      run = runOnSnapshot("list", "--log-level", "ALL");
     } finally {
       new LoggingConfig(Level.OFF);
     }
@@ -361,6 +361,21 @@ public class ScaitoolsCommandLineTest {
   public void missingArguments() {
     assertFailure(runOnSnapshot("list_members_of_tables"), "member_type");
     assertFailure(runOnSnapshot("table_path"), "source_table_name, target_table_name");
+  }
+
+  @Test
+  @DisplayName("Logging is off unless a log level is given")
+  public void logLevel() {
+    final Logger rootLogger = Logger.getLogger("");
+    try {
+      run("--list-tools", "--log-level", "warning");
+      assertThat(rootLogger.getLevel(), is(Level.WARNING));
+
+      run("--list-tools");
+      assertThat(rootLogger.getLevel(), is(Level.OFF));
+    } finally {
+      new LoggingConfig(Level.OFF);
+    }
   }
 
   @Test
