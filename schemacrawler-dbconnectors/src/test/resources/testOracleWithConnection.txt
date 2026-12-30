@@ -533,7 +533,6 @@ Database Information
 database product name                     Oracle                        
 database product version                  Oracle Database 23ai Free Release 23.0.0.0.0 - Develop, Learn, and Run for Free
 Version 23.9.0.25.07
-database user name                        SYS                           
 
 
 Database Characteristics

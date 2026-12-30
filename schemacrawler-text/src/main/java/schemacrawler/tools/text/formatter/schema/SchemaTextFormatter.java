@@ -348,8 +348,6 @@ public final class SchemaTextFormatter extends BaseTabularFormatter<SchemaTextOp
         "database product name", dbInfo.getProductName(), Alignment.inherit);
     formattingHelper.writeNameValueRow(
         "database product version", dbInfo.getProductVersion(), Alignment.inherit);
-    formattingHelper.writeNameValueRow(
-        "database user name", dbInfo.getUserName(), Alignment.inherit);
     formattingHelper.writeObjectEnd();
 
     final Collection<Property> dbProperties = dbInfo.getProperties();

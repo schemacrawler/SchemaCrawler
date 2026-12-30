@@ -8,17 +8,11 @@
 
 package schemacrawler.tools.command.serialize;
 
-import static java.nio.file.Files.newOutputStream;
-import static java.nio.file.StandardOpenOption.CREATE;
-import static java.nio.file.StandardOpenOption.TRUNCATE_EXISTING;
-import static java.nio.file.StandardOpenOption.WRITE;
-
 import java.io.IOException;
-import java.io.OutputStream;
 import java.io.UncheckedIOException;
 import java.io.Writer;
 import java.nio.file.Path;
-import java.util.zip.GZIPOutputStream;
+import schemacrawler.serialization.SnapshotFile;
 import schemacrawler.tools.command.AbstractSchemaCrawlerCommand;
 import schemacrawler.tools.command.serialize.options.SerializationFormat;
 import schemacrawler.tools.command.serialize.options.SerializationOptions;
@@ -44,8 +38,6 @@ public final class SerializationCommand extends AbstractSchemaCrawlerCommand<Ser
     final SerializationFormat serializationFormat =
         SerializationFormat.fromFormat(outputOptions.getOutputFormatValue());
 
-    final CatalogSerializer catalogSerializer = serializationFormat.newSerializer(getCatalog());
-
     if (serializationFormat.isBinaryFormat()) {
       // Force a file to be created for binary formats such as Java serialization
       final Path outputFile = outputOptions.getOutputFile(serializationFormat.getFileExtension());
@@ -53,13 +45,13 @@ public final class SerializationCommand extends AbstractSchemaCrawlerCommand<Ser
       outputOptions =
           OutputOptionsBuilder.builder(outputOptions).withOutputFile(outputFile).toOptions();
 
-      try (final OutputStream out =
-          new GZIPOutputStream(newOutputStream(outputFile, WRITE, CREATE, TRUNCATE_EXISTING))) {
-        catalogSerializer.save(out);
+      try {
+        new SnapshotFile(outputFile).save(getCatalog());
       } catch (final IOException e) {
         throw new UncheckedIOException("Could not save catalog", e);
       }
     } else {
+      final CatalogSerializer catalogSerializer = serializationFormat.newSerializer(getCatalog());
       final Writer out = outputOptions.openNewOutputWriter();
       catalogSerializer.save(out);
       // NOTE: Jackson closes the output writer, so no need for a try-with-resources block

@@ -1213,7 +1213,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     DB2/LINUXX8664                
 database product version                  SQL110590                     
-database user name                        books                         
 
 
 Database Characteristics

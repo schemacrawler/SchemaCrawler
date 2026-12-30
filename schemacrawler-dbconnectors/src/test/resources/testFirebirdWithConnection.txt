@@ -540,7 +540,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     Firebird 4.0                  
 database product version                  LI-V4.0.2.2816                
-database user name                        schemacrawler                 
 
 
 Database Characteristics

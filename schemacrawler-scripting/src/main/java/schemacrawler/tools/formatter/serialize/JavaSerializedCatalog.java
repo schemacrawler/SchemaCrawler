@@ -14,14 +14,14 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.Writer;
 import schemacrawler.schema.Catalog;
-import schemacrawler.utility.SerializedCatalogUtility;
+import schemacrawler.serialization.CatalogModelSerializer;
 
 /** Decorates a database to allow for serialization to and from plain Java serialization. */
 public final class JavaSerializedCatalog implements CatalogSerializer {
 
   private static Catalog readCatalog(final InputStream in) {
     requireNonNull(in, "No input stream provided");
-    return SerializedCatalogUtility.readCatalog(in);
+    return new CatalogModelSerializer().read(in);
   }
 
   private final Catalog catalog;
@@ -39,11 +39,11 @@ public final class JavaSerializedCatalog implements CatalogSerializer {
     return catalog;
   }
 
-  /** {@inheritDoc} */
+  /** {@inheritDoc} The stream is not closed. */
   @Override
   public void save(final OutputStream out) {
     requireNonNull(out, "No output stream provided");
-    SerializedCatalogUtility.saveCatalog(catalog, out);
+    new CatalogModelSerializer().write(catalog, out);
   }
 
   /** {@inheritDoc} */

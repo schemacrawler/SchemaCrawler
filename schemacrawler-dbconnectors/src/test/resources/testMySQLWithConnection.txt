@@ -601,7 +601,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     MySQL                         
 database product version                  9.7.4                         
-database user name                        schemacrawler@172.17.0.1      
 
 
 Database Characteristics

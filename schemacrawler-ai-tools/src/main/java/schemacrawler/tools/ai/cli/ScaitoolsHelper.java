@@ -29,7 +29,8 @@ import picocli.CommandLine.UnmatchedArgumentException;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schemacrawler.Version;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
-import schemacrawler.utility.SerializedCatalogUtility;
+import schemacrawler.serialization.SnapshotException;
+import schemacrawler.serialization.SnapshotFile;
 import tools.jackson.databind.JsonNode;
 
 /** Parses the command line, and reads and writes the files and streams, of {@code scaitools}. */
@@ -46,7 +47,11 @@ final class ScaitoolsHelper {
     try {
       // Check first, for a clearer message than the one from deserialization
       checkReadableFile(snapshotFile, "snapshot file");
-      return SerializedCatalogUtility.deserializeCatalog(snapshotFile);
+      return new SnapshotFile(snapshotFile).load();
+    } catch (final SnapshotException e) {
+      // The message already names the file and gives the reason
+      throw new ExecutionRuntimeException(
+          "%s. %s".formatted(e.getMessage(), HOW_TO_CREATE_SNAPSHOT), e);
     } catch (final Exception e) {
       throw new ExecutionRuntimeException(
           "Cannot read the snapshot file <%s>: %s. %s"

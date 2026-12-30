@@ -657,7 +657,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     MariaDB                       
 database product version                  12.3.3-MariaDB-ubu2404        
-database user name                        root                          
 
 
 Database Characteristics
@@ -1298,7 +1297,7 @@ useMysqlMetadata                                       [driver property]
 user                                                   [driver property]
   Database user name
   not required
-  value                             root                        
+  value                                                         
 
 useResetConnection                                     [driver property]
   When a connection is closed() (given back to pool), the pool resets the connection state. Setting this option, the prepare command will be deleted, session variables changed will be reset, and user variables will be destroyed when the server permits it (>= MariaDB 10.2.4, >= MySQL 5.7.3), permitting saving memory on the server if the application make extensive use of variables. Must not be used with the useServerPrepStmts option. Default: false.

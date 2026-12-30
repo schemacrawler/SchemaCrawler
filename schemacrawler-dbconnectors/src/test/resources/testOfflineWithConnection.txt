@@ -1313,7 +1313,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     HSQL Database Engine          
 database product version                  2.7.4                         
-database user name                        SA                            
 
 
 Database Characteristics
@@ -1492,37 +1491,4 @@ driver version                            2.7.4
 driver class name                         org.hsqldb.jdbc.JDBCDriver    
 is JDBC compliant                         true                          
 supported JDBC version                    4.2                           
-
-
-JDBC Driver Properties
--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
-default_schema                                         [driver property]
-  
-  not required; choices [true, false]
-  value                             false                       
-
-get_column_name                                        [driver property]
-  
-  not required; choices [true, false]
-  value                             true                        
-
-ifexists                                               [driver property]
-  
-  not required; choices [true, false]
-  value                             false                       
-
-password                                               [driver property]
-  
-  required
-  value                                                         
-
-shutdown                                               [driver property]
-  
-  not required; choices [true, false]
-  value                             false                       
-
-user                                                   [driver property]
-  
-  required
-  value                                                         
 

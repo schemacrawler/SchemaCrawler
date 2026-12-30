@@ -254,7 +254,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     Cassandra                     
 database product version                  5.0.4                         
-database user name                        cassandra                     
 
 
 Database Characteristics

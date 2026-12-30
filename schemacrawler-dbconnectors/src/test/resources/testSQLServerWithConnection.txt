@@ -794,7 +794,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     Microsoft SQL Server          
 database product version                  16.00.4295                    
-database user name                        sa                            
 
 
 Database Characteristics

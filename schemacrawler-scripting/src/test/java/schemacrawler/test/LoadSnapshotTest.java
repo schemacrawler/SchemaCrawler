@@ -25,6 +25,7 @@ import static us.fatehi.test.utility.TestUtility.failTestSetup;
 import static us.fatehi.utility.IOUtility.isFileReadable;
 
 import java.io.IOException;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.BeforeEach;
@@ -74,8 +75,10 @@ public class LoadSnapshotTest {
       serializedCatalogFile = IOUtility.createTempFilePath("schemacrawler", "ser");
 
       final JavaSerializedCatalog serializedCatalog = new JavaSerializedCatalog(catalog);
-      serializedCatalog.save(
-          Files.newOutputStream(serializedCatalogFile, WRITE, CREATE, TRUNCATE_EXISTING));
+      try (final OutputStream out =
+          Files.newOutputStream(serializedCatalogFile, WRITE, CREATE, TRUNCATE_EXISTING)) {
+        serializedCatalog.save(out);
+      }
       assertThat("Database was not serialized", isFileReadable(serializedCatalogFile), is(true));
     } catch (final IOException e) {
       failTestSetup("Could not serialize catalog", e);
