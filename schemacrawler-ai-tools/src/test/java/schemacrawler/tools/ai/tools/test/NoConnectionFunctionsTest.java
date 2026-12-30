@@ -68,9 +68,13 @@ public class NoConnectionFunctionsTest {
         continue;
       }
       final String arguments =
-          "table_path".equals(name)
-              ? "{\"source_table_name\":\".*\\\\.BOOKAUTHORS\",\"target_table_name\":\".*\\\\.AUTHORS\"}"
-              : "{}";
+          switch (name) {
+            case "diagram" -> "{\"diagram_type\":\"MERMAID\"}";
+            case "list_members_of_tables" -> "{\"member_type\":\"COLUMNS\"}";
+            case "table_path" ->
+                "{\"source_table_name\":\".*\\\\.BOOKAUTHORS\",\"target_table_name\":\".*\\\\.AUTHORS\"}";
+            default -> "{}";
+          };
 
       final FunctionReturn result = callback.execute(mapper.readTree(arguments), null);
 

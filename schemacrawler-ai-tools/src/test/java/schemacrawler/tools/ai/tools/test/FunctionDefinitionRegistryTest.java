@@ -36,6 +36,7 @@ import schemacrawler.tools.ai.tools.FunctionDefinition;
 import schemacrawler.tools.ai.tools.FunctionDefinitionRegistry;
 import us.fatehi.test.utility.extensions.CaptureLogs;
 import us.fatehi.test.utility.extensions.CapturedLogs;
+import us.fatehi.test.utility.extensions.WithSystemProperty;
 import us.fatehi.utility.property.PropertyName;
 
 public class FunctionDefinitionRegistryTest {
@@ -150,5 +151,17 @@ public class FunctionDefinitionRegistryTest {
         registry.lookupFunctionDefinition("non-existent-function");
     assertThat(nonExistentFunction.isPresent(), is(false));
     assertThat(logs.contains(Level.INFO, "Function not found: non-existent-function"), is(true));
+  }
+
+  @Test
+  @WithSystemProperty(key = "SCHCRWLR_EXCLUDE_TOOLS", value = " lint , ,list ")
+  public void excludedTools() {
+    final FunctionDefinitionRegistry registry =
+        FunctionDefinitionRegistry.getFunctionDefinitionRegistry();
+
+    for (final String excludedTool : new String[] {"lint", "list"}) {
+      assertThat(registry.hasFunctionDefinition(excludedTool), is(false));
+      assertThat(registry.lookupFunctionDefinition(excludedTool).isPresent(), is(false));
+    }
   }
 }
