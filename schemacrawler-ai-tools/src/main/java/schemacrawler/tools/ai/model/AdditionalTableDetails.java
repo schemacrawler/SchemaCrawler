@@ -15,5 +15,5 @@ public enum AdditionalTableDetails {
   USED_BY_OBJECTS,
   ATTRIBUTES,
   TERMS,
-  DEFINIITION
+  DEFINITION
 }

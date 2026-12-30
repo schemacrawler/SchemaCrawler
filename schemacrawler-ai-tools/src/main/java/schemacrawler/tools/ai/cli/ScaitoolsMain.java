@@ -10,9 +10,7 @@ package schemacrawler.tools.ai.cli;
 
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
-import java.util.logging.Level;
 import schemacrawler.CommandLineExecutor;
-import us.fatehi.utility.logging.LoggingConfig;
 
 /**
  * Main class of {@code scaitools}. The Java version is checked before any SchemaCrawler class is
@@ -29,9 +27,6 @@ public final class ScaitoolsMain {
     if (!isSupportedJava(Runtime.version().feature(), err)) {
       System.exit(1);
     }
-
-    // Log to standard error, so that standard output carries only the result
-    new LoggingConfig(Level.WARNING);
 
     final CommandLineExecutor executor = new ScaitoolsCommandLine(err);
     final int exitCode = executor.execute(args);

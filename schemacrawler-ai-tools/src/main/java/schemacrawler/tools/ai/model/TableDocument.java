@@ -9,7 +9,7 @@
 package schemacrawler.tools.ai.model;
 
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.ATTRIBUTES;
-import static schemacrawler.tools.ai.model.AdditionalTableDetails.DEFINIITION;
+import static schemacrawler.tools.ai.model.AdditionalTableDetails.DEFINITION;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.INDEXES;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.REFERENCED_TABLES;
 import static schemacrawler.tools.ai.model.AdditionalTableDetails.TERMS;
@@ -148,7 +148,7 @@ public final class TableDocument extends BaseObjectDocument {
       usedByObjects = null;
     }
 
-    if (details.get(DEFINIITION) && table.hasDefinition()) {
+    if (details.get(DEFINITION) && table.hasDefinition()) {
       definition = table.getDefinition();
     } else {
       definition = null;

@@ -26,6 +26,7 @@ import schemacrawler.schema.Catalog;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.schemacrawler.SchemaCrawlerOptionsBuilder;
+import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import schemacrawler.tools.ai.tools.ExceptionFunctionReturn;
 import schemacrawler.tools.ai.tools.FunctionParameters;
 import schemacrawler.tools.ai.tools.FunctionReturn;
@@ -38,7 +39,6 @@ import schemacrawler.tools.executable.SchemaCrawlerExecutable;
 import schemacrawler.tools.options.Config;
 import schemacrawler.tools.options.OutputOptions;
 import schemacrawler.tools.options.OutputOptionsBuilder;
-import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ObjectNode;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
@@ -101,29 +101,22 @@ public abstract class AbstractExecutableFunctionExecutor<P extends FunctionParam
     return !getSelectedCatalog().getTables().isEmpty();
   }
 
+  /**
+   * Returns the JSON object in the output file, or an empty object if nothing matched. Output that
+   * is not a JSON object is an error.
+   */
   protected final FunctionReturn returnJson(final Path outputFilePath) {
-    if (!outputFileHasResults(outputFilePath)) {
-      return new NoResultsFunctionReturn();
-    }
-
     try {
-      final String results = Files.readString(outputFilePath);
-      try {
-        final JsonNode node = mapper.readTree(results);
-        if (node instanceof final ObjectNode objectNode) {
-          return new JsonFunctionReturn(objectNode);
-        }
-        LOGGER.log(
-            Level.WARNING,
-            "Results from <%s> are not a JSON object".formatted(getCommandName().getName()));
-        return new TextFunctionReturn(results);
-      } catch (final JacksonException e) {
-        LOGGER.log(
-            Level.WARNING,
-            "Could not convert results from <%s> to JSON".formatted(getCommandName().getName()),
-            e);
-        return new TextFunctionReturn(results);
+      if (!outputFileHasResults(outputFilePath)) {
+        return new JsonFunctionReturn(mapper.createObjectNode());
       }
+      final JsonNode node = mapper.readTree(Files.readString(outputFilePath));
+      if (node instanceof final ObjectNode objectNode) {
+        return new JsonFunctionReturn(objectNode);
+      }
+      return new ExceptionFunctionReturn(
+          new ExecutionRuntimeException(
+              "Results from <%s> are not a JSON object".formatted(getCommandName().getName())));
     } catch (final Exception e) {
       return new ExceptionFunctionReturn(e);
     } finally {
@@ -133,11 +126,10 @@ public abstract class AbstractExecutableFunctionExecutor<P extends FunctionParam
 
   protected final FunctionReturn returnText(
       final Path outputFilePath, final FunctionReturnMetadata metadata) {
-    if (!outputFileHasResults(outputFilePath)) {
-      return new NoResultsFunctionReturn();
-    }
-
     try {
+      if (!outputFileHasResults(outputFilePath)) {
+        return new NoResultsFunctionReturn();
+      }
       final String results = Files.readString(outputFilePath);
       return new TextFunctionReturn(results, metadata);
     } catch (final IOException e) {

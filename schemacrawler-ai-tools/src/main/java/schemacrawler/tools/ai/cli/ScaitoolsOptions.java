@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import picocli.CommandLine.ArgGroup;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
+import schemacrawler.tools.commandline.command.LogLevel;
 
 /** Command-line options and help text of {@code scaitools}. */
 @Command(
@@ -89,15 +90,25 @@ final class ScaitoolsOptions {
   Path outputFile;
 
   @Option(
-      names = {"-h", "--help"},
+      names = "--log-level",
       order = 6,
+      paramLabel = "<level>",
+      description = {
+        "Write log messages to standard error, at one of ${COMPLETION-CANDIDATES}.",
+        "Defaults to OFF."
+      })
+  LogLevel logLevel = LogLevel.OFF;
+
+  @Option(
+      names = {"-h", "--help"},
+      order = 7,
       usageHelp = true,
       description = "Show this help")
   boolean helpRequested;
 
   @Option(
       names = {"-V", "--version"},
-      order = 7,
+      order = 8,
       versionHelp = true,
       description = "Show the version")
   boolean versionRequested;

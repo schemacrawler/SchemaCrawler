@@ -14,7 +14,7 @@
         "description" : "Indicates what details of the database stored procedure or function\nto return - parameters (including return types), attributes,\nand routine definition.\nParameters, return types, and remarks or comments are always returned.\n",
         "items" : {
           "type" : "string",
-          "enum" : [ "DEFAULT", "REFERENCED_OBJECTS", "ATTRIBUTES", "DEFINIITION" ]
+          "enum" : [ "DEFAULT", "REFERENCED_OBJECTS", "ATTRIBUTES", "DEFINITION" ]
         }
       }
     },

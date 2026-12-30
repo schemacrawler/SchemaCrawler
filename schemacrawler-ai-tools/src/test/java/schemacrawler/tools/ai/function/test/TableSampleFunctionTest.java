@@ -8,14 +8,12 @@
 
 package schemacrawler.tools.ai.function.test;
 
-import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 
-import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -86,7 +84,7 @@ public class TableSampleFunctionTest extends AbstractFunctionTest {
   public void sampleUnknownTable(final TestContext testContext) throws Exception {
     final TableSampleFunctionParameters args = new TableSampleFunctionParameters("NOT_A_TABLE");
     JsonNode root = sampleTable(testContext, args, true);
-    assertThat(root.asString(), containsString("No results returned"));
+    assertThat(root, is(mapper.createObjectNode()));
   }
 
   private void assertRowCount(
@@ -134,11 +132,6 @@ public class TableSampleFunctionTest extends AbstractFunctionTest {
       out.write(results);
     }
     final Path outputPath = testout.getFilePath();
-
-    final String text = Files.readAllLines(outputPath).get(0);
-    if (text.startsWith("No results returned")) {
-      return mapper.stringNode(text);
-    }
 
     final JsonNode node = mapper.readTree(outputPath);
     return node;
