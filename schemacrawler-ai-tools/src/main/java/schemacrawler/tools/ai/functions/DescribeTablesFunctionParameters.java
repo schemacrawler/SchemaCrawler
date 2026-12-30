@@ -61,7 +61,7 @@ public record DescribeTablesFunctionParameters(
     USED_BY_OBJECTS(AdditionalTableDetails.USED_BY_OBJECTS),
     ATTRIBUTES(AdditionalTableDetails.ATTRIBUTES),
     TERMS(AdditionalTableDetails.TERMS),
-    DEFINIITION(AdditionalTableDetails.DEFINIITION);
+    DEFINITION(AdditionalTableDetails.DEFINITION);
 
     private final AdditionalTableDetails additionalTableDetails;
 

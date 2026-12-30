@@ -58,6 +58,11 @@
       </fileset>
       <globmapper from="schemaspy.cmd" to="schemaspy.bat"/>
     </copy>
+    <!-- One command name on every platform, so that one approval rule works -->
+    <copy
+      file="${schemacrawler.expanded-distribution}/bin/scaitools.sh"
+      tofile="${schemacrawler.expanded-distribution}/bin/scaitools"
+      overwrite="true" />
 
     <copy
       file="${SchemaCrawler.home}/LICENSE.md"
@@ -130,11 +135,13 @@
       <zipfileset dir="${binary-distribution.staging.dir}"
         prefix="${binary-distribution.stem}" defaultexcludes="yes">
         <exclude name="**/*.sh" />
+        <exclude name="bin/scaitools" />
       </zipfileset>
       <zipfileset dir="${binary-distribution.staging.dir}"
         prefix="${binary-distribution.stem}" defaultexcludes="yes"
         filemode="771">
         <include name="**/*.sh" />
+        <include name="bin/scaitools" />
       </zipfileset>
     </zip>
 
