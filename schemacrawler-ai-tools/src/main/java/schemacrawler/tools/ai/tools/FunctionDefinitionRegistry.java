@@ -10,24 +10,35 @@ package schemacrawler.tools.ai.tools;
 
 import static us.fatehi.utility.Utility.requireNotBlank;
 
-import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.ServiceLoader;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import schemacrawler.schemacrawler.exceptions.InternalRuntimeException;
 import us.fatehi.registry.BasePluginRegistry;
+import us.fatehi.utility.CollectionsUtility;
 import us.fatehi.utility.property.PropertyName;
+import us.fatehi.utility.readconfig.ReadConfig;
+import us.fatehi.utility.readconfig.SystemConfigBuilder;
 import us.fatehi.utility.string.StringFormat;
 
 /** Registry for function definitions. */
 public final class FunctionDefinitionRegistry extends BasePluginRegistry {
 
   private static final Logger LOGGER = Logger.getLogger(FunctionDefinitionRegistry.class.getName());
+
+  private static final String EXCLUDE_TOOLS = "SCHCRWLR_EXCLUDE_TOOLS";
+
+  // Values are read each time, so that they can change
+  private static final ReadConfig CONFIG =
+      SystemConfigBuilder.builder().withSystemProperties().withEnvironmentVariables().build();
 
   private static FunctionDefinitionRegistry functionDefinitionRegistrySingleton;
 
@@ -70,38 +81,41 @@ public final class FunctionDefinitionRegistry extends BasePluginRegistry {
     functionDefinitionRegistry = loadFunctionDefinitionRegistry();
   }
 
+  /** Function definitions that are not excluded, in order of name. */
   public Collection<FunctionDefinition<?>> getFunctionDefinitions() {
-    return functionDefinitionRegistry.values().stream().collect(Collectors.toList());
+    return includedDefinitions().collect(Collectors.toList());
   }
 
   @Override
   public Collection<PropertyName> getRegisteredPlugins() {
-    final Collection<PropertyName> registeredPlugins = new ArrayList<>();
-    for (final FunctionDefinition<?> functionDefinition : functionDefinitionRegistry.values()) {
-      registeredPlugins.add(
-          new PropertyName(functionDefinition.getName(), functionDefinition.getDescription()));
-    }
-    return registeredPlugins;
+    return includedDefinitions()
+        .map(definition -> new PropertyName(definition.getName(), definition.getDescription()))
+        .collect(Collectors.toList());
   }
 
   public boolean hasFunctionDefinition(final String functionName) {
-    return functionDefinitionRegistry.containsKey(functionName);
+    return includedDefinitions().anyMatch(definition -> definition.getName().equals(functionName));
   }
 
   public Optional<FunctionDefinition<?>> lookupFunctionDefinition(final String functionName) {
     requireNotBlank(functionName, "No function name provided");
 
-    FunctionDefinition<?> functionDefinitionToCall = null;
-    for (final FunctionDefinition<?> functionDefinition : functionDefinitionRegistry.values()) {
-      if (functionDefinition.getName().equals(functionName)) {
-        functionDefinitionToCall = functionDefinition;
-        break;
-      }
-    }
-    if (functionDefinitionToCall == null) {
+    final Optional<FunctionDefinition<?>> functionDefinition =
+        includedDefinitions()
+            .filter(definition -> definition.getName().equals(functionName))
+            .findFirst();
+    if (functionDefinition.isEmpty()) {
       LOGGER.log(Level.INFO, new StringFormat("Function not found: %s", functionName));
-      return Optional.empty();
     }
-    return Optional.of(functionDefinitionToCall);
+    return functionDefinition;
+  }
+
+  /** Function definitions that SCHCRWLR_EXCLUDE_TOOLS does not exclude, in order of name. */
+  private Stream<FunctionDefinition<?>> includedDefinitions() {
+    final Set<String> excludedTools =
+        Set.of(CollectionsUtility.splitList(CONFIG.getStringValue(EXCLUDE_TOOLS, "")));
+    return functionDefinitionRegistry.values().stream()
+        .filter(definition -> !excludedTools.contains(definition.getName()))
+        .sorted(Comparator.<FunctionDefinition<?>, String>comparing(FunctionDefinition::getName));
   }
 }

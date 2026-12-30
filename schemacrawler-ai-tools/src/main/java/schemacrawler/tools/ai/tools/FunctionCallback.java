@@ -36,6 +36,36 @@ public final class FunctionCallback<P extends FunctionParameters> {
 
   private static final Logger LOGGER = Logger.getLogger(FunctionCallback.class.getCanonicalName());
 
+  /**
+   * Checks that the arguments that the function's input schema requires are given.
+   *
+   * @param functionDefinition Definition of the function
+   * @param argumentsNode JSON arguments, not null
+   * @throws IllegalArgumentException If a required argument is missing
+   */
+  public static void checkRequiredArguments(
+      final FunctionDefinition<?> functionDefinition, final JsonNode argumentsNode) {
+    requireNonNull(functionDefinition, "No function definition provided");
+    requireNonNull(argumentsNode, "No function arguments provided");
+
+    final JsonNode definition = functionDefinition.toJson();
+    // Arguments that are not an object are reported when they are read
+    if (definition == null || !argumentsNode.isObject()) {
+      return;
+    }
+    final List<String> missingNames = new ArrayList<>();
+    for (final JsonNode required : definition.path("inputSchema").path("required")) {
+      if (!argumentsNode.hasNonNull(required.asString())) {
+        missingNames.add(required.asString());
+      }
+    }
+    if (!missingNames.isEmpty()) {
+      throw new IllegalArgumentException(
+          "<%s> needs these arguments: %s"
+              .formatted(functionDefinition.getName(), String.join(", ", missingNames)));
+    }
+  }
+
   private final FunctionDefinition<P> functionDefinition;
   private final Catalog catalog;
   private final ERModel erModel;
@@ -68,8 +98,8 @@ public final class FunctionCallback<P extends FunctionParameters> {
    * @param connectionSource Database connection source, which may be null unless the function
    *     requires a connection.
    * @return Result of execution.
-   * @throws IllegalArgumentException If the arguments cannot be used, or if a required connection
-   *     is not provided.
+   * @throws IllegalArgumentException If the arguments cannot be used, if a required argument is
+   *     missing, or if a required connection is not provided.
    */
   public FunctionReturn execute(
       final JsonNode argumentsNode, final DatabaseConnectionSource connectionSource) {
@@ -85,6 +115,7 @@ public final class FunctionCallback<P extends FunctionParameters> {
       throw new IllegalArgumentException(
           "<%s> needs a live database connection".formatted(getFunctionName().getName()));
     }
+    checkRequiredArguments(functionDefinition, argumentsTree);
 
     try {
       final P arguments = instantiateArguments(argumentsTree);

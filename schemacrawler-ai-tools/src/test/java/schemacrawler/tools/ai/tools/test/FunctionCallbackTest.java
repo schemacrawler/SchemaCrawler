@@ -12,13 +12,8 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.hasSize;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 
 import java.util.List;
@@ -27,14 +22,12 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 import schemacrawler.ermodel.model.ERModel;
 import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.schema.Catalog;
+import schemacrawler.schemacrawler.exceptions.InternalRuntimeException;
 import schemacrawler.test.utility.crawl.LightCatalogUtility;
 import schemacrawler.tools.ai.tools.FunctionCallback;
-import schemacrawler.tools.ai.tools.FunctionDefinition;
-import schemacrawler.tools.ai.tools.FunctionExecutor;
 import schemacrawler.tools.ai.tools.FunctionParameters;
 import schemacrawler.tools.ai.tools.FunctionReturn;
 import schemacrawler.tools.ai.tools.TextFunctionReturn;
@@ -42,7 +35,6 @@ import tools.jackson.databind.JsonNode;
 import us.fatehi.test.utility.TestObjectUtility;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 import us.fatehi.utility.datasource.DatabaseConnectionSources;
-import us.fatehi.utility.property.PropertyName;
 
 public class FunctionCallbackTest {
 
@@ -70,16 +62,12 @@ public class FunctionCallbackTest {
     connectionSource = DatabaseConnectionSources.fromConnection(TestObjectUtility.mockConnection());
     catalog = LightCatalogUtility.lightCatalog();
     erModel = TestObjectUtility.makeTestObject(ERModel.class);
-    importanceModel = mock(ImportanceModel.class);
+    importanceModel = TestObjectUtility.makeTestObject(ImportanceModel.class);
   }
 
   @Test
   public void testConstructor() {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-
-    final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
-    assertThat(callback, is(notNullValue()));
+    assertThat(callback(definition()), is(notNullValue()));
   }
 
   @Test
@@ -91,7 +79,7 @@ public class FunctionCallbackTest {
 
   @Test
   public void testConstructorWithNullModels() {
-    final FunctionDefinition<FunctionParameters> definition = mock(FunctionDefinition.class);
+    final StubFunctionDefinition<TestParameters> definition = definition();
     assertThrows(
         NullPointerException.class,
         () -> new FunctionCallback<>(definition, null, erModel, importanceModel));
@@ -105,91 +93,61 @@ public class FunctionCallbackTest {
 
   @Test
   public void testExecute() throws Exception {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-    final FunctionExecutor<TestParameters> executor = mock(FunctionExecutor.class);
-
     final FunctionReturn expectedReturn = new TextFunctionReturn("result");
+    final StubFunctionExecutor<TestParameters> executor =
+        new StubFunctionExecutor<>(true, () -> expectedReturn);
 
-    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
-    when(definition.getParametersClass()).thenReturn(TestParameters.class);
-    when(definition.newParameters()).thenReturn(new TestParameters());
-    when(definition.newExecutor()).thenReturn(executor);
-    when(executor.usesConnection()).thenReturn(true);
-    when(executor.call()).thenReturn(expectedReturn);
-
-    final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
     final FunctionReturn actualReturn =
-        callback.execute(mapper.readTree("{\"param1\": \"value1\"}"), connectionSource);
+        callback(definition(executor))
+            .execute(mapper.readTree("{\"param1\": \"value1\"}"), connectionSource);
 
     assertThat(actualReturn, is(expectedReturn));
-    verify(executor).configure(new TestParameters("value1"));
-    verify(executor).initialize();
-    verify(executor).setCatalog(catalog);
-    verify(executor).setERModel(erModel);
-    verify(executor).setConnectionSource(connectionSource);
+    assertThat(executor.configured(), is(List.of(new TestParameters("value1"))));
+    assertThat(executor.initializeCount(), is(1));
+    assertThat(executor.getCatalog(), is(catalog));
+    assertThat(executor.getERModel(), is(erModel));
+    assertThat(executor.getConnectionSource(), is(connectionSource));
   }
 
   @Test
-  public void testExecuteCheckedException() throws Exception {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-    final FunctionExecutor<TestParameters> executor = mock(FunctionExecutor.class);
-
-    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
-    when(definition.getParametersClass()).thenReturn(TestParameters.class);
-    when(definition.newParameters()).thenReturn(new TestParameters());
-    when(definition.newExecutor()).thenReturn(executor);
+  public void testExecuteCheckedException() {
     // Throw a checked exception from call()
-    when(executor.call()).thenThrow(new Exception("checked exception"));
-
-    final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
+    final StubFunctionExecutor<TestParameters> executor =
+        new StubFunctionExecutor<>(
+            false,
+            () -> {
+              throw new Exception("checked exception");
+            });
+    final FunctionCallback<TestParameters> callback = callback(definition(executor));
 
     final Exception exception =
         assertThrows(
-            schemacrawler.schemacrawler.exceptions.InternalRuntimeException.class,
+            InternalRuntimeException.class,
             () -> callback.execute(mapper.createObjectNode(), connectionSource));
     assertThat(exception.getMessage(), containsString("Exception executing"));
     assertThat(exception.getMessage(), containsString("test-function"));
   }
 
   @Test
-  public void testExecuteNoConnection() throws Exception {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-    final FunctionExecutor<TestParameters> executor = mock(FunctionExecutor.class);
-    final FunctionReturn expectedReturn = new TextFunctionReturn("result");
+  public void testExecuteNoConnection() {
+    final StubFunctionExecutor<TestParameters> executor = new StubFunctionExecutor<>();
 
-    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
-    when(definition.getParametersClass()).thenReturn(TestParameters.class);
-    when(definition.newParameters()).thenReturn(new TestParameters());
-    when(definition.newExecutor()).thenReturn(executor);
-    when(executor.usesConnection()).thenReturn(false);
-    when(executor.call()).thenReturn(expectedReturn);
+    callback(definition(executor)).execute(mapper.createObjectNode(), connectionSource);
 
-    final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
-    final FunctionReturn actualReturn =
-        callback.execute(mapper.createObjectNode(), connectionSource);
-
-    assertThat(actualReturn, is(expectedReturn));
-    verify(executor).configure(any(TestParameters.class));
-    verify(executor).initialize();
-    verify(executor, org.mockito.Mockito.never()).setConnectionSource(any());
+    assertThat(executor.configured(), hasSize(1));
+    assertThat(executor.initializeCount(), is(1));
+    assertThat(executor.hasConnectionSource(), is(false));
   }
 
   @Test
-  public void testExecuteWithException() throws Exception {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-    final FunctionExecutor<TestParameters> executor = mock(FunctionExecutor.class);
-
-    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
-    when(definition.getParametersClass()).thenReturn(TestParameters.class);
-    when(definition.newParameters()).thenReturn(new TestParameters());
-    when(definition.newExecutor()).thenReturn(executor);
-    doThrow(new RuntimeException("test error")).when(executor).initialize();
-
-    final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
+  public void testExecuteWithException() {
+    final StubFunctionExecutor<TestParameters> executor =
+        new StubFunctionExecutor<>(
+            false,
+            () -> {
+              throw new RuntimeException("test error");
+            });
+    final FunctionCallback<TestParameters> callback = callback(definition(executor));
 
     final RuntimeException exception =
         assertThrows(
@@ -199,56 +157,51 @@ public class FunctionCallbackTest {
   }
 
   @Test
-  public void testExecuteWithNullConnection() throws Exception {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-    final FunctionExecutor<TestParameters> executor = mock(FunctionExecutor.class);
-    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
-    when(definition.getParametersClass()).thenReturn(TestParameters.class);
-    when(definition.newExecutor()).thenReturn(executor);
-    when(executor.usesConnection()).thenReturn(true);
-    when(executor.call()).thenReturn(new TextFunctionReturn("ok"));
-    final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
+  public void testExecuteWithNullConnection() {
+    final StubFunctionExecutor<TestParameters> executor =
+        new StubFunctionExecutor<>(true, () -> new TextFunctionReturn("ok"));
 
-    callback.execute(mapper.createObjectNode(), null);
+    callback(definition(executor)).execute(mapper.createObjectNode(), null);
 
-    verify(executor, times(0)).setConnectionSource(connectionSource);
+    assertThat(executor.hasConnectionSource(), is(false));
   }
 
   @Test
   public void testExecuteWithoutRequiredConnection() {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
-    when(definition.requiresConnection()).thenReturn(true);
-    final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
+    final FunctionCallback<TestParameters> callback = callback(definition().requiringConnection());
 
     assertThrows(
         IllegalArgumentException.class, () -> callback.execute(mapper.createObjectNode(), null));
   }
 
   @Test
-  public void testGetFunctionName() {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-    final PropertyName propertyName = new PropertyName("test-function");
-    when(definition.getFunctionName()).thenReturn(propertyName);
-
+  public void testExecuteWithoutRequiredArgument() {
+    final StubFunctionExecutor<TestParameters> executor = new StubFunctionExecutor<>();
     final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
-    assertThat(callback.getFunctionName(), is(propertyName));
+        callback(definition(executor).requiringArguments("param1"));
+
+    final IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> callback.execute(mapper.createObjectNode(), null));
+    assertThat(exception.getMessage(), containsString("param1"));
+    assertThat(executor.initializeCount(), is(0));
   }
 
   @Test
-  public void testInstantiateArgumentsFailure() throws Exception {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-    final FunctionExecutor<TestParameters> executor = mock(FunctionExecutor.class);
+  public void testGetFunctionName() {
+    assertThat(callback(definition()).getFunctionName().getName(), is("test-function"));
+  }
 
-    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
-    when(definition.getParametersClass()).thenReturn(TestParameters.class);
-    when(definition.newExecutor()).thenReturn(executor);
-
-    final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
+  @Test
+  public void testInstantiateArgumentsFailure() {
+    final StubFunctionExecutor<TestParameters> executor =
+        new StubFunctionExecutor<>(
+            false,
+            () -> {
+              throw new AssertionError("Should not be called");
+            });
+    final FunctionCallback<TestParameters> callback = callback(definition(executor));
 
     final IllegalArgumentException exception =
         assertThrows(
@@ -257,16 +210,11 @@ public class FunctionCallbackTest {
                 callback.execute(
                     mapper.readTree("{\"param1\": {\"invalid\": true}}"), connectionSource));
     assertThat(exception.getMessage(), containsString("test-function"));
-    verify(executor, times(0)).call();
   }
 
   @Test
   public void testToCallObject() {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
-
-    final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
+    final FunctionCallback<TestParameters> callback = callback(definition());
 
     final JsonNode arguments = mapper.readTree("{\"param1\": \"value1\"}");
     final JsonNode node = callback.toCallObject(arguments);
@@ -279,17 +227,12 @@ public class FunctionCallbackTest {
 
   @Test
   public void structuredBindingUsesSnakeCaseAndPreservesArguments() throws Exception {
-    final FunctionDefinition<StructuredParameters> definition = mock(FunctionDefinition.class);
-    final FunctionExecutor<StructuredParameters> executor = mock(FunctionExecutor.class);
+    final StubFunctionExecutor<StructuredParameters> executor = new StubFunctionExecutor<>();
     final StructuredParameters defaults =
         new StructuredParameters("default", 7, Mode.FIRST, List.of());
-    when(definition.getFunctionName()).thenReturn(new PropertyName("structured-function"));
-    when(definition.getParametersClass()).thenReturn(StructuredParameters.class);
-    when(definition.newParameters()).thenReturn(defaults);
-    when(definition.newExecutor()).thenReturn(executor);
-    when(executor.call()).thenReturn(new TextFunctionReturn("ok"));
     final FunctionCallback<StructuredParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
+        callback(
+            new StubFunctionDefinition<>(StructuredParameters.class, () -> defaults, executor));
     final List<JsonNode> inputs =
         List.of(
             mapper.readTree(
@@ -315,10 +258,9 @@ public class FunctionCallbackTest {
           () -> callback.execute(mapper.readTree(unusable), connectionSource),
           unusable);
     }
-    final ArgumentCaptor<StructuredParameters> configured =
-        ArgumentCaptor.forClass(StructuredParameters.class);
-    verify(executor, times(inputs.size())).configure(configured.capture());
-    final StructuredParameters valid = configured.getAllValues().get(0);
+    final List<StructuredParameters> configured = executor.configured();
+    assertThat(configured, hasSize(inputs.size()));
+    final StructuredParameters valid = configured.get(0);
     assertThat(valid.camelCase(), is("value"));
     assertThat(valid.count(), is(2));
     assertThat(valid.mode(), is(Mode.FIRST));
@@ -326,21 +268,25 @@ public class FunctionCallbackTest {
     assertThat(
         mapper.valueToTree(valid.details().get(0).get("nested")),
         is(inputs.get(0).get("details").get(0).get("nested")));
-    assertThat(configured.getAllValues().get(1), is(new StructuredParameters(null, 0, null, null)));
+    assertThat(configured.get(1), is(new StructuredParameters(null, 0, null, null)));
   }
 
   @Test
   public void repeatedExecutionAndFailureLoggingDoNotMutateArguments() throws Exception {
-    final FunctionDefinition<StructuredParameters> definition = mock(FunctionDefinition.class);
-    final FunctionExecutor<StructuredParameters> first = mock(FunctionExecutor.class);
-    final FunctionExecutor<StructuredParameters> second = mock(FunctionExecutor.class);
-    when(definition.getFunctionName()).thenReturn(new PropertyName("structured-function"));
-    when(definition.getParametersClass()).thenReturn(StructuredParameters.class);
-    when(definition.newExecutor()).thenReturn(first, second);
-    when(first.call()).thenReturn(new TextFunctionReturn("ok"));
-    when(second.call()).thenThrow(new IllegalStateException("execution failure"));
+    final StubFunctionExecutor<StructuredParameters> first = new StubFunctionExecutor<>();
+    final StubFunctionExecutor<StructuredParameters> second =
+        new StubFunctionExecutor<>(
+            false,
+            () -> {
+              throw new IllegalStateException("execution failure");
+            });
     final FunctionCallback<StructuredParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
+        callback(
+            new StubFunctionDefinition<>(
+                StructuredParameters.class,
+                () -> new StructuredParameters(null, 0, null, null),
+                first,
+                second));
     final JsonNode arguments =
         mapper.readTree("{\"details\":[{\"nested\":{\"values\":[1,null,true]}}]}");
     final JsonNode before = arguments.deepCopy();
@@ -354,8 +300,8 @@ public class FunctionCallbackTest {
       assertThrows(
           IllegalStateException.class, () -> callback.execute(arguments, connectionSource));
       assertThat(arguments, is(before));
-      verify(first).initialize();
-      verify(second).initialize();
+      assertThat(first.initializeCount(), is(1));
+      assertThat(second.initializeCount(), is(1));
     } finally {
       logger.setLevel(originalLevel);
     }
@@ -363,12 +309,20 @@ public class FunctionCallbackTest {
 
   @Test
   public void testToString() {
-    final FunctionDefinition<TestParameters> definition = mock(FunctionDefinition.class);
-    when(definition.getFunctionName()).thenReturn(new PropertyName("test-function"));
+    assertThat(callback(definition()).toString(), containsString("\"name\" : \"test-function\""));
+  }
 
-    final FunctionCallback<TestParameters> callback =
-        new FunctionCallback<>(definition, catalog, erModel, importanceModel);
-    final String toString = callback.toString();
-    assertThat(toString, containsString("\"name\" : \"test-function\""));
+  private <P extends FunctionParameters> FunctionCallback<P> callback(
+      final StubFunctionDefinition<P> definition) {
+    return new FunctionCallback<>(definition, catalog, erModel, importanceModel);
+  }
+
+  private StubFunctionDefinition<TestParameters> definition() {
+    return definition(new StubFunctionExecutor<>());
+  }
+
+  private StubFunctionDefinition<TestParameters> definition(
+      final StubFunctionExecutor<TestParameters> executor) {
+    return new StubFunctionDefinition<>(TestParameters.class, TestParameters::new, executor);
   }
 }

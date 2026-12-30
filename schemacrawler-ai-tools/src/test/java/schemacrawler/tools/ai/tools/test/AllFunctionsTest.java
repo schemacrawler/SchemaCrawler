@@ -76,7 +76,7 @@ public class AllFunctionsTest {
         new FunctionCallback<>(functionDefinition, catalog, erModel, importanceModel);
     final FunctionReturn actualReturn =
         switch (functionDefinition.getName()) {
-          case "diagram", "table_path" -> new JsonFunctionReturn();
+          case "diagram", "list_members_of_tables", "table_path" -> new JsonFunctionReturn();
           default ->
               assertDoesNotThrow(
                   () -> callback.execute(null, connectionSource), functionDefinition.getName());
