@@ -87,6 +87,54 @@ Indexes
 
 
 
+BOOKEDITIONS                                                     [table]
+------------------------------------------------------------------------
+  ISBN                              VARCHAR(13) NOT NULL        
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BOOKID (1..many)--> BOOKS.ID                                  
+
+                                           [foreign key, with no action]
+  BOOKID <--(1..many) BOOKREVIEWS.BOOKID                              
+  EDITIONFORMAT <--(1..many) BOOKREVIEWS.EDITIONFORMAT                              
+
+Indexes
+
+                                                          [unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+
+
+BOOKREVIEWS                                                      [table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+  RATING                            INTEGER                     
+
+Primary Key
+
+                                                           [primary key]
+  ID                                                            
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BOOKID (1..many)--> BOOKEDITIONS.BOOKID                              
+  EDITIONFORMAT (1..many)--> BOOKEDITIONS.EDITIONFORMAT                              
+
+Indexes
+
+                                                          [unique index]
+  ID                                ascending                   
+
+
+
 BOOKS                                                            [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -118,6 +166,9 @@ Foreign Keys
 
                                            [foreign key, with no action]
   ID <--(1..many) BOOKAUTHORS.BOOKID                              
+
+                                           [foreign key, with no action]
+  ID <--(1..many) BOOKEDITIONS.BOOKID                              
 
                                            [foreign key, with no action]
   ID <--(1..many) CHAPTERS.BOOKID                               
