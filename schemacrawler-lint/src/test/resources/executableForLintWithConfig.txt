@@ -42,6 +42,24 @@ PUBLIC.BOOKS.BOOKAUTHORS                                         [table]
 
 
 
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
+------------------------------------------------------------------------
+
+                                                             [lint, low]
+	should have remarks	
+	should have remarks	ISBN, BOOKID, EDITIONFORMAT
+
+
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+------------------------------------------------------------------------
+
+                                                             [lint, low]
+	should have remarks	
+	should have remarks	ID, BOOKID, EDITIONFORMAT, RATING
+
+
+
 PUBLIC.BOOKS.BOOKS                                               [table]
 ------------------------------------------------------------------------
 
@@ -181,6 +199,26 @@ PUBLIC.FOR_LINT.WRITERS                                          [table]
 
 
 
+PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
+------------------------------------------------------------------------
+
+                                                          [lint, medium]
+	single column	
+                                                             [lint, low]
+	should have remarks	
+	should have remarks	CODE
+
+
+
+PUBLIC."PUBLISHER SALES"."Coupon %"                              [table]
+------------------------------------------------------------------------
+
+                                                             [lint, low]
+	should have remarks	
+	should have remarks	ID, Share %
+
+
+
 PUBLIC."PUBLISHER SALES".REGIONS                                 [table]
 ------------------------------------------------------------------------
 
@@ -195,14 +233,5 @@ PUBLIC."PUBLISHER SALES".SALES                                   [table]
 
                                                              [lint, low]
 	should have remarks	
-	should have remarks	POSTALCODE, COUNTRY, BOOKID, COUPON_ID, PERIODENDDATE, TOTALAMOUNT, SALESDATAID
-
-
-
-PUBLIC."PUBLISHER SALES".SALESDATA                               [table]
-------------------------------------------------------------------------
-
-                                                             [lint, low]
-	should have remarks	
-	should have remarks	SALESDATAID, YEARLYAMOUNT
+	should have remarks	POSTALCODE, COUNTRY, BOOKID, COUPON_ID, PERIODENDDATE, TOTALAMOUNT
 

@@ -88,6 +88,34 @@ along with the latest updated information</td>
 
 
 
+  /* PUBLIC.BOOKS.BOOKEDITIONS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "bookeditions_4022379c" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='2' bgcolor='#C2DCF2' align='left'><b><i>PUBLIC.BOOKS.BOOKEDITIONS</i></b></td>
+		<td bgcolor='#C2DCF2' align='right'>[table]</td>
+	</tr>
+      </table>
+    >
+  ];
+
+
+
+  /* PUBLIC.BOOKS.BOOKREVIEWS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "bookreviews_52f13030" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='2' bgcolor='#C2DCF2' align='left'><b><i>PUBLIC.BOOKS.BOOKREVIEWS</i></b></td>
+		<td bgcolor='#C2DCF2' align='right'>[table]</td>
+	</tr>
+      </table>
+    >
+  ];
+
+
+
   /* PUBLIC.BOOKS.BOOKS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
   "books_f4a675c8" [
     label=<
@@ -220,6 +248,34 @@ along with the latest updated information</td>
 
 
 
+  /* PUBLIC."PUBLISHER SALES".AUTHORS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "authors_74b0b408" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='2' bgcolor='#F2D6C2' align='left'><b><i>PUBLIC."PUBLISHER SALES".AUTHORS</i></b></td>
+		<td bgcolor='#F2D6C2' align='right'>[table]</td>
+	</tr>
+      </table>
+    >
+  ];
+
+
+
+  /* PUBLIC."PUBLISHER SALES"."Coupon %" -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "coupon_5e35e6ab" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='2' bgcolor='#F2D6C2' align='left'><b><i>PUBLIC."PUBLISHER SALES"."Coupon %"</i></b></td>
+		<td bgcolor='#F2D6C2' align='right'>[table]</td>
+	</tr>
+      </table>
+    >
+  ];
+
+
+
   /* PUBLIC."PUBLISHER SALES".REGIONS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
   "regions_dbf65bbf" [
     label=<
@@ -240,20 +296,6 @@ along with the latest updated information</td>
       <table border="1" cellborder="0" cellspacing="0" color="#888888">
 	<tr>
 		<td colspan='2' bgcolor='#F2D6C2' align='left'><b><i>PUBLIC."PUBLISHER SALES".SALES</i></b></td>
-		<td bgcolor='#F2D6C2' align='right'>[table]</td>
-	</tr>
-      </table>
-    >
-  ];
-
-
-
-  /* PUBLIC."PUBLISHER SALES".SALESDATA -=-=-=-=-=-=-=-=-=-=-=-=-=- */
-  "salesdata_1193fa76" [
-    label=<
-      <table border="1" cellborder="0" cellspacing="0" color="#888888">
-	<tr>
-		<td colspan='2' bgcolor='#F2D6C2' align='left'><b><i>PUBLIC."PUBLISHER SALES".SALESDATA</i></b></td>
 		<td bgcolor='#F2D6C2' align='right'>[table]</td>
 	</tr>
       </table>

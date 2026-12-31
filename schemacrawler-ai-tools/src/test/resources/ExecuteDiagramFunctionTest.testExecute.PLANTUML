@@ -80,6 +80,17 @@ $view("AUTHORSLIST", "authorslist_9ccb3c04") {
 }
 
 
+$schema("PUBLIC.PUBLISHER SALES", "publishersales_7f7f6c20") {
+
+$table("AUTHORS", "authors_74b0b408") {
+  $pk("CODE"): VARCHAR NOT NULL
+}
+
+
+
+}
+
+
 books_208b5502.bookauthors_ead84c5d::AUTHORID }|--|| books_208b5502.authors_f521e766::ID : Z_FK_AUTHOR
 
 @enduml

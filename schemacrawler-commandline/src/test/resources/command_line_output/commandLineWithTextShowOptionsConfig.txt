@@ -48,6 +48,41 @@ Z_FK_AUTHOR                                [foreign key, with no action]
 
 
 
+BOOKEDITIONS                                                     [table]
+------------------------------------------------------------------------
+2   BOOKID                            INTEGER NOT NULL            
+3   EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+ 1  BOOKID (1..many)--> BOOKS.ID                                  
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+ 1  BOOKID <--(1..many) BOOKREVIEWS.BOOKID                              
+ 2  EDITIONFORMAT <--(1..many) BOOKREVIEWS.EDITIONFORMAT                              
+
+
+
+BOOKREVIEWS                                                      [table]
+------------------------------------------------------------------------
+1   ID                                INTEGER NOT NULL            
+2   BOOKID                            INTEGER NOT NULL            
+3   EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Primary Key
+
+PK_BOOKREVIEWS                                             [primary key]
+1   ID                                                            
+
+Foreign Keys
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+ 1  BOOKID (1..many)--> BOOKEDITIONS.BOOKID                              
+ 2  EDITIONFORMAT (1..many)--> BOOKEDITIONS.EDITIONFORMAT                              
+
+
+
 BOOKS                                                            [table]
 ------------------------------------------------------------------------
 1   ID                                INTEGER NOT NULL            
@@ -65,6 +100,9 @@ FK_PREVIOUSEDITION                         [foreign key, with no action]
 
 SYS_FK_10127                               [foreign key, with no action]
  1  ID <--(1..many) BOOKAUTHORS.BOOKID                              
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+ 1  ID <--(1..many) BOOKEDITIONS.BOOKID                              
 
 FK_CHAPTERS_BOOK                           [foreign key, with no action]
  1  ID <--(1..many) CHAPTERS.BOOKID                               
@@ -208,6 +246,28 @@ FK_ΒΙΒΛΊΑ_PUBLISHERS                       [foreign key, with no action]
 
 
 
+AUTHORS                                                          [table]
+------------------------------------------------------------------------
+1   CODE                              VARCHAR(5) NOT NULL         
+
+Primary Key
+
+PK_SALES_AUTHORS                                           [primary key]
+1   CODE                                                          
+
+
+
+"Coupon %"                                                       [table]
+------------------------------------------------------------------------
+1   ID                                INTEGER NOT NULL            
+
+Primary Key
+
+PK_COUPON                                                  [primary key]
+1   ID                                                            
+
+
+
 REGIONS                                                          [table]
 ------------------------------------------------------------------------
 3   POSTALCODE                        VARCHAR(10) NOT NULL        
@@ -232,7 +292,6 @@ SALES                                                            [table]
 1   POSTALCODE                        VARCHAR(10) NOT NULL        
 2   COUNTRY                           VARCHAR(50) NOT NULL        
 3   BOOKID                            INTEGER                     
-7   SALESDATAID                       INTEGER                     
 
 Foreign Keys
 
@@ -242,18 +301,4 @@ FK_SALES_BOOK                              [foreign key, with no action]
 FK_SALES_REGIONS                           [foreign key, with no action]
  1  POSTALCODE (1..many)--> REGIONS.POSTALCODE                              
  2  COUNTRY (1..many)--> REGIONS.COUNTRY                              
-
-FK_SALES_SALESDATA                         [foreign key, with no action]
- 1  SALESDATAID (0..many)--> SALESDATA.SALESDATAID                              
-
-
-
-SALESDATA                                                        [table]
-------------------------------------------------------------------------
-1   SALESDATAID                       INTEGER                     
-
-Foreign Keys
-
-FK_SALES_SALESDATA                         [foreign key, with no action]
- 1  SALESDATAID <--(0..many) SALES.SALESDATAID                              
 

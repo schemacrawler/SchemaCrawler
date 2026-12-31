@@ -77,7 +77,7 @@ along with the latest updated information
 
 Foreign Keys
 
-SYS_FK_10127                               [foreign key, with no action]
+SYS_FK_10135                               [foreign key, with no action]
   BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
 
 Z_FK_AUTHOR                                [foreign key, with no action]
@@ -90,11 +90,66 @@ UIDX_BOOKAUTHORS                                          [unique index]
   BOOKID                            ascending                   
   AUTHORID                          ascending                   
 
-SYS_FK_10127                                          [non-unique index]
+SYS_FK_10135                                          [non-unique index]
   BOOKID                            ascending                   
 
 Z_FK_AUTHOR                                           [non-unique index]
   AUTHORID                          ascending                   
+
+
+
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
+------------------------------------------------------------------------
+  ISBN                              VARCHAR(13) NOT NULL        
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID <--(1..many) PUBLIC.BOOKS.BOOKREVIEWS.BOOKID                              
+  EDITIONFORMAT <--(1..many) PUBLIC.BOOKS.BOOKREVIEWS.EDITIONFORMAT                              
+
+Indexes
+
+UQ_BOOKEDITIONS                                           [unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+FK_BOOKEDITIONS_BOOK                                  [non-unique index]
+  BOOKID                            ascending                   
+
+
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+  RATING                            INTEGER                     
+
+Primary Key
+
+PK_BOOKREVIEWS                                             [primary key]
+  ID                                                            
+
+Foreign Keys
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKEDITIONS.BOOKID                              
+  EDITIONFORMAT (1..many)--> PUBLIC.BOOKS.BOOKEDITIONS.EDITIONFORMAT                              
+
+Indexes
+
+PK_BOOKREVIEWS                                            [unique index]
+  ID                                ascending                   
+
+FK_BOOKREVIEWS_EDITION                                [non-unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
 
 
 
@@ -126,8 +181,11 @@ Foreign Keys
 FK_PREVIOUSEDITION                         [foreign key, with no action]
   ID <--(0..1) PREVIOUSEDITIONID                                
 
-SYS_FK_10127                               [foreign key, with no action]
+SYS_FK_10135                               [foreign key, with no action]
   ID <--(1..many) PUBLIC.BOOKS.BOOKAUTHORS.BOOKID                              
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  ID <--(1..many) PUBLIC.BOOKS.BOOKEDITIONS.BOOKID                              
 
 FK_CHAPTERS_BOOK                           [foreign key, with no action]
   ID <--(1..many) PUBLIC.BOOKS.CHAPTERS.BOOKID                              
@@ -172,7 +230,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_FK_10137                               [foreign key, with no action]
+SYS_FK_10145                               [foreign key, with no action]
   "Id" <--(1..1) PUBLIC.BOOKS."Celebrity Updates"."Celebrity Id"                              
 
 Indexes
@@ -194,7 +252,7 @@ Primary Key
 
 Foreign Keys
 
-SYS_FK_10137                               [foreign key, with no action]
+SYS_FK_10145                               [foreign key, with no action]
   "Celebrity Id" (1..1)--> PUBLIC.BOOKS."Celebrities"."Id"                              
 
 Indexes
@@ -202,7 +260,7 @@ Indexes
 "PK Celebrity Updates"                                    [unique index]
   "Celebrity Id"                    ascending                   
 
-SYS_FK_10137                                          [non-unique index]
+SYS_FK_10145                                          [non-unique index]
   "Celebrity Id"                    ascending                   
 
 
@@ -327,7 +385,7 @@ List of book publishers
 
 Primary Key
 
-SYS_PK_10133                                               [primary key]
+SYS_PK_10141                                               [primary key]
   ID                                                            
 
 Foreign Keys
@@ -337,7 +395,7 @@ FK_ΒΙΒΛΊΑ_PUBLISHERS                       [foreign key, with no action]
 
 Indexes
 
-SYS_PK_10133                                              [unique index]
+SYS_PK_10141                                              [unique index]
   ID                                ascending                   
 
 
@@ -366,6 +424,39 @@ PK_ΒΙΒΛΊΑ                                                 [unique index]
 
 FK_ΒΙΒΛΊΑ_PUBLISHERS                                  [non-unique index]
   ΕΚΔΌΤΗΣ                           ascending                   
+
+
+
+PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
+------------------------------------------------------------------------
+  CODE                              VARCHAR(5) NOT NULL         
+
+Primary Key
+
+PK_SALES_AUTHORS                                           [primary key]
+  CODE                                                          
+
+Indexes
+
+PK_SALES_AUTHORS                                          [unique index]
+  CODE                              ascending                   
+
+
+
+PUBLIC."PUBLISHER SALES"."Coupon %"                              [table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  "Share %"                         INTEGER                     
+
+Primary Key
+
+PK_COUPON                                                  [primary key]
+  ID                                                            
+
+Indexes
+
+PK_COUPON                                                 [unique index]
+  ID                                ascending                   
 
 
 
@@ -404,7 +495,6 @@ PUBLIC."PUBLISHER SALES".SALES                                   [table]
   COUPON_ID                         INTEGER                     
   PERIODENDDATE                     DATE                        
   TOTALAMOUNT                       DOUBLE(64, 0)               
-  SALESDATAID                       INTEGER                     
 
 Foreign Keys
 
@@ -414,9 +504,6 @@ FK_SALES_BOOK                              [foreign key, with no action]
 FK_SALES_REGIONS                           [foreign key, with no action]
   POSTALCODE (1..many)--> PUBLIC."PUBLISHER SALES".REGIONS.POSTALCODE                              
   COUNTRY (1..many)--> PUBLIC."PUBLISHER SALES".REGIONS.COUNTRY                              
-
-FK_SALES_SALESDATA                         [foreign key, with no action]
-  SALESDATAID (0..many)--> PUBLIC."PUBLISHER SALES".SALESDATA.SALESDATAID                              
 
 Implicit Associations
 
@@ -432,24 +519,4 @@ FK_SALES_BOOK                                         [non-unique index]
 FK_SALES_REGIONS                                      [non-unique index]
   POSTALCODE                        ascending                   
   COUNTRY                           ascending                   
-
-FK_SALES_SALESDATA                                    [non-unique index]
-  SALESDATAID                       ascending                   
-
-
-
-PUBLIC."PUBLISHER SALES".SALESDATA                               [table]
-------------------------------------------------------------------------
-  SALESDATAID                       INTEGER                     
-  YEARLYAMOUNT                      DOUBLE(64, 0)               
-
-Foreign Keys
-
-FK_SALES_SALESDATA                         [foreign key, with no action]
-  SALESDATAID <--(0..many) PUBLIC."PUBLISHER SALES".SALES.SALESDATAID                              
-
-Indexes
-
-UQ_CUSTOMERS                                              [unique index]
-  SALESDATAID                       ascending                   
 

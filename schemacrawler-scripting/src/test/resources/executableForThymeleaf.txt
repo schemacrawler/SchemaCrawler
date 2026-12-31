@@ -126,6 +126,17 @@ driver: HSQL Database Engine Driver 2.7.4
           <li>SOMEDATA</li>
         </ol>
       </span><span>
+        <h2>PUBLIC.BOOKS.BOOKEDITIONS</h2>
+        <ol>
+          <li>ISBN</li>
+        </ol>
+        <ol>
+          <li>BOOKID</li>
+        </ol>
+        <ol>
+          <li>EDITIONFORMAT</li>
+        </ol>
+      </span><span>
         <h2>PUBLIC.BOOKS.&quot;Celebrity Updates&quot;</h2>
         <ol>
           <li>Celebrity Id</li>
@@ -173,6 +184,20 @@ driver: HSQL Database Engine Driver 2.7.4
           <li>ΕΚΔΌΤΗΣ</li>
         </ol>
       </span><span>
+        <h2>PUBLIC.BOOKS.BOOKREVIEWS</h2>
+        <ol>
+          <li>ID</li>
+        </ol>
+        <ol>
+          <li>BOOKID</li>
+        </ol>
+        <ol>
+          <li>EDITIONFORMAT</li>
+        </ol>
+        <ol>
+          <li>RATING</li>
+        </ol>
+      </span><span>
         <h2>PUBLIC.BOOKS.AUTHORSLIST</h2>
         <ol>
           <li>ID</li>
@@ -193,6 +218,19 @@ driver: HSQL Database Engine Driver 2.7.4
     </span><span>
       <h1>PUBLIC.&quot;PUBLISHER SALES&quot;</h1>
       <span>
+        <h2>PUBLIC.&quot;PUBLISHER SALES&quot;.AUTHORS</h2>
+        <ol>
+          <li>CODE</li>
+        </ol>
+      </span><span>
+        <h2>PUBLIC.&quot;PUBLISHER SALES&quot;.&quot;Coupon %&quot;</h2>
+        <ol>
+          <li>ID</li>
+        </ol>
+        <ol>
+          <li>Share %</li>
+        </ol>
+      </span><span>
         <h2>PUBLIC.&quot;PUBLISHER SALES&quot;.REGIONS</h2>
         <ol>
           <li>CITY</li>
@@ -205,14 +243,6 @@ driver: HSQL Database Engine Driver 2.7.4
         </ol>
         <ol>
           <li>COUNTRY</li>
-        </ol>
-      </span><span>
-        <h2>PUBLIC.&quot;PUBLISHER SALES&quot;.SALESDATA</h2>
-        <ol>
-          <li>SALESDATAID</li>
-        </ol>
-        <ol>
-          <li>YEARLYAMOUNT</li>
         </ol>
       </span><span>
         <h2>PUBLIC.&quot;PUBLISHER SALES&quot;.SALES</h2>
@@ -233,9 +263,6 @@ driver: HSQL Database Engine Driver 2.7.4
         </ol>
         <ol>
           <li>TOTALAMOUNT</li>
-        </ol>
-        <ol>
-          <li>SALESDATAID</li>
         </ol>
       </span>
     </span><span>

@@ -29,4 +29,7 @@ erDiagram
     decimal PRICE "Current price for the book"
   }
 
+  "PUBLIC.PUBLISHER SALES.AUTHORS":::strong_entity {
+  }
+
   "PUBLIC.BOOKS.BOOKS" }o--o{ "PUBLIC.BOOKS.AUTHORS" : "via bridge table BOOKAUTHORS"

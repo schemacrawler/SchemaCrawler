@@ -17,93 +17,108 @@
     "count" : 20
   },
   "3" : {
+    "table" : "BOOKEDITIONS",
+    "schema" : "PUBLIC.BOOKS",
+    "count" : 3
+  },
+  "4" : {
+    "table" : "BOOKREVIEWS",
+    "schema" : "PUBLIC.BOOKS",
+    "count" : 2
+  },
+  "5" : {
     "table" : "BOOKS",
     "schema" : "PUBLIC.BOOKS",
     "count" : 20
   },
-  "4" : {
+  "6" : {
     "table" : "Celebrities",
     "schema" : "PUBLIC.BOOKS",
     "count" : 5
   },
-  "5" : {
+  "7" : {
     "table" : "Celebrity Updates",
     "schema" : "PUBLIC.BOOKS",
     "count" : 5
   },
-  "6" : {
+  "8" : {
     "table" : "CHAPTERS",
     "schema" : "PUBLIC.BOOKS",
     "count" : 9
   },
-  "7" : {
+  "9" : {
     "table" : "COUPONS",
     "schema" : "PUBLIC.BOOKS",
     "count" : 10
   },
-  "8" : {
+  "10" : {
     "table" : "CUSTOMERDATA",
     "schema" : "PUBLIC.BOOKS",
     "count" : 0
   },
-  "9" : {
+  "11" : {
     "table" : "CUSTOMERS",
     "schema" : "PUBLIC.BOOKS",
     "count" : 0
   },
-  "10" : {
+  "12" : {
     "table" : "PUBLISHERS",
     "schema" : "PUBLIC.BOOKS",
     "count" : 20
   },
-  "11" : {
+  "13" : {
     "table" : "ΒΙΒΛΊΑ",
     "schema" : "PUBLIC.BOOKS",
     "count" : 0
   },
-  "12" : {
+  "14" : {
     "table" : "EXTRA_PK",
     "schema" : "PUBLIC.FOR_LINT",
     "count" : 0
   },
-  "13" : {
+  "15" : {
     "table" : "Global Counts",
     "schema" : "PUBLIC.FOR_LINT",
     "count" : 0
   },
-  "14" : {
+  "16" : {
     "table" : "PUBLICATIONS",
     "schema" : "PUBLIC.FOR_LINT",
     "count" : 0
   },
-  "15" : {
+  "17" : {
     "table" : "PUBLICATIONWRITERS",
     "schema" : "PUBLIC.FOR_LINT",
     "count" : 0
   },
-  "16" : {
+  "18" : {
     "table" : "SELFREFERENCE",
     "schema" : "PUBLIC.FOR_LINT",
     "count" : 0
   },
-  "17" : {
+  "19" : {
     "table" : "WRITERS",
     "schema" : "PUBLIC.FOR_LINT",
     "count" : 0
   },
-  "18" : {
+  "20" : {
+    "table" : "AUTHORS",
+    "schema" : "PUBLIC.\"PUBLISHER SALES\"",
+    "count" : 0
+  },
+  "21" : {
+    "table" : "Coupon %",
+    "schema" : "PUBLIC.\"PUBLISHER SALES\"",
+    "count" : 0
+  },
+  "22" : {
     "table" : "REGIONS",
     "schema" : "PUBLIC.\"PUBLISHER SALES\"",
     "count" : 20
   },
-  "19" : {
+  "23" : {
     "table" : "SALES",
     "schema" : "PUBLIC.\"PUBLISHER SALES\"",
     "count" : 20
-  },
-  "20" : {
-    "table" : "SALESDATA",
-    "schema" : "PUBLIC.\"PUBLISHER SALES\"",
-    "count" : 0
   }
 }

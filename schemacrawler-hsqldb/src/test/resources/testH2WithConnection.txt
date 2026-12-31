@@ -62,9 +62,9 @@ TRG_AUTHORS                                                    [trigger]
 
 Table Constraints
 
-CHECK_UPPERCASE_STATE                                 [check constraint]
+CK_AUTHORS_STATE                                      [check constraint]
   STATE                                                         
-"STATE" = UPPER("STATE")
+"STATE" IN('CT', 'MA', 'ME', 'NH', 'RI', 'VT')
 
 Used By Objects
 
@@ -124,6 +124,71 @@ Indexes
 
 
 
+SCHEMACRAWLER.BOOKS.BOOKEDITIONS                            [base table]
+------------------------------------------------------------------------
+  ISBN                              CHARACTER VARYING(13) NOT NULL
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     CHARACTER VARYING(10) NOT NULL
+
+Foreign Keys
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  BOOKID (1..many)--> SCHEMACRAWLER.BOOKS.BOOKS.ID                              
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID <--(1..many) SCHEMACRAWLER.BOOKS.BOOKREVIEWS.BOOKID                              
+  EDITIONFORMAT <--(1..many) SCHEMACRAWLER.BOOKS.BOOKREVIEWS.EDITIONFORMAT                              
+
+Indexes
+
+                                                          [unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+                                                      [non-unique index]
+  BOOKID                            ascending                   
+
+Table Constraints
+
+UQ_BOOKEDITIONS                                      [unique constraint]
+  EDITIONFORMAT                                                 
+  BOOKID                                                        
+
+Used By Objects
+
+SCHEMACRAWLER.BOOKS.BOOKREVIEWS                             [base table]
+
+
+
+SCHEMACRAWLER.BOOKS.BOOKREVIEWS                             [base table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     CHARACTER VARYING(10) NOT NULL
+  RATING                            INTEGER                     
+
+Primary Key
+
+PK_BOOKREVIEWS                                             [primary key]
+  ID                                                            
+
+Foreign Keys
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID (1..many)--> SCHEMACRAWLER.BOOKS.BOOKEDITIONS.BOOKID                              
+  EDITIONFORMAT (1..many)--> SCHEMACRAWLER.BOOKS.BOOKEDITIONS.EDITIONFORMAT                              
+
+Indexes
+
+                                                          [unique index]
+  ID                                ascending                   
+
+                                                      [non-unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+
+
 SCHEMACRAWLER.BOOKS.BOOKS                                   [base table]
 ------------------------------------------------------------------------
 Details for published books
@@ -155,6 +220,9 @@ FK_PREVIOUSEDITION                         [foreign key, with no action]
 CONSTRAINT_F9                              [foreign key, with no action]
   ID <--(1..many) SCHEMACRAWLER.BOOKS.BOOKAUTHORS.BOOKID                              
 
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  ID <--(1..many) SCHEMACRAWLER.BOOKS.BOOKEDITIONS.BOOKID                              
+
 FK_CHAPTERS_BOOK                           [foreign key, with no action]
   ID <--(1..many) SCHEMACRAWLER.BOOKS.CHAPTERS.BOOKID                              
 
@@ -172,10 +240,19 @@ U_PREVIOUSEDITION                                    [unique constraint]
 Unique constraint on previous edition of books
   PREVIOUSEDITIONID                                             
 
+CK_BOOKS_PRICE_MAX                                    [check constraint]
+  PRICE                                                         
+"PRICE" < CAST(1000.0 AS DOUBLE PRECISION)
+
+CK_BOOKS_PRICE_MIN                                    [check constraint]
+  PRICE                                                         
+"PRICE" > CAST(0.0 AS DOUBLE PRECISION)
+
 Used By Objects
 
 SCHEMACRAWLER.BOOKS.BOOKS                                   [base table]
 SCHEMACRAWLER.BOOKS.BOOKAUTHORS                             [base table]
+SCHEMACRAWLER.BOOKS.BOOKEDITIONS                            [base table]
 SCHEMACRAWLER.BOOKS.CHAPTERS                                [base table]
 
 
@@ -262,6 +339,20 @@ Indexes
                                                       [non-unique index]
   BOOKID                            ascending                   
   CITEDCHAPTERNUMBER                ascending                   
+
+Table Constraints
+
+CK_CHAPTERS_CITED                                     [check constraint]
+  CITEDCHAPTERNUMBER                                            
+"CITEDCHAPTERNUMBER" BETWEEN 1 AND 100
+
+CONSTRAINT_8                                          [check constraint]
+  CHAPTERNUMBER                                                 
+"CHAPTERNUMBER" >= 1
+
+CONSTRAINT_84                                         [check constraint]
+  CHAPTERNUMBER                                                 
+"CHAPTERNUMBER" <= 1000
 
 Used By Objects
 
@@ -376,7 +467,7 @@ List of book publishers
 
 Primary Key
 
-CONSTRAINT_8                                               [primary key]
+CONSTRAINT_8F                                              [primary key]
   ID                                                            
 
 Foreign Keys

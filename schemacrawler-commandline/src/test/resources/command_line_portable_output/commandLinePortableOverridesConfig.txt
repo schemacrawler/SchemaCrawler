@@ -53,7 +53,7 @@ UPDATE BOOKS.PUBLISHERS SET PUBLISHER='Jacob'WHERE PUBLISHER='John'
 
 Table Constraints
 
-CHECK_UPPERCASE_STATE                                 [check constraint]
+CK_AUTHORS_STATE                                      [check constraint]
 7   STATE                                                         
 
 SYS_CT_10105                                          [check constraint]
@@ -113,6 +113,87 @@ SYS_CT_10126                                          [check constraint]
 
 
 
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
+------------------------------------------------------------------------
+1   ISBN                              VARCHAR(13) NOT NULL        
+2   BOOKID                            INTEGER NOT NULL            
+3   EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+ 1  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+ 1  BOOKID <--(1..many) PUBLIC.BOOKS.BOOKREVIEWS.BOOKID                              
+ 2  EDITIONFORMAT <--(1..many) PUBLIC.BOOKS.BOOKREVIEWS.EDITIONFORMAT                              
+
+Indexes
+
+UQ_BOOKEDITIONS                                           [unique index]
+2   BOOKID                            ascending                   
+3   EDITIONFORMAT                     ascending                   
+
+FK_BOOKEDITIONS_BOOK                                  [non-unique index]
+2   BOOKID                            ascending                   
+
+Table Constraints
+
+UQ_BOOKEDITIONS                                      [unique constraint]
+2   BOOKID                                                        
+3   EDITIONFORMAT                                                 
+
+SYS_CT_10155                                          [check constraint]
+1   ISBN                                                          
+
+SYS_CT_10156                                          [check constraint]
+2   BOOKID                                                        
+
+SYS_CT_10157                                          [check constraint]
+3   EDITIONFORMAT                                                 
+
+
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+------------------------------------------------------------------------
+1   ID                                INTEGER NOT NULL            
+2   BOOKID                            INTEGER NOT NULL            
+3   EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+4   RATING                            INTEGER                     
+
+Primary Key
+
+PK_BOOKREVIEWS                                             [primary key]
+1   ID                                                            
+
+Foreign Keys
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+ 1  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKEDITIONS.BOOKID                              
+ 2  EDITIONFORMAT (1..many)--> PUBLIC.BOOKS.BOOKEDITIONS.EDITIONFORMAT                              
+
+Indexes
+
+PK_BOOKREVIEWS                                            [unique index]
+1   ID                                ascending                   
+
+FK_BOOKREVIEWS_EDITION                                [non-unique index]
+2   BOOKID                            ascending                   
+3   EDITIONFORMAT                     ascending                   
+
+Table Constraints
+
+SYS_CT_10163                                          [check constraint]
+1   ID                                                            
+
+SYS_CT_10164                                          [check constraint]
+2   BOOKID                                                        
+
+SYS_CT_10165                                          [check constraint]
+3   EDITIONFORMAT                                                 
+
+
+
 PUBLIC.BOOKS.BOOKS                                               [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -144,6 +225,9 @@ FK_PREVIOUSEDITION                         [foreign key, with no action]
 SYS_FK_10127                               [foreign key, with no action]
  1  ID <--(1..many) PUBLIC.BOOKS.BOOKAUTHORS.BOOKID                              
 
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+ 1  ID <--(1..many) PUBLIC.BOOKS.BOOKEDITIONS.BOOKID                              
+
 FK_CHAPTERS_BOOK                           [foreign key, with no action]
  1  ID <--(1..many) PUBLIC.BOOKS.CHAPTERS.BOOKID                              
 
@@ -165,6 +249,12 @@ Table Constraints
 
 U_PREVIOUSEDITION                                    [unique constraint]
 7   PREVIOUSEDITIONID                                             
+
+CK_BOOKS_PRICE_MAX                                    [check constraint]
+6   PRICE                                                         
+
+CK_BOOKS_PRICE_MIN                                    [check constraint]
+6   PRICE                                                         
 
 SYS_CT_10112                                          [check constraint]
 1   ID                                                            
@@ -271,8 +361,17 @@ FK_CHAPTERS_CITED                                     [non-unique index]
 
 Table Constraints
 
+CK_CHAPTERS_CITED                                     [check constraint]
+4   CITEDCHAPTERNUMBER                                            
+
 SYS_CT_10119                                          [check constraint]
 1   BOOKID                                                        
+
+SYS_CT_10123                                          [check constraint]
+2   CHAPTERNUMBER                                                 
+
+SYS_CT_10124                                          [check constraint]
+2   CHAPTERNUMBER                                                 
 
 SYS_CT_10120                                          [check constraint]
 2   CHAPTERNUMBER                                                 
@@ -439,6 +538,49 @@ SYS_CT_10142                                          [check constraint]
 
 
 
+PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
+------------------------------------------------------------------------
+1   CODE                              VARCHAR(5) NOT NULL         
+
+Primary Key
+
+PK_SALES_AUTHORS                                           [primary key]
+1   CODE                                                          
+
+Indexes
+
+PK_SALES_AUTHORS                                          [unique index]
+1   CODE                              ascending                   
+
+Table Constraints
+
+SYS_CT_10252                                          [check constraint]
+1   CODE                                                          
+
+
+
+PUBLIC."PUBLISHER SALES"."Coupon %"                              [table]
+------------------------------------------------------------------------
+1   ID                                INTEGER NOT NULL            
+2   "Share %"                         INTEGER                     
+
+Primary Key
+
+PK_COUPON                                                  [primary key]
+1   ID                                                            
+
+Indexes
+
+PK_COUPON                                                 [unique index]
+1   ID                                ascending                   
+
+Table Constraints
+
+SYS_CT_10250                                          [check constraint]
+1   ID                                                            
+
+
+
 PUBLIC."PUBLISHER SALES".REGIONS                                 [table]
 ------------------------------------------------------------------------
 1   CITY                              VARCHAR(50) NOT NULL        
@@ -488,7 +630,6 @@ PUBLIC."PUBLISHER SALES".SALES                                   [table]
 4   COUPON_ID                         INTEGER                     
 5   PERIODENDDATE                     DATE                        
 6   TOTALAMOUNT                       DOUBLE(64, 0)               
-7   SALESDATAID                       INTEGER                     
 
 Foreign Keys
 
@@ -499,9 +640,6 @@ FK_SALES_REGIONS                           [foreign key, with no action]
  1  POSTALCODE (1..many)--> PUBLIC."PUBLISHER SALES".REGIONS.POSTALCODE                              
  2  COUNTRY (1..many)--> PUBLIC."PUBLISHER SALES".REGIONS.COUNTRY                              
 
-FK_SALES_SALESDATA                         [foreign key, with no action]
- 1  SALESDATAID (0..many)--> PUBLIC."PUBLISHER SALES".SALESDATA.SALESDATAID                              
-
 Indexes
 
 FK_SALES_BOOK                                         [non-unique index]
@@ -511,9 +649,6 @@ FK_SALES_REGIONS                                      [non-unique index]
 1   POSTALCODE                        ascending                   
 2   COUNTRY                           ascending                   
 
-FK_SALES_SALESDATA                                    [non-unique index]
-7   SALESDATAID                       ascending                   
-
 Table Constraints
 
 SYS_CT_10222                                          [check constraint]
@@ -521,26 +656,4 @@ SYS_CT_10222                                          [check constraint]
 
 SYS_CT_10223                                          [check constraint]
 2   COUNTRY                                                       
-
-
-
-PUBLIC."PUBLISHER SALES".SALESDATA                               [table]
-------------------------------------------------------------------------
-1   SALESDATAID                       INTEGER                     
-2   YEARLYAMOUNT                      DOUBLE(64, 0)               
-
-Foreign Keys
-
-FK_SALES_SALESDATA                         [foreign key, with no action]
- 1  SALESDATAID <--(0..many) PUBLIC."PUBLISHER SALES".SALES.SALESDATAID                              
-
-Indexes
-
-UQ_CUSTOMERS                                              [unique index]
-1   SALESDATAID                       ascending                   
-
-Table Constraints
-
-UQ_CUSTOMERS                                         [unique constraint]
-1   SALESDATAID                                                   
 

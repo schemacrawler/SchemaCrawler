@@ -82,7 +82,7 @@ public class OfflineLintTest {
     final Catalog catalog = loadCatalog(connection);
     Table emptyTable = null;
     for (final Table table : catalog.getTables()) {
-      final boolean isAuthors = "AUTHORS".equalsIgnoreCase(table.getName());
+      final boolean isAuthors = "PUBLIC.BOOKS.AUTHORS".equalsIgnoreCase(table.getFullName());
       table.setAttribute(TABLE_ROW_COUNT_KEY, isAuthors ? 0L : 1L);
       if (isAuthors) {
         emptyTable = table;

@@ -39,7 +39,7 @@ public class TableSampleFunctionTest extends AbstractFunctionTest {
 
     assertAll(
         "top-level JSON",
-        () -> assertThat("Root field count", root.size(), is(17)),
+        () -> assertThat("Root field count", root.size(), is(20)),
         () -> assertThat(root.get("db").asString(), is("HSQL Database Engine")),
         () -> assertThat(root.get("operation").asString(), is("tablesample")));
 
@@ -58,7 +58,9 @@ public class TableSampleFunctionTest extends AbstractFunctionTest {
         () -> assertRowCount(root, "ΒΙΒΛΊΑ", 0),
         () -> assertRowCount(root, "REGIONS", 10),
         () -> assertRowCount(root, "SALES", 10),
-        () -> assertRowCount(root, "SALESDATA", 0));
+        () -> assertRowCount(root, "BOOKEDITIONS", 3),
+        () -> assertRowCount(root, "BOOKREVIEWS", 2),
+        () -> assertRowCount(root, "Coupon %", 0));
   }
 
   @Test
@@ -69,7 +71,7 @@ public class TableSampleFunctionTest extends AbstractFunctionTest {
 
     assertAll(
         "top-level JSON",
-        () -> assertThat("Root field count", root.size(), is(5)),
+        () -> assertThat("Root field count", root.size(), is(6)),
         () -> assertThat(root.get("db").asString(), is("HSQL Database Engine")),
         () -> assertThat(root.get("operation").asString(), is("tablesample")));
 

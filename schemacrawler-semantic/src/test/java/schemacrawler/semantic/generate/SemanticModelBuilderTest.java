@@ -240,7 +240,7 @@ public class SemanticModelBuilderTest {
     final SchemaCrawlerOptions options =
         schemaCrawlerOptionsWithMaximumSchemaInfoLevel.withLimitOptions(
             LimitOptionsBuilder.builder()
-                .includeTables(new RegularExpressionInclusionRule(".*\\.AUTHORS"))
+                .includeTables(new RegularExpressionInclusionRule(".*BOOKS\\.AUTHORS"))
                 .toOptions());
     final Catalog catalog = crawl(connectionSource, options);
     final Model model = graph(BASE, catalog);

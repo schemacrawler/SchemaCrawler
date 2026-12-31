@@ -9,6 +9,8 @@ PUBLIC.BOOKS.AUTHORSLIST                                          [view]
 PUBLIC.BOOKS.BOOKAUTHORS                                         [table]
   Relationship between books and their authors, 
 along with the latest updated information
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
 PUBLIC.BOOKS.BOOKS                                               [table]
   Details for published books
 PUBLIC.BOOKS."Celebrities"                                       [table]
@@ -27,7 +29,8 @@ PUBLIC.FOR_LINT.PUBLICATIONS                                     [table]
 PUBLIC.FOR_LINT.PUBLICATIONWRITERS                               [table]
 PUBLIC.FOR_LINT.SELFREFERENCE                                    [table]
 PUBLIC.FOR_LINT.WRITERS                                          [table]
+PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
+PUBLIC."PUBLISHER SALES"."Coupon %"                              [table]
 PUBLIC."PUBLISHER SALES".REGIONS                                 [table]
 PUBLIC."PUBLISHER SALES".SALES                                   [table]
-PUBLIC."PUBLISHER SALES".SALESDATA                               [table]
 

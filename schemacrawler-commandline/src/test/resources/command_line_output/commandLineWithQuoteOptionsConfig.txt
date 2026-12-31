@@ -51,6 +51,41 @@ Foreign Keys
 
 
 
+"PUBLIC"."BOOKS"."BOOKEDITIONS"                                  [table]
+------------------------------------------------------------------------
+  "BOOKID"                          INTEGER NOT NULL            
+  "EDITIONFORMAT"                   VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+"FK_BOOKEDITIONS_BOOK"                     [foreign key, with no action]
+  "BOOKID" (1..many)--> "PUBLIC"."BOOKS"."BOOKS"."ID"                              
+
+"FK_BOOKREVIEWS_EDITION"                   [foreign key, with no action]
+  "BOOKID" <--(1..many) "PUBLIC"."BOOKS"."BOOKREVIEWS"."BOOKID"                              
+  "EDITIONFORMAT" <--(1..many) "PUBLIC"."BOOKS"."BOOKREVIEWS"."EDITIONFORMAT"                              
+
+
+
+"PUBLIC"."BOOKS"."BOOKREVIEWS"                                   [table]
+------------------------------------------------------------------------
+  "ID"                              INTEGER NOT NULL            
+  "BOOKID"                          INTEGER NOT NULL            
+  "EDITIONFORMAT"                   VARCHAR(10) NOT NULL        
+
+Primary Key
+
+"PK_BOOKREVIEWS"                                           [primary key]
+  "ID"                                                          
+
+Foreign Keys
+
+"FK_BOOKREVIEWS_EDITION"                   [foreign key, with no action]
+  "BOOKID" (1..many)--> "PUBLIC"."BOOKS"."BOOKEDITIONS"."BOOKID"                              
+  "EDITIONFORMAT" (1..many)--> "PUBLIC"."BOOKS"."BOOKEDITIONS"."EDITIONFORMAT"                              
+
+
+
 "PUBLIC"."BOOKS"."BOOKS"                                         [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -70,6 +105,9 @@ Foreign Keys
 
 "SYS_FK_10127"                             [foreign key, with no action]
   "ID" <--(1..many) "PUBLIC"."BOOKS"."BOOKAUTHORS"."BOOKID"                              
+
+"FK_BOOKEDITIONS_BOOK"                     [foreign key, with no action]
+  "ID" <--(1..many) "PUBLIC"."BOOKS"."BOOKEDITIONS"."BOOKID"                              
 
 "FK_CHAPTERS_BOOK"                         [foreign key, with no action]
   "ID" <--(1..many) "PUBLIC"."BOOKS"."CHAPTERS"."BOOKID"                              
@@ -215,6 +253,28 @@ Foreign Keys
 
 
 
+"PUBLIC"."PUBLISHER SALES"."AUTHORS"                             [table]
+------------------------------------------------------------------------
+  "CODE"                            VARCHAR(5) NOT NULL         
+
+Primary Key
+
+"PK_SALES_AUTHORS"                                         [primary key]
+  "CODE"                                                        
+
+
+
+"PUBLIC"."PUBLISHER SALES"."Coupon %"                            [table]
+------------------------------------------------------------------------
+  "ID"                              INTEGER NOT NULL            
+
+Primary Key
+
+"PK_COUPON"                                                [primary key]
+  "ID"                                                          
+
+
+
 "PUBLIC"."PUBLISHER SALES"."REGIONS"                             [table]
 ------------------------------------------------------------------------
   "POSTALCODE"                      VARCHAR(10) NOT NULL        
@@ -239,7 +299,6 @@ Foreign Keys
   "POSTALCODE"                      VARCHAR(10) NOT NULL        
   "COUNTRY"                         VARCHAR(50) NOT NULL        
   "BOOKID"                          INTEGER                     
-  "SALESDATAID"                     INTEGER                     
 
 Foreign Keys
 
@@ -249,18 +308,4 @@ Foreign Keys
 "FK_SALES_REGIONS"                         [foreign key, with no action]
   "POSTALCODE" (1..many)--> "PUBLIC"."PUBLISHER SALES"."REGIONS"."POSTALCODE"                              
   "COUNTRY" (1..many)--> "PUBLIC"."PUBLISHER SALES"."REGIONS"."COUNTRY"                              
-
-"FK_SALES_SALESDATA"                       [foreign key, with no action]
-  "SALESDATAID" (0..many)--> "PUBLIC"."PUBLISHER SALES"."SALESDATA"."SALESDATAID"                              
-
-
-
-"PUBLIC"."PUBLISHER SALES"."SALESDATA"                           [table]
-------------------------------------------------------------------------
-  "SALESDATAID"                     INTEGER                     
-
-Foreign Keys
-
-"FK_SALES_SALESDATA"                       [foreign key, with no action]
-  "SALESDATAID" <--(0..many) "PUBLIC"."PUBLISHER SALES"."SALES"."SALESDATAID"                              
 

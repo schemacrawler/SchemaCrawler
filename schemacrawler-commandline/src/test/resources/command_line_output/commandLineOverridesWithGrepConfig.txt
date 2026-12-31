@@ -25,6 +25,9 @@ FK_PREVIOUSEDITION                         [foreign key, with no action]
 SYS_FK_10127                               [foreign key, with no action]
   ID <--(1..many) PUBLIC.BOOKS.BOOKAUTHORS.BOOKID                              
 
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  ID <--(1..many) PUBLIC.BOOKS.BOOKEDITIONS.BOOKID                              
+
 FK_CHAPTERS_BOOK                           [foreign key, with no action]
   ID <--(1..many) PUBLIC.BOOKS.CHAPTERS.BOOKID                              
 

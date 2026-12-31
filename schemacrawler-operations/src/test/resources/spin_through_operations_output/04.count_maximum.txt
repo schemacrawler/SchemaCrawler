@@ -18,6 +18,8 @@ Row Count
 PUBLIC.BOOKS.AUTHORS                                             20 rows
 PUBLIC.BOOKS.AUTHORSLIST                                         20 rows
 PUBLIC.BOOKS.BOOKAUTHORS                                         20 rows
+PUBLIC.BOOKS.BOOKEDITIONS                                         3 rows
+PUBLIC.BOOKS.BOOKREVIEWS                                          2 rows
 PUBLIC.BOOKS.BOOKS                                               20 rows
 PUBLIC.BOOKS."Celebrities"                                        5 rows
 PUBLIC.BOOKS."Celebrity Updates"                                  5 rows
@@ -33,7 +35,8 @@ PUBLIC.FOR_LINT.PUBLICATIONS                                       empty
 PUBLIC.FOR_LINT.PUBLICATIONWRITERS                                 empty
 PUBLIC.FOR_LINT.SELFREFERENCE                                      empty
 PUBLIC.FOR_LINT.WRITERS                                            empty
+PUBLIC."PUBLISHER SALES".AUTHORS                                   empty
+PUBLIC."PUBLISHER SALES"."Coupon %"                                empty
 PUBLIC."PUBLISHER SALES".REGIONS                                 20 rows
 PUBLIC."PUBLISHER SALES".SALES                                   20 rows
-PUBLIC."PUBLISHER SALES".SALESDATA                                 empty
 

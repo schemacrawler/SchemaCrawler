@@ -13,7 +13,6 @@ PUBLIC."PUBLISHER SALES".SALES                                   [table]
   COUPON_ID                         INTEGER                     
   PERIODENDDATE                     DATE                        
   TOTALAMOUNT                       DOUBLE(64, 0)               
-  SALESDATAID                       INTEGER                     
 
 Foreign Keys
 
@@ -24,9 +23,6 @@ FK_SALES_REGIONS                           [foreign key, with no action]
   POSTALCODE (1..many)--> PUBLIC."PUBLISHER SALES".REGIONS.POSTALCODE                              
   COUNTRY (1..many)--> PUBLIC."PUBLISHER SALES".REGIONS.COUNTRY                              
 
-FK_SALES_SALESDATA                         [foreign key, with no action]
-  SALESDATAID (0..many)--> PUBLIC."PUBLISHER SALES".SALESDATA.SALESDATAID                              
-
 Indexes
 
 FK_SALES_BOOK                                         [non-unique index]
@@ -35,9 +31,6 @@ FK_SALES_BOOK                                         [non-unique index]
 FK_SALES_REGIONS                                      [non-unique index]
   POSTALCODE                        ascending                   
   COUNTRY                           ascending                   
-
-FK_SALES_SALESDATA                                    [non-unique index]
-  SALESDATAID                       ascending                   
 
 Privileges and Grants
 

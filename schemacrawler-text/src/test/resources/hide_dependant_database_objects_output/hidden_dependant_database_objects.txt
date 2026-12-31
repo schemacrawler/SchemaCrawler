@@ -62,6 +62,42 @@ Table Constraints
 
 
 
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
+------------------------------------------------------------------------
+
+Table Constraints
+
+                                                     [unique constraint]
+  BOOKID                                                        
+  EDITIONFORMAT                                                 
+
+                                                      [check constraint]
+  ISBN                                                          
+
+                                                      [check constraint]
+  BOOKID                                                        
+
+                                                      [check constraint]
+  EDITIONFORMAT                                                 
+
+
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+------------------------------------------------------------------------
+
+Table Constraints
+
+                                                      [check constraint]
+  ID                                                            
+
+                                                      [check constraint]
+  BOOKID                                                        
+
+                                                      [check constraint]
+  EDITIONFORMAT                                                 
+
+
+
 PUBLIC.BOOKS.BOOKS                                               [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -70,6 +106,12 @@ Table Constraints
 
                                                      [unique constraint]
   PREVIOUSEDITIONID                                             
+
+                                                      [check constraint]
+  PRICE                                                         
+
+                                                      [check constraint]
+  PRICE                                                         
 
                                                       [check constraint]
   ID                                                            
@@ -108,7 +150,16 @@ PUBLIC.BOOKS.CHAPTERS                                            [table]
 Table Constraints
 
                                                       [check constraint]
+  CITEDCHAPTERNUMBER                                            
+
+                                                      [check constraint]
   BOOKID                                                        
+
+                                                      [check constraint]
+  CHAPTERNUMBER                                                 
+
+                                                      [check constraint]
+  CHAPTERNUMBER                                                 
 
                                                       [check constraint]
   CHAPTERNUMBER                                                 
@@ -176,6 +227,26 @@ Table Constraints
 
 
 
+PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
+------------------------------------------------------------------------
+
+Table Constraints
+
+                                                      [check constraint]
+  CODE                                                          
+
+
+
+PUBLIC."PUBLISHER SALES"."Coupon %"                              [table]
+------------------------------------------------------------------------
+
+Table Constraints
+
+                                                      [check constraint]
+  ID                                                            
+
+
+
 PUBLIC."PUBLISHER SALES".REGIONS                                 [table]
 ------------------------------------------------------------------------
 
@@ -205,16 +276,6 @@ Table Constraints
 
                                                       [check constraint]
   COUNTRY                                                       
-
-
-
-PUBLIC."PUBLISHER SALES".SALESDATA                               [table]
-------------------------------------------------------------------------
-
-Table Constraints
-
-                                                     [unique constraint]
-  SALESDATAID                                                   
 
 
 

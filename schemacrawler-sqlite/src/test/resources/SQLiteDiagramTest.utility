@@ -156,6 +156,71 @@ digraph "SchemaCrawler_Diagram" {
 
 
 
+  /* BookEditions -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "bookeditions_d2ca30fd" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='2' bgcolor='#F2E6C2' align='left'><b><i>BookEditions</i></b></td>
+		<td bgcolor='#F2E6C2' align='right'>[table]</td>
+	</tr>
+	<tr>
+		<td port='isbn_869e5d99.start' align='left'>ISBN</td>
+		<td align='left'> </td>
+		<td port='isbn_869e5d99.end' align='left'>VARCHAR(13) NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='bookid_fd6c08a7.start' align='left'>BookId</td>
+		<td align='left'> </td>
+		<td port='bookid_fd6c08a7.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='editionformat_a7ac31d8.start' align='left'>EditionFormat</td>
+		<td align='left'> </td>
+		<td port='editionformat_a7ac31d8.end' align='left'>VARCHAR(10) NOT NULL</td>
+	</tr>
+      </table>
+    >
+  ];
+
+  "bookreviews_a8610531":"bookid_daafbaf3.start":w -> "bookeditions_d2ca30fd":"bookid_fd6c08a7.end":e [label=<FK_BookReviews_Edition> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
+  "bookreviews_a8610531":"editionformat_84efe424.start":w -> "bookeditions_d2ca30fd":"editionformat_a7ac31d8.end":e [label=<FK_BookReviews_Edition> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
+
+
+  /* BookReviews -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "bookreviews_a8610531" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='2' bgcolor='#F2E6C2' align='left'><b><i>BookReviews</i></b></td>
+		<td bgcolor='#F2E6C2' align='right'>[table]</td>
+	</tr>
+	<tr>
+		<td port='id_63bfaa2a.start' align='left'><b><i>Id</i></b></td>
+		<td align='left'> </td>
+		<td port='id_63bfaa2a.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='bookid_daafbaf3.start' align='left'>BookId</td>
+		<td align='left'> </td>
+		<td port='bookid_daafbaf3.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='editionformat_84efe424.start' align='left'>EditionFormat</td>
+		<td align='left'> </td>
+		<td port='editionformat_84efe424.end' align='left'>VARCHAR(10) NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='rating_f53a3eac.start' align='left'>Rating</td>
+		<td align='left'> </td>
+		<td port='rating_f53a3eac.end' align='left'>INTEGER</td>
+	</tr>
+      </table>
+    >
+  ];
+
+
+
   /* Books -=-=-=-=-=-=-=-=-=-=-=-=-=- */
   "books_3d6a6e9" [
     label=<
@@ -205,6 +270,7 @@ digraph "SchemaCrawler_Diagram" {
 
   "books_3d6a6e9":"previouseditionid_aadfc859.start":w -> "books_3d6a6e9":"id_76fe3f72.end":e [label=<FK_PreviousEdition> style="solid" dir="both" arrowhead="teetee" arrowtail="teeodot"];
   "bookauthors_4048215e":"bookid_3fac2466.start":w -> "books_3d6a6e9":"id_76fe3f72.end":e [label=<SCHCRWLR_03D6328A_4047ACFF> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
+  "bookeditions_d2ca30fd":"bookid_fd6c08a7.start":w -> "books_3d6a6e9":"id_76fe3f72.end":e [label=<FK_BookEditions_Book> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
   "chapters_595de645":"bookid_494efc5f.start":w -> "books_3d6a6e9":"id_76fe3f72.end":e [label=<FK_Chapters_Book> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
 
 

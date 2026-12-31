@@ -453,7 +453,7 @@ td.section {
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>CHECK_UPPERCASE_STATE</td>
+		<td colspan='2' class='name'>CK_AUTHORS_STATE</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -589,7 +589,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10127</td>
+		<td colspan='2' class='name'>SYS_FK_10135</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -636,7 +636,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10127</td>
+		<td colspan='2' class='name'>SYS_FK_10135</td>
 		<td class='description right'>[non-unique index]</td>
 	</tr>
 	<tr>
@@ -666,7 +666,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10125</td>
+		<td colspan='2' class='name'>SYS_CT_10133</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -678,7 +678,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10126</td>
+		<td colspan='2' class='name'>SYS_CT_10134</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -697,6 +697,336 @@ along with the latest updated information</td>
 	</tr>
 	<tr>
 		<td colspan='2' class='name'>20 rows</td>
+		<td class='description right'>[row count]</td>
+	</tr>
+</table>
+<p>&#160;</p>
+
+
+
+<table>
+	<caption style='background-color: #C2DCF2;'>
+		<span id='bookeditions_4022379c' class='caption_name'>PUBLIC.BOOKS.BOOKEDITIONS</span>
+		<span class='caption_description'>[table]</span>
+	</caption>
+
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ISBN</td>
+		<td class='minwidth'>VARCHAR(13) NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>EDITIONFORMAT</td>
+		<td class='minwidth'>VARCHAR(10) NOT NULL</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Foreign Keys</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_BOOKEDITIONS_BOOK</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID (1..many)→ <a href='#books_f4a675c8'>PUBLIC.BOOKS.BOOKS.ID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_BOOKREVIEWS_EDITION</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID ←(1..many) <a href='#bookreviews_52f13030'>PUBLIC.BOOKS.BOOKREVIEWS.BOOKID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>EDITIONFORMAT ←(1..many) <a href='#bookreviews_52f13030'>PUBLIC.BOOKS.BOOKREVIEWS.EDITIONFORMAT</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Indexes</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>UQ_BOOKEDITIONS</td>
+		<td class='description right'>[unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>EDITIONFORMAT</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_BOOKEDITIONS_BOOK</td>
+		<td class='description right'>[non-unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Table Constraints</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>UQ_BOOKEDITIONS</td>
+		<td class='description right'>[unique constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>EDITIONFORMAT</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10155</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ISBN</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10156</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10157</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>EDITIONFORMAT</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Additional Information</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>3 rows</td>
+		<td class='description right'>[row count]</td>
+	</tr>
+</table>
+<p>&#160;</p>
+
+
+
+<table>
+	<caption style='background-color: #C2DCF2;'>
+		<span id='bookreviews_52f13030' class='caption_name'>PUBLIC.BOOKS.BOOKREVIEWS</span>
+		<span class='caption_description'>[table]</span>
+	</caption>
+
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'><b><i>ID</i></b></td>
+		<td class='minwidth'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>EDITIONFORMAT</td>
+		<td class='minwidth'>VARCHAR(10) NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>RATING</td>
+		<td class='minwidth'>INTEGER</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Primary Key</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_BOOKREVIEWS</td>
+		<td class='description right'>[primary key]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ID</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Foreign Keys</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_BOOKREVIEWS_EDITION</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID (1..many)→ <a href='#bookeditions_4022379c'>PUBLIC.BOOKS.BOOKEDITIONS.BOOKID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>EDITIONFORMAT (1..many)→ <a href='#bookeditions_4022379c'>PUBLIC.BOOKS.BOOKEDITIONS.EDITIONFORMAT</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Indexes</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_BOOKREVIEWS</td>
+		<td class='description right'>[unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_BOOKREVIEWS_EDITION</td>
+		<td class='description right'>[non-unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>EDITIONFORMAT</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Table Constraints</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10163</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ID</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10164</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>BOOKID</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10165</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>EDITIONFORMAT</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Additional Information</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>2 rows</td>
 		<td class='description right'>[row count]</td>
 	</tr>
 </table>
@@ -819,12 +1149,24 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10127</td>
+		<td colspan='2' class='name'>SYS_FK_10135</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
 		<td class='spacer'></td>
 		<td class='minwidth'>ID ←(1..many) <a href='#bookauthors_ead84c5d'>PUBLIC.BOOKS.BOOKAUTHORS.BOOKID</a></td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>FK_BOOKEDITIONS_BOOK</td>
+		<td class='description right'>[foreign key, with no action]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ID ←(1..many) <a href='#bookeditions_4022379c'>PUBLIC.BOOKS.BOOKEDITIONS.BOOKID</a></td>
 		<td class='minwidth'></td>
 	</tr>
 	<tr>
@@ -915,12 +1257,24 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10112</td>
+		<td colspan='2' class='name'>CK_BOOKS_PRICE_MAX</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
 		<td class='spacer'></td>
-		<td class='minwidth'>ID</td>
+		<td class='minwidth'>PRICE</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>CK_BOOKS_PRICE_MIN</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>PRICE</td>
 		<td class='minwidth'></td>
 	</tr>
 	<tr>
@@ -932,7 +1286,7 @@ along with the latest updated information</td>
 	</tr>
 	<tr>
 		<td class='spacer'></td>
-		<td class='minwidth'>TITLE</td>
+		<td class='minwidth'>ID</td>
 		<td class='minwidth'></td>
 	</tr>
 	<tr>
@@ -940,6 +1294,18 @@ along with the latest updated information</td>
 	</tr>
 	<tr>
 		<td colspan='2' class='name'>SYS_CT_10114</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>TITLE</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10115</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -1009,7 +1375,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10137</td>
+		<td colspan='2' class='name'>SYS_FK_10145</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -1045,7 +1411,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10134</td>
+		<td colspan='2' class='name'>SYS_CT_10142</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -1115,7 +1481,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10137</td>
+		<td colspan='2' class='name'>SYS_FK_10145</td>
 		<td class='description right'>[foreign key, with no action]</td>
 	</tr>
 	<tr>
@@ -1145,7 +1511,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_FK_10137</td>
+		<td colspan='2' class='name'>SYS_FK_10145</td>
 		<td class='description right'>[non-unique index]</td>
 	</tr>
 	<tr>
@@ -1163,7 +1529,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10136</td>
+		<td colspan='2' class='name'>SYS_CT_10144</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -1335,7 +1701,19 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10119</td>
+		<td colspan='2' class='name'>CK_CHAPTERS_CITED</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CITEDCHAPTERNUMBER</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10122</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -1347,7 +1725,31 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10120</td>
+		<td colspan='2' class='name'>SYS_CT_10123</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10124</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CHAPTERNUMBER</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10125</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -1805,7 +2207,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_PK_10133</td>
+		<td colspan='2' class='name'>SYS_PK_10141</td>
 		<td class='description right'>[primary key]</td>
 	</tr>
 	<tr>
@@ -1841,7 +2243,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_PK_10133</td>
+		<td colspan='2' class='name'>SYS_PK_10141</td>
 		<td class='description right'>[unique index]</td>
 	</tr>
 	<tr>
@@ -1969,7 +2371,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10140</td>
+		<td colspan='2' class='name'>SYS_CT_10148</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -1981,7 +2383,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10141</td>
+		<td colspan='2' class='name'>SYS_CT_10149</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -1993,12 +2395,183 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10142</td>
+		<td colspan='2' class='name'>SYS_CT_10150</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
 		<td class='spacer'></td>
 		<td class='minwidth'>ΕΚΔΌΤΗΣ</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Additional Information</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>empty</td>
+		<td class='description right'>[row count]</td>
+	</tr>
+</table>
+<p>&#160;</p>
+
+
+
+<table>
+	<caption style='background-color: #F2D6C2;'>
+		<span id='authors_74b0b408' class='caption_name'>PUBLIC."PUBLISHER SALES".AUTHORS</span>
+		<span class='caption_description'>[table]</span>
+	</caption>
+
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'><b><i>CODE</i></b></td>
+		<td class='minwidth'>VARCHAR(5) NOT NULL</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Primary Key</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_SALES_AUTHORS</td>
+		<td class='description right'>[primary key]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CODE</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Indexes</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_SALES_AUTHORS</td>
+		<td class='description right'>[unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CODE</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Table Constraints</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10252</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>CODE</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Additional Information</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>empty</td>
+		<td class='description right'>[row count]</td>
+	</tr>
+</table>
+<p>&#160;</p>
+
+
+
+<table>
+	<caption style='background-color: #F2D6C2;'>
+		<span id='coupon_5e35e6ab' class='caption_name'>PUBLIC."PUBLISHER SALES"."Coupon %"</span>
+		<span class='caption_description'>[table]</span>
+	</caption>
+
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'><b><i>ID</i></b></td>
+		<td class='minwidth'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>"Share %"</td>
+		<td class='minwidth'>INTEGER</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Primary Key</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_COUPON</td>
+		<td class='description right'>[primary key]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ID</td>
+		<td class='minwidth'></td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Indexes</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>PK_COUPON</td>
+		<td class='description right'>[unique index]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ID</td>
+		<td class='minwidth'>ascending</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='3' class='section'>Table Constraints</td>
+	</tr>
+	<tr>
+		<td colspan='3'></td>
+	</tr>
+	<tr>
+		<td colspan='2' class='name'>SYS_CT_10250</td>
+		<td class='description right'>[check constraint]</td>
+	</tr>
+	<tr>
+		<td class='spacer'></td>
+		<td class='minwidth'>ID</td>
 		<td class='minwidth'></td>
 	</tr>
 	<tr>
@@ -2124,7 +2697,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10213</td>
+		<td colspan='2' class='name'>SYS_CT_10236</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -2136,7 +2709,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10214</td>
+		<td colspan='2' class='name'>SYS_CT_10237</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -2148,7 +2721,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10215</td>
+		<td colspan='2' class='name'>SYS_CT_10238</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -2160,7 +2733,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10216</td>
+		<td colspan='2' class='name'>SYS_CT_10239</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -2223,11 +2796,6 @@ along with the latest updated information</td>
 		<td class='minwidth'>DOUBLE(64, 0)</td>
 	</tr>
 	<tr>
-		<td class='spacer'></td>
-		<td class='minwidth'>SALESDATAID</td>
-		<td class='minwidth'>INTEGER</td>
-	</tr>
-	<tr>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
@@ -2260,18 +2828,6 @@ along with the latest updated information</td>
 	<tr>
 		<td class='spacer'></td>
 		<td class='minwidth'>COUNTRY (1..many)→ <a href='#regions_dbf65bbf'>PUBLIC."PUBLISHER SALES".REGIONS.COUNTRY</a></td>
-		<td class='minwidth'></td>
-	</tr>
-	<tr>
-		<td colspan='3'></td>
-	</tr>
-	<tr>
-		<td colspan='2' class='name'>FK_SALES_SALESDATA</td>
-		<td class='description right'>[foreign key, with no action]</td>
-	</tr>
-	<tr>
-		<td class='spacer'></td>
-		<td class='minwidth'>SALESDATAID (0..many)→ <a href='#salesdata_1193fa76'>PUBLIC."PUBLISHER SALES".SALESDATA.SALESDATAID</a></td>
 		<td class='minwidth'></td>
 	</tr>
 	<tr>
@@ -2313,25 +2869,13 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>FK_SALES_SALESDATA</td>
-		<td class='description right'>[non-unique index]</td>
-	</tr>
-	<tr>
-		<td class='spacer'></td>
-		<td class='minwidth'>SALESDATAID</td>
-		<td class='minwidth'>ascending</td>
-	</tr>
-	<tr>
-		<td colspan='3'></td>
-	</tr>
-	<tr>
 		<td colspan='3' class='section'>Table Constraints</td>
 	</tr>
 	<tr>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10222</td>
+		<td colspan='2' class='name'>SYS_CT_10244</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -2343,7 +2887,7 @@ along with the latest updated information</td>
 		<td colspan='3'></td>
 	</tr>
 	<tr>
-		<td colspan='2' class='name'>SYS_CT_10223</td>
+		<td colspan='2' class='name'>SYS_CT_10245</td>
 		<td class='description right'>[check constraint]</td>
 	</tr>
 	<tr>
@@ -2367,94 +2911,6 @@ along with the latest updated information</td>
 </table>
 <p>&#160;</p>
 
-
-
-<table>
-	<caption style='background-color: #F2D6C2;'>
-		<span id='salesdata_1193fa76' class='caption_name'>PUBLIC."PUBLISHER SALES".SALESDATA</span>
-		<span class='caption_description'>[table]</span>
-	</caption>
-
-	<tr>
-		<td class='spacer'></td>
-		<td class='minwidth'>SALESDATAID</td>
-		<td class='minwidth'>INTEGER</td>
-	</tr>
-	<tr>
-		<td class='spacer'></td>
-		<td class='minwidth'>YEARLYAMOUNT</td>
-		<td class='minwidth'>DOUBLE(64, 0)</td>
-	</tr>
-	<tr>
-		<td colspan='3'></td>
-	</tr>
-	<tr>
-		<td colspan='3' class='section'>Foreign Keys</td>
-	</tr>
-	<tr>
-		<td colspan='3'></td>
-	</tr>
-	<tr>
-		<td colspan='2' class='name'>FK_SALES_SALESDATA</td>
-		<td class='description right'>[foreign key, with no action]</td>
-	</tr>
-	<tr>
-		<td class='spacer'></td>
-		<td class='minwidth'>SALESDATAID ←(0..many) <a href='#sales_751e68cc'>PUBLIC."PUBLISHER SALES".SALES.SALESDATAID</a></td>
-		<td class='minwidth'></td>
-	</tr>
-	<tr>
-		<td colspan='3'></td>
-	</tr>
-	<tr>
-		<td colspan='3' class='section'>Indexes</td>
-	</tr>
-	<tr>
-		<td colspan='3'></td>
-	</tr>
-	<tr>
-		<td colspan='2' class='name'>UQ_CUSTOMERS</td>
-		<td class='description right'>[unique index]</td>
-	</tr>
-	<tr>
-		<td class='spacer'></td>
-		<td class='minwidth'>SALESDATAID</td>
-		<td class='minwidth'>ascending</td>
-	</tr>
-	<tr>
-		<td colspan='3'></td>
-	</tr>
-	<tr>
-		<td colspan='3' class='section'>Table Constraints</td>
-	</tr>
-	<tr>
-		<td colspan='3'></td>
-	</tr>
-	<tr>
-		<td colspan='2' class='name'>UQ_CUSTOMERS</td>
-		<td class='description right'>[unique constraint]</td>
-	</tr>
-	<tr>
-		<td class='spacer'></td>
-		<td class='minwidth'>SALESDATAID</td>
-		<td class='minwidth'></td>
-	</tr>
-	<tr>
-		<td colspan='3'></td>
-	</tr>
-	<tr>
-		<td colspan='3' class='section'>Additional Information</td>
-	</tr>
-	<tr>
-		<td colspan='3'></td>
-	</tr>
-	<tr>
-		<td colspan='2' class='name'>empty</td>
-		<td class='description right'>[row count]</td>
-	</tr>
-</table>
-<p>&#160;</p>
-
 <p>&#160;</p>
 <h2>Routines</h2>
 
@@ -2462,7 +2918,7 @@ along with the latest updated information</td>
 
 <table>
 	<caption style='background-color: #C2DCF2;'>
-		<span id='getbookscount_10164_e0b12ad3' class='caption_name'>PUBLIC.BOOKS.GETBOOKSCOUNT</span>
+		<span id='getbookscount_10187_e0b12b14' class='caption_name'>PUBLIC.BOOKS.GETBOOKSCOUNT</span>
 		<span class='caption_description'>[procedure, no result]</span>
 	</caption>
 
@@ -2478,7 +2934,7 @@ along with the latest updated information</td>
 
 <table>
 	<caption style='background-color: #C2DCF2;'>
-		<span id='new_publisher_10160_43f1318f' class='caption_name'>PUBLIC.BOOKS.NEW_PUBLISHER</span>
+		<span id='new_publisher_10183_43f131d0' class='caption_name'>PUBLIC.BOOKS.NEW_PUBLISHER</span>
 		<span class='caption_description'>[procedure, no result]</span>
 	</caption>
 
@@ -2515,7 +2971,7 @@ along with the latest updated information</td>
 
 <table>
 	<caption style='background-color: #C2DCF2;'>
-		<span id='customadd_10161_a370a9b0' class='caption_name'>PUBLIC.BOOKS.CUSTOMADD</span>
+		<span id='customadd_10184_a370a9f1' class='caption_name'>PUBLIC.BOOKS.CUSTOMADD</span>
 		<span class='caption_description'>[function, does not return a table]</span>
 	</caption>
 
@@ -2536,7 +2992,7 @@ along with the latest updated information</td>
 
 <table>
 	<caption style='background-color: #C2DCF2;'>
-		<span id='customadd_10162_a370a9b1' class='caption_name'>PUBLIC.BOOKS.CUSTOMADD</span>
+		<span id='customadd_10185_a370a9f2' class='caption_name'>PUBLIC.BOOKS.CUSTOMADD</span>
 		<span class='caption_description'>[function, does not return a table]</span>
 	</caption>
 

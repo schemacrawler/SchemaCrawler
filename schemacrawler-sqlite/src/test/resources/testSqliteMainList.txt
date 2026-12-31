@@ -6,6 +6,8 @@ Tables
 Authors                                                          [table]
 AuthorsList                                                       [view]
 BookAuthors                                                      [table]
+BookEditions                                                     [table]
+BookReviews                                                      [table]
 Books                                                            [table]
 BookSearch                                               [virtual table]
 BookSearch_config                                                [table]

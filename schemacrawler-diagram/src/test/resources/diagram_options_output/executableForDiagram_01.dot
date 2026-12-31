@@ -179,6 +179,78 @@ along with the latest updated information</td>
 
 
 
+  /* PUBLIC.BOOKS.BOOKEDITIONS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "bookeditions_4022379c" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='3' bgcolor='#C2DCF2' align='left'><b><i>PUBLIC.BOOKS.BOOKEDITIONS</i></b></td>
+		<td bgcolor='#C2DCF2' align='right'>[table]</td>
+	</tr>
+	<tr>
+		<td port='bookid_3942e1a8.start' align='right'>2</td>
+		<td align='left'>BOOKID</td>
+		<td align='left'> </td>
+		<td port='bookid_3942e1a8.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='editionformat_a60efaf9.start' align='right'>3</td>
+		<td align='left'>EDITIONFORMAT</td>
+		<td align='left'> </td>
+		<td port='editionformat_a60efaf9.end' align='left'>VARCHAR(10) NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='isbn_c4472ada.start' align='right'>1</td>
+		<td align='left'>ISBN</td>
+		<td align='left'> </td>
+		<td port='isbn_c4472ada.end' align='left'>VARCHAR(13) NOT NULL</td>
+	</tr>
+      </table>
+    >
+  ];
+
+  "bookreviews_52f13030":"bookid_8052fb94.start":w -> "bookeditions_4022379c":"bookid_3942e1a8.end":e [label=<FK_BOOKREVIEWS_EDITION> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
+  "bookreviews_52f13030":"editionformat_ed1f14e5.start":w -> "bookeditions_4022379c":"editionformat_a60efaf9.end":e [label=<FK_BOOKREVIEWS_EDITION> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
+
+
+  /* PUBLIC.BOOKS.BOOKREVIEWS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "bookreviews_52f13030" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='3' bgcolor='#C2DCF2' align='left'><b><i>PUBLIC.BOOKS.BOOKREVIEWS</i></b></td>
+		<td bgcolor='#C2DCF2' align='right'>[table]</td>
+	</tr>
+	<tr>
+		<td port='bookid_8052fb94.start' align='right'>2</td>
+		<td align='left'>BOOKID</td>
+		<td align='left'> </td>
+		<td port='bookid_8052fb94.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='editionformat_ed1f14e5.start' align='right'>3</td>
+		<td align='left'>EDITIONFORMAT</td>
+		<td align='left'> </td>
+		<td port='editionformat_ed1f14e5.end' align='left'>VARCHAR(10) NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='id_b34deeb.start' align='right'>1</td>
+		<td align='left'><b><i>ID</i></b></td>
+		<td align='left'> </td>
+		<td port='id_b34deeb.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='rating_9add7b6d.start' align='right'>4</td>
+		<td align='left'>RATING</td>
+		<td align='left'> </td>
+		<td port='rating_9add7b6d.end' align='left'>INTEGER</td>
+	</tr>
+      </table>
+    >
+  ];
+
+
+
   /* PUBLIC.BOOKS.BOOKS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
   "books_f4a675c8" [
     label=<
@@ -275,6 +347,7 @@ along with the latest updated information</td>
 
   "books_f4a675c8":"previouseditionid_6cf3995a.start":w -> "books_f4a675c8":"id_a0284c53.end":e [label=<FK_PREVIOUSEDITION> style="solid" dir="both" arrowhead="teetee" arrowtail="teeodot"];
   "bookauthors_ead84c5d":"bookid_e54f6507.start":w -> "books_f4a675c8":"id_a0284c53.end":e [label=<SYS_FK_10127> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
+  "bookeditions_4022379c":"bookid_3942e1a8.start":w -> "books_f4a675c8":"id_a0284c53.end":e [label=<FK_BOOKEDITIONS_BOOK> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
   "chapters_75084904":"bookid_a11efd40.start":w -> "books_f4a675c8":"id_a0284c53.end":e [label=<FK_CHAPTERS_BOOK> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
   "sales_751e68cc":"bookid_a3ccd678.start":w -> "books_f4a675c8":"id_a0284c53.end":e [label=<FK_SALES_BOOK> style="solid" dir="both" arrowhead="teetee" arrowtail="crowodot"];
 
@@ -569,6 +642,52 @@ along with the latest updated information</td>
 
 
 
+  /* PUBLIC."PUBLISHER SALES".AUTHORS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "authors_74b0b408" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='3' bgcolor='#F2D6C2' align='left'><b><i>PUBLIC."PUBLISHER SALES".AUTHORS</i></b></td>
+		<td bgcolor='#F2D6C2' align='right'>[table]</td>
+	</tr>
+	<tr>
+		<td port='code_218572e5.start' align='right'>1</td>
+		<td align='left'><b><i>CODE</i></b></td>
+		<td align='left'> </td>
+		<td port='code_218572e5.end' align='left'>VARCHAR(5) NOT NULL</td>
+	</tr>
+      </table>
+    >
+  ];
+
+
+
+  /* PUBLIC."PUBLISHER SALES"."Coupon %" -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "coupon_5e35e6ab" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='3' bgcolor='#F2D6C2' align='left'><b><i>PUBLIC."PUBLISHER SALES"."Coupon %"</i></b></td>
+		<td bgcolor='#F2D6C2' align='right'>[table]</td>
+	</tr>
+	<tr>
+		<td port='id_6886f7d0.start' align='right'>1</td>
+		<td align='left'><b><i>ID</i></b></td>
+		<td align='left'> </td>
+		<td port='id_6886f7d0.end' align='left'>INTEGER NOT NULL</td>
+	</tr>
+	<tr>
+		<td port='share_46305eb9.start' align='right'>2</td>
+		<td align='left'>"Share %"</td>
+		<td align='left'> </td>
+		<td port='share_46305eb9.end' align='left'>INTEGER</td>
+	</tr>
+      </table>
+    >
+  ];
+
+
+
   /* PUBLIC."PUBLISHER SALES".REGIONS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
   "regions_dbf65bbf" [
     label=<
@@ -648,12 +767,6 @@ along with the latest updated information</td>
 		<td port='postalcode_c386e9ec.end' align='left'>VARCHAR(10) NOT NULL</td>
 	</tr>
 	<tr>
-		<td port='salesdataid_1de64ee5.start' align='right'>7</td>
-		<td align='left'>SALESDATAID</td>
-		<td align='left'> </td>
-		<td port='salesdataid_1de64ee5.end' align='left'>INTEGER</td>
-	</tr>
-	<tr>
 		<td port='totalamount_9aaaed30.start' align='right'>6</td>
 		<td align='left'>TOTALAMOUNT</td>
 		<td align='left'> </td>
@@ -663,33 +776,6 @@ along with the latest updated information</td>
     >
   ];
 
-
-
-  /* PUBLIC."PUBLISHER SALES".SALESDATA -=-=-=-=-=-=-=-=-=-=-=-=-=- */
-  "salesdata_1193fa76" [
-    label=<
-      <table border="1" cellborder="0" cellspacing="0" color="#888888">
-	<tr>
-		<td colspan='3' bgcolor='#F2D6C2' align='left'><b><i>PUBLIC."PUBLISHER SALES".SALESDATA</i></b></td>
-		<td bgcolor='#F2D6C2' align='right'>[table]</td>
-	</tr>
-	<tr>
-		<td port='salesdataid_1022f27b.start' align='right'>1</td>
-		<td align='left'>SALESDATAID</td>
-		<td align='left'> </td>
-		<td port='salesdataid_1022f27b.end' align='left'>INTEGER</td>
-	</tr>
-	<tr>
-		<td port='yearlyamount_221477ac.start' align='right'>2</td>
-		<td align='left'>YEARLYAMOUNT</td>
-		<td align='left'> </td>
-		<td port='yearlyamount_221477ac.end' align='left'>DOUBLE(64, 0)</td>
-	</tr>
-      </table>
-    >
-  ];
-
-  "sales_751e68cc":"salesdataid_1de64ee5.start":w -> "salesdata_1193fa76":"salesdataid_1022f27b.end":e [label=<FK_SALES_SALESDATA> style="solid" dir="both" arrowhead="teetee" arrowtail="crowodot"];
 
 
 }

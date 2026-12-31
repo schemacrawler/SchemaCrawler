@@ -91,6 +91,16 @@ along with the latest updated information'''
   }
 }
 
+Table "PUBLIC.BOOKS.BOOKEDITIONS" {
+  "ISBN" "VARCHAR" [not null]
+  "BOOKID" "INTEGER" [not null]
+  "EDITIONFORMAT" "VARCHAR" [not null]
+  indexes {
+    ("BOOKID", "EDITIONFORMAT") [name: "UQ_BOOKEDITIONS", unique]
+    ("BOOKID") [name: "FK_BOOKEDITIONS_BOOK"]
+  }
+}
+
 Table "PUBLIC.BOOKS.Celebrity Updates" {
   "Celebrity Id" "INTEGER" [not null]
   "UPDATE" "VARCHAR" [null]
@@ -132,10 +142,36 @@ Table "PUBLIC.BOOKS.ΒΙΒΛΊΑ" {
   }
 }
 
+Table "PUBLIC.BOOKS.BOOKREVIEWS" {
+  "ID" "INTEGER" [not null]
+  "BOOKID" "INTEGER" [not null]
+  "EDITIONFORMAT" "VARCHAR" [not null]
+  "RATING" "INTEGER" [null]
+  indexes {
+    ("ID") [pk]
+    ("BOOKID", "EDITIONFORMAT") [name: "FK_BOOKREVIEWS_EDITION"]
+  }
+}
+
 Table "PUBLIC.BOOKS.AUTHORSLIST" {
   "ID" "INTEGER" [null]
   "FIRSTNAME" "VARCHAR" [null]
   "LASTNAME" "VARCHAR" [null]
+}
+
+Table "PUBLIC.PUBLISHER SALES.AUTHORS" {
+  "CODE" "VARCHAR" [not null]
+  indexes {
+    ("CODE") [pk]
+  }
+}
+
+Table "PUBLIC.PUBLISHER SALES.Coupon %" {
+  "ID" "INTEGER" [not null]
+  "Share %" "INTEGER" [null]
+  indexes {
+    ("ID") [pk]
+  }
 }
 
 Table "PUBLIC.PUBLISHER SALES.REGIONS" {
@@ -148,14 +184,6 @@ Table "PUBLIC.PUBLISHER SALES.REGIONS" {
   }
 }
 
-Table "PUBLIC.PUBLISHER SALES.SALESDATA" {
-  "SALESDATAID" "INTEGER" [null]
-  "YEARLYAMOUNT" "DOUBLE" [null]
-  indexes {
-    ("SALESDATAID") [name: "UQ_CUSTOMERS", unique]
-  }
-}
-
 Table "PUBLIC.PUBLISHER SALES.SALES" {
   "POSTALCODE" "VARCHAR" [not null]
   "COUNTRY" "VARCHAR" [not null]
@@ -163,11 +191,9 @@ Table "PUBLIC.PUBLISHER SALES.SALES" {
   "COUPON_ID" "INTEGER" [null]
   "PERIODENDDATE" "DATE" [null]
   "TOTALAMOUNT" "DOUBLE" [null]
-  "SALESDATAID" "INTEGER" [null]
   indexes {
     ("BOOKID") [name: "FK_SALES_BOOK"]
     ("POSTALCODE", "COUNTRY") [name: "FK_SALES_REGIONS"]
-    ("SALESDATAID") [name: "FK_SALES_SALESDATA"]
   }
 }
 
@@ -181,6 +207,10 @@ Ref "FK_PREVIOUSEDITION" {
 
 Ref "SYS_FK_10127" {
   "PUBLIC.BOOKS.BOOKS".("ID") < "PUBLIC.BOOKS.BOOKAUTHORS".("BOOKID") [update: no action, delete: no action]
+}
+
+Ref "FK_BOOKEDITIONS_BOOK" {
+  "PUBLIC.BOOKS.BOOKS".("ID") < "PUBLIC.BOOKS.BOOKEDITIONS".("BOOKID") [update: no action, delete: no action]
 }
 
 Ref "FK_CHAPTERS_BOOK" {
@@ -203,16 +233,16 @@ Ref "FK_ΒΙΒΛΊΑ_PUBLISHERS" {
   "PUBLIC.BOOKS.PUBLISHERS".("ID") < "PUBLIC.BOOKS.ΒΙΒΛΊΑ".("ΕΚΔΌΤΗΣ") [update: no action, delete: no action]
 }
 
+Ref "FK_BOOKREVIEWS_EDITION" {
+  "PUBLIC.BOOKS.BOOKEDITIONS".("BOOKID", "EDITIONFORMAT") < "PUBLIC.BOOKS.BOOKREVIEWS".("BOOKID", "EDITIONFORMAT") [update: no action, delete: no action]
+}
+
 Ref "FK_CHAPTERS_CITED" {
   "PUBLIC.BOOKS.CHAPTERS".("BOOKID", "CHAPTERNUMBER") < "PUBLIC.BOOKS.CHAPTERS".("BOOKID", "CITEDCHAPTERNUMBER") [update: no action, delete: no action]
 }
 
 Ref "FK_SALES_REGIONS" {
   "PUBLIC.PUBLISHER SALES.REGIONS".("POSTALCODE", "COUNTRY") < "PUBLIC.PUBLISHER SALES.SALES".("POSTALCODE", "COUNTRY") [update: no action, delete: no action]
-}
-
-Ref "FK_SALES_SALESDATA" {
-  "PUBLIC.PUBLISHER SALES.SALESDATA".("SALESDATAID") < "PUBLIC.PUBLISHER SALES.SALES".("SALESDATAID") [update: no action, delete: no action]
 }
 
 
@@ -224,10 +254,12 @@ TableGroup "PUBLIC.BOOKS " {
   "PUBLIC.BOOKS.CUSTOMERS"
   "PUBLIC.BOOKS.PUBLISHERS"
   "PUBLIC.BOOKS.BOOKAUTHORS"
+  "PUBLIC.BOOKS.BOOKEDITIONS"
   "PUBLIC.BOOKS.Celebrity Updates"
   "PUBLIC.BOOKS.CHAPTERS"
   "PUBLIC.BOOKS.CUSTOMERDATA"
   "PUBLIC.BOOKS.ΒΙΒΛΊΑ"
+  "PUBLIC.BOOKS.BOOKREVIEWS"
   "PUBLIC.BOOKS.AUTHORSLIST"
 }
 
@@ -238,8 +270,9 @@ TableGroup "PUBLIC.PUBLIC " {
 }
 
 TableGroup "PUBLIC.PUBLISHER SALES " {
+  "PUBLIC.PUBLISHER SALES.AUTHORS"
+  "PUBLIC.PUBLISHER SALES.Coupon %"
   "PUBLIC.PUBLISHER SALES.REGIONS"
-  "PUBLIC.PUBLISHER SALES.SALESDATA"
   "PUBLIC.PUBLISHER SALES.SALES"
 }
 

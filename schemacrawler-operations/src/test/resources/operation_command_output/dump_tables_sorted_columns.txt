@@ -8,26 +8,26 @@ Query
 PUBLIC.BOOKS.AUTHORS                                                    
 ------------------------------------------------------------------------
 ADDRESS1	ADDRESS2	CITY	COUNTRY	FIRSTNAME	ID	LASTNAME	POSTALCODE	STATE
-1185 Per Ave		Rapid City	New Caledonia	Jillian	10	Mckee	11671	LA
-324-4875 Vitae Av.		Hudson	Russian Federation	Denise	12	Dominguez	41933	SD
-5047 Eu Rd.		LaGrange	Thailand	Damian	7	Donaldson	64681	UT
-6293 Enim, Ave		Baltimore	Saudi Arabia	Theodore	15	Gilliam	86549	UT
-7585 Magna. Ave		Villa Park	Cayman Islands	Adele	9	Holmes	00619	ME
-8869 Velit Rd.		Lincoln	Zambia	Ira	13	Dunn	74182	IA
-900-2273 Integer Avenue		Farmer City	Cook Islands	Oren	1	Shaffer	37032	MD
-955-7635 Natoque St.		Kalispell	Cape Verde	Octavia	2	Burke	66863	MS
-Ap #361-1093 Vitae Street		Fort Lauderdale	Venezuela	Hilary	18	Marks	10855	ID
-Ap #375-6798 Auctor St.		Sault Ste. Marie	Lesotho	Mikayla	11	Knight	26558	CO
-Ap #458-4569 Sem. Ave		Durham	Gambia	Frances	19	Ellis	50037	MS
-Ap #467-9359 Ipsum Rd.		Roanoke	Niger	Melyssa	17	Willis	45706	OH
-Ap #486-6702 Iaculis Road		Glen Cove	Libyan Arab Jamahiriya	Jordan	8	Woodward	18011	OH
-Ap #554-7132 Dictum Street		Kankakee	Brunei Darussalam	Aiko	3	Stafford	59675	ID
-Ap #629-9258 In St.		Abilene	Saint Vincent and The Grenadines	Elvis	14	Blevins	19269	WY
-Ap #698-4255 Sodales Av.		Riverton	Ghana	Christine	4	Aguilar	24828	MA
-P.O. Box 305, 8335 Cras St.		Somersworth	Kazakhstan	Kenneth	5	Curry	36619	ME
-P.O. Box 806, 6212 Adipiscing, Road		Thibodaux	China	Jared	16	White	90172	KS
-P.O. Box 827, 1923 Ornare Avenue		Sierra Vista	Mali	Lillian	6	Nieves	12684	MA
-P.O. Box 937, 3415 Nulla Ave		Half Moon Bay	Canada	Lenore	20	Cooley	51967	OR
+1185 Per Ave		New Haven	USA	Jillian	10	Mckee	06510	CT
+324-4875 Vitae Av.		Burlington	USA	Denise	12	Dominguez	05401	VT
+5047 Eu Rd.		Hartford	USA	Damian	7	Donaldson	06103	CT
+6293 Enim, Ave		Waterbury	USA	Theodore	15	Gilliam	06702	CT
+7585 Magna. Ave		Augusta	USA	Adele	9	Holmes	04330	ME
+8869 Velit Rd.		Concord	USA	Ira	13	Dunn	03301	NH
+900-2273 Integer Avenue		Worcester	USA	Oren	1	Shaffer	01608	MA
+955-7635 Natoque St.		Portland	USA	Octavia	2	Burke	04101	ME
+Ap #361-1093 Vitae Street		Newport	USA	Hilary	18	Marks	02840	RI
+Ap #375-6798 Auctor St.		Stamford	USA	Mikayla	11	Knight	06901	CT
+Ap #458-4569 Sem. Ave		Lewiston	USA	Frances	19	Ellis	04240	ME
+Ap #467-9359 Ipsum Rd.		Keene	USA	Melyssa	17	Willis	03431	NH
+Ap #486-6702 Iaculis Road		Manchester	USA	Jordan	8	Woodward	03101	NH
+Ap #554-7132 Dictum Street		Providence	USA	Aiko	3	Stafford	02903	RI
+Ap #629-9258 In St.		Nashua	USA	Elvis	14	Blevins	03060	NH
+Ap #698-4255 Sodales Av.		Springfield	USA	Christine	4	Aguilar	01103	MA
+P.O. Box 305, 8335 Cras St.		Bangor	USA	Kenneth	5	Curry	04401	ME
+P.O. Box 806, 6212 Adipiscing, Road		Montpelier	USA	Jared	16	White	05602	VT
+P.O. Box 827, 1923 Ornare Avenue		Lowell	USA	Lillian	6	Nieves	01852	MA
+P.O. Box 937, 3415 Nulla Ave		Warwick	USA	Lenore	20	Cooley	02886	RI
 
 
 
@@ -80,6 +80,23 @@ AUTHORID	BOOKID	SOMEDATA
 9	4	NULL
 9	7	NULL
 9	10	NULL
+
+
+
+PUBLIC.BOOKS.BOOKEDITIONS                                               
+------------------------------------------------------------------------
+BOOKID	EDITIONFORMAT	ISBN
+1	Hardcover	9780000000011
+1	Paperback	9780000000028
+2	Hardcover	9780000000035
+
+
+
+PUBLIC.BOOKS.BOOKREVIEWS                                                
+------------------------------------------------------------------------
+BOOKID	EDITIONFORMAT	ID	RATING
+1	Hardcover	1	5
+2	Hardcover	2	4
 
 
 
@@ -206,6 +223,18 @@ PUBLIC.BOOKS.ΒΙΒΛΊΑ
 
 
 
+PUBLIC."PUBLISHER SALES".AUTHORS                                        
+------------------------------------------------------------------------
+CODE
+
+
+
+PUBLIC."PUBLISHER SALES"."Coupon %"                                     
+------------------------------------------------------------------------
+ID	"Share %"
+
+
+
 PUBLIC."PUBLISHER SALES".REGIONS                                        
 ------------------------------------------------------------------------
 CITY	COUNTRY	POSTALCODE	STATE
@@ -234,31 +263,25 @@ Woburn	USA	27392	NV
 
 PUBLIC."PUBLISHER SALES".SALES                                          
 ------------------------------------------------------------------------
-BOOKID	COUNTRY	COUPON_ID	PERIODENDDATE	POSTALCODE	SALESDATAID	TOTALAMOUNT
-1	USA	NULL	2001-07-18	13078	NULL	18257.0
-1	USA	NULL	2001-09-29	13078	NULL	14895.0
-2	USA	NULL	2002-04-30	17131	NULL	17887.0
-2	USA	NULL	2004-11-13	17131	NULL	16317.0
-3	USA	NULL	2004-08-28	20239	NULL	18747.0
-3	USA	NULL	2005-07-27	20239	NULL	6712.0
-4	USA	NULL	2005-12-24	24179	NULL	11103.0
-4	USA	NULL	2009-02-14	24179	NULL	5885.0
-5	USA	NULL	2001-12-02	26131	NULL	14798.0
-5	USA	NULL	2004-11-03	26131	NULL	15348.0
-6	USA	NULL	2003-12-28	13078	NULL	6083.0
-6	USA	NULL	2006-06-11	13078	NULL	7840.0
-7	USA	NULL	2000-03-08	17131	NULL	6951.0
-7	USA	NULL	2003-03-21	17131	NULL	18431.0
-8	USA	NULL	2008-03-29	20239	NULL	11013.0
-8	USA	NULL	2008-08-15	20239	NULL	17514.0
-9	USA	NULL	2000-05-16	24179	NULL	13595.0
-9	USA	NULL	2004-04-10	24179	NULL	14069.0
-10	USA	NULL	2000-09-20	26131	NULL	14476.0
-10	USA	NULL	2005-12-03	26131	NULL	17069.0
-
-
-
-PUBLIC."PUBLISHER SALES".SALESDATA                                      
-------------------------------------------------------------------------
-SALESDATAID	YEARLYAMOUNT
+BOOKID	COUNTRY	COUPON_ID	PERIODENDDATE	POSTALCODE	TOTALAMOUNT
+1	USA	NULL	2001-07-18	13078	18257.0
+1	USA	NULL	2001-09-29	13078	14895.0
+2	USA	NULL	2002-04-30	17131	17887.0
+2	USA	NULL	2004-11-13	17131	16317.0
+3	USA	NULL	2004-08-28	20239	18747.0
+3	USA	NULL	2005-07-27	20239	6712.0
+4	USA	NULL	2005-12-24	24179	11103.0
+4	USA	NULL	2009-02-14	24179	5885.0
+5	USA	NULL	2001-12-02	26131	14798.0
+5	USA	NULL	2004-11-03	26131	15348.0
+6	USA	NULL	2003-12-28	13078	6083.0
+6	USA	NULL	2006-06-11	13078	7840.0
+7	USA	NULL	2000-03-08	17131	6951.0
+7	USA	NULL	2003-03-21	17131	18431.0
+8	USA	NULL	2008-03-29	20239	11013.0
+8	USA	NULL	2008-08-15	20239	17514.0
+9	USA	NULL	2000-05-16	24179	13595.0
+9	USA	NULL	2004-04-10	24179	14069.0
+10	USA	NULL	2000-09-20	26131	14476.0
+10	USA	NULL	2005-12-03	26131	17069.0
 
