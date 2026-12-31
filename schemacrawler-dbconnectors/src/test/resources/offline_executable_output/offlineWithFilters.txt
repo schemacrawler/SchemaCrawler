@@ -32,23 +32,3 @@ FK_SALES_REGIONS                                      [non-unique index]
   POSTALCODE                        ascending                   
   COUNTRY                           ascending                   
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-

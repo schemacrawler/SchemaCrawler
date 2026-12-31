@@ -11,6 +11,7 @@ package schemacrawler.tools.ai.cli;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.not;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.CoreMatchers.startsWith;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasItem;
@@ -36,6 +37,7 @@ import java.sql.DriverManager;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
@@ -44,6 +46,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import schemacrawler.schema.Catalog;
+import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.Version;
 import schemacrawler.serialization.SnapshotFile;
 import schemacrawler.test.utility.WithTestDatabase;
@@ -334,6 +338,20 @@ public class ScaitoolsCommandLineTest {
   }
 
   @Test
+  @DisplayName("Running out of stack does not say to create the snapshot again")
+  public void smallStack() throws InterruptedException {
+    final Path deepFile = tempDir.resolve("deep.ser");
+    final Catalog catalog = ScaitoolsHelper.loadCatalog(snapshotFile);
+    addDeepAttribute(catalog.getTables().iterator().next());
+    saveWithLargeStack(new SnapshotFile(deepFile), catalog);
+
+    final Run run = run("--tool", "list", "--snapshot-file", deepFile.toString());
+
+    assertFailure(run, "-Xss");
+    assertThat(run.err(), not(containsString("--command=serialize")));
+  }
+
+  @Test
   @DisplayName("Arguments that cannot be used")
   public void badArguments() throws IOException {
     final Path unknownArgument = argumentsFile("{\"no_such_argument\": 1}");
@@ -398,6 +416,37 @@ public class ScaitoolsCommandLineTest {
     assertThat(run.exitCode(), is(1));
     assertThat(run.out(), is(""));
     assertThat(run.err(), startsWith("Unknown option"));
+  }
+
+  /** Adds an attribute that is too deep to serialize with a thread stack of the default size. */
+  private static void addDeepAttribute(final Table table) {
+    List<Object> list = new ArrayList<>();
+    for (int i = 0; i < 100_000; i++) {
+      final List<Object> outer = new ArrayList<>();
+      outer.add(list);
+      list = outer;
+    }
+    table.setAttribute("deep", list);
+  }
+
+  private static void saveWithLargeStack(final SnapshotFile snapshotFile, final Catalog catalog)
+      throws InterruptedException {
+    final AtomicReference<Throwable> failure = new AtomicReference<>();
+    final Thread thread =
+        new Thread(
+            null,
+            () -> {
+              try {
+                snapshotFile.save(catalog);
+              } catch (final Throwable e) {
+                failure.set(e);
+              }
+            },
+            "large-stack",
+            512L * 1024 * 1024);
+    thread.start();
+    thread.join();
+    assertThat(failure.get(), is(nullValue()));
   }
 
   private Path argumentsFile(final String json) throws IOException {

@@ -58,27 +58,6 @@ Used By Objects
 
 PUBLIC.BOOKS.BOOKAUTHORS                                         [table]
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-  SA --> OTHERUSER                                              
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
 
 
 PUBLIC.BOOKS.AUTHORSLIST                                          [view]
@@ -86,26 +65,6 @@ PUBLIC.BOOKS.AUTHORSLIST                                          [view]
   ID                                INTEGER                     
   FIRSTNAME                         VARCHAR(20)                 
   LASTNAME                          VARCHAR(20)                 
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
 
 
 
@@ -137,26 +96,6 @@ SYS_FK_10127                                          [non-unique index]
 Z_FK_AUTHOR                                           [non-unique index]
   AUTHORID                          ascending                   
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
 
 
 PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
@@ -187,26 +126,6 @@ Used By Objects
 
 PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
 
 
 PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
@@ -235,26 +154,6 @@ PK_BOOKREVIEWS                                            [unique index]
 FK_BOOKREVIEWS_EDITION                                [non-unique index]
   BOOKID                            ascending                   
   EDITIONFORMAT                     ascending                   
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
 
 
 
@@ -317,26 +216,6 @@ PUBLIC.BOOKS.BOOKS                                               [table]
 PUBLIC.BOOKS.CHAPTERS                                            [table]
 PUBLIC."PUBLISHER SALES".SALES                                   [table]
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
 
 
 PUBLIC.BOOKS."Celebrities"                                       [table]
@@ -363,26 +242,6 @@ Used By Objects
 
 PUBLIC.BOOKS."Celebrity Updates"                                 [table]
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
 
 
 PUBLIC.BOOKS."Celebrity Updates"                                 [table]
@@ -407,26 +266,6 @@ Indexes
 
 SYS_FK_10137                                          [non-unique index]
   "Celebrity Id"                    ascending                   
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
 
 
 
@@ -469,26 +308,6 @@ Used By Objects
 
 PUBLIC.BOOKS.CHAPTERS                                            [table]
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
 
 
 PUBLIC.BOOKS.COUPONS                                             [table]
@@ -508,26 +327,6 @@ Indexes
 
 PK_COUPONS                                                [unique index]
   ID                                ascending                   
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
 
 
 
@@ -557,26 +356,6 @@ PK_CUSTOMERDATA                                           [unique index]
 FK_CUSTOMER                                           [non-unique index]
   CUSTOMERID                        ascending                   
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
 
 
 PUBLIC.BOOKS.CUSTOMERS                                           [table]
@@ -604,26 +383,6 @@ PK_CUSTOMERS                                              [unique index]
 Used By Objects
 
 PUBLIC.BOOKS.CUSTOMERDATA                                        [table]
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
 
 
 
@@ -655,26 +414,6 @@ Used By Objects
 
 PUBLIC.BOOKS.ΒΙΒΛΊΑ                                              [table]
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
 
 
 PUBLIC.BOOKS.ΒΙΒΛΊΑ                                              [table]
@@ -701,26 +440,6 @@ PK_ΒΙΒΛΊΑ                                                 [unique index]
 
 FK_ΒΙΒΛΊΑ_PUBLISHERS                                  [non-unique index]
   ΕΚΔΌΤΗΣ                           ascending                   
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-INSERT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-SELECT                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> SA (grantable)                                    
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> SA (grantable)                                    
 
 
 
@@ -755,51 +474,11 @@ FK_PUBLICATION_JOIN                                   [non-unique index]
 FK_WRITER_JOIN                                        [non-unique index]
   WRITERID                          ascending                   
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
 
 
 PUBLIC.FOR_LINT."Global Counts"                                  [table]
 ------------------------------------------------------------------------
   "Global Count"                    INTEGER                     
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
 
 
 
@@ -848,26 +527,6 @@ PUBLIC.FOR_LINT.EXTRA_PK                                         [table]
 PUBLIC.FOR_LINT.PUBLICATIONWRITERS                               [table]
 PUBLIC.FOR_LINT.WRITERS                                          [table]
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
 
 
 PUBLIC.FOR_LINT.PUBLICATIONWRITERS                               [table]
@@ -890,26 +549,6 @@ FK_PUBLICATION                                        [non-unique index]
 
 FK_WRITER                                             [non-unique index]
   WRITERID                          ascending                   
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
 
 
 
@@ -939,26 +578,6 @@ FK_SELFREFERENCE                                      [non-unique index]
 Used By Objects
 
 PUBLIC.FOR_LINT.SELFREFERENCE                                    [table]
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
 
 
 
@@ -1034,26 +653,6 @@ PUBLIC.FOR_LINT.EXTRA_PK                                         [table]
 PUBLIC.FOR_LINT.PUBLICATIONS                                     [table]
 PUBLIC.FOR_LINT.PUBLICATIONWRITERS                               [table]
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
 
 
 PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
@@ -1069,26 +668,6 @@ Indexes
 
 PK_SALES_AUTHORS                                          [unique index]
   CODE                              ascending                   
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
 
 
 
@@ -1106,26 +685,6 @@ Indexes
 
 PK_COUPON                                                 [unique index]
   ID                                ascending                   
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
 
 
 
@@ -1158,26 +717,6 @@ Used By Objects
 
 PUBLIC."PUBLISHER SALES".SALES                                   [table]
 
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
 
 
 PUBLIC."PUBLISHER SALES".SALES                                   [table]
@@ -1206,26 +745,6 @@ FK_SALES_BOOK                                         [non-unique index]
 FK_SALES_REGIONS                                      [non-unique index]
   POSTALCODE                        ascending                   
   COUNTRY                           ascending                   
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
 
 
 
