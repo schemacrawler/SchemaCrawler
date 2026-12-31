@@ -9,6 +9,8 @@ BOOKS.AUTHORSLIST                                                 [view]
 BOOKS.BOOKAUTHORS                                                [table]
   Relationship between books and their authors, 
 along with the latest updated information
+BOOKS.BOOKEDITIONS                                               [table]
+BOOKS.BOOKREVIEWS                                                [table]
 BOOKS.BOOKS                                                      [table]
   Details for published books
 BOOKS."Celebrities"                                              [table]

@@ -8,6 +8,8 @@ Row Count
 BOOKS.AUTHORS                                                    20 rows
 BOOKS.AUTHORSLIST                                                20 rows
 BOOKS.BOOKAUTHORS                                                20 rows
+BOOKS.BOOKEDITIONS                                                3 rows
+BOOKS.BOOKREVIEWS                                                 2 rows
 BOOKS.BOOKS                                                      20 rows
 BOOKS."Celebrities"                                               5 rows
 BOOKS."Celebrity Updates"                                         5 rows

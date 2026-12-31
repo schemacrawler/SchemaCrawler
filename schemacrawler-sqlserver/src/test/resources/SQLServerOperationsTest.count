@@ -9,6 +9,8 @@ BOOKS.dbo.Authors                                                20 rows
 BOOKS.dbo.AuthorsCountries                                       20 rows
 BOOKS.dbo.AuthorsList                                            20 rows
 BOOKS.dbo.BookAuthors                                            20 rows
+BOOKS.dbo.BookEditions                                            3 rows
+BOOKS.dbo.BookReviews                                             2 rows
 BOOKS.dbo.Books                                                  20 rows
 BOOKS.dbo.Celebrities                                             5 rows
 BOOKS.dbo."Celebrity Updates"                                     5 rows

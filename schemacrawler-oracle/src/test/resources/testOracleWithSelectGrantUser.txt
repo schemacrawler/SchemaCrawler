@@ -56,7 +56,7 @@ END;
 
 Table Constraints
 
-CHECK_UPPERCASE_STATE                                 [check constraint]
+CK_AUTHORS_STATE                                      [check constraint]
   STATE                                                         
 
 SYS_C008752                                           [check constraint]
