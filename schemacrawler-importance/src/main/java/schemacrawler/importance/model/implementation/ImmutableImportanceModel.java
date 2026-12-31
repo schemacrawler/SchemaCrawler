@@ -30,24 +30,27 @@ import schemacrawler.vocabulary.Vocabulary;
 
 final class ImmutableImportanceModel implements ImportanceModel {
 
-  @Serial private static final long serialVersionUID = 6108374459027331956L;
+  @Serial private static final long serialVersionUID = -4207936851204417763L;
 
   private final Graph<DatabaseObjectVertexId, SchemaEdge> catalogGraph;
   private final List<TableCluster> tableClusters;
   private final Map<DatabaseObjectVertexId, DatabaseObject> objectsByVertexId;
   private final Set<DatabaseObjectVertexId> tableVertexIds;
+  private final Map<DatabaseObjectVertexId, TableImportance> tableImportance;
   private final Vocabulary vocabulary;
 
   ImmutableImportanceModel(
       final Graph<DatabaseObjectVertexId, SchemaEdge> catalogGraph,
       final Set<DatabaseObjectVertexId> tableVertexIds,
       final Map<DatabaseObjectVertexId, DatabaseObject> objectsByVertexId,
+      final Map<DatabaseObjectVertexId, TableImportance> tableImportance,
       final List<TableCluster> tableClusters,
       final Vocabulary vocabulary) {
     this.catalogGraph =
         new AsUnmodifiableGraph<>(requireNonNull(catalogGraph, "No catalog graph provided"));
     this.tableVertexIds = Collections.unmodifiableSet(new LinkedHashSet<>(tableVertexIds));
     this.objectsByVertexId = Map.copyOf(objectsByVertexId);
+    this.tableImportance = Map.copyOf(tableImportance);
     this.tableClusters = List.copyOf(tableClusters);
     this.vocabulary = requireNonNull(vocabulary, "No vocabulary provided");
   }
@@ -88,7 +91,9 @@ final class ImmutableImportanceModel implements ImportanceModel {
   @Override
   public Optional<TableImportance> lookupTableImportance(
       final DatabaseObjectVertexId tableVertexId) {
-    return lookupTableByVertexId(tableVertexId)
-        .map(table -> table.<TableImportance>getAttribute(TableImportance.class.getName()));
+    if (tableVertexId == null) {
+      return Optional.empty();
+    }
+    return Optional.ofNullable(tableImportance.get(tableVertexId));
   }
 }

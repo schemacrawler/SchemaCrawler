@@ -27,7 +27,8 @@ class TableImportanceInputsTest {
     final TableImportanceInputs inputs = new TableImportanceInputs();
 
     assertThat(
-        inputs.store(VertexUtility.createVertexId(new LightTable("ORPHAN")), 1), is(nullValue()));
+        inputs.tableImportance(VertexUtility.createVertexId(new LightTable("ORPHAN")), 1),
+        is(nullValue()));
   }
 
   @Test
@@ -39,10 +40,10 @@ class TableImportanceInputsTest {
 
     inputs.putInputs(table, metrics);
 
-    final var importance = inputs.store(vertexId, 1);
+    final var importance = inputs.tableImportance(vertexId, 1);
 
     assertThat(importance.importanceMetrics(), is(metrics));
-    assertThat(table.getAttribute(TableImportance.class.getName()), is(importance));
+    assertThat(table.getAttribute(TableImportance.class.getName()), is(nullValue()));
   }
 
   @Test
@@ -56,6 +57,6 @@ class TableImportanceInputsTest {
     inputs.putInputs(table, firstMetrics);
     inputs.putInputs(table, secondMetrics);
 
-    assertThat(inputs.store(vertexId, 1).importanceMetrics(), is(secondMetrics));
+    assertThat(inputs.tableImportance(vertexId, 1).importanceMetrics(), is(secondMetrics));
   }
 }

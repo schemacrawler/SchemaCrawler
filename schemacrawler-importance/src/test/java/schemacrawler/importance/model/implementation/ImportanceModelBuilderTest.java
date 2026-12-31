@@ -89,12 +89,7 @@ class ImportanceModelBuilderTest {
 
     assertThat(importanceModel.getCatalogGraph().vertexSet(), hasSize(1));
     assertThat(importanceModel.getTableVertexIds(), hasSize(1));
-    assertThat(
-        customers
-            .<TableImportance>getAttribute(TableImportance.class.getName())
-            .importanceMetrics()
-            .outDegree(),
-        is(0));
+    assertThat(importance(importanceModel, customers).importanceMetrics().outDegree(), is(0));
   }
 
   @Test
@@ -166,23 +161,10 @@ class ImportanceModelBuilderTest {
     assertThat(foreignKeyEdge.getReferenceKey(), is(foreignKey.key()));
     assertThat(importanceModel.getTableVertexIds(), hasSize(3));
     assertThat(importanceModel.getTableClusters(), hasSize(1));
+    assertThat(importance(importanceModel, orders).importanceMetrics().inDegree(), is(2));
+    assertThat(importance(importanceModel, orders).importanceMetrics().outDegree(), is(1));
     assertThat(
-        orders
-            .<TableImportance>getAttribute(TableImportance.class.getName())
-            .importanceMetrics()
-            .inDegree(),
-        is(2));
-    assertThat(
-        orders
-            .<TableImportance>getAttribute(TableImportance.class.getName())
-            .importanceMetrics()
-            .outDegree(),
-        is(1));
-    assertThat(
-        orders
-            .<TableImportance>getAttribute(TableImportance.class.getName())
-            .importanceMetrics()
-            .betweennessCentrality(),
+        importance(importanceModel, orders).importanceMetrics().betweennessCentrality(),
         greaterThan(0));
     verify(refreshOrders, never()).setAttribute(anyString(), any());
     verify(customerAlias, never()).setAttribute(anyString(), any());
@@ -229,20 +211,12 @@ class ImportanceModelBuilderTest {
     orders.addImportedForeignKey(new LightForeignKey("FK_ORDERS_CUSTOMERS", orders, customers));
 
     final Catalog catalog = catalog(List.of(customers, orders), List.of(), List.of());
-    ImportanceModelBuilder.builder(catalog).build();
+    final ImportanceModel importanceModel = ImportanceModelBuilder.builder(catalog).build();
 
-    assertThat(
-        customers.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore(),
-        greaterThanOrEqualTo(0));
-    assertThat(
-        customers.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore(),
-        lessThanOrEqualTo(100));
-    assertThat(
-        orders.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore(),
-        greaterThanOrEqualTo(0));
-    assertThat(
-        orders.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore(),
-        lessThanOrEqualTo(100));
+    assertThat(importance(importanceModel, customers).importanceScore(), greaterThanOrEqualTo(0));
+    assertThat(importance(importanceModel, customers).importanceScore(), lessThanOrEqualTo(100));
+    assertThat(importance(importanceModel, orders).importanceScore(), greaterThanOrEqualTo(0));
+    assertThat(importance(importanceModel, orders).importanceScore(), lessThanOrEqualTo(100));
   }
 
   @Test
@@ -264,10 +238,8 @@ class ImportanceModelBuilderTest {
     final Catalog catalog = catalog(List.of(customers, orders), List.of(), List.of());
 
     final ImportanceModel defaultModel = ImportanceModelBuilder.builder(catalog).build();
-    final int customersScore =
-        customers.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore();
-    final int ordersScore =
-        orders.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore();
+    final int customersScore = importance(defaultModel, customers).importanceScore();
+    final int ordersScore = importance(defaultModel, orders).importanceScore();
     final Vocabulary vocabulary =
         TestVocabularies.of(
             List.of(new VocabularyTerm("customers", "customer", 3)),
@@ -276,12 +248,12 @@ class ImportanceModelBuilderTest {
     final ImportanceModel explicitModel =
         ImportanceModelBuilder.builder(catalog).withVocabulary(vocabulary).build();
 
-    assertThat(
-        customers.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore(),
-        is(customersScore));
-    assertThat(
-        orders.<TableImportance>getAttribute(TableImportance.class.getName()).importanceScore(),
-        is(ordersScore));
+    assertThat(importance(explicitModel, customers).importanceScore(), is(customersScore));
+    assertThat(importance(explicitModel, orders).importanceScore(), is(ordersScore));
     assertThat(explicitModel.getTableClusters(), is(defaultModel.getTableClusters()));
+  }
+
+  private static TableImportance importance(final ImportanceModel model, final Table table) {
+    return model.lookupTableImportance(VertexUtility.createVertexId(table)).orElseThrow();
   }
 }

@@ -104,6 +104,7 @@ public final class LightImportanceModel implements ImportanceModel {
       return Optional.empty();
     }
     final Table table = optionalTableByVertexId.get();
-    return table.getAttribute(TableImportance.class.getName());
+    return Optional.ofNullable(
+        table.<TableImportance>getAttribute(TableImportance.class.getName()));
   }
 }

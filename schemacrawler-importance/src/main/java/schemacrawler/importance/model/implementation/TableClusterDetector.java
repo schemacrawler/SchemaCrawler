@@ -36,27 +36,31 @@ final class TableClusterDetector {
 
   static List<TableCluster> detectClusters(
       final Graph<DatabaseObjectVertexId, SchemaEdge> tableSubgraph,
-      final Map<DatabaseObjectVertexId, Table> tablesByVertexId) {
+      final Map<DatabaseObjectVertexId, Table> tablesByVertexId,
+      final Map<DatabaseObjectVertexId, TableImportance> tableImportance) {
     requireNonNull(tableSubgraph, "No table graph provided");
     requireNonNull(tablesByVertexId, "No table vertex ID map provided");
+    requireNonNull(tableImportance, "No table importance provided");
 
     if (tableSubgraph.vertexSet().isEmpty()) {
       return List.of();
     }
 
-    final List<TableCluster> tableClusters = createTableClusters(tableSubgraph, tablesByVertexId);
-    return sortTableClusters(tableClusters, tablesByVertexId);
+    final List<TableCluster> tableClusters =
+        createTableClusters(tableSubgraph, tablesByVertexId, tableImportance);
+    return sortTableClusters(tableClusters, tablesByVertexId, tableImportance);
   }
 
   private static TableCluster createTableCluster(
       final Set<DatabaseObjectVertexId> cluster,
-      final Map<DatabaseObjectVertexId, Table> tablesByVertexId) {
+      final Map<DatabaseObjectVertexId, Table> tablesByVertexId,
+      final Map<DatabaseObjectVertexId, TableImportance> tableImportance) {
     // Sorting establishes both the anchor and deterministic member output.
     final List<DatabaseObjectVertexId> sortedMembers = new ArrayList<>(cluster);
     sortedMembers.sort(
         Comparator.comparingInt(
                 (final DatabaseObjectVertexId vertexId) ->
-                    getImportanceScore(vertexId, tablesByVertexId))
+                    getImportanceScore(vertexId, tableImportance))
             .reversed()
             .thenComparing(vertexId -> getTableFullName(vertexId, tablesByVertexId)));
     final DatabaseObjectVertexId anchorVertexId = sortedMembers.get(0);
@@ -68,14 +72,15 @@ final class TableClusterDetector {
 
   private static List<TableCluster> createTableClusters(
       final Graph<DatabaseObjectVertexId, SchemaEdge> tableSubgraph,
-      final Map<DatabaseObjectVertexId, Table> tablesByVertexId) {
+      final Map<DatabaseObjectVertexId, Table> tablesByVertexId,
+      final Map<DatabaseObjectVertexId, TableImportance> tableImportance) {
     final ClusteringAlgorithm.Clustering<DatabaseObjectVertexId> clustering =
         new LabelPropagationClustering<>(tableSubgraph, 100, new Random(0)).getClustering();
 
     final List<TableCluster> tableClusters = new ArrayList<>();
     for (final Set<DatabaseObjectVertexId> cluster : clustering.getClusters()) {
       if (cluster != null && cluster.size() >= MIN_CLUSTER_SIZE) {
-        tableClusters.add(createTableCluster(cluster, tablesByVertexId));
+        tableClusters.add(createTableCluster(cluster, tablesByVertexId, tableImportance));
       }
     }
     return tableClusters;
@@ -83,15 +88,9 @@ final class TableClusterDetector {
 
   private static int getImportanceScore(
       final DatabaseObjectVertexId vertexId,
-      final Map<DatabaseObjectVertexId, Table> tablesByVertexId) {
-    final Table table = tablesByVertexId.get(vertexId);
-    if (table != null) {
-      final TableImportance importance = table.getAttribute(TableImportance.class.getName());
-      if (importance != null) {
-        return importance.importanceScore();
-      }
-    }
-    return 0;
+      final Map<DatabaseObjectVertexId, TableImportance> tableImportance) {
+    final TableImportance importance = tableImportance.get(vertexId);
+    return importance == null ? 0 : importance.importanceScore();
   }
 
   private static String getTableFullName(
@@ -106,12 +105,13 @@ final class TableClusterDetector {
 
   private static List<TableCluster> sortTableClusters(
       final List<TableCluster> tableClusters,
-      final Map<DatabaseObjectVertexId, Table> tablesByVertexId) {
+      final Map<DatabaseObjectVertexId, Table> tablesByVertexId,
+      final Map<DatabaseObjectVertexId, TableImportance> tableImportance) {
     final List<TableCluster> sortedTableClusters = new ArrayList<>(tableClusters);
     sortedTableClusters.sort(
         Comparator.comparingInt(
                 (final TableCluster tableCluster) ->
-                    getImportanceScore(tableCluster.anchorVertexId(), tablesByVertexId))
+                    getImportanceScore(tableCluster.anchorVertexId(), tableImportance))
             .reversed()
             .thenComparing(
                 tableCluster -> getTableFullName(tableCluster.anchorVertexId(), tablesByVertexId)));

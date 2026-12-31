@@ -51,7 +51,8 @@ final class TableImportanceInputs {
         vertexId, new TableImportanceInput(table, tableTraits, tableCounts, importanceMetrics));
   }
 
-  TableImportance store(final DatabaseObjectVertexId vertexId, final Integer importanceScore) {
+  TableImportance tableImportance(
+      final DatabaseObjectVertexId vertexId, final Integer importanceScore) {
     requireNonNull(vertexId, "No vertex ID provided");
     requireNonNull(importanceScore, "No importance score provided");
 
@@ -60,14 +61,10 @@ final class TableImportanceInputs {
       return null;
     }
 
-    final TableImportance tableImportance =
-        new TableImportance(
-            importanceScore,
-            tableInputs.importanceMetrics(),
-            tableInputs.tableTraits(),
-            tableInputs.tableCounts());
-    tableInputs.table().setAttribute(TableImportance.class.getName(), tableImportance);
-
-    return tableImportance;
+    return new TableImportance(
+        importanceScore,
+        tableInputs.importanceMetrics(),
+        tableInputs.tableTraits(),
+        tableInputs.tableCounts());
   }
 }

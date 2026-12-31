@@ -11,6 +11,7 @@ package schemacrawler.importance.model.implementation;
 import static java.util.Objects.requireNonNull;
 
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -21,6 +22,7 @@ import schemacrawler.importance.model.DatabaseObjectVertexId;
 import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.importance.model.SchemaEdge;
 import schemacrawler.importance.model.TableCluster;
+import schemacrawler.importance.model.TableImportance;
 import schemacrawler.importance.model.TableImportanceMetrics;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Routine;
@@ -95,15 +97,17 @@ public final class ImportanceModelBuilder implements Builder<ImportanceModel> {
 
     final Map<DatabaseObjectVertexId, Integer> importanceScores =
         ImportanceScoreCalculator.calculate(inputs);
+    final Map<DatabaseObjectVertexId, TableImportance> tableImportance = new LinkedHashMap<>();
     for (final Entry<DatabaseObjectVertexId, Integer> entry : importanceScores.entrySet()) {
-      inputs.store(entry.getKey(), entry.getValue());
+      tableImportance.put(entry.getKey(), inputs.tableImportance(entry.getKey(), entry.getValue()));
     }
 
     // Table cluster affinity is direction-independent, unlike schema dependencies
     final Graph<DatabaseObjectVertexId, SchemaEdge> tableSubgraph =
         new AsUndirectedGraph<>(assembly.tableSubgraph());
     final List<TableCluster> tableClusters =
-        TableClusterDetector.detectClusters(tableSubgraph, assembly.tablesByVertexId());
+        TableClusterDetector.detectClusters(
+            tableSubgraph, assembly.tablesByVertexId(), tableImportance);
 
     final Vocabulary modelVocabulary =
         vocabulary != null ? vocabulary : VocabularyBuilder.builder(catalog).build();
@@ -112,6 +116,7 @@ public final class ImportanceModelBuilder implements Builder<ImportanceModel> {
         assembly.catalogGraph(),
         assembly.tableVertexIds(),
         assembly.objectsByVertexId(),
+        tableImportance,
         tableClusters,
         modelVocabulary);
   }
