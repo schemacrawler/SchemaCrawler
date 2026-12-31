@@ -24,6 +24,7 @@ import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.importance.model.SchemaEdge;
 import schemacrawler.importance.model.TableCluster;
 import schemacrawler.importance.model.TableImportance;
+import schemacrawler.importance.model.VertexUtility;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Table;
 import schemacrawler.vocabulary.Vocabulary;
@@ -95,5 +96,13 @@ final class ImmutableImportanceModel implements ImportanceModel {
       return Optional.empty();
     }
     return Optional.ofNullable(tableImportance.get(tableVertexId));
+  }
+
+  @Override
+  public Optional<TableImportance> lookupTableImportance(final Table table) {
+    if (table == null) {
+      return Optional.empty();
+    }
+    return lookupTableImportance(VertexUtility.createVertexId(table));
   }
 }

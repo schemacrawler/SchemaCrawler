@@ -18,6 +18,7 @@ import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.importance.model.SchemaEdge;
 import schemacrawler.importance.model.TableCluster;
 import schemacrawler.importance.model.TableImportance;
+import schemacrawler.importance.model.VertexUtility;
 import schemacrawler.schema.ConceptualObjectType;
 import schemacrawler.schema.DatabaseObject;
 import schemacrawler.schema.Table;
@@ -106,5 +107,13 @@ public final class LightImportanceModel implements ImportanceModel {
     final Table table = optionalTableByVertexId.get();
     return Optional.ofNullable(
         table.<TableImportance>getAttribute(TableImportance.class.getName()));
+  }
+
+  @Override
+  public Optional<TableImportance> lookupTableImportance(final Table table) {
+    if (table == null) {
+      return Optional.empty();
+    }
+    return lookupTableImportance(VertexUtility.createVertexId(table));
   }
 }

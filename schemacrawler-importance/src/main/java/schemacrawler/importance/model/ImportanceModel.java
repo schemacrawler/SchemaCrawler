@@ -38,4 +38,7 @@ public interface ImportanceModel extends Serializable {
   Optional<Table> lookupTableByVertexId(DatabaseObjectVertexId tableVertexId);
 
   Optional<TableImportance> lookupTableImportance(DatabaseObjectVertexId tableVertexId);
+
+  /** Looks up the importance of a table, or empty if the table is not in this model. */
+  Optional<TableImportance> lookupTableImportance(Table table);
 }
