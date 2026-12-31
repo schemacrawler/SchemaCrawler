@@ -53,9 +53,9 @@ UPDATE BOOKS.PUBLISHERS SET PUBLISHER='Jacob'WHERE PUBLISHER='John'
 
 Table Constraints
 
-CHECK_UPPERCASE_STATE                                 [check constraint]
+CK_AUTHORS_STATE                                      [check constraint]
   STATE                                                         
-BOOKS.AUTHORS.STATE=UPPER(BOOKS.AUTHORS.STATE)
+(BOOKS.AUTHORS.STATE) IN (('CT'),('MA'),('ME'),('NH'),('RI'),('VT'))
 
 SYS_CT_10105                                          [check constraint]
   ID                                                            
@@ -99,6 +99,9 @@ Foreign Keys
 SYS_FK_10127                               [foreign key, with no action]
   ID <--(1..many) PUBLIC.BOOKS.BOOKAUTHORS.BOOKID                              
 
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  ID <--(1..many) PUBLIC.BOOKS.BOOKEDITIONS.BOOKID                              
+
 FK_PREVIOUSEDITION                         [foreign key, with no action]
   ID <--(0..1) PREVIOUSEDITIONID                                
 
@@ -123,6 +126,14 @@ Table Constraints
 
 U_PREVIOUSEDITION                                    [unique constraint]
   PREVIOUSEDITIONID                                             
+
+CK_BOOKS_PRICE_MAX                                    [check constraint]
+  PRICE                                                         
+BOOKS.BOOKS.PRICE<1000
+
+CK_BOOKS_PRICE_MIN                                    [check constraint]
+  PRICE                                                         
+BOOKS.BOOKS.PRICE>0
 
 SYS_CT_10112                                          [check constraint]
   ID                                                            

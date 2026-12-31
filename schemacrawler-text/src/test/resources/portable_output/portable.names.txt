@@ -113,6 +113,87 @@ Table Constraints
 
 
 
+BOOKEDITIONS                                                     [table]
+------------------------------------------------------------------------
+  ISBN                              VARCHAR(13) NOT NULL        
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BOOKID (1..many)--> BOOKS.ID                                  
+
+                                           [foreign key, with no action]
+  BOOKID <--(1..many) BOOKREVIEWS.BOOKID                              
+  EDITIONFORMAT <--(1..many) BOOKREVIEWS.EDITIONFORMAT                              
+
+Indexes
+
+                                                          [unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+                                                      [non-unique index]
+  BOOKID                            ascending                   
+
+Table Constraints
+
+                                                     [unique constraint]
+  BOOKID                                                        
+  EDITIONFORMAT                                                 
+
+                                                      [check constraint]
+  ISBN                                                          
+
+                                                      [check constraint]
+  BOOKID                                                        
+
+                                                      [check constraint]
+  EDITIONFORMAT                                                 
+
+
+
+BOOKREVIEWS                                                      [table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+  RATING                            INTEGER                     
+
+Primary Key
+
+                                                           [primary key]
+  ID                                                            
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BOOKID (1..many)--> BOOKEDITIONS.BOOKID                              
+  EDITIONFORMAT (1..many)--> BOOKEDITIONS.EDITIONFORMAT                              
+
+Indexes
+
+                                                          [unique index]
+  ID                                ascending                   
+
+                                                      [non-unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+Table Constraints
+
+                                                      [check constraint]
+  ID                                                            
+
+                                                      [check constraint]
+  BOOKID                                                        
+
+                                                      [check constraint]
+  EDITIONFORMAT                                                 
+
+
+
 BOOKS                                                            [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -145,6 +226,9 @@ Foreign Keys
   ID <--(1..many) BOOKAUTHORS.BOOKID                              
 
                                            [foreign key, with no action]
+  ID <--(1..many) BOOKEDITIONS.BOOKID                              
+
+                                           [foreign key, with no action]
   ID <--(1..many) CHAPTERS.BOOKID                               
 
                                            [foreign key, with no action]
@@ -165,6 +249,12 @@ Table Constraints
 
                                                      [unique constraint]
   PREVIOUSEDITIONID                                             
+
+                                                      [check constraint]
+  PRICE                                                         
+
+                                                      [check constraint]
+  PRICE                                                         
 
                                                       [check constraint]
   ID                                                            
@@ -272,7 +362,16 @@ Indexes
 Table Constraints
 
                                                       [check constraint]
+  CITEDCHAPTERNUMBER                                            
+
+                                                      [check constraint]
   BOOKID                                                        
+
+                                                      [check constraint]
+  CHAPTERNUMBER                                                 
+
+                                                      [check constraint]
+  CHAPTERNUMBER                                                 
 
                                                       [check constraint]
   CHAPTERNUMBER                                                 
@@ -439,6 +538,49 @@ Table Constraints
 
 
 
+AUTHORS                                                          [table]
+------------------------------------------------------------------------
+  CODE                              VARCHAR(5) NOT NULL         
+
+Primary Key
+
+                                                           [primary key]
+  CODE                                                          
+
+Indexes
+
+                                                          [unique index]
+  CODE                              ascending                   
+
+Table Constraints
+
+                                                      [check constraint]
+  CODE                                                          
+
+
+
+"Coupon %"                                                       [table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  "Share %"                         INTEGER                     
+
+Primary Key
+
+                                                           [primary key]
+  ID                                                            
+
+Indexes
+
+                                                          [unique index]
+  ID                                ascending                   
+
+Table Constraints
+
+                                                      [check constraint]
+  ID                                                            
+
+
+
 REGIONS                                                          [table]
 ------------------------------------------------------------------------
   CITY                              VARCHAR(50) NOT NULL        
@@ -488,7 +630,6 @@ SALES                                                            [table]
   COUPON_ID                         INTEGER                     
   PERIODENDDATE                     DATE                        
   TOTALAMOUNT                       DOUBLE(64, 0)               
-  SALESDATAID                       INTEGER                     
 
 Foreign Keys
 
@@ -499,9 +640,6 @@ Foreign Keys
   POSTALCODE (1..many)--> REGIONS.POSTALCODE                              
   COUNTRY (1..many)--> REGIONS.COUNTRY                              
 
-                                           [foreign key, with no action]
-  SALESDATAID (0..many)--> SALESDATA.SALESDATAID                              
-
 Indexes
 
                                                       [non-unique index]
@@ -511,9 +649,6 @@ Indexes
   POSTALCODE                        ascending                   
   COUNTRY                           ascending                   
 
-                                                      [non-unique index]
-  SALESDATAID                       ascending                   
-
 Table Constraints
 
                                                       [check constraint]
@@ -521,28 +656,6 @@ Table Constraints
 
                                                       [check constraint]
   COUNTRY                                                       
-
-
-
-SALESDATA                                                        [table]
-------------------------------------------------------------------------
-  SALESDATAID                       INTEGER                     
-  YEARLYAMOUNT                      DOUBLE(64, 0)               
-
-Foreign Keys
-
-                                           [foreign key, with no action]
-  SALESDATAID <--(0..many) SALES.SALESDATAID                              
-
-Indexes
-
-                                                          [unique index]
-  SALESDATAID                       ascending                   
-
-Table Constraints
-
-                                                     [unique constraint]
-  SALESDATAID                                                   
 
 
 

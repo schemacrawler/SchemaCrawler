@@ -127,6 +127,22 @@ along with the latest updated information
 
 
 
+### BOOKEDITIONS (table)
+
+### Columns
+- ISBN (VARCHAR)
+- *BOOKID* (INTEGER)
+- EDITIONFORMAT (VARCHAR)
+
+### Indexes
+- UQ_BOOKEDITIONS ("BOOKID", "EDITIONFORMAT") (unique index)
+- FK_BOOKEDITIONS_BOOK ("BOOKID")
+
+### Foreign Keys
+- FK_BOOKEDITIONS_BOOK (("BOOKID") (1..many)--> ("ID"))
+
+
+
 ### Celebrity Updates (table)
 
 ### Columns
@@ -199,6 +215,25 @@ along with the latest updated information
 
 
 
+### BOOKREVIEWS (table)
+
+### Columns
+- **ID** (INTEGER)
+- *BOOKID* (INTEGER)
+- *EDITIONFORMAT* (VARCHAR)
+- RATING (INTEGER)
+
+### Primary Key
+- PK_BOOKREVIEWS ("ID")
+
+### Indexes
+- FK_BOOKREVIEWS_EDITION ("BOOKID", "EDITIONFORMAT")
+
+### Foreign Keys
+- FK_BOOKREVIEWS_EDITION (("BOOKID", "EDITIONFORMAT") (1..many)--> ("BOOKID", "EDITIONFORMAT"))
+
+
+
 ### AUTHORSLIST (view)
 
 ### Columns
@@ -209,6 +244,27 @@ along with the latest updated information
 
 
 ## PUBLIC."PUBLISHER SALES"
+
+### AUTHORS (table)
+
+### Columns
+- **CODE** (VARCHAR)
+
+### Primary Key
+- PK_SALES_AUTHORS ("CODE")
+
+
+
+### Coupon % (table)
+
+### Columns
+- **ID** (INTEGER)
+- Share % (INTEGER)
+
+### Primary Key
+- PK_COUPON ("ID")
+
+
 
 ### REGIONS (table)
 
@@ -223,17 +279,6 @@ along with the latest updated information
 
 
 
-### SALESDATA (table)
-
-### Columns
-- SALESDATAID (INTEGER)
-- YEARLYAMOUNT (DOUBLE)
-
-### Indexes
-- UQ_CUSTOMERS ("SALESDATAID") (unique index)
-
-
-
 ### SALES (table)
 
 ### Columns
@@ -243,17 +288,14 @@ along with the latest updated information
 - COUPON_ID (INTEGER)
 - PERIODENDDATE (DATE)
 - TOTALAMOUNT (DOUBLE)
-- *SALESDATAID* (INTEGER)
 
 ### Indexes
 - FK_SALES_BOOK ("BOOKID")
 - FK_SALES_REGIONS ("POSTALCODE", "COUNTRY")
-- FK_SALES_SALESDATA ("SALESDATAID")
 
 ### Foreign Keys
 - FK_SALES_BOOK (("BOOKID") (0..many)--> ("ID"))
 - FK_SALES_REGIONS (("POSTALCODE", "COUNTRY") (1..many)--> ("POSTALCODE", "COUNTRY"))
-- FK_SALES_SALESDATA (("SALESDATAID") (0..many)--> ("SALESDATAID"))
 
 
 

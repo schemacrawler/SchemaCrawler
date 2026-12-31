@@ -45,6 +45,24 @@ PUBLIC.BOOKS.BOOKAUTHORS                                         [table]
 
 
 
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
+------------------------------------------------------------------------
+
+                                                          [lint, medium]
+	message A 1	
+	message B 2	
+
+
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+------------------------------------------------------------------------
+
+                                                          [lint, medium]
+	message A 1	
+	message B 2	
+
+
+
 PUBLIC.BOOKS.BOOKS                                               [table]
 ------------------------------------------------------------------------
 
@@ -128,6 +146,23 @@ PUBLIC.FOR_LINT.SELFREFERENCE                                    [table]
 
                                                         [lint, critical]
 	foreign key self-references primary key	PUBLIC.FOR_LINT.SELFREFERENCE.FK_SELFREFERENCE
+
+
+
+PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
+------------------------------------------------------------------------
+
+                                                          [lint, medium]
+	single column	
+
+
+
+PUBLIC."PUBLISHER SALES"."Coupon %"                              [table]
+------------------------------------------------------------------------
+
+                                                          [lint, medium]
+	spaces in name, or reserved word	
+	spaces in name, or reserved word	Share %
 
 
 

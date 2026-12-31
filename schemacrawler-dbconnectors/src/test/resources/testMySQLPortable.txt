@@ -82,6 +82,58 @@ Indexes
 
 
 
+bookeditions                                                     [table]
+------------------------------------------------------------------------
+  ISBN                              VARCHAR(13) NOT NULL        
+  `BookId`                          INTEGER NOT NULL            
+  `EditionFormat`                   VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+                                            [foreign key, with restrict]
+  `BookId` (1..many)--> books.`Id`                              
+
+                                            [foreign key, with restrict]
+  `BookId` <--(1..many) bookreviews.`BookId`                              
+  `EditionFormat` <--(1..many) bookreviews.`EditionFormat`                              
+
+Indexes
+
+                                                          [unique index]
+  `BookId`                          ascending                   
+  `EditionFormat`                   ascending                   
+
+
+
+bookreviews                                                      [table]
+------------------------------------------------------------------------
+  `Id`                              INTEGER NOT NULL            
+  `BookId`                          INTEGER NOT NULL            
+  `EditionFormat`                   VARCHAR(10) NOT NULL        
+  `Rating`                          INTEGER                     
+
+Primary Key
+
+                                                           [primary key]
+  `Id`                                                          
+
+Foreign Keys
+
+                                            [foreign key, with restrict]
+  `BookId` (1..many)--> bookeditions.`BookId`                              
+  `EditionFormat` (1..many)--> bookeditions.`EditionFormat`                              
+
+Indexes
+
+                                                          [unique index]
+  `Id`                              ascending                   
+
+                                                      [non-unique index]
+  `BookId`                          ascending                   
+  `EditionFormat`                   ascending                   
+
+
+
 books                                                            [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -112,6 +164,9 @@ Foreign Keys
 
                                             [foreign key, with restrict]
   `Id` <--(1..many) bookauthors.`BookId`                              
+
+                                            [foreign key, with restrict]
+  `Id` <--(1..many) bookeditions.`BookId`                              
 
                                             [foreign key, with restrict]
   `Id` <--(1..many) chapters.`BookId`                              

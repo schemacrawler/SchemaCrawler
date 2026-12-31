@@ -33,6 +33,16 @@ along with the latest updated information
 
 
 
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
+------------------------------------------------------------------------
+
+
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+------------------------------------------------------------------------
+
+
+
 PUBLIC.BOOKS.BOOKS                                               [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -111,17 +121,22 @@ PUBLIC.FOR_LINT.WRITERS                                          [table]
 
 
 
+PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
+------------------------------------------------------------------------
+
+
+
+PUBLIC."PUBLISHER SALES"."Coupon %"                              [table]
+------------------------------------------------------------------------
+
+
+
 PUBLIC."PUBLISHER SALES".REGIONS                                 [table]
 ------------------------------------------------------------------------
 
 
 
 PUBLIC."PUBLISHER SALES".SALES                                   [table]
-------------------------------------------------------------------------
-
-
-
-PUBLIC."PUBLISHER SALES".SALESDATA                               [table]
 ------------------------------------------------------------------------
 
 

@@ -88,7 +88,7 @@ public class ShaclValidationTest {
             BASE,
             getCatalog(connectionSource.get(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel));
     addAllowedValues(model, SALES_SCHEMA + "REGIONS#CITY", "Boston", "Paris", "Cambridge");
-    addAllowedValues(model, SALES_SCHEMA + "SALES#SALESDATAID", "1", "2");
+    addAllowedValues(model, SALES_SCHEMA + "SALES#COUPON_ID", "1", "2");
     shapes = Shapes.parse(model);
   }
 
@@ -177,9 +177,9 @@ public class ShaclValidationTest {
 
   @Test
   public void missingNullableEnumValueIsAllowed() {
-    // The sale has no SALESDATAID, BOOKID and COUPON_ID triples, since those are
+    // The sale has no BOOKID and COUPON_ID triples, since those are
     // NULL
-    assertThat(CONFORMING.contains("SALESDATAID"), is(false));
+    assertThat(CONFORMING.contains("COUPON_ID"), is(false));
     assertThat(violations(CONFORMING), is(Map.of()));
   }
 

@@ -65,7 +65,7 @@ public class NoConnectionFunctionsTest {
             case "diagram" -> "{\"diagram_type\":\"MERMAID\"}";
             case "list_members_of_tables" -> "{\"member_type\":\"COLUMNS\"}";
             case "table_path" ->
-                "{\"source_table_name\":\".*\\\\.BOOKAUTHORS\",\"target_table_name\":\".*\\\\.AUTHORS\"}";
+                "{\"source_table_name\":\".*\\\\.BOOKAUTHORS\",\"target_table_name\":\".*BOOKS\\\\.AUTHORS\"}";
             default -> "{}";
           };
 

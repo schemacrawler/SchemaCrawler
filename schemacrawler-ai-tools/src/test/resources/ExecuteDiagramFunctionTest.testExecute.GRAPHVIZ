@@ -146,4 +146,23 @@ along with the latest updated information</td>
   "bookauthors_ead84c5d":"bookid_e54f6507.start":w -> "id_a0284c53":e [label=<SYS_FK_10121> style="solid" dir="both" arrowhead="teetee" arrowtail="crowtee"];
 
 
+  /* PUBLIC."PUBLISHER SALES".AUTHORS -=-=-=-=-=-=-=-=-=-=-=-=-=- */
+  "authors_74b0b408" [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" color="#888888">
+	<tr>
+		<td colspan='2' bgcolor='#F2D6C2' align='left'><b><i>PUBLIC."PUBLISHER SALES".AUTHORS</i></b></td>
+		<td bgcolor='#F2D6C2' align='right'>[table]</td>
+	</tr>
+	<tr>
+		<td port='code_218572e5.start' align='left'><b><i>CODE</i></b></td>
+		<td align='left'> </td>
+		<td port='code_218572e5.end' align='left'>VARCHAR(5) NOT NULL</td>
+	</tr>
+      </table>
+    >
+  ];
+
+
+
 }

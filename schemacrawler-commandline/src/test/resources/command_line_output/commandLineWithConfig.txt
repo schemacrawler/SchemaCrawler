@@ -5,6 +5,41 @@ Tables
 
 
 
+BOOKEDITIONS                                                     [table]
+------------------------------------------------------------------------
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  BOOKID (1..many)--> BOOKS.ID                                  
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID <--(1..many) BOOKREVIEWS.BOOKID                              
+  EDITIONFORMAT <--(1..many) BOOKREVIEWS.EDITIONFORMAT                              
+
+
+
+BOOKREVIEWS                                                      [table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Primary Key
+
+PK_BOOKREVIEWS                                             [primary key]
+  ID                                                            
+
+Foreign Keys
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID (1..many)--> BOOKEDITIONS.BOOKID                              
+  EDITIONFORMAT (1..many)--> BOOKEDITIONS.EDITIONFORMAT                              
+
+
+
 BOOKS                                                            [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -21,6 +56,9 @@ Foreign Keys
 
 FK_PREVIOUSEDITION                         [foreign key, with no action]
   ID <--(0..1) PREVIOUSEDITIONID                                
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  ID <--(1..many) BOOKEDITIONS.BOOKID                              
 
 SYS_FK_10127                               [foreign key, with no action]
   ID <-- BOOKAUTHORS.BOOKID                                     

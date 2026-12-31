@@ -56,6 +56,28 @@ PUBLIC.BOOKS.BOOKAUTHORS                                         [table]
 
 
 
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
+------------------------------------------------------------------------
+
+                                                            [lint, high]
+	redundant index	PUBLIC.BOOKS.BOOKEDITIONS.FK_BOOKEDITIONS_BOOK
+	no primary key	
+	primary key should not be a surrogate	
+                                                             [lint, low]
+	should have remarks	
+	should have remarks	ISBN, BOOKID, EDITIONFORMAT
+
+
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+------------------------------------------------------------------------
+
+                                                             [lint, low]
+	should have remarks	
+	should have remarks	ID, BOOKID, EDITIONFORMAT, RATING
+
+
+
 PUBLIC.BOOKS.BOOKS                                               [table]
 ------------------------------------------------------------------------
 
@@ -266,6 +288,31 @@ PUBLIC.FOR_LINT.WRITERS                                          [table]
 
 
 
+PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
+------------------------------------------------------------------------
+
+                                                          [lint, medium]
+	no non-nullable data columns	
+	single column	
+                                                             [lint, low]
+	should have remarks	
+	should have remarks	CODE
+
+
+
+PUBLIC."PUBLISHER SALES"."Coupon %"                              [table]
+------------------------------------------------------------------------
+
+                                                          [lint, medium]
+	no non-nullable data columns	
+	spaces in name, or reserved word	
+	spaces in name, or reserved word	Share %
+                                                             [lint, low]
+	should have remarks	
+	should have remarks	ID, Share %
+
+
+
 PUBLIC."PUBLISHER SALES".REGIONS                                 [table]
 ------------------------------------------------------------------------
 
@@ -286,20 +333,5 @@ PUBLIC."PUBLISHER SALES".SALES                                   [table]
 	primary key should not be a surrogate	
                                                              [lint, low]
 	should have remarks	
-	should have remarks	POSTALCODE, COUNTRY, BOOKID, COUPON_ID, PERIODENDDATE, TOTALAMOUNT, SALESDATAID
-
-
-
-PUBLIC."PUBLISHER SALES".SALESDATA                               [table]
-------------------------------------------------------------------------
-
-                                                            [lint, high]
-	no primary key	
-	primary key should not be a surrogate	
-                                                          [lint, medium]
-	unique index with nullable columns	PUBLIC."PUBLISHER SALES".SALESDATA.UQ_CUSTOMERS
-	no non-nullable data columns	
-                                                             [lint, low]
-	should have remarks	
-	should have remarks	SALESDATAID, YEARLYAMOUNT
+	should have remarks	POSTALCODE, COUNTRY, BOOKID, COUPON_ID, PERIODENDDATE, TOTALAMOUNT
 

@@ -108,6 +108,60 @@ Indexes
 
 
 
+BookEditions                                                     [table]
+------------------------------------------------------------------------
+  ISBN                              VARCHAR(13) NOT NULL        
+  BookId                            INTEGER NOT NULL            
+  EditionFormat                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BookId (1..many)--> Books.Id                                  
+
+                                           [foreign key, with no action]
+  BookId <--(1..many) BookReviews.BookId                              
+  EditionFormat <--(1..many) BookReviews.EditionFormat                              
+
+Indexes
+
+                                                          [unique index]
+  BookId                            ascending                   
+  EditionFormat                     ascending                   
+
+Table Constraints
+
+                                                     [unique constraint]
+  BookId                                                        
+  EditionFormat                                                 
+
+
+
+BookReviews                                                      [table]
+------------------------------------------------------------------------
+  Id                                INTEGER NOT NULL            
+  BookId                            INTEGER NOT NULL            
+  EditionFormat                     VARCHAR(10) NOT NULL        
+  Rating                            INTEGER                     
+
+Primary Key
+
+                                                           [primary key]
+  Id                                                            
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BookId (1..many)--> BookEditions.BookId                              
+  EditionFormat (1..many)--> BookEditions.EditionFormat                              
+
+Indexes
+
+                                                [unique clustered index]
+  Id                                ascending                   
+
+
+
 Books                                                            [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -140,6 +194,9 @@ Foreign Keys
   Id <--(1..many) BookAuthors.BookId                              
 
                                            [foreign key, with no action]
+  Id <--(1..many) BookEditions.BookId                              
+
+                                           [foreign key, with no action]
   Id <--(1..many) Chapters.BookId                               
 
 Indexes
@@ -154,6 +211,12 @@ Table Constraints
 
                                                      [unique constraint]
   PreviousEditionId                                             
+
+                                                      [check constraint]
+  Price                                                         
+
+                                                      [check constraint]
+  Price                                                         
 
 
 
@@ -228,6 +291,17 @@ Indexes
                                                 [unique clustered index]
   BookId                            ascending                   
   ChapterNumber                     ascending                   
+
+Table Constraints
+
+                                                      [check constraint]
+  ChapterNumber                                                 
+
+                                                      [check constraint]
+  ChapterNumber                                                 
+
+                                                      [check constraint]
+  CitedChapterNumber                                            
 
 
 

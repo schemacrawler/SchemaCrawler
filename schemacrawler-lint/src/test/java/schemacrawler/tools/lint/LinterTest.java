@@ -87,7 +87,7 @@ public class LinterTest {
     }
     linter.execute();
 
-    assertThat(linter.getLintCount(), is(10));
+    assertThat(linter.getLintCount(), is(11));
     assertThat(linter.getLinterId(), is(linter.getClass().getCanonicalName()));
     assertThat(linter.getLinterInstanceId(), is(not(emptyString())));
     assertThat(linter.getSeverity(), is(LintSeverity.low));
@@ -96,7 +96,7 @@ public class LinterTest {
     assertThat(linter.exceedsThreshold(), is(false));
     assertThat(linter.toString(), containsString("empty table"));
 
-    assertThat(collector.getLints().size(), is(10));
+    assertThat(collector.getLints().size(), is(11));
 
     // Get columns
     assertThat(((BaseLinter) linter).getColumns(null), is(empty()));

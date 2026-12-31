@@ -159,6 +159,105 @@ UPDATE                                                       [privilege]
 
 
 
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
+------------------------------------------------------------------------
+  ISBN                              VARCHAR(13) NOT NULL        
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID <--(1..many) PUBLIC.BOOKS.BOOKREVIEWS.BOOKID                              
+  EDITIONFORMAT <--(1..many) PUBLIC.BOOKS.BOOKREVIEWS.EDITIONFORMAT                              
+
+Indexes
+
+UQ_BOOKEDITIONS                                           [unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+FK_BOOKEDITIONS_BOOK                                  [non-unique index]
+  BOOKID                            ascending                   
+
+Used By Objects
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+
+Privileges and Grants
+
+DELETE                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+INSERT                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+REFERENCES                                                   [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+SELECT                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+TRIGGER                                                      [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+UPDATE                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+  RATING                            INTEGER                     
+
+Primary Key
+
+PK_BOOKREVIEWS                                             [primary key]
+  ID                                                            
+
+Foreign Keys
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKEDITIONS.BOOKID                              
+  EDITIONFORMAT (1..many)--> PUBLIC.BOOKS.BOOKEDITIONS.EDITIONFORMAT                              
+
+Indexes
+
+PK_BOOKREVIEWS                                            [unique index]
+  ID                                ascending                   
+
+FK_BOOKREVIEWS_EDITION                                [non-unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+Privileges and Grants
+
+DELETE                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+INSERT                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+REFERENCES                                                   [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+SELECT                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+TRIGGER                                                      [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+UPDATE                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+
+
 PUBLIC.BOOKS.BOOKS                                               [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -187,6 +286,9 @@ Foreign Keys
 SYS_FK_10127                               [foreign key, with no action]
   ID <--(1..many) PUBLIC.BOOKS.BOOKAUTHORS.BOOKID                              
 
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  ID <--(1..many) PUBLIC.BOOKS.BOOKEDITIONS.BOOKID                              
+
 FK_PREVIOUSEDITION                         [foreign key, with no action]
   ID <--(0..1) PREVIOUSEDITIONID                                
 
@@ -210,6 +312,7 @@ FK_PREVIOUSEDITION                                    [non-unique index]
 Used By Objects
 
 PUBLIC.BOOKS.BOOKAUTHORS                                         [table]
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
 PUBLIC.BOOKS.BOOKS                                               [table]
 PUBLIC.BOOKS.CHAPTERS                                            [table]
 PUBLIC."PUBLISHER SALES".SALES                                   [table]
@@ -953,6 +1056,79 @@ UPDATE                                                       [privilege]
 
 
 
+PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
+------------------------------------------------------------------------
+  CODE                              VARCHAR(5) NOT NULL         
+
+Primary Key
+
+PK_SALES_AUTHORS                                           [primary key]
+  CODE                                                          
+
+Indexes
+
+PK_SALES_AUTHORS                                          [unique index]
+  CODE                              ascending                   
+
+Privileges and Grants
+
+DELETE                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+INSERT                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+REFERENCES                                                   [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+SELECT                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+TRIGGER                                                      [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+UPDATE                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+
+
+PUBLIC."PUBLISHER SALES"."Coupon %"                              [table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  "Share %"                         INTEGER                     
+
+Primary Key
+
+PK_COUPON                                                  [primary key]
+  ID                                                            
+
+Indexes
+
+PK_COUPON                                                 [unique index]
+  ID                                ascending                   
+
+Privileges and Grants
+
+DELETE                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+INSERT                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+REFERENCES                                                   [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+SELECT                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+TRIGGER                                                      [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+UPDATE                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+
+
 PUBLIC."PUBLISHER SALES".REGIONS                                 [table]
 ------------------------------------------------------------------------
   CITY                              VARCHAR(50) NOT NULL        
@@ -1012,7 +1188,6 @@ PUBLIC."PUBLISHER SALES".SALES                                   [table]
   COUPON_ID                         INTEGER                     
   PERIODENDDATE                     DATE                        
   TOTALAMOUNT                       DOUBLE(64, 0)               
-  SALESDATAID                       INTEGER                     
 
 Foreign Keys
 
@@ -1023,9 +1198,6 @@ FK_SALES_REGIONS                           [foreign key, with no action]
   POSTALCODE (1..many)--> PUBLIC."PUBLISHER SALES".REGIONS.POSTALCODE                              
   COUNTRY (1..many)--> PUBLIC."PUBLISHER SALES".REGIONS.COUNTRY                              
 
-FK_SALES_SALESDATA                         [foreign key, with no action]
-  SALESDATAID (0..many)--> PUBLIC."PUBLISHER SALES".SALESDATA.SALESDATAID                              
-
 Indexes
 
 FK_SALES_BOOK                                         [non-unique index]
@@ -1034,50 +1206,6 @@ FK_SALES_BOOK                                         [non-unique index]
 FK_SALES_REGIONS                                      [non-unique index]
   POSTALCODE                        ascending                   
   COUNTRY                           ascending                   
-
-FK_SALES_SALESDATA                                    [non-unique index]
-  SALESDATAID                       ascending                   
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-
-
-PUBLIC."PUBLISHER SALES".SALESDATA                               [table]
-------------------------------------------------------------------------
-  SALESDATAID                       INTEGER                     
-  YEARLYAMOUNT                      DOUBLE(64, 0)               
-
-Foreign Keys
-
-FK_SALES_SALESDATA                         [foreign key, with no action]
-  SALESDATAID <--(0..many) PUBLIC."PUBLISHER SALES".SALES.SALESDATAID                              
-
-Indexes
-
-UQ_CUSTOMERS                                              [unique index]
-  SALESDATAID                       ascending                   
-
-Used By Objects
-
-PUBLIC."PUBLISHER SALES".SALES                                   [table]
 
 Privileges and Grants
 

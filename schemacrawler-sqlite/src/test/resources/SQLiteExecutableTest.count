@@ -8,6 +8,8 @@ Row Count
 Authors                                                          20 rows
 AuthorsList                                                      20 rows
 BookAuthors                                                      20 rows
+BookEditions                                                      3 rows
+BookReviews                                                       2 rows
 Books                                                            20 rows
 BookSearch                                                       20 rows
 BookSearch_config                                                 1 rows

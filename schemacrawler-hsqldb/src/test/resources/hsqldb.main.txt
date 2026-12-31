@@ -63,9 +63,9 @@ UPDATE BOOKS.PUBLISHERS SET PUBLISHER='Jacob'WHERE PUBLISHER='John'
 
 Table Constraints
 
-CHECK_UPPERCASE_STATE                                 [check constraint]
+CK_AUTHORS_STATE                                      [check constraint]
   STATE                                                         
-BOOKS.AUTHORS.STATE=UPPER(BOOKS.AUTHORS.STATE)
+(BOOKS.AUTHORS.STATE) IN (('CT'),('MA'),('ME'),('NH'),('RI'),('VT'))
 
 SYS_CT_10105                                          [check constraint]
   ID                                                            
@@ -203,6 +203,137 @@ UPDATE                                                       [privilege]
 
 
 
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
+------------------------------------------------------------------------
+  ISBN                              VARCHAR(13) NOT NULL        
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKS.ID                              
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID <--(1..many) PUBLIC.BOOKS.BOOKREVIEWS.BOOKID                              
+  EDITIONFORMAT <--(1..many) PUBLIC.BOOKS.BOOKREVIEWS.EDITIONFORMAT                              
+
+Indexes
+
+UQ_BOOKEDITIONS                                           [unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+FK_BOOKEDITIONS_BOOK                                  [non-unique index]
+  BOOKID                            ascending                   
+
+Table Constraints
+
+UQ_BOOKEDITIONS                                      [unique constraint]
+  BOOKID                                                        
+  EDITIONFORMAT                                                 
+
+SYS_CT_10155                                          [check constraint]
+  ISBN                                                          
+BOOKS.BOOKEDITIONS.ISBN IS NOT NULL
+
+SYS_CT_10156                                          [check constraint]
+  BOOKID                                                        
+BOOKS.BOOKEDITIONS.BOOKID IS NOT NULL
+
+SYS_CT_10157                                          [check constraint]
+  EDITIONFORMAT                                                 
+BOOKS.BOOKEDITIONS.EDITIONFORMAT IS NOT NULL
+
+Used By Objects
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+
+Privileges and Grants
+
+DELETE                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+INSERT                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+REFERENCES                                                   [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+SELECT                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+TRIGGER                                                      [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+UPDATE                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+
+
+PUBLIC.BOOKS.BOOKREVIEWS                                         [table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+  RATING                            INTEGER                     
+
+Primary Key
+
+PK_BOOKREVIEWS                                             [primary key]
+  ID                                                            
+
+Foreign Keys
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID (1..many)--> PUBLIC.BOOKS.BOOKEDITIONS.BOOKID                              
+  EDITIONFORMAT (1..many)--> PUBLIC.BOOKS.BOOKEDITIONS.EDITIONFORMAT                              
+
+Indexes
+
+PK_BOOKREVIEWS                                            [unique index]
+  ID                                ascending                   
+
+FK_BOOKREVIEWS_EDITION                                [non-unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+Table Constraints
+
+SYS_CT_10163                                          [check constraint]
+  ID                                                            
+BOOKS.BOOKREVIEWS.ID IS NOT NULL
+
+SYS_CT_10164                                          [check constraint]
+  BOOKID                                                        
+BOOKS.BOOKREVIEWS.BOOKID IS NOT NULL
+
+SYS_CT_10165                                          [check constraint]
+  EDITIONFORMAT                                                 
+BOOKS.BOOKREVIEWS.EDITIONFORMAT IS NOT NULL
+
+Privileges and Grants
+
+DELETE                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+INSERT                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+REFERENCES                                                   [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+SELECT                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+TRIGGER                                                      [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+UPDATE                                                       [privilege]
+  _SYSTEM --> SA (grantable)                                    
+
+
+
 PUBLIC.BOOKS.BOOKS                                               [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -231,6 +362,9 @@ Foreign Keys
 SYS_FK_10127                               [foreign key, with no action]
   ID <--(1..many) PUBLIC.BOOKS.BOOKAUTHORS.BOOKID                              
 
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  ID <--(1..many) PUBLIC.BOOKS.BOOKEDITIONS.BOOKID                              
+
 FK_PREVIOUSEDITION                         [foreign key, with no action]
   ID <--(0..1) PREVIOUSEDITIONID                                
 
@@ -256,6 +390,14 @@ Table Constraints
 U_PREVIOUSEDITION                                    [unique constraint]
   PREVIOUSEDITIONID                                             
 
+CK_BOOKS_PRICE_MAX                                    [check constraint]
+  PRICE                                                         
+BOOKS.BOOKS.PRICE<1000
+
+CK_BOOKS_PRICE_MIN                                    [check constraint]
+  PRICE                                                         
+BOOKS.BOOKS.PRICE>0
+
 SYS_CT_10112                                          [check constraint]
   ID                                                            
 BOOKS.BOOKS.ID IS NOT NULL
@@ -271,6 +413,7 @@ BOOKS.BOOKS.PUBLISHERID IS NOT NULL
 Used By Objects
 
 PUBLIC.BOOKS.BOOKAUTHORS                                         [table]
+PUBLIC.BOOKS.BOOKEDITIONS                                        [table]
 PUBLIC.BOOKS.BOOKS                                               [table]
 PUBLIC.BOOKS.CHAPTERS                                            [table]
 PUBLIC.BOOKS.GETBOOKSCOUNT                                   [procedure]
@@ -439,6 +582,10 @@ FK_CHAPTERS_CITED                                     [non-unique index]
 
 Table Constraints
 
+CK_CHAPTERS_CITED                                     [check constraint]
+  CITEDCHAPTERNUMBER                                            
+(BOOKS.CHAPTERS.CITEDCHAPTERNUMBER>=1) AND (BOOKS.CHAPTERS.CITEDCHAPTERNUMBER<=100)
+
 SYS_CT_10119                                          [check constraint]
   BOOKID                                                        
 BOOKS.CHAPTERS.BOOKID IS NOT NULL
@@ -446,6 +593,14 @@ BOOKS.CHAPTERS.BOOKID IS NOT NULL
 SYS_CT_10120                                          [check constraint]
   CHAPTERNUMBER                                                 
 BOOKS.CHAPTERS.CHAPTERNUMBER IS NOT NULL
+
+SYS_CT_10124                                          [check constraint]
+  CHAPTERNUMBER                                                 
+BOOKS.CHAPTERS.CHAPTERNUMBER>=1
+
+SYS_CT_10125                                          [check constraint]
+  CHAPTERNUMBER                                                 
+BOOKS.CHAPTERS.CHAPTERNUMBER<=1000
 
 Used By Objects
 
@@ -1248,6 +1403,91 @@ UPDATE                                                       [privilege]
 
 
 
+PUBLIC."PUBLISHER SALES".AUTHORS                                 [table]
+------------------------------------------------------------------------
+  CODE                              VARCHAR(5) NOT NULL         
+
+Primary Key
+
+PK_SALES_AUTHORS                                           [primary key]
+  CODE                                                          
+
+Indexes
+
+PK_SALES_AUTHORS                                          [unique index]
+  CODE                              ascending                   
+
+Table Constraints
+
+SYS_CT_10252                                          [check constraint]
+  CODE                                                          
+"PUBLISHER SALES".AUTHORS.CODE IS NOT NULL
+
+Privileges and Grants
+
+DELETE                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+INSERT                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+REFERENCES                                                   [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+SELECT                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+TRIGGER                                                      [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+UPDATE                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+
+
+PUBLIC."PUBLISHER SALES"."Coupon %"                              [table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  "Share %"                         INTEGER                     
+
+Primary Key
+
+PK_COUPON                                                  [primary key]
+  ID                                                            
+
+Indexes
+
+PK_COUPON                                                 [unique index]
+  ID                                ascending                   
+
+Table Constraints
+
+SYS_CT_10250                                          [check constraint]
+  ID                                                            
+"PUBLISHER SALES"."Coupon %".ID IS NOT NULL
+
+Privileges and Grants
+
+DELETE                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+INSERT                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+REFERENCES                                                   [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+SELECT                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+TRIGGER                                                      [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+UPDATE                                                       [privilege]
+  _SYSTEM --> DBA (grantable)                                   
+
+
+
 PUBLIC."PUBLISHER SALES".REGIONS                                 [table]
 ------------------------------------------------------------------------
   CITY                              VARCHAR(50) NOT NULL        
@@ -1325,7 +1565,6 @@ PUBLIC."PUBLISHER SALES".SALES                                   [table]
   COUPON_ID                         INTEGER                     
   PERIODENDDATE                     DATE                        
   TOTALAMOUNT                       DOUBLE(64, 0)               
-  SALESDATAID                       INTEGER                     
 
 Foreign Keys
 
@@ -1336,9 +1575,6 @@ FK_SALES_REGIONS                           [foreign key, with no action]
   POSTALCODE (1..many)--> PUBLIC."PUBLISHER SALES".REGIONS.POSTALCODE                              
   COUNTRY (1..many)--> PUBLIC."PUBLISHER SALES".REGIONS.COUNTRY                              
 
-FK_SALES_SALESDATA                         [foreign key, with no action]
-  SALESDATAID (0..many)--> PUBLIC."PUBLISHER SALES".SALESDATA.SALESDATAID                              
-
 Indexes
 
 FK_SALES_BOOK                                         [non-unique index]
@@ -1347,9 +1583,6 @@ FK_SALES_BOOK                                         [non-unique index]
 FK_SALES_REGIONS                                      [non-unique index]
   POSTALCODE                        ascending                   
   COUNTRY                           ascending                   
-
-FK_SALES_SALESDATA                                    [non-unique index]
-  SALESDATAID                       ascending                   
 
 Table Constraints
 
@@ -1360,52 +1593,6 @@ SYS_CT_10222                                          [check constraint]
 SYS_CT_10223                                          [check constraint]
   COUNTRY                                                       
 "PUBLISHER SALES".SALES.COUNTRY IS NOT NULL
-
-Privileges and Grants
-
-DELETE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-INSERT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-REFERENCES                                                   [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-SELECT                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-TRIGGER                                                      [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-UPDATE                                                       [privilege]
-  _SYSTEM --> DBA (grantable)                                   
-
-
-
-PUBLIC."PUBLISHER SALES".SALESDATA                               [table]
-------------------------------------------------------------------------
-  SALESDATAID                       INTEGER                     
-  YEARLYAMOUNT                      DOUBLE(64, 0)               
-
-Foreign Keys
-
-FK_SALES_SALESDATA                         [foreign key, with no action]
-  SALESDATAID <--(0..many) PUBLIC."PUBLISHER SALES".SALES.SALESDATAID                              
-
-Indexes
-
-UQ_CUSTOMERS                                              [unique index]
-  SALESDATAID                       ascending                   
-
-Table Constraints
-
-UQ_CUSTOMERS                                         [unique constraint]
-  SALESDATAID                                                   
-
-Used By Objects
-
-PUBLIC."PUBLISHER SALES".SALES                                   [table]
 
 Privileges and Grants
 

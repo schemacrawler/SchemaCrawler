@@ -103,6 +103,65 @@ Indexes
 
 
 
+SCHEMACRAWLER.BOOKS.BOOKEDITIONS                            [base table]
+------------------------------------------------------------------------
+  ISBN                              CHARACTER VARYING(13) NOT NULL
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     CHARACTER VARYING(10) NOT NULL
+
+Foreign Keys
+
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  BOOKID (1..many)--> SCHEMACRAWLER.BOOKS.BOOKS.ID                              
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID <--(1..many) SCHEMACRAWLER.BOOKS.BOOKREVIEWS.BOOKID                              
+  EDITIONFORMAT <--(1..many) SCHEMACRAWLER.BOOKS.BOOKREVIEWS.EDITIONFORMAT                              
+
+Indexes
+
+                                                          [unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+                                                      [non-unique index]
+  BOOKID                            ascending                   
+
+Used By Objects
+
+SCHEMACRAWLER.BOOKS.BOOKREVIEWS                             [base table]
+
+
+
+SCHEMACRAWLER.BOOKS.BOOKREVIEWS                             [base table]
+------------------------------------------------------------------------
+  ID                                INTEGER NOT NULL            
+  BOOKID                            INTEGER NOT NULL            
+  EDITIONFORMAT                     CHARACTER VARYING(10) NOT NULL
+  RATING                            INTEGER                     
+
+Primary Key
+
+PK_BOOKREVIEWS                                             [primary key]
+  ID                                                            
+
+Foreign Keys
+
+FK_BOOKREVIEWS_EDITION                     [foreign key, with no action]
+  BOOKID (1..many)--> SCHEMACRAWLER.BOOKS.BOOKEDITIONS.BOOKID                              
+  EDITIONFORMAT (1..many)--> SCHEMACRAWLER.BOOKS.BOOKEDITIONS.EDITIONFORMAT                              
+
+Indexes
+
+                                                          [unique index]
+  ID                                ascending                   
+
+                                                      [non-unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+
+
 SCHEMACRAWLER.BOOKS.BOOKS                                   [base table]
 ------------------------------------------------------------------------
 Details for published books
@@ -134,6 +193,9 @@ FK_PREVIOUSEDITION                         [foreign key, with no action]
 CONSTRAINT_F9                              [foreign key, with no action]
   ID <--(1..many) SCHEMACRAWLER.BOOKS.BOOKAUTHORS.BOOKID                              
 
+FK_BOOKEDITIONS_BOOK                       [foreign key, with no action]
+  ID <--(1..many) SCHEMACRAWLER.BOOKS.BOOKEDITIONS.BOOKID                              
+
 FK_CHAPTERS_BOOK                           [foreign key, with no action]
   ID <--(1..many) SCHEMACRAWLER.BOOKS.CHAPTERS.BOOKID                              
 
@@ -149,6 +211,7 @@ Used By Objects
 
 SCHEMACRAWLER.BOOKS.BOOKS                                   [base table]
 SCHEMACRAWLER.BOOKS.BOOKAUTHORS                             [base table]
+SCHEMACRAWLER.BOOKS.BOOKEDITIONS                            [base table]
 SCHEMACRAWLER.BOOKS.CHAPTERS                                [base table]
 
 
@@ -349,7 +412,7 @@ List of book publishers
 
 Primary Key
 
-CONSTRAINT_8                                               [primary key]
+CONSTRAINT_8F                                              [primary key]
   ID                                                            
 
 Foreign Keys

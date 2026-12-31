@@ -22,6 +22,10 @@ erDiagram
     string COUNTRY
   }
 
+  "PUBLIC.BOOKS.BOOKREVIEWS":::strong_entity {
+    integer RATING
+  }
+
   "PUBLIC.BOOKS.BOOKS":::strong_entity {
     string TITLE "Book title"
     string DESCRIPTION "Book description (Usually the blurb from the book jacket or promotional materials)"
@@ -67,14 +71,21 @@ erDiagram
     string ΠΕΡΙΓΡΑΦΉ
   }
 
+  "PUBLIC.PUBLISHER SALES.AUTHORS":::strong_entity {
+  }
+
+  "PUBLIC.PUBLISHER SALES.Coupon %":::strong_entity {
+    integer Share
+  }
+
   "PUBLIC.PUBLISHER SALES.REGIONS":::strong_entity {
     string CITY
     string STATE
   }
 
-  "PUBLIC.PUBLISHER SALES.SALESDATA":::non_entity {
-    integer SALESDATAID
-    decimal YEARLYAMOUNT
+  "PUBLIC.BOOKS.BOOKEDITIONS":::non_entity {
+    string ISBN
+    string EDITIONFORMAT
   }
 
   "PUBLIC.PUBLISHER SALES.SALES":::non_entity {
@@ -84,6 +95,8 @@ erDiagram
   }
 
   "PUBLIC.BOOKS.BOOKS" }o--o{ "PUBLIC.BOOKS.AUTHORS" : "via bridge table BOOKAUTHORS"
+  "PUBLIC.BOOKS.BOOKEDITIONS" }|--|| "PUBLIC.BOOKS.BOOKS" : "foreign key"
+  "PUBLIC.BOOKS.BOOKREVIEWS" }|--|| "PUBLIC.BOOKS.BOOKEDITIONS" : "foreign key"
   "PUBLIC.BOOKS.BOOKS" |o--|| "PUBLIC.BOOKS.BOOKS" : "self-reference"
   "PUBLIC.BOOKS.Celebrity Updates" ||--|| "PUBLIC.BOOKS.Celebrities" : "foreign key"
   "PUBLIC.BOOKS.CHAPTERS" }|--|| "PUBLIC.BOOKS.BOOKS" : "foreign key"
@@ -92,4 +105,3 @@ erDiagram
   "PUBLIC.BOOKS.ΒΙΒΛΊΑ" }|--|| "PUBLIC.BOOKS.PUBLISHERS" : "foreign key"
   "PUBLIC.PUBLISHER SALES.SALES" }o--|| "PUBLIC.BOOKS.BOOKS" : "foreign key"
   "PUBLIC.PUBLISHER SALES.SALES" }|--|| "PUBLIC.PUBLISHER SALES.REGIONS" : "foreign key"
-  "PUBLIC.PUBLISHER SALES.SALES" }o--|| "PUBLIC.PUBLISHER SALES.SALESDATA" : "foreign key"

@@ -90,6 +90,49 @@ Indexes
 
 
 
+BookEditions                                                     [table]
+------------------------------------------------------------------------
+  ISBN                              VARCHAR(13) NOT NULL        
+  BookId                            INTEGER NOT NULL            
+  EditionFormat                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BookId (1..many)--> Books.Id                                  
+
+                                           [foreign key, with no action]
+  BookId <--(1..many) BookReviews.BookId                              
+  EditionFormat <--(1..many) BookReviews.EditionFormat                              
+
+Indexes
+
+                                                          [unique index]
+  BookId                            unknown                     
+  EditionFormat                     unknown                     
+
+
+
+BookReviews                                                      [table]
+------------------------------------------------------------------------
+  Id                                INTEGER NOT NULL            
+  BookId                            INTEGER NOT NULL            
+  EditionFormat                     VARCHAR(10) NOT NULL        
+  Rating                            INTEGER                     
+
+Primary Key
+
+                                                           [primary key]
+  Id                                                            
+
+Foreign Keys
+
+                                           [foreign key, with no action]
+  BookId (1..many)--> BookEditions.BookId                              
+  EditionFormat (1..many)--> BookEditions.EditionFormat                              
+
+
+
 Books                                                            [table]
 ------------------------------------------------------------------------
   Id                                INTEGER NOT NULL            
@@ -112,6 +155,9 @@ Foreign Keys
 
                                            [foreign key, with no action]
   Id <--(1..many) BookAuthors.BookId                              
+
+                                           [foreign key, with no action]
+  Id <--(1..many) BookEditions.BookId                              
 
                                            [foreign key, with no action]
   Id <--(1..many) Chapters.BookId                               

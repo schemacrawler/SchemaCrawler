@@ -136,6 +136,80 @@ Table Constraints
 
 
 
+BOOKEDITIONS                                                     [table]
+------------------------------------------------------------------------
+  ISBN                              VARCHAR(13) NOT NULL        
+  BOOKID                            NUMERIC(38, 0) NOT NULL     
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+
+Foreign Keys
+
+                                       [foreign key, on delete restrict]
+  BOOKID (1..many)--> BOOKS.ID                                  
+
+                                       [foreign key, on delete restrict]
+  BOOKID <--(1..many) BOOKREVIEWS.BOOKID                              
+  EDITIONFORMAT <--(1..many) BOOKREVIEWS.EDITIONFORMAT                              
+
+Indexes
+
+                                                          [unique index]
+  BOOKID                            ascending                   
+  EDITIONFORMAT                     ascending                   
+
+Table Constraints
+
+                                                     [unique constraint]
+  BOOKID                                                        
+  EDITIONFORMAT                                                 
+
+                                                      [check constraint]
+  ISBN                                                          
+
+                                                      [check constraint]
+  BOOKID                                                        
+
+                                                      [check constraint]
+  EDITIONFORMAT                                                 
+
+
+
+BOOKREVIEWS                                                      [table]
+------------------------------------------------------------------------
+  ID                                NUMERIC(38, 0) NOT NULL     
+  BOOKID                            NUMERIC(38, 0) NOT NULL     
+  EDITIONFORMAT                     VARCHAR(10) NOT NULL        
+  RATING                            NUMERIC(38, 0)              
+
+Primary Key
+
+                                                           [primary key]
+  ID                                                            
+
+Foreign Keys
+
+                                       [foreign key, on delete restrict]
+  BOOKID (1..many)--> BOOKEDITIONS.BOOKID                              
+  EDITIONFORMAT (1..many)--> BOOKEDITIONS.EDITIONFORMAT                              
+
+Indexes
+
+                                                          [unique index]
+  ID                                ascending                   
+
+Table Constraints
+
+                                                      [check constraint]
+  ID                                                            
+
+                                                      [check constraint]
+  BOOKID                                                        
+
+                                                      [check constraint]
+  EDITIONFORMAT                                                 
+
+
+
 BOOKS                                                            [table]
 ------------------------------------------------------------------------
 Details for published books
@@ -168,6 +242,9 @@ Foreign Keys
   ID <--(1..many) BOOKAUTHORS.BOOKID                              
 
                                        [foreign key, on delete restrict]
+  ID <--(1..many) BOOKEDITIONS.BOOKID                              
+
+                                       [foreign key, on delete restrict]
   ID <--(1..many) CHAPTERS.BOOKID                               
 
 Indexes
@@ -182,6 +259,12 @@ Table Constraints
 
                                                      [unique constraint]
   PREVIOUSEDITIONID                                             
+
+                                                      [check constraint]
+  PRICE                                                         
+
+                                                      [check constraint]
+  PRICE                                                         
 
                                                       [check constraint]
   ID                                                            
@@ -279,7 +362,16 @@ Indexes
 Table Constraints
 
                                                       [check constraint]
+  CITEDCHAPTERNUMBER                                            
+
+                                                      [check constraint]
   BOOKID                                                        
+
+                                                      [check constraint]
+  CHAPTERNUMBER                                                 
+
+                                                      [check constraint]
+  CHAPTERNUMBER                                                 
 
                                                       [check constraint]
   CHAPTERNUMBER                                                 

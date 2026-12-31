@@ -43,6 +43,13 @@ Table "PUBLIC.BOOKS.AUTHORSLIST" {
   "LASTNAME" "VARCHAR" [null]
 }
 
+Table "PUBLIC.PUBLISHER SALES.AUTHORS" {
+  "CODE" "VARCHAR" [not null]
+  indexes {
+    ("CODE") [pk]
+  }
+}
+
 Ref "Z_FK_AUTHOR" {
   "PUBLIC.BOOKS.AUTHORS".("ID") < "PUBLIC.BOOKS.BOOKAUTHORS".("AUTHORID") [update: no action, delete: no action]
 }
@@ -61,4 +68,5 @@ TableGroup "PUBLIC.PUBLIC " {
 }
 
 TableGroup "PUBLIC.PUBLISHER SALES " {
+  "PUBLIC.PUBLISHER SALES.AUTHORS"
 }

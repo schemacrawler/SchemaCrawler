@@ -14,7 +14,6 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaRetrievalOptionsDefault;
-import static schemacrawler.utility.TableRowCountsUtility.hasRowCount;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -59,7 +58,7 @@ public class OkfConceptWriterTableCountsTest {
 
     Table target = null;
     for (final Table table : support.allTables()) {
-      if (hasRowCount(table)) {
+      if (support.rowCount(table) > 0) {
         target = table;
         break;
       }
