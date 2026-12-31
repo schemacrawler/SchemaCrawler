@@ -266,7 +266,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     Apache Hive                   
 database product version                  4.1.0                         
-database user name                        hive                          
 
 
 Database Characteristics

@@ -557,7 +557,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     ClickHouse                    
 database product version                  26.2.19.43                    
-database user name                        test                          
 
 
 Database Characteristics
@@ -1183,5 +1182,5 @@ use_time_zone                                          [driver property]
 user                                                   [driver property]
   
   not required
-  value                             default                     
+  value                                                         
 

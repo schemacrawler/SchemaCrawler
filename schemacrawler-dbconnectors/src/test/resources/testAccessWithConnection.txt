@@ -1190,7 +1190,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     UCanAccess driver for Microsoft Access databases using HSQLDB
 database product version                  Access 2007                   
-database user name                        Admin                         
 
 
 Database Characteristics

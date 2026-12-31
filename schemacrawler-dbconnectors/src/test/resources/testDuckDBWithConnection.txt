@@ -326,7 +326,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     DuckDB                        
 database product version                  v2.0.1                        
-database user name                                                      
 
 
 Database Characteristics

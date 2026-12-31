@@ -16,8 +16,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.zip.ZipFile;
@@ -28,6 +26,7 @@ import schemacrawler.schema.Catalog;
 import schemacrawler.schemacrawler.SchemaRetrievalOptionsBuilder;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
 import schemacrawler.scribe.command.options.ScribeOptionsBuilder;
+import schemacrawler.serialization.SnapshotFile;
 import schemacrawler.test.utility.StubExecutionState;
 import schemacrawler.test.utility.WithTestDatabase;
 import schemacrawler.tools.offline.jdbc.OfflineConnectionUtility;
@@ -35,7 +34,6 @@ import schemacrawler.tools.options.Config;
 import schemacrawler.tools.options.ConfigUtility;
 import schemacrawler.tools.options.OutputOptionsBuilder;
 import schemacrawler.tools.utility.SchemaCrawlerUtility;
-import schemacrawler.utility.SerializedCatalogUtility;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 import us.fatehi.utility.datasource.DatabaseConnectionSources;
 
@@ -189,13 +187,8 @@ public class ScribeCommandTest {
     final Catalog catalog =
         getCatalog(connectionSource.get(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
     final Path snapshotFile = tempDir.resolve("snapshot.ser");
-    try (OutputStream out = Files.newOutputStream(snapshotFile)) {
-      SerializedCatalogUtility.saveCatalog(catalog, out);
-    }
-    final Catalog snapshot;
-    try (InputStream in = Files.newInputStream(snapshotFile)) {
-      snapshot = SerializedCatalogUtility.readCatalog(in);
-    }
+    new SnapshotFile(snapshotFile).save(catalog);
+    final Catalog snapshot = new SnapshotFile(snapshotFile).load();
 
     final String lintReport =
         lintReport(

@@ -3730,7 +3730,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     PostgreSQL                    
 database product version                  17.11 (Debian 17.11-1.pgdg12+2)
-database user name                        test                          
 
 
 Database Characteristics

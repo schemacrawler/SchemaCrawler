@@ -38,6 +38,7 @@ import java.util.logging.Logger;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.Grant;
+import schemacrawler.schema.JdbcDriverInfo;
 import schemacrawler.schema.NamedObject;
 import schemacrawler.schema.PartialDatabaseObject;
 import schemacrawler.schema.Privilege;
@@ -120,6 +121,16 @@ public abstract sealed class BaseJacksonSerializedCatalog implements CatalogSeri
       value = {"privilege-type", "grants"},
       alphabetic = false)
   abstract static class PrivilegeMixIn {}
+
+  /** Leaves out the connection URL and driver properties, since they may be sensitive. */
+  abstract static class JdbcDriverInfoMixIn {
+
+    @JsonIgnore
+    abstract String getConnectionUrl();
+
+    @JsonIgnore
+    abstract Object getDriverProperties();
+  }
 
   private static class IgnoreExceptionBeanPropertyFilter extends SimpleBeanPropertyFilter {
 
@@ -223,6 +234,7 @@ public abstract sealed class BaseJacksonSerializedCatalog implements CatalogSeri
     mapperBuilder.addMixIn(Object.class, JacksonAnnotationMixIn.class);
     mapperBuilder.addMixIn(Privilege.class, PrivilegeMixIn.class);
     mapperBuilder.addMixIn(Grant.class, GrantMixIn.class);
+    mapperBuilder.addMixIn(JdbcDriverInfo.class, JdbcDriverInfoMixIn.class);
     mapperBuilder.filterProvider(filters);
     mapperBuilder.activateDefaultTyping(typeValidator);
 

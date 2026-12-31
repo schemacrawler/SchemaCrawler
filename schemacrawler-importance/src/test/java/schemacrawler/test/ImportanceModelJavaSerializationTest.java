@@ -28,6 +28,7 @@ import static us.fatehi.utility.IOUtility.isFileReadable;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -44,7 +45,7 @@ import schemacrawler.importance.model.DatabaseObjectVertexId;
 import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.importance.model.VertexUtility;
 import schemacrawler.importance.model.implementation.ImportanceModelBuilder;
-import schemacrawler.importance.utility.SerializedImportanceModelUtility;
+import schemacrawler.importance.utility.ImportanceModelSerializer;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.NamedObjectKey;
 import schemacrawler.schema.Table;
@@ -79,13 +80,17 @@ class ImportanceModelJavaSerializationTest {
   void importanceModelSerializationWithJava(final DatabaseConnectionSource connectionSource)
       throws Exception {
     final Path testOutputFile = IOUtility.createTempFilePath("sc_importance_model", "ser");
-    SerializedImportanceModelUtility.saveImportanceModel(
-        importanceModel, Files.newOutputStream(testOutputFile, WRITE, CREATE, TRUNCATE_EXISTING));
+    try (final OutputStream out =
+        Files.newOutputStream(testOutputFile, WRITE, CREATE, TRUNCATE_EXISTING)) {
+      new ImportanceModelSerializer().write(importanceModel, out);
+    }
     assertThat("Importance model was not serialized", isFileReadable(testOutputFile), is(true));
     assertThat(fileHeaderOf(testOutputFile), is("ACED"));
 
-    final ImportanceModel deserializedImportanceModel =
-        SerializedImportanceModelUtility.readImportanceModel(newInputStream(testOutputFile, READ));
+    final ImportanceModel deserializedImportanceModel;
+    try (final InputStream in = newInputStream(testOutputFile, READ)) {
+      deserializedImportanceModel = new ImportanceModelSerializer().read(in);
+    }
 
     assertThat(deserializedImportanceModel, is(notNullValue()));
     assertThat(
@@ -123,7 +128,7 @@ class ImportanceModelJavaSerializationTest {
   @Test
   void rejectsAnImportanceModelWrittenBeforeTheVocabularyWasAdded() throws Exception {
     final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-    SerializedImportanceModelUtility.saveImportanceModel(importanceModel, bytes);
+    new ImportanceModelSerializer().write(importanceModel, bytes);
     final byte[] snapshot = bytes.toByteArray();
 
     // Replace the serial version of the model class with the one from before the
@@ -136,24 +141,18 @@ class ImportanceModelJavaSerializationTest {
 
     assertThrows(
         ExecutionRuntimeException.class,
-        () ->
-            SerializedImportanceModelUtility.readImportanceModel(
-                new ByteArrayInputStream(snapshot)));
+        () -> new ImportanceModelSerializer().read(new ByteArrayInputStream(snapshot)));
   }
 
   @Test
   void rejectsNullSerializationInputs() {
+    assertThrows(NullPointerException.class, () -> new ImportanceModelSerializer().read(null));
     assertThrows(
         NullPointerException.class,
-        () -> SerializedImportanceModelUtility.readImportanceModel(null));
+        () -> new ImportanceModelSerializer().write(null, OutputStream.nullOutputStream()));
     assertThrows(
         NullPointerException.class,
-        () ->
-            SerializedImportanceModelUtility.saveImportanceModel(
-                null, OutputStream.nullOutputStream()));
-    assertThrows(
-        NullPointerException.class,
-        () -> SerializedImportanceModelUtility.saveImportanceModel(importanceModel, null));
+        () -> new ImportanceModelSerializer().write(importanceModel, null));
   }
 
   @Test
@@ -171,11 +170,10 @@ class ImportanceModelJavaSerializationTest {
             .withVocabulary(TestVocabularies.of(terms, termsByOwner, true))
             .build();
     final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-    SerializedImportanceModelUtility.saveImportanceModel(model, bytes);
+    new ImportanceModelSerializer().write(model, bytes);
 
     final ImportanceModel copy =
-        SerializedImportanceModelUtility.readImportanceModel(
-            new ByteArrayInputStream(bytes.toByteArray()));
+        new ImportanceModelSerializer().read(new ByteArrayInputStream(bytes.toByteArray()));
 
     assertThat(copy.getVocabulary().isTrusted(), is(true));
     assertThat(copy.getVocabulary().terms(), is(terms));

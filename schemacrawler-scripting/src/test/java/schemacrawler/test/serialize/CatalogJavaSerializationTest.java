@@ -21,6 +21,7 @@ import static schemacrawler.tools.utility.SchemaCrawlerUtility.getCatalog;
 import static us.fatehi.test.utility.TestUtility.fileHeaderOf;
 import static us.fatehi.utility.IOUtility.isFileReadable;
 
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
@@ -52,8 +53,10 @@ public class CatalogJavaSerializationTest {
 
     final Path testOutputFile = IOUtility.createTempFilePath("sc_java_serialization", "ser");
     final JavaSerializedCatalog javaSerializedCatalogForSave = new JavaSerializedCatalog(catalog);
-    javaSerializedCatalogForSave.save(
-        Files.newOutputStream(testOutputFile, WRITE, CREATE, TRUNCATE_EXISTING));
+    try (final OutputStream out =
+        Files.newOutputStream(testOutputFile, WRITE, CREATE, TRUNCATE_EXISTING)) {
+      javaSerializedCatalogForSave.save(out);
+    }
     assertThat("Catalog was not serialized", isFileReadable(testOutputFile), is(true));
     assertThat(fileHeaderOf(testOutputFile), is("ACED"));
 

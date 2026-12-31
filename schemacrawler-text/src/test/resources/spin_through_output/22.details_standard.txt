@@ -1047,7 +1047,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     HSQL Database Engine          
 database product version                  2.7.4                         
-database user name                        SA                            
 
 
 JDBC Driver Information

@@ -17,25 +17,22 @@ import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 
-import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
-import java.util.zip.GZIPOutputStream;
 import org.junit.jupiter.api.Test;
 import schemacrawler.ermodel.model.ERModel;
 import schemacrawler.importance.model.ImportanceModel;
 import schemacrawler.importance.model.implementation.ImportanceModelBuilder;
 import schemacrawler.schema.Catalog;
+import schemacrawler.serialization.SnapshotFile;
 import schemacrawler.test.utility.WithTestDatabase;
 import schemacrawler.tools.ai.tools.ExceptionFunctionReturn;
 import schemacrawler.tools.ai.tools.FunctionCallback;
 import schemacrawler.tools.ai.tools.FunctionDefinition;
 import schemacrawler.tools.ai.tools.FunctionDefinitionRegistry;
 import schemacrawler.tools.ai.tools.FunctionReturn;
-import schemacrawler.tools.formatter.serialize.JavaSerializedCatalog;
 import schemacrawler.tools.utility.SchemaCrawlerUtility;
-import schemacrawler.utility.SerializedCatalogUtility;
 
 @WithTestDatabase
 public class NoConnectionFunctionsTest {
@@ -43,13 +40,9 @@ public class NoConnectionFunctionsTest {
   @Test
   public void toolsRunOnSnapshotWithoutConnection(final Connection connection) throws Exception {
     final Path snapshotFile = Files.createTempFile("sc_no_connection", ".ser");
-    // Snapshot files are compressed, the same way the serialize command writes them
-    try (final OutputStream out = new GZIPOutputStream(Files.newOutputStream(snapshotFile))) {
-      new JavaSerializedCatalog(
-              getCatalog(connection, schemaCrawlerOptionsWithMaximumSchemaInfoLevel))
-          .save(out);
-    }
-    final Catalog catalog = SerializedCatalogUtility.deserializeCatalog(snapshotFile);
+    new SnapshotFile(snapshotFile)
+        .save(getCatalog(connection, schemaCrawlerOptionsWithMaximumSchemaInfoLevel));
+    final Catalog catalog = new SnapshotFile(snapshotFile).load();
     final ERModel erModel = SchemaCrawlerUtility.buildERModel(catalog);
     final ImportanceModel importanceModel = ImportanceModelBuilder.builder(catalog).build();
 

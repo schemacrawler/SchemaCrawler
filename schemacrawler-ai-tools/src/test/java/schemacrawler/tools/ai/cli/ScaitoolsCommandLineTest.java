@@ -23,7 +23,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
+import java.io.ObjectOutputStream;
 import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -38,14 +38,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.regex.Pattern;
 import java.util.zip.GZIPOutputStream;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import schemacrawler.schemacrawler.Version;
+import schemacrawler.serialization.SnapshotFile;
 import schemacrawler.test.utility.WithTestDatabase;
-import schemacrawler.utility.SerializedCatalogUtility;
 import tools.jackson.databind.JsonNode;
 import us.fatehi.test.utility.extensions.WithSystemProperty;
 import us.fatehi.utility.logging.LoggingConfig;
@@ -62,10 +63,8 @@ public class ScaitoolsCommandLineTest {
   @BeforeAll
   public static void createSnapshot(final Connection connection) throws IOException {
     snapshotFile = tempDir.resolve("snapshot.ser");
-    try (final OutputStream out = new GZIPOutputStream(Files.newOutputStream(snapshotFile))) {
-      SerializedCatalogUtility.saveCatalog(
-          getCatalog(connection, schemaCrawlerOptionsWithMaximumSchemaInfoLevel), out);
-    }
+    new SnapshotFile(snapshotFile)
+        .save(getCatalog(connection, schemaCrawlerOptionsWithMaximumSchemaInfoLevel));
   }
 
   @Test
@@ -245,11 +244,10 @@ public class ScaitoolsCommandLineTest {
     final Path unicodeSnapshot = tempDir.resolve("unicode.ser");
     try (final Connection connection =
             DriverManager.getConnection("jdbc:hsqldb:mem:scaitools_unicode", "sa", "");
-        final Statement statement = connection.createStatement();
-        final OutputStream out = new GZIPOutputStream(Files.newOutputStream(unicodeSnapshot))) {
+        final Statement statement = connection.createStatement()) {
       statement.execute("CREATE TABLE \"%s\" (ID INTEGER)".formatted(tableName));
-      SerializedCatalogUtility.saveCatalog(
-          getCatalog(connection, schemaCrawlerOptionsWithMaximumSchemaInfoLevel), out);
+      new SnapshotFile(unicodeSnapshot)
+          .save(getCatalog(connection, schemaCrawlerOptionsWithMaximumSchemaInfoLevel));
     }
     final Path outputFile = tempDir.resolve("unicode.json");
 
@@ -319,6 +317,20 @@ public class ScaitoolsCommandLineTest {
         "--command=serialize");
     assertFailure(
         run("--tool", "list", "--snapshot-file", damagedFile.toString()), "--command=serialize");
+  }
+
+  @Test
+  @DisplayName("Damaged and incompatible snapshots give the reason, naming the file once")
+  public void snapshotErrors() throws IOException {
+    final Path damagedFile = Files.writeString(tempDir.resolve("garbled.ser"), "not a snapshot");
+    final Path incompatibleFile = tempDir.resolve("incompatible.ser");
+    try (final ObjectOutputStream out =
+        new ObjectOutputStream(new GZIPOutputStream(Files.newOutputStream(incompatibleFile)))) {
+      out.writeObject("not a catalog");
+    }
+
+    assertSnapshotFailure(damagedFile, "is damaged, or is not a snapshot");
+    assertSnapshotFailure(incompatibleFile, "Create the snapshot again");
   }
 
   @Test
@@ -396,6 +408,14 @@ public class ScaitoolsCommandLineTest {
     assertThat(run.exitCode(), is(1));
     assertThat(run.out(), is(""));
     assertThat(run.err(), containsString(message));
+  }
+
+  private void assertSnapshotFailure(final Path file, final String reason) {
+    final Run run = run("--tool", "list", "--snapshot-file", file.toString());
+
+    assertFailure(run, reason);
+    assertThat(run.err(), containsString("--command=serialize"));
+    assertThat(run.err().split(Pattern.quote(file.getFileName().toString()), -1).length, is(2));
   }
 
   private void assertUsageFailure(final Run run, final String message) {

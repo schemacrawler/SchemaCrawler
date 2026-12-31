@@ -167,7 +167,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     Teiid Embedded                
 database product version                  16.0                          
-database user name                        anonymous                     
 
 
 Database Characteristics

@@ -8,9 +8,6 @@
 
 package schemacrawler.integration.test;
 
-import static java.nio.file.StandardOpenOption.CREATE;
-import static java.nio.file.StandardOpenOption.TRUNCATE_EXISTING;
-import static java.nio.file.StandardOpenOption.WRITE;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.greaterThan;
@@ -18,11 +15,9 @@ import static org.hamcrest.Matchers.is;
 import static schemacrawler.test.ExecutableTestUtility.executableExecution;
 import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
 
-import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
-import java.util.zip.GZIPOutputStream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -34,6 +29,7 @@ import schemacrawler.schema.Catalog;
 import schemacrawler.schema.IdentifierQuotingStrategy;
 import schemacrawler.schemacrawler.SchemaRetrievalOptions;
 import schemacrawler.schemacrawler.SchemaRetrievalOptionsBuilder;
+import schemacrawler.serialization.SnapshotFile;
 import schemacrawler.test.utility.WithTestDatabase;
 import schemacrawler.tools.executable.SchemaCrawlerExecutable;
 import schemacrawler.tools.offline.jdbc.OfflineConnectionUtility;
@@ -41,7 +37,6 @@ import schemacrawler.tools.options.Config;
 import schemacrawler.tools.options.ConfigUtility;
 import schemacrawler.tools.options.OutputOptionsBuilder;
 import schemacrawler.tools.utility.SchemaCrawlerUtility;
-import schemacrawler.utility.SerializedCatalogUtility;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 import us.fatehi.utility.datasource.DatabaseConnectionSources;
 
@@ -71,11 +66,7 @@ public class SnapshotDiagramTest {
             ConfigUtility.newConfig());
 
     snapshotFile = tempDir.resolve("snapshot.ser");
-    try (final OutputStream out =
-        new GZIPOutputStream(
-            Files.newOutputStream(snapshotFile, WRITE, CREATE, TRUNCATE_EXISTING))) {
-      SerializedCatalogUtility.saveCatalog(catalog, out);
-    }
+    new SnapshotFile(snapshotFile).save(catalog);
   }
 
   @ParameterizedTest

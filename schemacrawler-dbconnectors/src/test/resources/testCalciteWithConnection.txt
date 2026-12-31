@@ -357,7 +357,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     Calcite                       
 database product version                  1.42.0                        
-database user name                                                      
 
 
 Database Characteristics

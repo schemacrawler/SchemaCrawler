@@ -782,7 +782,6 @@ Database Information
 -=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=--=-
 database product name                     H2                            
 database product version                  2.6.260 (2026-12-18)          
-database user name                                                      
 
 
 Database Characteristics

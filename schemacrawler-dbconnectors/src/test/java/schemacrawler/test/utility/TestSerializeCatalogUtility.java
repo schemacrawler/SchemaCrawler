@@ -8,9 +8,6 @@
 
 package schemacrawler.test.utility;
 
-import static java.nio.file.StandardOpenOption.CREATE;
-import static java.nio.file.StandardOpenOption.TRUNCATE_EXISTING;
-import static java.nio.file.StandardOpenOption.WRITE;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.empty;
@@ -23,10 +20,7 @@ import static us.fatehi.test.utility.TestUtility.failTestSetup;
 import static us.fatehi.utility.IOUtility.isFileReadable;
 
 import java.io.IOException;
-import java.io.OutputStream;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.zip.GZIPOutputStream;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Schema;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
@@ -35,8 +29,8 @@ import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.schemacrawler.SchemaCrawlerOptionsBuilder;
 import schemacrawler.schemacrawler.SchemaInfoLevelBuilder;
 import schemacrawler.schemacrawler.SchemaRetrievalOptionsBuilder;
+import schemacrawler.serialization.SnapshotFile;
 import schemacrawler.tools.options.ConfigUtility;
-import schemacrawler.utility.SerializedCatalogUtility;
 import us.fatehi.utility.IOUtility;
 import us.fatehi.utility.UtilityMarker;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
@@ -64,10 +58,7 @@ public class TestSerializeCatalogUtility {
       validateCatalog(catalog);
 
       final Path serializedCatalogFile = IOUtility.createTempFilePath("schemacrawler", "ser");
-      final OutputStream outputStream =
-          new GZIPOutputStream(
-              Files.newOutputStream(serializedCatalogFile, WRITE, CREATE, TRUNCATE_EXISTING));
-      SerializedCatalogUtility.saveCatalog(catalog, outputStream);
+      new SnapshotFile(serializedCatalogFile).save(catalog);
       assertThat("Database was not serialized", isFileReadable(serializedCatalogFile), is(true));
 
       return serializedCatalogFile;
