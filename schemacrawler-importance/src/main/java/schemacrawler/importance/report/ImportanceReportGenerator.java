@@ -204,7 +204,8 @@ public final class ImportanceReportGenerator {
         continue;
       }
 
-      final TableImportance importance = table.getAttribute(TableImportance.class.getName());
+      final TableImportance importance =
+          importanceModel.lookupTableImportance(vertexId).orElse(null);
       if (importance != null) {
         entries.add(
             new ImportanceReportEntry(

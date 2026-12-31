@@ -18,6 +18,7 @@ import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
+import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 import static schemacrawler.test.utility.DatabaseTestUtility.getCatalog;
@@ -43,6 +44,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schemacrawler.importance.model.DatabaseObjectVertexId;
 import schemacrawler.importance.model.ImportanceModel;
+import schemacrawler.importance.model.TableImportance;
 import schemacrawler.importance.model.VertexUtility;
 import schemacrawler.importance.model.implementation.ImportanceModelBuilder;
 import schemacrawler.importance.utility.ImportanceModelSerializer;
@@ -51,6 +53,7 @@ import schemacrawler.schema.NamedObjectKey;
 import schemacrawler.schema.Table;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.schemacrawler.exceptions.ExecutionRuntimeException;
+import schemacrawler.serialization.SnapshotFile;
 import schemacrawler.test.utility.WithTestDatabase;
 import schemacrawler.vocabulary.TestVocabularies;
 import schemacrawler.vocabulary.VocabularyTerm;
@@ -123,6 +126,28 @@ class ImportanceModelJavaSerializationTest {
     }
     validateSchema(catalog);
     importanceModel = ImportanceModelBuilder.builder(catalog).build();
+  }
+
+  @Test
+  void importanceIsKeptInTheModelAndNotInTheCatalog() throws Exception {
+    for (final Table table : catalog.getTables()) {
+      assertThat(table.getAttribute(TableImportance.class.getName()), is(nullValue()));
+    }
+
+    final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+    new ImportanceModelSerializer().write(importanceModel, bytes);
+    final ImportanceModel copy =
+        new ImportanceModelSerializer().read(new ByteArrayInputStream(bytes.toByteArray()));
+    for (final DatabaseObjectVertexId vertexId : importanceModel.getTableVertexIds()) {
+      assertThat(
+          copy.lookupTableImportance(vertexId),
+          is(importanceModel.lookupTableImportance(vertexId)));
+    }
+
+    final SnapshotFile snapshot =
+        new SnapshotFile(IOUtility.createTempFilePath("sc_importance_catalog", "ser"));
+    snapshot.save(catalog);
+    assertThat(snapshot.load().getTables(), hasSize(catalog.getTables().size()));
   }
 
   @Test
