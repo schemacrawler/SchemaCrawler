@@ -179,6 +179,19 @@ class ImportanceModelBuilderTest {
   }
 
   @Test
+  void looksUpTableImportanceByTable() {
+    final Table customers = table("CUSTOMERS");
+    final Catalog catalog = catalog(List.of(customers), List.of(), List.of());
+    final ImportanceModel importanceModel = ImportanceModelBuilder.builder(catalog).build();
+
+    assertThat(
+        importanceModel.lookupTableImportance(customers).orElseThrow(),
+        is(importance(importanceModel, customers)));
+    assertThat(importanceModel.lookupTableImportance(table("ORDERS")).isEmpty(), is(true));
+    assertThat(importanceModel.lookupTableImportance((Table) null).isEmpty(), is(true));
+  }
+
+  @Test
   void providesTheVocabularyOfTheCatalog() {
     final Catalog catalog = catalog(List.of(table("CUSTOMERS")), List.of(), List.of());
 
