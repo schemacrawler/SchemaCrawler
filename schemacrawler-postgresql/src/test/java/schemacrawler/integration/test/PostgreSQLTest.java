@@ -10,12 +10,17 @@ package schemacrawler.integration.test;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.fail;
 import static schemacrawler.test.ExecutableTestUtility.executableExecution;
 import static schemacrawler.test.serialize.CatalogSerializationTestUtility.assertJavaSerializationRoundTrip;
+import static schemacrawler.test.utility.DatabaseTestUtility.schemaCrawlerOptionsWithMaximumSchemaInfoLevel;
+import static schemacrawler.tools.utility.SchemaCrawlerUtility.getCatalog;
 import static us.fatehi.test.integration.utility.PostgreSQLTestUtility.newPostgreSQLContainer;
 import static us.fatehi.test.utility.extensions.FileHasContent.classpathResource;
 import static us.fatehi.test.utility.extensions.FileHasContent.hasSameContentAs;
@@ -30,6 +35,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.testcontainers.containers.JdbcDatabaseContainer;
 import org.testcontainers.junit.jupiter.Container;
@@ -38,6 +44,8 @@ import schemacrawler.inclusionrule.RegularExpressionInclusionRule;
 import schemacrawler.schema.Catalog;
 import schemacrawler.schema.Column;
 import schemacrawler.schema.Table;
+import schemacrawler.schema.TableConstraint;
+import schemacrawler.schema.TableConstraintColumn;
 import schemacrawler.schemacrawler.LimitOptionsBuilder;
 import schemacrawler.schemacrawler.LoadOptionsBuilder;
 import schemacrawler.schemacrawler.SchemaCrawlerOptions;
@@ -82,6 +90,28 @@ public class PostgreSQLTest extends BaseAdditionalDatabaseTest {
   }
 
   @Test
+  @DisplayName("Columns of CHECK constraints are reported")
+  public void testCheckConstraintColumns() throws Exception {
+    try (final Connection connection = getConnection();
+        final Statement statement = connection.createStatement()) {
+      statement.execute(
+          "CREATE TABLE books.two_columns (a integer, b integer, CONSTRAINT ck_two CHECK (a < b))");
+    }
+
+    final Catalog catalog =
+        getCatalog(getConnectionSource(), schemaCrawlerOptionsWithMaximumSchemaInfoLevel);
+
+    assertAll(
+        () ->
+            assertThat(
+                constrainedColumns(catalog, "authors", "ck_authors_state"), contains("state")),
+        () ->
+            assertThat(
+                constrainedColumns(catalog, "two_columns", "ck_two"),
+                containsInAnyOrder("a", "b")));
+  }
+
+  @Test
   public void testConnectionInitialization() throws Exception {
     try (final Connection connection = getConnection()) {
       final PostgreSQLDatabaseConnector connector = new PostgreSQLDatabaseConnector();
@@ -105,6 +135,38 @@ public class PostgreSQLTest extends BaseAdditionalDatabaseTest {
         }
       }
     }
+  }
+
+  @Test
+  public void testPostgreSQLPortable(final TestContext testContext) throws Exception {
+    final LimitOptionsBuilder limitOptionsBuilder =
+        LimitOptionsBuilder.builder()
+            .includeSchemas(new RegularExpressionInclusionRule("books"))
+            .includeAllSequences()
+            .includeAllSynonyms()
+            .includeAllRoutines()
+            .tableTypes("TABLE,VIEW,MATERIALIZED VIEW,FOREIGN TABLE");
+    final LoadOptionsBuilder loadOptionsBuilder =
+        LoadOptionsBuilder.builder().withSchemaInfoLevel(SchemaInfoLevelBuilder.maximum());
+    final SchemaCrawlerOptions schemaCrawlerOptions =
+        SchemaCrawlerOptionsBuilder.newSchemaCrawlerOptions()
+            .withLimitOptions(limitOptionsBuilder.toOptions())
+            .withLoadOptions(loadOptionsBuilder.toOptions());
+
+    final SchemaTextOptionsBuilder textOptionsBuilder = SchemaTextOptionsBuilder.builder();
+    textOptionsBuilder.noInfo().portable(PortableType.broad);
+    final SchemaTextOptions textOptions = textOptionsBuilder.toOptions();
+    final Config config = SchemaTextOptionsBuilder.builder(textOptions).toConfig();
+
+    // -- Schema output tests for "details" command
+    final SchemaCrawlerExecutable executableDetails = new SchemaCrawlerExecutable("schema");
+    executableDetails.setSchemaCrawlerOptions(schemaCrawlerOptions);
+    executableDetails.setAdditionalConfiguration(config);
+
+    final String expectedResource = testContext.testMethodName() + ".txt";
+    assertThat(
+        outputOf(executableExecution(getConnectionSource(), executableDetails)),
+        hasSameContentAs(classpathResource(expectedResource)));
   }
 
   @Test
@@ -158,35 +220,15 @@ public class PostgreSQLTest extends BaseAdditionalDatabaseTest {
     assertJavaSerializationRoundTrip(catalog);
   }
 
-  @Test
-  public void testPostgreSQLPortable(final TestContext testContext) throws Exception {
-    final LimitOptionsBuilder limitOptionsBuilder =
-        LimitOptionsBuilder.builder()
-            .includeSchemas(new RegularExpressionInclusionRule("books"))
-            .includeAllSequences()
-            .includeAllSynonyms()
-            .includeAllRoutines()
-            .tableTypes("TABLE,VIEW,MATERIALIZED VIEW,FOREIGN TABLE");
-    final LoadOptionsBuilder loadOptionsBuilder =
-        LoadOptionsBuilder.builder().withSchemaInfoLevel(SchemaInfoLevelBuilder.maximum());
-    final SchemaCrawlerOptions schemaCrawlerOptions =
-        SchemaCrawlerOptionsBuilder.newSchemaCrawlerOptions()
-            .withLimitOptions(limitOptionsBuilder.toOptions())
-            .withLoadOptions(loadOptionsBuilder.toOptions());
-
-    final SchemaTextOptionsBuilder textOptionsBuilder = SchemaTextOptionsBuilder.builder();
-    textOptionsBuilder.noInfo().portable(PortableType.broad);
-    final SchemaTextOptions textOptions = textOptionsBuilder.toOptions();
-    final Config config = SchemaTextOptionsBuilder.builder(textOptions).toConfig();
-
-    // -- Schema output tests for "details" command
-    final SchemaCrawlerExecutable executableDetails = new SchemaCrawlerExecutable("schema");
-    executableDetails.setSchemaCrawlerOptions(schemaCrawlerOptions);
-    executableDetails.setAdditionalConfiguration(config);
-
-    final String expectedResource = testContext.testMethodName() + ".txt";
-    assertThat(
-        outputOf(executableExecution(getConnectionSource(), executableDetails)),
-        hasSameContentAs(classpathResource(expectedResource)));
+  private List<String> constrainedColumns(
+      final Catalog catalog, final String tableName, final String constraintName) {
+    final Table table =
+        catalog.lookupTable(new SchemaReference(null, "books"), tableName).orElseThrow();
+    final TableConstraint constraint =
+        table.getTableConstraints().stream()
+            .filter(tableConstraint -> tableConstraint.getName().equals(constraintName))
+            .findFirst()
+            .orElseThrow();
+    return constraint.getConstrainedColumns().stream().map(TableConstraintColumn::getName).toList();
   }
 }

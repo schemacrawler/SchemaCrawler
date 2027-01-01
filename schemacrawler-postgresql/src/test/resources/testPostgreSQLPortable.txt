@@ -56,6 +56,11 @@ Triggers
                                                                [trigger]
   before insert or delete, per row
 
+Table Constraints
+
+                                                      [check constraint]
+  state                                                         
+
 
 
 authorscountries                                     [materialized view]
@@ -205,6 +210,12 @@ Table Constraints
 Unique constraint on previous edition of books
   previouseditionid                                             
 
+                                                      [check constraint]
+  price                                                         
+
+                                                      [check constraint]
+  price                                                         
+
 
 
 booksearch                                               [foreign table]
@@ -285,6 +296,17 @@ Indexes
                                                           [unique index]
   bookid                            ascending                   
   chapternumber                     ascending                   
+
+Table Constraints
+
+                                                      [check constraint]
+  chapternumber                                                 
+
+                                                      [check constraint]
+  chapternumber                                                 
+
+                                                      [check constraint]
+  citedchapternumber                                            
 
 
 

@@ -84,6 +84,7 @@ firstname IS NOT NULL
 lastname IS NOT NULL
 
 ck_authors_state                                      [check constraint]
+  state                                                         
 (state = ANY (ARRAY['CT'::bpchar, 'MA'::bpchar, 'ME'::bpchar, 'NH'::bpchar, 'RI'::bpchar, 'VT'::bpchar]))
 
 Used By Objects
@@ -440,9 +441,11 @@ title IS NOT NULL
 publisherid IS NOT NULL
 
 ck_books_price_max                                    [check constraint]
+  price                                                         
 (price < (1000)::double precision)
 
 ck_books_price_min                                    [check constraint]
+  price                                                         
 (price > (0)::double precision)
 
 Used By Objects
@@ -651,12 +654,15 @@ bookid IS NOT NULL
 chapternumber IS NOT NULL
 
 chapters_chapternumber_check                          [check constraint]
+  chapternumber                                                 
 (chapternumber >= 1)
 
 chapters_chapternumber_check1                         [check constraint]
+  chapternumber                                                 
 (chapternumber <= 1000)
 
 ck_chapters_cited                                     [check constraint]
+  citedchapternumber                                            
 ((citedchapternumber >= 1) AND (citedchapternumber <= 100))
 
 Used By Objects
