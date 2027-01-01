@@ -8,6 +8,7 @@
 
 package schemacrawler.tools.ai.cli;
 
+import static schemacrawler.schemacrawler.exceptions.ExceptionUtility.isStackOverflow;
 import static schemacrawler.tools.ai.utility.JsonUtility.mapper;
 import static us.fatehi.utility.IOUtility.isFileReadable;
 import static us.fatehi.utility.Utility.isBlank;
@@ -49,6 +50,10 @@ final class ScaitoolsHelper {
       checkReadableFile(snapshotFile, "snapshot file");
       return new SnapshotFile(snapshotFile).load();
     } catch (final SnapshotException e) {
+      // Creating the snapshot again does not help if it needs a larger thread stack
+      if (isStackOverflow(e)) {
+        throw e;
+      }
       // The message already names the file and gives the reason
       throw new ExecutionRuntimeException(
           "%s. %s".formatted(e.getMessage(), HOW_TO_CREATE_SNAPSHOT), e);
